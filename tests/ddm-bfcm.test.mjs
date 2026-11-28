@@ -89,8 +89,8 @@ test('DDM BFCM: countdowns, explainer, price-drop alerts and expiry script are o
 
 test('DDM BFCM: linked from nav, homepage and sitemap; internal links resolve', () => {
   const home = read(path.join(SITE, 'index.html'));
-  assert.match(home, /class="main-nav"[^]*?href="\/black-friday\/"/);
-  assert.match(home, /bfcm-banner[^]*?href="\/black-friday\/"[^]*?href="\/cyber-monday\/"[^]*?href="\/gifts\/"/);
+  assert.match(home, /class="main-nav"[^]*?href="\/cyber-monday\/"/);
+  assert.match(home, /bfcm-banner[^]*?href="\/cyber-monday\/"[^]*?href="\/black-friday\/"[^]*?href="\/gifts\/"/);
   const sm = read(path.join(SITE, 'sitemap.xml'));
   for (const p of PAGES) assert.ok(sm.includes(`<loc>https://discountdealme.com/${p}/</loc>`), `sitemap missing ${p}`);
   const resolves = (href) => {

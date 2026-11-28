@@ -114,7 +114,7 @@ def nav(active=""):
     return f'''<header class="site-head">
 <div class="wrap head-inner">
 <a class="logo" href="/" aria-label="{BRAND} home"><img src="/images/logo.svg" alt="" width="32" height="32"><span>Discount Deal Me</span></a>
-<nav class="main-nav" aria-label="Main">{a("/deals/", "Live deals", "deals")}{a("/coupons/", "Promo codes", "coupons")}{a("/deal-checker/", "Deal checker", "checker")}{a("/black-friday/", "Black Friday", "bf")}{a("/gifts/", "Gift guides", "gifts")}{a("/gift-planner/", "Gift planner", "planner")}{a("/articles/", "Guides", "articles")}</nav>
+<nav class="main-nav" aria-label="Main">{a("/deals/", "Live deals", "deals")}{a("/coupons/", "Promo codes", "coupons")}{a("/deal-checker/", "Deal checker", "checker")}{a("/cyber-monday/", "Cyber Monday", "bf")}{a("/gifts/", "Gift guides", "gifts")}{a("/gift-planner/", "Gift planner", "planner")}{a("/articles/", "Guides", "articles")}</nav>
 <form class="head-search" action="/deals/" method="get" role="search"><label class="sr-only" for="hs-q">Search deals</label><input id="hs-q" name="q" type="search" placeholder="Search live deals" autocomplete="off"><button type="submit" aria-label="Search">&#8594;</button></form>
 </div>
 </header>
@@ -228,7 +228,7 @@ def home():
                + stile("gifts", "/gifts/", "By budget &amp; person", "Gift guides", "Under $25, $50, $100, and for everyone on your list.")
                + stile("gift-planner", "/gift-planner/", "Free tool", "Gift budget planner", "Plan every gift on your list in one place."))
     body = f'''<aside class="bfcm-banner" role="note"><div class="wrap bfcm-inner">
-<p><strong>Black Friday is Fri, Nov 27. Cyber Monday is Mon, Nov 30.</strong> <a href="/black-friday/">Black Friday hub</a> <a href="/cyber-monday/">Cyber Monday deals</a> <a href="/gifts/">Gift guides</a> <a href="/gift-planner/">Gift budget planner</a></p>
+<p><strong>Cyber Monday is Mon, Nov 30.</strong> <a href="/cyber-monday/">Cyber Monday deals</a> <a href="/black-friday/">Black Friday hub</a> <a href="/gifts/">Gift guides</a> <a href="/gift-planner/">Gift budget planner</a></p>
 </div></aside>
 <section class="hero hero-smart" id="find">
 <div class="wrap smart-wrap">
