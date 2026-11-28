@@ -208,7 +208,7 @@ def guide_cards(exclude=None):
 
 
 def alerts(signup, form_id, where):
-    return signup(form_id, title="Price-drop alerts for Black Friday",
+    return signup(form_id, title="Price-drop alerts for Cyber Monday",
                   lede=f"Get an email when the deals we track on {where} go live, get bigger, or are about to end. Short, no spam, unsubscribe any time.",
                   cls="signup-bf")
 
@@ -299,7 +299,7 @@ def black_friday(page, signup, host):
 {JS}
 {breadcrumb_ld(host, [("/", "Home"), ("/black-friday/", "Black Friday 2026")])}
 {faq_ld(qas)}'''
-    return page("Black Friday deals 2026", "Black Friday 2026 deals from official affiliate feeds, each with a published Deal Score and real end times, plus gift guides under $25, $50 and $100 and Amazon picks.", "/black-friday/", body, "bf", own_signup=True, extra=EXTRA, ads=False)
+    return page("Black Friday deals 2026", "Black Friday 2026 deals from official affiliate feeds, each with a published Deal Score and real end times, plus gift guides under $25, $50 and $100 and Amazon picks.", "/black-friday/", body, "", own_signup=True, extra=EXTRA, ads=False)
 
 
 def cyber_monday(page, signup, host):
