@@ -34,9 +34,9 @@ for (const [site, host] of Object.entries(SITES)) {
 
 test('AdSense loader is never on deal or shopping pages', () => {
   // FPLB exception (Kyle, Nov 20 2026): labeled display units were requested on
-  // /deals/, /offers/, /gift-finder/ and /amazon-dog-deals/. Other FPLB shopping
+  // /deals/, /offers/, /gift-finder/ and /amazon-dog-deals/; Nov 28 2026 added /price-finder/. Other FPLB shopping
   // paths, and deal pages on other brands, still must not load the AdSense script.
-  const FPLB_ADS_OK = /^(offers|deals|gift-finder)\/index\.html$/;
+  const FPLB_ADS_OK = /^(offers|deals|gift-finder|price-finder)\/index\.html$/;
   for (const site of ['fplb', 'ddm', 'h2m', 'px', 'cgg']) {
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
     for (const f of walk(path.join(ROOT, site)).filter((x) => x.endsWith('.html'))) {

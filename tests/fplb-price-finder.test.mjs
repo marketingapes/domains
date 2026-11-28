@@ -24,7 +24,14 @@ test('FPLB price finder: branded page with the shared header and footer, canonic
   assert.match(html, /<h1 id="pf-h">Tell Blue what your pet needs\. <em>See Amazon’s lowest prices first\.<\/em><\/h1>/);
   assert.match(html, /GTM-MV4SK9DN/);
   assert.match(html, /<script src="\/assets\/ee-click\.js\?v=1" defer data-site="fplb"><\/script>/);
-  assert.doesNotMatch(html, /adsbygoogle\.js/, 'shopping page: no AdSense loader');
+  // Kyle, Nov 28 2026: AdSense on every site. One labeled wide unit, below the
+  // "How the finder works" section and clear of the Amazon button and result card.
+  assert.match(html, /adsbygoogle\.js\?client=ca-pub-5194583669093303/, 'price finder carries the AdSense loader');
+  assert.equal([...html.matchAll(/<ins class="adsbygoogle/g)].length, 1, 'one display unit');
+  assert.match(html, /data-ad-slot="8234075512"/, 'uses the existing wide homepage slot');
+  assert.match(html, /class="ad-label">Advertisement</, 'unit is labeled');
+  assert.ok(html.indexOf('class="pf-how"') < html.indexOf('<ins class="adsbygoogle'), 'unit sits after the How section, not beside the Amazon button');
+  assert.ok(html.indexOf('<ins class="adsbygoogle') < html.indexOf('<nav class="pf-more"'));
   assert.ok(read('sitemap.xml').includes('https://forpetslikeblue.com/price-finder/'));
   // Load order: page styles before the brand kit, as brand.css asks.
   assert.ok(html.indexOf('/assets/site.css') < html.indexOf('/assets/price-finder.css'));
