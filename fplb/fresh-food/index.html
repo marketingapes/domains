@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2a5e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ea">
 <title>How much should my dog eat? Free dog food calculator | For Pets Like Blue</title><meta name="description" content="Free dog food calculator: daily calories and cups by weight and life stage, using the standard veterinary formula. Plus fresh food options like Ollie (80% off first box)."><link rel="canonical" href="https://forpetslikeblue.com/fresh-food/">
 <meta property="og:type" content="website"><meta property="og:title" content="How much should my dog eat? Free dog food calculator | For Pets Like Blue"><meta property="og:description" content="Free dog food calculator: daily calories and cups by weight and life stage, using the standard veterinary formula. Plus fresh food options like Ollie (80% off first box)."><meta property="og:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg"><meta property="og:url" content="https://forpetslikeblue.com/fresh-food/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg">
@@ -10,16 +10,26 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5194583669093303" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261128">
+<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261129-design">
 <script src="/assets/fplb-tools.js?v=20261128" defer></script>
 <script src="/assets/ee-click.js?v=1" defer data-site="fplb"></script>
 </head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV4SK9DN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <div class="ticker">Holiday pet deals end <b>Cyber Monday, Nov 30 at midnight PT</b> &middot; <span id="cd"></span></div>
-<header class="top"><div class="wrap"><a class="logo" href="/">&#128062; For Pets Like Blue</a>
-<nav class="nav" aria-label="Main"><a href="/#tools">Free tools</a><a href="/toy-test/">Toy test</a><a href="/fresh-food/">Food calculator</a><a href="/calm-check/">Calm check</a><a href="/mobility-finder/">Mobility</a><a href="/#deals">Deals</a><a class="btn btn-gold btn-sm" href="/#match">Take the quiz &rarr;</a></nav></div></header>
+<a href="#match" class="skip-link">Skip to the quiz</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/images/brand/logo-96.png" alt="" width="38" height="38"><span>For Pets Like Blue</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#tools">Free tools</a>
+      <a href="/#deals">Deals</a>
+      <a class="btn btn-sm" href="#match">Start quiz</a>
+    </nav>
+  </div>
+</header>
 
-<section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Free tool &middot; 3 taps</p><h1>How much should your dog eat a day?</h1><p>Daily calories and portions for your dog&rsquo;s weight and life stage, and a better bowl if you want one.</p></div><div class="quiz-card" id="match"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<section class="page-hero"><div class="wrap"><div class="intro"><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Fresh Food Calculator</p><h1>How much should your dog eat a day?</h1><p>Daily calories and portions for your dog&rsquo;s weight and life stage, and a better bowl if you want one.</p></div><div class="quiz-card" id="match" tabindex="-1"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<img class="hero-photo tool-photo" src="/images/photos/first-week-with-a-new-dog-600.jpg" alt="" width="600" height="337">
 <script>window.FPLB_QUIZ = { id: 'fresh-food', questions: [
  { id: 'w', q: 'How much does your dog weigh?', options: [ { v: '10', icon: '&#128021;', label: '10 lb' }, { v: '25', icon: '&#128021;', label: '25 lb' }, { v: '40', icon: '&#128021;', label: '40 lb' }, { v: '60', icon: '&#129454;', label: '60 lb' }, { v: '80', icon: '&#129454;', label: '80 lb' }, { v: '100', icon: '&#128059;', label: '100+ lb' } ], cols: 3 },
  { id: 'stage', q: 'Which sounds like your dog?', cols: 3, options: [ { v: 'puppy', icon: '&#128054;', label: 'Puppy', sub: '4–12 months' }, { v: 'adult', icon: '&#128021;', label: 'Adult', sub: 'A typical day' }, { v: 'active', icon: '&#127939;', label: 'Very active', sub: 'Runs, hikes, works' }, { v: 'senior', icon: '&#129505;', label: 'Senior', sub: 'Slower days' }, { v: 'slim', icon: '&#9878;&#65039;', label: 'Needs to slim', sub: 'Lose a little' } ] },
@@ -28,7 +38,7 @@
    var w = +a.w, f = { puppy: 2.0, adult: 1.6, active: 2.0, senior: 1.4, slim: 1.0 }[a.stage];
    var kcal = Math.round(70 * Math.pow(w / 2.2046, 0.75) * f / 5) * 5, cups = (kcal / 375);
    var G = { picky: 'Fresh food smells and tastes like real food, which is why picky eaters often dig in.', weight: 'Portioned fresh food takes the guesswork out of hitting a calorie number.', tummy: 'Switch slowly: mix a little more of the new food in each day over about a week.', better: 'Real meat and veg, cooked in small batches, portioned to your dog.' }[a.goal];
-   var h = '<div class="t-result"><p class="kicker" style="color:#1457d9">Your dog’s daily target</p>' +
+   var h = '<div class="t-result"><p class="kicker" style="color:var(--blue)">Your dog’s daily target</p>' +
      '<div class="t-score"><b>≈ ' + kcal.toLocaleString('en-US') + '</b><span>calories a day for a ' + w + ' lb ' + (a.stage === 'slim' ? 'dog slimming down' : a.stage + ' dog') + '. That’s about <strong>' + cups.toFixed(1) + ' cups</strong> of a typical 375 kcal/cup kibble.</span></div>' +
      '<p class="t-note">Worked out with the standard veterinary resting-energy formula (70 × kg<sup>0.75</sup>) and a life-stage multiplier. Treats and extras should stay under about 10% (≈ ' + Math.round(kcal / 10) + ' kcal). A guide, not vet advice: puppies under 4 months and dogs with medical conditions need their vet’s numbers.</p>' +
      FPLB_offerCard('ollie', G, 'fresh-top') + FPLB_productRow(a.goal === 'weight' ? ['petlibro', 'rawpaws', 'nextrition'] : a.goal === 'picky' ? ['rawpaws', 'nextrition', 'rawwild'] : ['nextrition', 'rawwild', 'rawpaws'], a.goal === 'weight' ? 'Portion control and other options' : 'Other fresh options to compare') + '</div>';

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2a5e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ea">
 <title>Dog Mobility Finder: ramps, harnesses, grips and beds that help | For Pets Like Blue</title><meta name="description" content="Free 3-tap finder for senior, injured and three-legged dogs: pick the problem (stairs, car, slippery floors, getting up) and get the gear that helps."><link rel="canonical" href="https://forpetslikeblue.com/mobility-finder/">
 <meta property="og:type" content="website"><meta property="og:title" content="Dog Mobility Finder: ramps, harnesses, grips and beds that help | For Pets Like Blue"><meta property="og:description" content="Free 3-tap finder for senior, injured and three-legged dogs: pick the problem (stairs, car, slippery floors, getting up) and get the gear that helps."><meta property="og:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg"><meta property="og:url" content="https://forpetslikeblue.com/mobility-finder/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg">
@@ -10,16 +10,26 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5194583669093303" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261128">
+<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261129-design">
 <script src="/assets/fplb-tools.js?v=20261128" defer></script>
 <script src="/assets/ee-click.js?v=1" defer data-site="fplb"></script>
 </head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV4SK9DN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <div class="ticker">Holiday pet deals end <b>Cyber Monday, Nov 30 at midnight PT</b> &middot; <span id="cd"></span></div>
-<header class="top"><div class="wrap"><a class="logo" href="/">&#128062; For Pets Like Blue</a>
-<nav class="nav" aria-label="Main"><a href="/#tools">Free tools</a><a href="/toy-test/">Toy test</a><a href="/fresh-food/">Food calculator</a><a href="/calm-check/">Calm check</a><a href="/mobility-finder/">Mobility</a><a href="/#deals">Deals</a><a class="btn btn-gold btn-sm" href="/#match">Take the quiz &rarr;</a></nav></div></header>
+<a href="#match" class="skip-link">Skip to the quiz</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/images/brand/logo-96.png" alt="" width="38" height="38"><span>For Pets Like Blue</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#tools">Free tools</a>
+      <a href="/#deals">Deals</a>
+      <a class="btn btn-sm" href="#match">Start quiz</a>
+    </nav>
+  </div>
+</header>
 
-<section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Free tool &middot; From Blue&rsquo;s family</p><h1>What would make life easier for your dog?</h1><p>Stairs, the car, slippery floors, getting up. Pick the problem and get the gear that helps, from the family of a three-legged Lab.</p></div><div class="quiz-card" id="match"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<section class="page-hero"><div class="wrap"><div class="intro"><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Mobility Finder</p><h1>What would make life easier for your dog?</h1><p>Stairs, the car, slippery floors, getting up. Pick the problem and get the gear that helps, from the family of a three-legged Lab.</p></div><div class="quiz-card" id="match" tabindex="-1"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<img class="hero-photo tool-photo" src="/images/photos/helping-a-three-legged-or-injured-dog-600.jpg" alt="" width="600" height="337">
 <script>window.FPLB_QUIZ = { id: 'mobility-finder', questions: [
  { id: 'problem', q: 'What’s hardest for your dog?', cols: 3, options: [ { v: 'stairs', icon: '&#129692;', label: 'Stairs, bed & couch' }, { v: 'car', icon: '&#128663;', label: 'Getting in the car' }, { v: 'slipping', icon: '&#129398;', label: 'Slippery floors' }, { v: 'up', icon: '&#11014;&#65039;', label: 'Getting up' }, { v: 'walks', icon: '&#128054;', label: 'Longer walks' }, { v: 'sleep', icon: '&#128716;', label: 'Sleeping comfy' } ] },
  { id: 'size', q: 'How big is your dog?', options: [
@@ -29,7 +39,7 @@
  result: function (a) {
    var big = a.size === 'l' || a.size === 'xl';
    var R = { stairs: big ? ['liftharness', 'stairs'] : ['foamstairs', 'stairs'], car: ['ramp', 'liftharness'], slipping: ['toegrips', 'ruffwear'], up: ['liftharness', 'rearharness'], walks: ['ruffwear', 'liftharness'], sleep: big ? ['orthobed', 'furhaven'] : ['furhaven', 'orthobed'] }[a.problem];
-   var h = '<div class="t-result"><p class="kicker" style="color:#1457d9">Blue’s picks for your dog</p><h3>' + ({ stairs: 'Help with stairs and furniture', car: 'Easier car rides', slipping: 'Grip on slippery floors', up: 'Help getting up', walks: 'Support on walks', sleep: 'A bed that supports them' }[a.problem]) + '</h3>' +
+   var h = '<div class="t-result"><p class="kicker" style="color:var(--blue)">Blue’s picks for your dog</p><h3>' + ({ stairs: 'Help with stairs and furniture', car: 'Easier car rides', slipping: 'Grip on slippery floors', up: 'Help getting up', walks: 'Support on walks', sleep: 'A bed that supports them' }[a.problem]) + '</h3>' +
      '<p class="t-reason">' + (a.why === 'tripawd' ? 'Blue lost his front leg. Every extra pound and every slip is more work for the legs that are left.' : a.why === 'injury' ? 'Follow your vet’s rehab plan first. Gear like this can make the recovery weeks easier.' : 'The right gear takes the strain off joints and gives you a way to help.') + '</p>' +
      FPLB_productRow(R, 'Start here (Amazon)');
    if (a.why === 'senior' || a.why === 'big') h += FPLB_offerCard('nativepet', 'Ask your vet whether a joint supplement makes sense for your dog.', 'mob-joint');
