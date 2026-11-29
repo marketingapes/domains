@@ -36,10 +36,9 @@ b.PILLARS[:] = [
 ]
 DEFAULT_OG = "og/swing-sunset.jpg"
 
-# Single homepage AdSense display-slot config. Replace with a real slot ID
-# from AdSense (Ads > By ad unit) before merge. Until then the unit is
-# labeled and reserves space but does not request an ad. Do not invent an ID.
-CGG_HOME_AD_SLOT = "REPLACE_WITH_ADSENSE_SLOT_ID"
+# Homepage AdSense display-slot config. Kyle approved TNT's live slot
+# 4634894864 on Nov 28 2026. Do not invent a different ID.
+CGG_HOME_AD_SLOT = "4634894864"
 
 # ------------------------------------------------------------------ chrome
 b.FONT_PRELOAD = ('<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -191,15 +190,12 @@ def home_ad_unit():
 <div class="wrap">
 <p class="cgg-home-ad__label">Advertisement</p>
 <div class="cgg-home-ad__slot">
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5194583669093303" data-ad-format="auto" data-full-width-responsive="true" id="cgg-home-ad-unit"></ins>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5194583669093303" data-ad-slot="{CGG_HOME_AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true" id="cgg-home-ad-unit"></ins>
 </div>
 </div>
 </aside>
 <script>
-/* CGG_HOME_AD_SLOT is the single slot-ID config for this homepage unit.
-   Replace REPLACE_WITH_ADSENSE_SLOT_ID with a real AdSense display slot ID
-   (AdSense > Ads > By ad unit) before merge. Until then the unit is labeled
-   and reserves space, but does not request an ad.
+/* CGG_HOME_AD_SLOT is the homepage slot ID (TNT live unit 4634894864, Kyle Nov 28 2026).
    Pushing to window.adsbygoogle before adsbygoogle.js loads is AdSense's
    official queue pattern. The existing data-cgg="nov15-tags" loader injects
    the script later (first interaction or 3.5s), which then drains the queue. */
