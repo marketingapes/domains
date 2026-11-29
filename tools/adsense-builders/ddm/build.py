@@ -828,3 +828,7 @@ Sitemap: {HOST}/sitemap-tools.xml
 
 if __name__ == "__main__":
     main()
+    # Labeled AdSense units on the article pages (tools/adsense-units/inject.py, Nov 28 2026).
+    if not os.environ.get("DDM_OUT"):
+        import subprocess
+        subprocess.run([sys.executable, "-B", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "adsense-units", "inject.py"), "ddm"], check=True)
