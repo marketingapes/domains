@@ -475,6 +475,16 @@ blockquote{margin:30px 0;padding:6px 0 6px 24px;border-left:6px solid var(--flag
 .cgg-home-ad__slot{min-height:280px;background:var(--sand);border-radius:3px}
 @media (min-width:768px){.cgg-home-ad__slot{min-height:250px}}
 @media print{.cgg-home-ad{display:none!important}}
+/* In-content AdSense units (Kyle, Nov 28 2026): max 2 per article, TNT slot 4634894864.
+   Collapse when AdSense reports unfilled so the reserved box is not left empty. */
+.cgg-ad{margin:36px 0;padding:14px 0 18px;border-block:1px solid var(--rule);background:var(--chalk)}
+.cgg-ad__label{margin:0 0 10px;font:800 .72rem/1 var(--f);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.cgg-ad__slot{min-height:280px;background:var(--sand);border-radius:3px}
+@media (min-width:768px){.cgg-ad__slot{min-height:250px}}
+.cgg-home-ad:has(ins[data-ad-status="unfilled"]),
+.cgg-ad:has(ins[data-ad-status="unfilled"]){display:none}
+@media print{.cgg-ad{display:none!important}}
+
 
 /* nov15: contrast, headings, live-now, side games */
 :root{--flag-d:#C8340F}
