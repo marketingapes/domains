@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2a5e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ea">
 <title>Toy Toughness Test: what&#x27;s your dog&#x27;s chew score? | For Pets Like Blue</title><meta name="description" content="Free 3-tap test: how tough a chewer is your dog? Get a chew score from 1 to 10 and the toys that will actually last, from Bullymake to KONG."><link rel="canonical" href="https://forpetslikeblue.com/toy-test/">
 <meta property="og:type" content="website"><meta property="og:title" content="Toy Toughness Test: what&#x27;s your dog&#x27;s chew score? | For Pets Like Blue"><meta property="og:description" content="Free 3-tap test: how tough a chewer is your dog? Get a chew score from 1 to 10 and the toys that will actually last, from Bullymake to KONG."><meta property="og:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg"><meta property="og:url" content="https://forpetslikeblue.com/toy-test/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://forpetslikeblue.com/deals/flea-tick-summer12/img/blue-6-og.jpg">
@@ -10,16 +10,26 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5194583669093303" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261128">
+<link rel="stylesheet" href="/assets/fplb-tools.css?v=20261129-design">
 <script src="/assets/fplb-tools.js?v=20261128" defer></script>
 <script src="/assets/ee-click.js?v=1" defer data-site="fplb"></script>
 </head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MV4SK9DN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <div class="ticker">Holiday pet deals end <b>Cyber Monday, Nov 30 at midnight PT</b> &middot; <span id="cd"></span></div>
-<header class="top"><div class="wrap"><a class="logo" href="/">&#128062; For Pets Like Blue</a>
-<nav class="nav" aria-label="Main"><a href="/#tools">Free tools</a><a href="/toy-test/">Toy test</a><a href="/fresh-food/">Food calculator</a><a href="/calm-check/">Calm check</a><a href="/mobility-finder/">Mobility</a><a href="/#deals">Deals</a><a class="btn btn-gold btn-sm" href="/#match">Take the quiz &rarr;</a></nav></div></header>
+<a href="#match" class="skip-link">Skip to the quiz</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/images/brand/logo-96.png" alt="" width="38" height="38"><span>For Pets Like Blue</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#tools">Free tools</a>
+      <a href="/#deals">Deals</a>
+      <a class="btn btn-sm" href="#match">Start quiz</a>
+    </nav>
+  </div>
+</header>
 
-<section class="page-hero"><div class="wrap"><div><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Free tool &middot; 3 taps</p><h1>How tough a chewer is your dog?</h1><p>Get your dog&rsquo;s chew score from 1 to 10, and the toys that will actually survive.</p></div><div class="quiz-card" id="match"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<section class="page-hero"><div class="wrap"><div class="intro"><p class="crumbs"><a href="/">Home</a> &rsaquo; Free tools</p><p class="kicker">Toy Toughness Test</p><h1>How tough a chewer is your dog?</h1><p>Get your dog&rsquo;s chew score from 1 to 10, and the toys that will actually survive.</p></div><div class="quiz-card" id="match" tabindex="-1"><div id="quiz"><p class="t-step">Loading the quiz&hellip;</p><noscript>This quiz needs JavaScript. You can still browse the deals below.</noscript></div></div>
+<img class="hero-photo tool-photo" src="/images/photos/dog-enrichment-on-a-budget-600.jpg" alt="" width="600" height="337">
 <script>window.FPLB_QUIZ = { id: 'toy-test', questions: [
  { id: 'last', q: 'How long does a brand-new toy last?', options: [ { v: 'minutes', icon: '&#128165;', label: 'Minutes', sub: 'Gone before I sit down' }, { v: 'hours', icon: '&#9200;', label: 'A few hours' }, { v: 'days', icon: '&#128197;', label: 'A day or two' }, { v: 'weeks', icon: '&#127942;', label: 'Weeks or more' } ] },
  { id: 'size', q: 'How big is your dog?', options: [
@@ -30,7 +40,7 @@
    var raw = { minutes: 4, hours: 3, days: 2, weeks: 1 }[a.last] * 1.5 + { s: 0, m: 1, l: 2, xl: 3 }[a.size] + { shredder: 2, gnawer: 3, tugger: 1, gentle: 0 }[a.style];
    var score = Math.max(1, Math.min(10, Math.round(raw / 12 * 10)));
    var label = score >= 9 ? 'Toy Destroyer' : score >= 7 ? 'Power Chewer' : score >= 4 ? 'Steady Chewer' : 'Gentle Player';
-   var h = '<div class="t-result"><p class="kicker" style="color:#1457d9">Your dog’s chew score</p><div class="t-score"><b>' + score + '/10</b><span><strong>' + label + '.</strong> ' +
+   var h = '<div class="t-result"><p class="kicker" style="color:var(--blue)">Your dog’s chew score</p><div class="t-score"><b>' + score + '/10</b><span><strong>' + label + '.</strong> ' +
      (score >= 7 ? 'Regular plush and squeaky toys don’t stand a chance. Go for toys built for power chewers.' : score >= 4 ? 'Your dog is hard on toys but not unstoppable. Tough rubber and nylon will last.' : 'Your dog is easy on toys. Puzzle and plush toys are fine; supervise anything small.') +
      '</span></div><div class="t-meter" aria-hidden="true"><i style="width:' + score * 10 + '%"></i></div>';
    if (score >= 6) h += FPLB_offerCard('bullymake', 'Built for ' + label.toLowerCase() + 's: tough toys and treats every month.', 'toy-top') + FPLB_productRow(['kong', 'benebone', 'chuckit'], 'Tough single toys on Amazon');
