@@ -18,7 +18,7 @@
   var amz = function (asin) { return 'https://www.amazon.com/dp/' + asin + '?tag=tonedntastyne-20'; };
   var OFFERS = {
     ollie: { name: 'Ollie fresh dog food', tag: 'Fresh food', badge: '80% off first box', img: '/images/deals/ollie.jpg', href: mb('30643', 'https://www.myollie.com/'), mb: '30643', cta: 'Get 80% off Ollie',
-      why: 'Fresh, human-grade food cooked in small batches and portioned to your dog. Black Friday: 80% off the first box plus free jerky, as shown on Ollie\u2019s site.' },
+      why: 'Fresh, human-grade food cooked in small batches and portioned to your dog. 80% off the first box plus free jerky, as shown on Ollie\u2019s site.' },
     bullymake: { name: 'Bullymake Box', tag: 'Power chewers', badge: 'Built tough', img: '/images/deals/bullymake.jpg', href: mb('28240', 'https://www.bullymake.com/'), mb: '28240', cta: 'Get the Bullymake Box',
       why: 'A monthly box of durable toys and treats made for dogs who destroy normal toys.' },
     kingkanine: { name: 'King Kanine', tag: 'Calm & comfort', badge: 'Holiday travel', img: '/images/deals/kingkanine.jpg', href: mb('14913', 'https://kingkanine.com/'), mb: '14913', cta: 'Shop King Kanine',
@@ -147,7 +147,7 @@
       a.addEventListener('click', function () { track({ event: 'affiliate_click', offer: a.getAttribute('data-mb-offer') || (a.textContent || '').trim().slice(0, 60), placement: 'static', href: a.href }); });
     });
     if (window.FPLB_QUIZ) run(window.FPLB_QUIZ);
-    // Cyber Monday countdown, if present
+    // Holiday deals countdown, if present
     var cd = document.getElementById('cd'); if (cd) {
       var end = Date.parse('2026-12-01T07:59:59Z');
       var tick = function () { var s = Math.max(0, Math.floor((end - Date.now()) / 1000)); if (!s) { cd.textContent = 'Holiday deals have ended'; return; }
