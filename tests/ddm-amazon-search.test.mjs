@@ -64,12 +64,12 @@ test('DDM smart search: budget words become Amazon price filters, sorted low to 
 });
 
 test('DDM redesign 2026-11: site-wide footer carries the affiliate and Amazon Associates lines; deal pages stay AdSense-free', () => {
-  for (const p of ['index.html', 'deals/index.html', 'coupons/index.html', 'deal-checker/index.html', 'black-friday/index.html', 'about/index.html']) {
+  for (const p of ['index.html', 'deals/index.html', 'coupons/index.html', 'deal-checker/index.html', 'gifts/index.html', 'about/index.html']) {
     const html = read(p);
     assert.match(html, /Some links are affiliate links \(#ad\)/, p);
     assert.match(html, /As an Amazon Associate, Discount Deal Me earns from qualifying purchases\./, p);
   }
-  for (const p of ['deals/index.html', 'coupons/index.html', 'deal-checker/index.html', 'black-friday/index.html', 'cyber-monday/index.html', 'gifts/index.html']) {
+  for (const p of ['deals/index.html', 'coupons/index.html', 'deal-checker/index.html', 'gifts/index.html']) {
     assert.doesNotMatch(read(p), /adsbygoogle|ca-pub-5194583669093303/, p);
   }
 });

@@ -302,7 +302,7 @@ body="""
 <tr><td>August</td><td>School supplies, laptops, dorm items; state sales-tax holidays in some states</td><td>Back-to-school season</td></tr>
 <tr><td>September</td><td>Outdoor furniture and grills; previous model-year cars; some appliances around Labor Day</td><td>End of summer; new models arriving</td></tr>
 <tr><td>October</td><td>Early holiday promotions; some camping gear</td><td>Retailers start the holiday season earlier each year</td></tr>
-<tr><td>November</td><td>Electronics, toys, small appliances, many categories around Black Friday and Cyber Monday</td><td>The biggest promotional period of the year</td></tr>
+<tr><td>November</td><td>Electronics, toys, small appliances, many categories around the late-November holiday sales</td><td>The biggest promotional period of the year</td></tr>
 <tr><td>December</td><td>Gift cards with bonus offers; post-Christmas clearance on décor and wrap</td><td>Last-minute and after-holiday clearance</td></tr>
 </tbody></table></div>
 

@@ -39,9 +39,11 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(home, /id="fBrief"/);
   assert.match(home, /id="fStates"/);
   assert.match(home, /function sendToKyle\(/);
-  // Holiday Sprint offer (Nov 2026): $2,500 flat, one tort, three pages, three ad platforms, ends December 1.
+  // Holiday Sprint offer: $2,500 flat, one tort, three pages, three ad platforms, over a set campaign window.
   assert.match(home, /The Holiday Sprint/);
-  assert.match(home, /December 1, 2026/);
+  assert.match(home, /\$2,500/);
+  assert.doesNotMatch(home, /Cyber Monday|Black Friday/);
+
   assert.match(home, /Facebook and Instagram, Google, and ChatGPT/);
   // The demo has two actions only: call Sofia, or book time with Kyle. No browser demo link, no walkthrough button.
   assert.doesNotMatch(home, /href="\/talk-to-sofia\.html"|id="demoCta"|Talk in your browser|walk me through/);

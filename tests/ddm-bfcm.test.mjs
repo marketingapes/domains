@@ -8,7 +8,8 @@ const SITE = path.join(ROOT, 'ddm');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const data = JSON.parse(read(path.join(ROOT, 'tools/adsense-builders/ddm/bfcm_data.json')));
 const GUIDES = ['under-25', 'under-50', 'under-100', 'for-mom', 'for-dad', 'for-teens', 'for-pets', 'for-the-kitchen'];
-const PAGES = ['black-friday', 'cyber-monday', 'gifts', ...GUIDES.map((g) => `gifts/${g}`)];
+const PAGES = ['gifts', ...GUIDES.map((g) => `gifts/${g}`)];
+const STUBS = ['black-friday', 'cyber-monday'];
 const html = Object.fromEntries(PAGES.map((p) => [p, read(path.join(SITE, p, 'index.html'))]));
 const DISCLOSURE = 'As an Amazon Associate I earn from qualifying purchases.';
 const TAG = data.amazon.tag;
@@ -80,19 +81,29 @@ test('DDM BFCM: countdowns, explainer, price-drop alerts and expiry script are o
     assert.match(h, /data-signup="[a-z0-9-]+"/);
     assert.match(h, /\/assets\/bfcm\.js/);
   }
-  assert.match(html['black-friday'], /data-target="2026-11-27T08:00:00Z"/);
-  assert.match(html['cyber-monday'], /data-target="2026-11-30T08:00:00Z"/);
   const js = read(path.join(SITE, 'assets/bfcm.js'));
   assert.match(js, /data-ends/);
   assert.match(js, /hidden=true/);
 });
 
-test('DDM BFCM: linked from nav, homepage and sitemap; internal links resolve', () => {
+test('DDM BFCM: linked from nav, homepage and sitemap; old sale URLs redirect to /deals/', () => {
   const home = read(path.join(SITE, 'index.html'));
-  assert.match(home, /class="main-nav"[^]*?href="\/cyber-monday\/"/);
-  assert.match(home, /bfcm-banner[^]*?href="\/cyber-monday\/"[^]*?href="\/black-friday\/"[^]*?href="\/gifts\/"/);
+  assert.match(home, /class="main-nav"[^]*?href="\/gifts\/"/);
+  assert.doesNotMatch(home, /href="\/cyber-monday\/"/);
+  assert.match(home, /bfcm-banner[^]*?Holiday deals are live/);
+  assert.match(home, /bfcm-banner[^]*?href="\/deals\/"[^]*?href="\/gifts\/"/);
   const sm = read(path.join(SITE, 'sitemap.xml'));
   for (const p of PAGES) assert.ok(sm.includes(`<loc>https://discountdealme.com/${p}/</loc>`), `sitemap missing ${p}`);
+  assert.doesNotMatch(sm, /cyber-monday|black-friday/);
+  for (const p of STUBS) {
+    const h = read(path.join(SITE, p, 'index.html'));
+    assert.match(h, /url=\/deals\//, p);
+    assert.match(h, /canonical" href="https:\/\/discountdealme\.com\/deals\/"/, p);
+    assert.doesNotMatch(h, /Cyber Monday deals 2026|Black Friday deals 2026/);
+  }
+  const redirects = read(path.join(SITE, '_redirects'));
+  assert.match(redirects, /\/cyber-monday\/  \/deals\/  301/);
+  assert.match(redirects, /\/black-friday\/  \/deals\/  301/);
   const resolves = (href) => {
     const c = href.split(/[?#]/)[0];
     if (!c || c === '/') return true;

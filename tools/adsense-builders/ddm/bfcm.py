@@ -186,7 +186,7 @@ def explainer(full=True):
         return body
     return f'''<section class="wrap section explainer explainer-mini" aria-labelledby="rad-h">
 <h2 id="rad-h">Is it really a deal?</h2>
-<p>Store deals here carry a published <a href="/how-we-pick-deals/#deal-score">Deal Score</a> (savings, certainty, ease and deadline; never our commission). Amazon picks don't, because we don't show Amazon prices we can't verify. Before you buy: ignore the "was" price, check who sells it, count shipping and returns, and compare with last month's price. <a href="/black-friday/#really-a-deal">Read the full check</a>.</p>
+<p>Store deals here carry a published <a href="/how-we-pick-deals/#deal-score">Deal Score</a> (savings, certainty, ease and deadline; never our commission). Amazon picks don't, because we don't show Amazon prices we can't verify. Before you buy: ignore the "was" price, check who sells it, count shipping and returns, and compare with last month's price. <a href="/how-we-pick-deals/">Read the full check</a>.</p>
 </section>'''
 
 
@@ -208,7 +208,7 @@ def guide_cards(exclude=None):
 
 
 def alerts(signup, form_id, where):
-    return signup(form_id, title="Price-drop alerts for Cyber Monday",
+    return signup(form_id, title="Price-drop alerts for holiday deals",
                   lede=f"Get an email when the deals we track on {where} go live, get bigger, or are about to end. Short, no spam, unsubscribe any time.",
                   cls="signup-bf")
 
@@ -344,11 +344,11 @@ def cyber_monday(page, signup, host):
 
 def gifts_index(page, signup, host):
     body = f'''<section class="wrap page-head bf-head">
-{crumbs(("/black-friday/", "Black Friday 2026"), (None, "Gift guides"))}
+{crumbs((None, "Gift guides"))}
 <p class="kicker">Holiday 2026</p>
 <h1>Holiday gift guides</h1>
 <p class="lede">Gift ideas by budget and by person. Each guide pairs well-known Amazon products with live store deals from our affiliate feeds, and nothing shows a price we can't verify.</p>
-{countdown(BF_START, BF_END, "Black Friday starts in", "Black Friday is on now.", "Black Friday is over. Cyber Monday is Nov 30.", "countdown-slim")}
+{countdown(BF_START, BF_END, "The sale starts in", "Holiday sales are on now.", "The main sale days have passed. See live deals and gift guides.", "countdown-slim")}
 {disclosure()}
 </section>
 <section class="wrap section">{guide_cards()}</section>
@@ -356,7 +356,7 @@ def gifts_index(page, signup, host):
 <div class="wrap">{alerts(signup, "gifts-index", "our gift guides")}</div>
 {fine()}
 {JS}
-{breadcrumb_ld(host, [("/", "Home"), ("/black-friday/", "Black Friday 2026"), ("/gifts/", "Gift guides")])}'''
+{breadcrumb_ld(host, [("/", "Home"), ("/gifts/", "Gift guides")])}'''
     return page("Holiday gift guides 2026", "Holiday 2026 gift guides by budget (under $25, $50, $100) and by person (Mom, Dad, teens, pets, the kitchen), with live deals and Amazon picks.", "/gifts/", body, "gifts", own_signup=True, extra=EXTRA, ads=False)
 
 
@@ -382,7 +382,7 @@ def gift_guide(slug, page, signup, host):
 <p class="kicker">Holiday gift guide</p>
 <h1>{E(title)}</h1>
 <p class="lede">{E(intro)} {len(ps)} Amazon picks{f" and {len(ds)} live store deals" if ds else ""}.</p>
-{countdown(BF_START, BF_END, "Black Friday starts in", "Black Friday is on now.", "Black Friday is over. Cyber Monday is Nov 30.", "countdown-slim")}
+{countdown(BF_START, BF_END, "The sale starts in", "Holiday sales are on now.", "The main sale days have passed. See live deals and gift guides.", "countdown-slim")}
 {disclosure()}
 </section>
 <section class="wrap section" aria-labelledby="pk-h">
@@ -401,16 +401,33 @@ def gift_guide(slug, page, signup, host):
     return page(title + " (2026)", desc, f"/gifts/{slug}/", body, "gifts", own_signup=True, extra=EXTRA, ads=False)
 
 
+def redirect_to_deals(title="This sale has ended"):
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved to live deals | Discount Deal Me</title>
+<link rel="canonical" href="https://discountdealme.com/deals/">
+<meta http-equiv="refresh" content="0; url=/deals/">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p>This sale has ended. See <a href="/deals/">current live deals</a> or our <a href="/gifts/">holiday gift guides</a>.</p>
+</body>
+</html>
+"""
+
 def pages(page, signup, host):
-    out = {"black-friday/index.html": black_friday(page, signup, host),
-           "cyber-monday/index.html": cyber_monday(page, signup, host),
+    stub = redirect_to_deals()
+    out = {"black-friday/index.html": stub,
+           "cyber-monday/index.html": stub,
            "gifts/index.html": gifts_index(page, signup, host)}
     for g in GUIDES:
         out[f"gifts/{g[0]}/index.html"] = gift_guide(g[0], page, signup, host)
     return out
 
 
-URLS = ["/black-friday/", "/cyber-monday/", "/gifts/"] + [f"/gifts/{g[0]}/" for g in GUIDES]
+URLS = ["/gifts/"] + [f"/gifts/{g[0]}/" for g in GUIDES]
 
 CSS = r"""
 .bf-head .kicker{color:#b45309;font-weight:700;letter-spacing:.02em}

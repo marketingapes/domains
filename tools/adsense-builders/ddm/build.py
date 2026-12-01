@@ -46,7 +46,7 @@ LIVE = deals.deals()
 CATS = [c for c in deals.CATEGORY_ORDER if any(d["category"] == c for d in LIVE)]
 
 
-def signup(form_id, title="Get the deals worth your click", lede="One short email with the best-scoring deals we found and the ones to skip. About once a week, more around Black Friday and Cyber Monday.", cls=""):
+def signup(form_id, title="Get the deals worth your click", lede="One short email with the best-scoring deals we found and the ones to skip. About once a week, more around the holidays.", cls=""):
     return f'''<section class="signup {cls}" id="alerts-{form_id}" aria-labelledby="{form_id}-h">
 <div class="signup-copy"><p class="kicker">Deal alerts</p><h2 id="{form_id}-h">{title}</h2><p>{lede}</p></div>
 <form class="signup-form" data-signup="{form_id}" action="{SIGNUP_HOOK}" method="post" novalidate>
@@ -114,7 +114,7 @@ def nav(active=""):
     return f'''<header class="site-head">
 <div class="wrap head-inner">
 <a class="logo" href="/" aria-label="{BRAND} home"><img src="/images/logo.svg" alt="" width="32" height="32"><span>Discount Deal Me</span></a>
-<nav class="main-nav" aria-label="Main">{a("/deals/", "Live deals", "deals")}{a("/coupons/", "Promo codes", "coupons")}{a("/deal-checker/", "Deal checker", "checker")}{a("/cyber-monday/", "Cyber Monday", "bf")}{a("/gifts/", "Gift guides", "gifts")}{a("/gift-planner/", "Gift planner", "planner")}{a("/articles/", "Guides", "articles")}</nav>
+<nav class="main-nav" aria-label="Main">{a("/deals/", "Live deals", "deals")}{a("/coupons/", "Promo codes", "coupons")}{a("/deal-checker/", "Deal checker", "checker")}{a("/gifts/", "Gift guides", "gifts")}{a("/gift-planner/", "Gift planner", "planner")}{a("/articles/", "Guides", "articles")}</nav>
 <form class="head-search" action="/deals/" method="get" role="search"><label class="sr-only" for="hs-q">Search deals</label><input id="hs-q" name="q" type="search" placeholder="Search live deals" autocomplete="off"><button type="submit" aria-label="Search">&#8594;</button></form>
 </div>
 </header>
@@ -124,7 +124,7 @@ def nav(active=""):
 FOOT_LINKS = f'''<div class="wrap foot-grid">
 <div><a class="logo logo-foot" href="/"><img src="/images/logo.svg" alt="" width="28" height="28"><span>Discount Deal Me</span></a>
 <p class="foot-tag">Network-checked deals, scored with a published formula, summarized by labelled AI. Plus guides to paying less.</p></div>
-<nav aria-label="Deals"><h2 class="foot-h">Deals</h2><a href="/deals/">Live deals</a><a href="/black-friday/">Black Friday 2026</a><a href="/cyber-monday/">Cyber Monday 2026</a><a href="/gifts/">Holiday gift guides</a><a href="/deals/?ending=1">Ending soon</a><a href="/offers/">Partner stores</a><a href="/how-we-pick-deals/">How we pick deals</a></nav>
+<nav aria-label="Deals"><h2 class="foot-h">Deals</h2><a href="/deals/">Live deals</a><a href="/gifts/">Holiday gift guides</a><a href="/deals/?ending=1">Ending soon</a><a href="/offers/">Partner stores</a><a href="/how-we-pick-deals/">How we pick deals</a></nav>
 <nav aria-label="Guides and tools"><h2 class="foot-h">Guides &amp; tools</h2><a href="/coupons/">Verified promo codes</a><a href="/deal-checker/">Is this a real deal?</a><a href="/how-we-verify-codes/">How we verify codes</a><a href="/gift-planner/">Holiday gift budget planner</a><a href="/articles/">All guides</a><a href="/deal-checklist/">Deal checklist</a><a href="/guides/checkout-comparison/">Checkout worksheet</a><a href="/#calculator">Real-discount calculator</a></nav>
 <nav aria-label="Company"><h2 class="foot-h">Company</h2><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
 </div>
@@ -223,12 +223,11 @@ def home():
         src, alt = images.season_img(key)
         return (f'<a class="stile" href="{href}"><img src="{src}" alt="{e(alt)}" loading="lazy" decoding="async" width="640" height="400">'
                 f'<span class="stile-body"><span class="season-date">{date}</span><b>{title}</b><span>{blurb}</span></span></a>')
-    seasons = (stile("black-friday", "/black-friday/", "Fri, Nov 27", "Black Friday", "Early deals with real network end dates.")
-               + stile("cyber-monday", "/cyber-monday/", "Mon, Nov 30", "Cyber Monday", "Online offers and codes as they go live.")
+    seasons = (stile("deals", "/deals/", "Updated daily", "Live deals", "Current offers with real network end dates.")
                + stile("gifts", "/gifts/", "By budget &amp; person", "Gift guides", "Under $25, $50, $100, and for everyone on your list.")
                + stile("gift-planner", "/gift-planner/", "Free tool", "Gift budget planner", "Plan every gift on your list in one place."))
     body = f'''<aside class="bfcm-banner" role="note"><div class="wrap bfcm-inner">
-<p><strong>Cyber Monday is Mon, Nov 30.</strong> <a href="/cyber-monday/">Cyber Monday deals</a> <a href="/black-friday/">Black Friday hub</a> <a href="/gifts/">Gift guides</a> <a href="/gift-planner/">Gift budget planner</a></p>
+<p><strong>Holiday deals are live.</strong> <a href="/deals/">Live deals</a> <a href="/gifts/">Gift guides</a> <a href="/gift-planner/">Gift budget planner</a></p>
 </div></aside>
 <section class="hero hero-smart" id="find">
 <div class="wrap smart-wrap">
@@ -812,7 +811,7 @@ Sitemap: {HOST}/sitemap-tools.xml
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{HOST}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n"
     write("sitemap.xml", sm)
-    write("_redirects", "/preview/*  /  301\n/preview    /  301\n")
+    write("_redirects", "/preview/*  /  301\n/preview    /  301\n/cyber-monday  /deals/  301\n/cyber-monday/  /deals/  301\n/black-friday  /deals/  301\n/black-friday/  /deals/  301\n")
     # Verified store codes (/coupons/), how-we-verify-codes and the deal checker. See coupons.py.
     import coupons, shutil
     built = coupons.pages(sys.modules[__name__])
