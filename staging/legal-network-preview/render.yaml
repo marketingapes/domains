@@ -1,0 +1,15 @@
+previews:
+  generation: "off"
+services:
+  - type: web
+    name: ma-legal-network-preview
+    runtime: node
+    plan: free
+    rootDir: staging/legal-network-preview
+    buildCommand: node --test preview.test.mjs
+    startCommand: node preview.mjs
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DEMO_MODE
+        value: synthetic
