@@ -173,7 +173,8 @@ export function createServer() {
         const test = isTestLead(payload, req);
         payload.test = { ...(payload.test || {}), synthetic: test };
         payload.server = { engine: VERSION, received_at: new Date().toISOString(), client_ip: clientIp(req), user_agent: String(req.headers['user-agent'] || '').slice(0, 400), origin: String(req.headers.origin || '') };
-        // Test leads never reach a firm. Make's LawRuler route has no is_test check, so the engine holds them here.
+        // Test leads never reach a firm. Make's LawRuler scenario (6926529) already refuses tests; the engine holds them
+        // here too, so a test never even reaches the firm's lane.
         const camp = domain.campaigns.find(c => c.campaign_id === payload.campaign_id);
         const out = test && camp.delivery === 'lawruler'
           ? { status: 200, json: { status: 'accepted', receipt_id: 'HELD-' + sha(payload.submission_id).slice(0, 10).toUpperCase(), mode: 'test', relayed: false, held: 'test_lead_firm_lane' } }

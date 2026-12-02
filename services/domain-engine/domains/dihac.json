@@ -11,18 +11,23 @@
     "meta_pixel_id": "947766107786966",
     "meta_event": "QuizLead",
     "ga4_event": "generate_lead",
-    "fire_on": ["QUALIFIED"]
+    "fire_on": [
+      "QUALIFIED"
+    ]
   },
   "campaigns": [
     {
       "campaign_id": "GLASSMAN-SSDI-002",
       "lane": "disability",
-      "page": "/check/disability/",
+      "page": "/ssdi/",
       "firm": "Glassman",
       "tort": "SSDI",
       "delivery": "lawruler",
       "status": "ready",
-      "sofia": { "enabled": false, "hours": "firm" }
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
     },
     {
       "campaign_id": "DIHAC-MVA-001",
@@ -32,7 +37,10 @@
       "tort": "MVA",
       "delivery": "email_kyle_interim",
       "status": "ready",
-      "sofia": { "enabled": false, "hours": "firm" }
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
     },
     {
       "campaign_id": "DIHAC-CLAIM-001",
@@ -42,7 +50,10 @@
       "tort": "PI_GENERAL",
       "delivery": "email_kyle_interim",
       "status": "ready",
-      "sofia": { "enabled": false, "hours": "firm" }
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
     }
   ]
 }
