@@ -68,9 +68,9 @@
   /* data-consent="clickwrap": consent is given by tapping the submit button, with the disclosure printed right under it.
      The disclosure names the button, so the button text and this text must match. */
   var clickwrap = !!(box && box.getAttribute('data-consent') === 'clickwrap');
-  var consentVersion = 'glassman-ssdi-002-consent-marketing-apes-2026-11-06-v1';
+  var consentVersion = 'glassman-ssdi-002-consent-firm-first-2026-12-02-v1';
   /* One tap-to-agree disclosure covers calls and texts; there are no consent checkboxes on these pages. */
-  var consentBody = 'you agree that Marketing Apes and Jeffrey Glassman Injury Lawyers, including Sofia, our AI assistant, may call and text you at the number provided about your request, including with automated technology and AI or prerecorded voice. Calls are recorded. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.';
+  var consentBody = 'you agree that Jeffrey Glassman Injury Lawyers and Marketing Apes, including Sofia, our AI assistant, may call and text you at the number provided about your request, including with automated technology and AI or prerecorded voice. Calls are recorded. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.';
   function otherOptionsRequest() {
     return pageId === 'glassman-ssdi-quiz' && window.BTL_SSDI_QUIZ &&
       window.BTL_SSDI_QUIZ.answers().web_outcome === 'NOT_A_FIT';
@@ -86,7 +86,7 @@
       btn.appendChild(arrow);
     }
     consentVersion = otherOptions ? 'glassman-ssdi-other-options-marketing-apes-2026-11-09-v1'
-      : 'glassman-ssdi-002-consent-marketing-apes-2026-11-06-v1';
+      : 'glassman-ssdi-002-consent-firm-first-2026-12-02-v1';
     var disclosure = otherOptions
       ? 'you agree that Marketing Apes, including Sofia, our AI assistant, may call and text you at the number provided about your request to check other options, including with automated technology and AI or prerecorded voice. Calls are recorded. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.'
       : consentBody;

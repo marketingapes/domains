@@ -36,7 +36,8 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         for (const a of list) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
       }
       async function fill() {
-        for (const [id, v] of Object.entries({first_name:'Offline',last_name:'Test',email:'offline@example.invalid',phone:'2025550100'})) await page.locator('#' + id).fill(v);
+        const names = (await page.locator('#full_name').count()) ? {full_name:'Offline Test'} : {first_name:'Offline',last_name:'Test'};
+        for (const [id, v] of Object.entries(Object.assign(names, {email:'offline@example.invalid',phone:'2025550100'}))) await page.locator('#' + id).fill(v);
       }
 
       // 1. General check: check first, learn-more screens after, no firm named, no fixed CTA, TrustedForm loads.
@@ -46,7 +47,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await page.$$eval('.btn', bs => bs.filter(b => getComputedStyle(b).position === 'fixed').length), 0);
       await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
       assert.ok(tf.includes('/trustedform.js'));
-      await page.locator('#check [data-next]').click();
+      assert.equal(await page.locator('#check [data-next]').count(), 0); // screen 1 is the check only, no Learn more button
+      await page.locator('h1.lead').click();
+      await page.keyboard.press('ArrowDown');
       await page.waitForFunction(() => document.querySelector('[data-screen=what]').getBoundingClientRect().top < 5);
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
@@ -71,13 +74,16 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
       await answer(glassman);
-      assert.match(await page.locator('#qBody').innerText(), /A firm is taking SSDI cases like yours/);
+      assert.match(await page.locator('#qBody').innerText(), /Jeffrey Glassman Injury Lawyers is taking SSDI cases like yours/);
       assert.equal(await page.locator('#contactWrap').isVisible(), false);
-      await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
+      await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      // Answers came from the check, so the firm page is only the consult request form: no questions, no result block.
+      assert.equal(await page.locator('#qBody').isVisible(), false);
+      assert.match(await page.locator('#submitBtn').innerText(), /Request my consult/);
       assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree Marketing Apes and Jeffrey Glassman Injury Lawyers may call or text you/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree Jeffrey Glassman Injury Lawyers and Marketing Apes may call or text you/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/glassman\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
       p = sent.pop();
@@ -106,7 +112,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await page.evaluate(() => sessionStorage.clear());
         await page.goto(origin + '/ssdi/');
         await answer(list, state);
-        await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
+        const txt = await page.locator('#qBody').innerText();
+        if (/Glassman/.test(txt)) assert.match(txt, /Jeffrey Glassman Injury Lawyers is taking/);
+        else assert.match(txt, /A law firm is taking SSDI cases like yours/); // Go Referral is never named
+        await page.locator('#qBody').getByRole('button', {name:/^Request my/}).click();
         await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
         return new URL(page.url()).pathname;
       }
@@ -114,7 +123,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await laneFor(both, 'MA'), '/ssdi/review/');
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/');
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /Marketing Apes and a participating law firm may call or text you/);
+      assert.match(await page.locator('#disclosure').innerText(), /a participating law firm and Marketing Apes may call or text you/);
       assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/review\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
