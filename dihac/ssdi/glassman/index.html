@@ -165,6 +165,17 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
     raf=requestAnimationFrame(draw);};
   if(!R){size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw();});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
+  /* Audience mirror (production only): every screen viewed and every check step goes to Meta + TikTok as custom
+     events with claim_type, so people who only scroll still build the SSDI audience. No answers, no PII. */
+  const AUD={ee_screen_view:'DIHAC_Screen',ee_cta_click:'DIHAC_CTA',quiz_start:'DIHAC_CheckStart',quiz_step:'DIHAC_CheckStep',
+    quiz_qualified:'DIHAC_Qualified',quiz_not_qualified:'DIHAC_NotAFit',firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
+  if(location.hostname==='doihaveaclaim.ai'){
+    window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
+    const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
+      let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
+        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track)window.ttq.track(n,p);}catch(_){}}},250);};
+    dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
+  }
   /* screen entrance (cards are parsed after this script, so wait for the DOM) */
   const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.2});
   const watch=()=>document.querySelectorAll('.card').forEach(el=>seenIO.observe(el));
