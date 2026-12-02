@@ -5,8 +5,11 @@ const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT || 'playwright');
 const root = path.resolve(__dirname, '..', 'dihac');
 const origin = 'http://localhost:9877';
-const qualifies = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
-const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
+const glassman = ['48 to 54', '1 to 5 years ago', 'Yes', 'No', 'No'];
+const both = ['55 to 64', '1 to 5 years ago', 'Yes', 'No', 'No'];
+const goOnly = ['55 to 64', 'More than 5 years ago', 'Yes', 'No', 'No'];
+const notAFit = ['Under 48', '1 to 5 years ago', 'Yes', 'No', 'No'];
+const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM, args:['--no-sandbox']});
   let passed = 0;
@@ -28,8 +31,8 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         assert.ok(local.startsWith(root + path.sep));
         try { return await route.fulfill({path:local}); } catch { return route.fulfill({status:404,body:''}); }
       });
-      async function answer(list) {
-        await page.getByLabel('Your state', {exact:true}).selectOption('MA');
+      async function answer(list, state = 'MA') {
+        await page.getByLabel('Your state', {exact:true}).selectOption(state);
         for (const a of list) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
       }
       async function fill() {
@@ -67,7 +70,7 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       // 3. Qualifies: handed to the firm page with answers carried; firm-named consent; GLASSMAN-SSDI-002.
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
-      await answer(qualifies);
+      await answer(glassman);
       assert.match(await page.locator('#qBody').innerText(), /A firm is taking SSDI cases like yours/);
       assert.equal(await page.locator('#contactWrap').isVisible(), false);
       await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
@@ -88,14 +91,45 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       // Off the production host a test lead never fires the conversion.
       assert.equal(await page.evaluate(() => (window.dataLayer || []).filter(e => e.event === 'generate_lead').length), 0);
 
-      // 4. Firm page opened directly and answered as not-a-fit goes back to the general check.
+      // 4. Firm page opened directly and answered as not-a-fit goes back to the general check (which starts fresh,
+      //    so the person is checked against every lane, not just this firm).
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/glassman/');
-      await answer(notAFit);
+      await answer(firmNotAFit);
       await page.waitForURL(/\/ssdi\/$/);
-      assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
+      assert.equal(await page.locator('#contactWrap').isVisible(), false);
+      assert.match(await page.locator('#qCount').innerText(), /1 of 6/);
       assert.equal(sent.length, 0);
+
+      // 5. Lane waterfall: overlap goes to Glassman; Glassman-excluded but Go-fit goes to /ssdi/review/ (BTL-SSDI-001).
+      async function laneFor(list, state) {
+        await page.evaluate(() => sessionStorage.clear());
+        await page.goto(origin + '/ssdi/');
+        await answer(list, state);
+        await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
+        await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
+        return new URL(page.url()).pathname;
+      }
+      assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/');
+      assert.equal(await laneFor(both, 'ND'), '/ssdi/review/');
+      assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/');
+      assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      assert.match(await page.locator('#disclosure').innerText(), /Marketing Apes and a participating law firm may call or text you/);
+      assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
+      await fill();
+      await Promise.all([page.waitForURL(/\/ssdi\/review\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
+      p = sent.pop();
+      assert.equal(p.campaign_id, 'BTL-SSDI-001');
+      assert.equal(p.tenant_id, 'btl');
+      assert.equal(p.page_id, 'dihac-ssdi-review');
+      assert.equal(p.screening.web_outcome, 'QUALIFIED');
+      assert.equal(p.screening.answers.age, '55_64');
+      assert.equal(p.screening.answers.out_of_work, 'yes');
+      // Neither lane fits (CA + stopped over 5 years) -> not a fit on the check.
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto(origin + '/ssdi/');
+      await answer(goOnly, 'CA');
+      assert.match(await page.locator('#qBody').innerText(), /Not a match/);
 
       assert.deepEqual(errors, []);
       await ctx.close();

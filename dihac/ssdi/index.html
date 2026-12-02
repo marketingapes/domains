@@ -148,10 +148,10 @@ input,select{text-align:center;text-align-last:center}
 
 <section class="card" data-screen="who" aria-label="Who this review is for">
   <div class="in">
-    <h2>This free review is for you if…</h2>
+    <h2>This free check is for you if…</h2>
     <ul class="list">
       <li><span>✓</span>You’re 48 to 64</li>
-      <li><span>✓</span>You stopped working in the last five years</li>
+      <li><span>✓</span>A health condition stopped you from working</li>
       <li><span>✓</span>A doctor has treated your condition</li>
       <li><span>✓</span>You don’t get disability payments yet</li>
       <li><span>✓</span>You don’t already have a lawyer for it</li>
@@ -232,19 +232,29 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
-  qualified_redirect: '/ssdi/glassman/', nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
   consent_version: 'dihac-claim-consent-v1-2026-12-02',
   states: 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '),
   questions: [
-    { key: 'state', type: 'state', text: 'Which state do you live in?', dq: ['ND','SD','AK','HI'] },
-    { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_64','48 to 64'],['65_plus','65 or older']], dq: ['under_48','65_plus'] },
-    { key: 'stopped_work_5yr', text: 'Did you stop working within the past five years?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
-    { key: 'doctor', text: 'Has a doctor treated or diagnosed your condition?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
-    { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] },
-    { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] }
+    { key: 'state', type: 'state', text: 'Which state do you live in?' },
+    { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_54','48 to 54'],['55_64','55 to 64'],['65_plus','65 or older']] },
+    { key: 'stopped', text: 'When did you stop working?', opts: [['still_working','I’m still working'],['under_1yr','Less than a year ago'],['1_5yr','1 to 5 years ago'],['over_5yr','More than 5 years ago']] },
+    { key: 'doctor', text: 'Are you under a doctor’s care for your condition right now?', opts: [['yes','Yes'],['before','Not now, but I was treated'],['no','No']] },
+    { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] },
+    { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] }
+  ],
+  /* Buyer lanes, in priority order. dq = general answers that rule a lane out; map = that firm page's own answers.
+     Criteria are each buyer's own: Glassman (GLASSMAN-SSDI-002, 2026-11-10 v2); Go Referral (BTL-SSDI-001, 2026-11-24 age 55-64). */
+  lanes: [
+    { id: 'glassman', url: '/ssdi/glassman/',
+      dq: { state: ['ND','SD','AK','HI'], age: ['under_48','65_plus'], stopped: ['still_working','over_5yr'], doctor: ['no'], benefits: ['yes'], lawyer: ['yes'] },
+      map: function (a) { return { state: a.state, age: '48_64', stopped_work_5yr: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } },
+    { id: 'go', url: '/ssdi/review/',
+      dq: { state: ['CA','CO'], age: ['under_48','48_54','65_plus'], stopped: ['still_working','under_1yr'], doctor: ['no','before'], benefits: ['yes'], lawyer: ['yes'] },
+      map: function (a) { return { state: a.state, age: '55_64', out_of_work: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } }
   ],
   copy: {
     ok_title: 'You may qualify.',

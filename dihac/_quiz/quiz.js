@@ -106,8 +106,8 @@
   /* DIHAC handoff: the general check sends qualifiers to the firm page (C.qualified_redirect) and the firm page
      sends not-a-fit answers back to the general check (C.nf_redirect). Answers ride in sessionStorage (30 min). */
   var HK = C.handoff_key || 'dihac_answers';
-  function handoff(url) {
-    try { sessionStorage.setItem(HK, JSON.stringify({ answers: A, at: Date.now() })); } catch (e) {}
+  function handoff(url, answers) {
+    try { sessionStorage.setItem(HK, JSON.stringify({ answers: answers || A, at: Date.now() })); } catch (e) {}
     location.assign(url + location.search);
   }
   (function prefill() {
@@ -121,14 +121,26 @@
   })();
   function finish() {
     result = outcome(); progress();
+    /* Lanes (DIHAC general check): each buyer lane has its own criteria (dq lists on the general answers) and a
+       map() that turns the general answers into that firm page's answers. First lane that fits wins; none = not a fit. */
+    var L = null;
+    if (C.lanes && result !== 'INCOMPLETE') {
+      for (var li = 0; li < C.lanes.length && !L; li++) {
+        var ln = C.lanes[li], out = false;
+        for (var dk in ln.dq) if (ln.dq[dk].indexOf(A[dk]) >= 0) out = true;
+        if (!out) L = ln;
+      }
+      result = L ? 'QUALIFIED' : 'NOT_A_FIT';
+    }
     /* Tool mode (DIHAC): a qualifying result shows where to go; the person chooses to visit the firm's page. */
-    if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && C.qualified_redirect) {
-      push('quiz_qualified', { result: result, handoff: 'firm_offer' });
+    if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && (L || C.qualified_redirect)) {
+      var dest = L ? L.url : C.qualified_redirect, mapped = L && L.map ? L.map(A) : A;
+      push('quiz_qualified', { result: result, handoff: 'firm_offer', lane: L ? L.id : 'default' });
       body.innerHTML = '';
       var q = el('div', 'result good'); q.tabIndex = -1;
       q.appendChild(el('b', '', C.copy.ok_title)); q.appendChild(el('p', '', C.copy.ok_text));
       var go = el('button', 'btn wide', C.copy.ok_button + ' →'); go.type = 'button';
-      go.addEventListener('click', function () { push('firm_page_click', { result: result }); handoff(C.qualified_redirect); });
+      go.addEventListener('click', function () { push('firm_page_click', { result: result, lane: L ? L.id : 'default' }); handoff(dest, mapped); });
       q.appendChild(go); body.appendChild(q);
       var row0 = el('p', 'backrow'), bk0 = el('button', 'back', '← Change an answer'); bk0.type = 'button';
       bk0.addEventListener('click', function () { idx = Q.length - 1; render(true); }); row0.appendChild(bk0); body.appendChild(row0);
@@ -177,7 +189,7 @@
     try { sessionStorage.setItem(k, u); } catch (e) {} return u; }
   var pending = false, done = false, form = $('leadForm');
   form.addEventListener('submit', function (ev) {
-    ev.preventDefault(); if (pending || done || !result || outcome() !== result || result === 'INCOMPLETE') return;
+    ev.preventDefault(); if (pending || done || !result || (!C.lanes && outcome() !== result) || result === 'INCOMPLETE' || outcome() === 'INCOMPLETE') return;
     var ok = true, st = $('formStatus'); st.className = 'status'; st.textContent = '';
     var full = !!$('full_name'), nm = full ? val('full_name').split(/\s+/) : [val('first_name'), val('last_name')];
     var first = nm[0] || '', last = full ? nm.slice(1).join(' ') : nm[1];
