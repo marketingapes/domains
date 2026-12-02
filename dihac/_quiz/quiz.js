@@ -103,8 +103,39 @@
     if (focus) h.focus({ preventScroll: true });
   }
   function setButton(label) { var b = $('submitBtn'); if (b && b.firstChild) b.firstChild.nodeValue = label + ' '; if ($('tfSubmitText')) $('tfSubmitText').textContent = label; }
+  /* DIHAC handoff: the general check sends qualifiers to the firm page (C.qualified_redirect) and the firm page
+     sends not-a-fit answers back to the general check (C.nf_redirect). Answers ride in sessionStorage (30 min). */
+  var HK = C.handoff_key || 'dihac_answers';
+  function handoff(url) {
+    try { sessionStorage.setItem(HK, JSON.stringify({ answers: A, at: Date.now() })); } catch (e) {}
+    location.assign(url + location.search);
+  }
+  (function prefill() {
+    if (!C.accept_handoff) return;
+    var h = null; try { h = JSON.parse(sessionStorage.getItem(HK) || 'null'); } catch (e) {}
+    if (!h || !h.answers || Date.now() - h.at > 18e5) return;
+    var B = {}; Q.forEach(function (q) { if (typeof h.answers[q.key] === 'string') B[q.key] = h.answers[q.key]; });
+    A = B; var save = idx; idx = Q.length;
+    if (outcome() === 'INCOMPLETE') { A = {}; idx = save; return; }
+    started = true;
+  })();
   function finish() {
     result = outcome(); progress();
+    /* Tool mode (DIHAC): a qualifying result shows where to go; the person chooses to visit the firm's page. */
+    if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && C.qualified_redirect) {
+      push('quiz_qualified', { result: result, handoff: 'firm_offer' });
+      body.innerHTML = '';
+      var q = el('div', 'result good'); q.tabIndex = -1;
+      q.appendChild(el('b', '', C.copy.ok_title)); q.appendChild(el('p', '', C.copy.ok_text));
+      var go = el('button', 'btn wide', C.copy.ok_button + ' →'); go.type = 'button';
+      go.addEventListener('click', function () { push('firm_page_click', { result: result }); handoff(C.qualified_redirect); });
+      q.appendChild(go); body.appendChild(q);
+      var row0 = el('p', 'backrow'), bk0 = el('button', 'back', '← Change an answer'); bk0.type = 'button';
+      bk0.addEventListener('click', function () { idx = Q.length - 1; render(true); }); row0.appendChild(bk0); body.appendChild(row0);
+      if (bar) bar.style.width = '100%'; q.focus({ preventScroll: true });
+      return;
+    }
+    if (result === 'NOT_A_FIT' && C.nf_redirect) { push('quiz_not_qualified', { result: result, handoff: 'check' }); return handoff(C.nf_redirect); }
     if (result === 'INCOMPLETE') { idx = 0; A = {}; result = null; if (chat) { thread.innerHTML = ''; dock.innerHTML = ''; } render(true); return; }
     var nf = result === 'NOT_A_FIT';
     push(nf ? 'quiz_not_qualified' : 'quiz_qualified', { result: result });
@@ -126,6 +157,11 @@
     body.innerHTML = '';
     var r = el('div', nf ? 'result' : 'result good'); r.tabIndex = -1;
     r.appendChild(el('b', '', nf ? C.copy.nf_title : C.copy.ok_title)); r.appendChild(el('p', '', nf ? C.copy.nf_text : C.copy.ok_text));
+    if (nf && C.nf_search_url) {
+      var a = el('a', 'btn wide', (C.copy.nf_search || 'Search for a lawyer near you') + ' →'); a.href = C.nf_search_url; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', function () { push('search_fallback_click'); }); r.appendChild(a);
+      if (C.copy.nf_form_lead) r.appendChild(el('p', 'qs', C.copy.nf_form_lead));
+    }
     body.appendChild(r);
     var row = el('p', 'backrow'), bk = el('button', 'back', '← Change an answer'); bk.type = 'button';
     bk.addEventListener('click', function () { contact.hidden = true; idx = Q.length - 1; render(true); }); row.appendChild(bk); body.appendChild(row);
