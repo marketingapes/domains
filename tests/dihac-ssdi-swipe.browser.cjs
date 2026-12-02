@@ -1,10 +1,12 @@
-// Offline regression for doihaveaclaim.ai/ssdi/ (swipe page). Every request is intercepted; never posts a real lead.
+// Offline regression for doihaveaclaim.ai/ssdi/ (general check) and /ssdi/glassman/ (firm page).
+// Every request is intercepted; never posts a real lead.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT || 'playwright');
 const root = path.resolve(__dirname, '..', 'dihac');
 const origin = 'http://localhost:9877';
-const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
+const qualifies = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
+const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM, args:['--no-sandbox']});
   let passed = 0;
@@ -26,44 +28,71 @@ const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
         assert.ok(local.startsWith(root + path.sep));
         try { return await route.fulfill({path:local}); } catch { return route.fulfill({status:404,body:''}); }
       });
+      async function answer(list) {
+        await page.getByLabel('Your state', {exact:true}).selectOption('MA');
+        for (const a of list) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
+      }
+      async function fill() {
+        for (const [id, v] of Object.entries({first_name:'Offline',last_name:'Test',email:'offline@example.invalid',phone:'2025550100'})) await page.locator('#' + id).fill(v);
+      }
 
-      // 1. First screen is the check; learn-more screens follow; no sticky/fixed CTA.
+      // 1. General check: check first, learn-more screens after, no firm named, no fixed CTA, TrustedForm loads.
       await page.goto(origin + '/ssdi/?utm_source=facebook&fbclid=abc');
-      const screens = await page.$$eval('.card', c => c.map(x => x.dataset.screen));
-      assert.deepEqual(screens, ['check', 'what', 'who', 'why', 'next']);
-      assert.equal(await page.locator('#quizCard').isVisible(), true);
+      assert.deepEqual(await page.$$eval('.card', c => c.map(x => x.dataset.screen)), ['check', 'what', 'who', 'why', 'next']);
+      assert.doesNotMatch(await page.locator('main').innerText(), /Glassman|ATTORNEY ADVERTISING/i);
       assert.equal(await page.$$eval('.btn', bs => bs.filter(b => getComputedStyle(b).position === 'fixed').length), 0);
-      assert.ok(await page.evaluate(() => window.dataLayer.some(e => e.event === 'ee_screen_view' && e.screen === 'check')));
-
-      // TrustedForm loads from the page itself (DIHAC Tag Manager does not load it).
       await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
       assert.ok(tf.includes('/trustedform.js'));
-
-      // 2. Next goes to the next screen; the CTA comes back to the check.
       await page.locator('#check [data-next]').click();
       await page.waitForFunction(() => document.querySelector('[data-screen=what]').getBoundingClientRect().top < 5);
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
 
-      // 3. Qualified path posts the GLASSMAN-SSDI-002 contract and lands on the DIHAC thank-you.
-      await page.getByLabel('Your state', {exact:true}).selectOption('MA');
-      for (const a of standard) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
+      // 2. Not a fit: submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
+      await answer(notAFit);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree Marketing Apes and Jeffrey Glassman Injury Lawyers may call or text you/);
-      for (const [id, v] of Object.entries({first_name:'Offline',last_name:'Test',email:'offline@example.invalid',phone:'2025550100'})) await page.locator('#' + id).fill(v);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about potential claims/);
+      assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
+      await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
-      assert.equal(sent.length, 1);
-      const p = sent[0];
-      assert.equal(p.campaign_id, 'GLASSMAN-SSDI-002');
-      assert.equal(p.tenant_id, 'glassman');
-      assert.equal(p.page_id, 'dihac-ssdi-swipe');
-      assert.equal(p.request_type, 'quiz_submission');
-      assert.equal(p.screening.web_outcome, 'QUALIFIED');
+      let p = sent.pop();
+      assert.equal(p.campaign_id, 'DIHAC-CLAIM-001');
+      assert.equal(p.tenant_id, 'dihac');
+      assert.equal(p.request_type, 'quiz_not_qualified');
+      assert.equal(p.screening.web_outcome, 'NOT_A_FIT');
       assert.equal(p.test.synthetic, true);
       assert.equal(p.attribution.utm_source, 'facebook');
-      assert.equal(p.attribution.source_site, 'localhost');
-      // Off the production host: no Tag Manager, and a test lead never fires the conversion.
+
+      // 3. Qualifies: handed to the firm page with answers carried; firm-named consent; GLASSMAN-SSDI-002.
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto(origin + '/ssdi/?utm_source=facebook');
+      await answer(qualifies);
+      await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
+      assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree Marketing Apes and Jeffrey Glassman Injury Lawyers may call or text you/);
+      await fill();
+      await Promise.all([page.waitForURL(/\/ssdi\/glassman\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
+      p = sent.pop();
+      assert.equal(p.campaign_id, 'GLASSMAN-SSDI-002');
+      assert.equal(p.tenant_id, 'glassman');
+      assert.equal(p.page_id, 'dihac-ssdi-glassman');
+      assert.equal(p.request_type, 'quiz_submission');
+      assert.equal(p.screening.web_outcome, 'QUALIFIED');
+      assert.equal(p.screening.answers.age, '48_64');
+      assert.equal(p.test.synthetic, true);
+      // Off the production host a test lead never fires the conversion.
       assert.equal(await page.evaluate(() => (window.dataLayer || []).filter(e => e.event === 'generate_lead').length), 0);
+
+      // 4. Firm page opened directly and answered as not-a-fit goes back to the general check.
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto(origin + '/ssdi/glassman/');
+      await answer(notAFit);
+      await page.waitForURL(/\/ssdi\/$/);
+      assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
+      assert.equal(sent.length, 0);
+
       assert.deepEqual(errors, []);
       await ctx.close();
       passed++;

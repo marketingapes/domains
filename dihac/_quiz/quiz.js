@@ -103,8 +103,26 @@
     if (focus) h.focus({ preventScroll: true });
   }
   function setButton(label) { var b = $('submitBtn'); if (b && b.firstChild) b.firstChild.nodeValue = label + ' '; if ($('tfSubmitText')) $('tfSubmitText').textContent = label; }
+  /* DIHAC handoff: the general check sends qualifiers to the firm page (C.qualified_redirect) and the firm page
+     sends not-a-fit answers back to the general check (C.nf_redirect). Answers ride in sessionStorage (30 min). */
+  var HK = C.handoff_key || 'dihac_answers';
+  function handoff(url) {
+    try { sessionStorage.setItem(HK, JSON.stringify({ answers: A, at: Date.now() })); } catch (e) {}
+    location.assign(url + location.search);
+  }
+  (function prefill() {
+    if (!C.accept_handoff) return;
+    var h = null; try { h = JSON.parse(sessionStorage.getItem(HK) || 'null'); } catch (e) {}
+    if (!h || !h.answers || Date.now() - h.at > 18e5) return;
+    var B = {}; Q.forEach(function (q) { if (typeof h.answers[q.key] === 'string') B[q.key] = h.answers[q.key]; });
+    A = B; var save = idx; idx = Q.length;
+    if (outcome() === 'INCOMPLETE') { A = {}; idx = save; return; }
+    started = true;
+  })();
   function finish() {
     result = outcome(); progress();
+    if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && C.qualified_redirect) { push('quiz_qualified', { result: result, handoff: 'firm' }); return handoff(C.qualified_redirect); }
+    if (result === 'NOT_A_FIT' && C.nf_redirect) { push('quiz_not_qualified', { result: result, handoff: 'check' }); return handoff(C.nf_redirect); }
     if (result === 'INCOMPLETE') { idx = 0; A = {}; result = null; if (chat) { thread.innerHTML = ''; dock.innerHTML = ''; } render(true); return; }
     var nf = result === 'NOT_A_FIT';
     push(nf ? 'quiz_not_qualified' : 'quiz_qualified', { result: result });
