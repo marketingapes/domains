@@ -6,7 +6,7 @@
 <title>Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai</title>
 <link rel="canonical" href="https://doihaveaclaim.ai/ssdi/">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#0a1730">
+<meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="DIHAC-CLAIM-001">
 <meta name="ee-page-id" content="dihac-ssdi-check">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoIHaveAClaim.ai">
@@ -94,17 +94,104 @@ input,select{text-align:center;text-align-last:center}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.hint i{animation:none}}
 @media(max-height:640px){.card{padding-top:64px}.art{width:200px}h1{font-size:34px}h2{font-size:28px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="v2">
+/* v2 look, DIHAC brand: deep green-black night, mint primary, aqua accent. Glass check card, live "matching" canvas. */
+:root{--bg:#071412;--bg2:#0b201c;--glass:rgba(14,40,34,.58);--edge:rgba(117,240,189,.22);--blue:#75f0bd;--blue2:#b8ffdc;--mint:#75f0bd;--aqua:#64ddeb;--ink:#f3f8f4;--mute:#a8bbb4;--line:rgba(117,240,189,.18)}
+body{background:var(--bg);color:var(--ink)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.feed{position:relative;z-index:1}
+.card{background:transparent!important;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 70% at 50% -10%,rgba(117,240,189,.18),transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,rgba(100,221,235,.10),transparent 60%)}
+#check::before{background:
+  linear-gradient(180deg,rgba(7,20,18,.30) 0%,rgba(7,20,18,.80) 36%,var(--bg) 76%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-960.jpg) center 18%/cover no-repeat}
+@media(min-width:900px){#check::before{background:
+  linear-gradient(90deg,var(--bg) 0%,rgba(7,20,18,.86) 45%,rgba(7,20,18,.30) 100%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-1472.jpg) right center/cover no-repeat}}
+h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
+h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
+.logo{font-size:17px;color:#fff}.logo b{color:var(--mint)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:var(--blue2);background:rgba(117,240,189,.10);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(117,240,189,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(117,240,189,0)}100%{box-shadow:0 0 0 0 rgba(117,240,189,0)}}
+.panel{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);border-radius:28px;padding:22px}
+.meta{font-size:12px;color:var(--mute)}
+.prog{height:8px;background:rgba(255,255,255,.08)}.prog i{background:linear-gradient(90deg,var(--mint),var(--aqua))}
+.qh{font-size:22px}
+#qBody .opts{gap:12px}
+#qBody .opts button{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;min-height:58px;font-size:18px;transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:hover,#qBody .opts button:focus-visible{border-color:var(--mint);background:rgba(117,240,189,.14);transform:translateY(-1px)}
+select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-radius:14px;color:var(--ink);min-height:56px;font-size:17px}
+.btn{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;box-shadow:0 14px 40px rgba(117,240,189,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.05)}
+.ghost{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid var(--edge);color:var(--ink)!important}
+.result.good b{color:var(--mint)}
+.result:focus,.result:focus-visible{outline:none}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,#qBody .opts button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.list li{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.list li span{background:var(--mint);color:#062a20}
+.steps b{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20}
+.art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)) hue-rotate(-70deg) saturate(.9)}
+.rail button.on{background:linear-gradient(180deg,var(--mint),var(--aqua))}
+.big{font-size:19px;line-height:1.5}.list li{font-size:18px}.steps small{font-size:16px}
+.sofia{font-size:15px}.sofia a{color:var(--mint)}
+.fine,.disclosure{color:#87a49a}.fine a,.disclosure a{color:var(--mute)}
+/* screen entrance */
+.card .in>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.card.seen .in>*{opacity:1;transform:none}
+.card.seen .in>*:nth-child(2){transition-delay:.06s}.card.seen .in>*:nth-child(3){transition-delay:.12s}
+.card.seen .in>*:nth-child(4){transition-delay:.18s}.card.seen .in>*:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.card .in>*{opacity:1;transform:none;transition:none}.kicker i{animation:none}#net{display:none}}
+</style>
 </head>
 <body>
 <header class="top"><span class="logo">DoIHaveAClaim<b>.ai</b></span><span class="tag">Social Security Disability</span></header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
 
+<canvas id="net" aria-hidden="true"></canvas>
+<script>
+{ /* HTML5 canvas: drifting nodes that link when close: "your answers being matched to open criteria". Off under reduced motion. */
+  const c=document.getElementById('net'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,P=[],raf;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    const n=Math.round(Math.min(70,innerWidth*innerHeight/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*d,vy:(Math.random()-.5)*.25*d,r:(Math.random()*1.6+.6)*d}));};
+  const draw=()=>{x.clearRect(0,0,W,H);const L=140*(devicePixelRatio||1);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+      if(d<L){x.strokeStyle='rgba(117,240,189,'+(1-d/L)*.35+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    for(const p of P){x.fillStyle='rgba(184,255,220,.85)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+    raf=requestAnimationFrame(draw);};
+  if(!R){size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
+  /* Audience mirror (production only): every screen viewed and every check step goes to Meta + TikTok as custom
+     events with claim_type, so people who only scroll still build the SSDI audience. No answers, no PII. */
+  const AUD={ee_screen_view:'DIHAC_Screen',ee_cta_click:'DIHAC_CTA',quiz_start:'DIHAC_CheckStart',quiz_step:'DIHAC_CheckStep',
+    quiz_qualified:'DIHAC_Qualified',quiz_not_qualified:'DIHAC_NotAFit',firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
+  if(location.hostname==='doihaveaclaim.ai'){
+    window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
+    const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
+      let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
+        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track)window.ttq.track(n,p);}catch(_){}}},250);};
+    dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
+  }
+  /* screen entrance (cards are parsed after this script, so wait for the DOM) */
+  const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.2});
+  const watch=()=>document.querySelectorAll('.card').forEach(el=>seenIO.observe(el));
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',watch):watch();
+}
+</script>
+
 <main class="feed" id="feed">
 
 <section class="card" data-screen="check" id="check" aria-label="Eligibility check">
   <div class="in">
+    <span class="kicker"><i></i>Free · Ages 48–64 · Not on disability yet</span>
     <h1 class="lead">Can’t work because of your health?</h1>
-    <p class="big">A free tool that checks your situation against the SSDI criteria firms are taking right now. Six taps.</p>
+    <p class="big">You paid into Social Security for years. If your health stopped you working and you’re not getting disability checks yet, take the 6-tap check.</p>
     <div class="panel" id="quizCard" aria-label="SSDI eligibility check">
       <p class="preview-flag" id="previewFlag" hidden>Preview: test mode, submissions are marked as tests</p>
       <div class="meta"><span>Eligibility check</span><span id="qCount">1 of 6</span></div>
@@ -122,7 +209,7 @@ input,select{text-align:center;text-align-last:center}
         </form>
       </div>
     </div>
-    <p class="sofia">Rather talk? Call Sofia, our AI guide: <a href="tel:+12135137977">213-513-7977</a></p>
+    <p class="sofia">Helping a parent or spouse? Do the check together. Rather talk? Call Sofia: <a href="tel:+12135137977">213-513-7977</a></p>
     <p class="fine">Not a law firm. Not legal advice. Not affiliated with SSA. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
     <button class="btn ghost nextb" data-next>Learn more ↓</button>
   </div>
@@ -140,21 +227,21 @@ input,select{text-align:center;text-align-last:center}
       <rect x="92" y="84" width="96" height="9" rx="4.5" fill="#fff" opacity=".4"/><rect x="92" y="104" width="106" height="9" rx="4.5" fill="#fff" opacity=".4"/><rect x="92" y="124" width="80" height="9" rx="4.5" fill="#fff" opacity=".4"/>
       <circle cx="210" cy="150" r="26" fill="#1f6bff"/><text x="210" y="158" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="22" fill="#fff">$</text>
     </svg>
-    <h2>SSDI is money you already paid into.</h2>
-    <p class="big">If you worked and paid Social Security taxes, and a medical condition keeps you from working for a year or more, SSDI can pay you monthly.</p>
+    <h2>You paid in. It’s yours to claim.</h2>
+    <p class="big">If you worked and paid Social Security taxes, and your health keeps you from working, Social Security Disability can pay you every month.</p>
     <button class="btn ghost" data-go="check">See if I qualify</button>
   </div>
 </section>
 
 <section class="card" data-screen="who" aria-label="Who this review is for">
   <div class="in">
-    <h2>This free review is for you if…</h2>
+    <h2>This is for you if…</h2>
     <ul class="list">
-      <li><span>✓</span>You’re 48 to 64</li>
-      <li><span>✓</span>You stopped working in the last five years</li>
-      <li><span>✓</span>A doctor has treated your condition</li>
-      <li><span>✓</span>You don’t get disability payments yet</li>
-      <li><span>✓</span>You don’t already have a lawyer for it</li>
+      <li><span>✓</span>You’re between 48 and 64</li>
+      <li><span>✓</span>Your health made you stop working</li>
+      <li><span>✓</span>You’ve seen a doctor about it</li>
+      <li><span>✓</span>You’re not getting disability checks yet</li>
+      <li><span>✓</span>You don’t have a lawyer for this yet</li>
     </ul>
     <button class="btn" data-go="check">That sounds like me</button>
   </div>
@@ -169,8 +256,8 @@ input,select{text-align:center;text-align-last:center}
       <circle cx="150" cy="60" r="18" fill="#1f6bff"/><text x="150" y="67" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="18" fill="#fff">?</text>
       <circle cx="270" cy="140" r="18" fill="#3ee6b0"/><path d="M261 140l6 6 12-12" stroke="#062a20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <h2>The paperwork is the hard part.</h2>
-    <p class="big">Applications ask for medical records, work history and deadlines that are easy to miss. A disability lawyer handles that. Their fees are set by federal rules and are usually paid only if you win.</p>
+    <h2>You shouldn’t have to fight the paperwork alone.</h2>
+    <p class="big">Many people are turned down the first time. A disability lawyer handles the forms, records and deadlines for you, and their fee is usually paid only if you win.</p>
     <button class="btn" data-go="check">See if I qualify</button>
   </div>
 </section>
@@ -179,9 +266,9 @@ input,select{text-align:center;text-align-last:center}
   <div class="in">
     <h2>What happens next</h2>
     <div class="steps">
-      <div><b>1</b><span><strong>Answer 6 quick questions</strong><small>Tap answers. No medical records or Social Security number.</small></span></div>
-      <div><b>2</b><span><strong>See your result right away</strong><small>Before we ask for your number.</small></span></div>
-      <div><b>3</b><span><strong>If you qualify, you’re matched with a firm</strong><small>A disability firm reviews it for free. No cost, no obligation.</small></span></div>
+      <div><b>1</b><span><strong>Answer 6 quick questions</strong><small>Just tap. No medical records, no Social Security number.</small></span></div>
+      <div><b>2</b><span><strong>See your answer right away</strong><small>Before anyone asks for your phone number.</small></span></div>
+      <div><b>3</b><span><strong>If you qualify, we show you a firm</strong><small>You choose to reach out. The review is free, with no obligation.</small></span></div>
     </div>
     <button class="btn" data-go="check">Start the check</button>
   </div>
@@ -232,19 +319,29 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
-  qualified_redirect: '/ssdi/glassman/', nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
   consent_version: 'dihac-claim-consent-v1-2026-12-02',
   states: 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '),
   questions: [
-    { key: 'state', type: 'state', text: 'Which state do you live in?', dq: ['ND','SD','AK','HI'] },
-    { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_64','48 to 64'],['65_plus','65 or older']], dq: ['under_48','65_plus'] },
-    { key: 'stopped_work_5yr', text: 'Did you stop working within the past five years?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
-    { key: 'doctor', text: 'Has a doctor treated or diagnosed your condition?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
-    { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] },
-    { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] }
+    { key: 'state', type: 'state', text: 'Which state do you live in?' },
+    { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_54','48 to 54'],['55_64','55 to 64'],['65_plus','65 or older']] },
+    { key: 'stopped', text: 'When did you stop working?', opts: [['still_working','I’m still working'],['under_1yr','Less than a year ago'],['1_5yr','1 to 5 years ago'],['over_5yr','More than 5 years ago']] },
+    { key: 'doctor', text: 'Are you seeing a doctor for your condition right now?', opts: [['yes','Yes'],['before','Not now, but I have before'],['no','No']] },
+    { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] },
+    { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] }
+  ],
+  /* Buyer lanes, in priority order (Kyle 2026-12-02: Go Referral first, Glassman takes what Go Referral can't). dq = general answers that rule a lane out; map = that firm page's own answers.
+     Criteria are each buyer's own: Glassman (GLASSMAN-SSDI-002, 2026-11-10 v2); Go Referral (BTL-SSDI-001, 2026-11-24 age 55-64). */
+  lanes: [
+    { id: 'go', url: '/ssdi/review/',
+      dq: { state: ['CA','CO'], age: ['under_48','48_54','65_plus'], stopped: ['still_working','under_1yr'], doctor: ['no','before'], benefits: ['yes'], lawyer: ['yes'] },
+      map: function (a) { return { state: a.state, age: '55_64', out_of_work: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } },
+    { id: 'glassman', url: '/ssdi/glassman/',
+      dq: { state: ['ND','SD','AK','HI'], age: ['under_48','65_plus'], stopped: ['still_working','over_5yr'], doctor: ['no'], benefits: ['yes'], lawyer: ['yes'] },
+      map: function (a) { return { state: a.state, age: '48_64', stopped_work_5yr: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } }
   ],
   copy: {
     ok_title: 'You may qualify.',
