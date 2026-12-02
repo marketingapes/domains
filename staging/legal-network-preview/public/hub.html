@@ -1,7 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Choose where to start | DoIHaveAClaim.ai</title><link rel="stylesheet" href="/preview.css"></head>
-<body><a class="skip" href="#main">Skip to main content</a><header><strong>DoIHaveAClaim<span>.ai</span></strong><small>STAGING · TEST DATA ONLY</small></header><main id="main">
-<div class="intro"><p class="eyebrow">Find the right next step</p><h1>Start with what happened.</h1><p class="lede">Choose the topic that best describes your situation. This preview helps you find an intake path. It does not say whether you have a claim.</p></div>
-<div class="choices"><section class="card"><h2>My health makes it hard to work</h2><p>Try the Social Security Disability intake.</p><a class="next" href="/dihac/ssdi/">Explore disability intake →</a></section>
-<section class="card"><h2>I was hurt in a car accident</h2><p>Try the local injury intake with Nearest Injury Lawyers.</p><a class="next" href="/nil/">Explore car accident intake →</a></section></div>
-<footer>DoIHaveAClaim.ai is not a law firm. <a class="next" href="/lfma/">For law firms: Law Firm Marketing Apes →</a></footer></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Tell us what happened | DoIHaveAClaim.ai</title><link rel="stylesheet" href="/preview.css"><script type="module" src="/story.js"></script></head>
+<body><a class="skip" href="#main">Skip to main content</a><header><strong>DoIHaveAClaim<span>.ai</span></strong><small>STAGING · FICTIONAL STORIES ONLY</small></header><main id="main">
+<div class="intro"><p class="eyebrow">Understand your next step</p><h1>Tell us what happened.</h1><p class="lede">In your own words. This demonstration suggests a place to start, then leaves the choice to connect up to you. It does not decide whether you have a claim.</p></div>
+<section class="card" aria-labelledby="test-story"><h2 id="test-story">Try a fictional story</h2>
+<p id="privacy">Use a sample or write a fictional story. Do not enter names, contact information, or real case details. The story stays in this page and is never sent.</p>
+<div><button type="button" data-example="abuse">Load abuse example</button> <button type="button" data-example="injury">Load accident example</button> <button type="button" data-example="unclear">Load unclear example</button></div>
+<label for="story">What happened?</label><textarea id="story" rows="4" maxlength="600" aria-describedby="privacy"></textarea>
+<button type="button" id="review">Suggest a next step</button>
+<fieldset id="question" hidden><legend>Was this mainly about a physical accident or abuse?</legend><label><input type="radio" name="question" value="accident"> An accident</label><label><input type="radio" name="question" value="abuse"> Abuse</label><label><input type="radio" name="question" value="unsure"> Neither, both, or not sure</label><button type="button" id="answer">Continue</button></fieldset>
+<p id="result" role="status"></p>
+<div id="share-options" hidden><p>Only a fictional route label is sent to the simulator. No lawyer is contacted.</p><button type="button" id="share">Simulate sharing</button> <button type="button" id="decline">Don’t share</button></div>
+<a id="receipt" class="next" hidden>See the simulated receipt →</a>
+<a id="resource" class="next" href="https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help" hidden>Find a legal aid resource →</a>
+</section><footer>DoIHaveAClaim.ai is not a law firm. <a class="next" href="/lfma/">For law firms: Law Firm Marketing Apes →</a></footer></main></body></html>

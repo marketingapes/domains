@@ -7,18 +7,21 @@ const pages=new Map(await Promise.all(Object.entries({
   '/':['hub.html','text/html'], '/dihac/':['hub.html','text/html'], '/dihac/ssdi/':['dihac.html','text/html'],
   '/nil/':['nil.html','text/html'], '/lfma/':['lfma.html','text/html'],
   '/btl/':['btl.html','text/html'], '/btl/ssdi/':['btl.html','text/html'], '/lfma/brief/':['brief.html','text/html'], '/preview.css':['preview.css','text/css'],
-  '/preview.js':['preview.js','text/javascript']
+  '/preview.js':['preview.js','text/javascript'], '/story.js':['story.js','text/javascript'], '/story-routing.mjs':['story-routing.mjs','text/javascript'], '/nil/handoff/':['nil-handoff.html','text/html']
 }).map(async ([route,[file,type]])=>[route,[await readFile(new URL('public/'+file,import.meta.url)),type+'; charset=utf-8']])));
 const fixtures={
   standard:{work_stopped:'yes',duration:'unknown',prior_application:'no',callback_consent:true},
   incomplete:{work_stopped:'unknown',duration:'unknown',prior_application:'unknown',callback_consent:false},
+  story_btl:{topic:'mass_tort_or_abuse'}, story_nil:{topic:'mva_or_pi'},
   injury:{incident:'auto_collision',state:'AZ',callback_consent:true},
   ...Object.fromEntries(['single_channel','intake_automation','full_system'].map(k=>[k,{service:k}]))
 };
 const sources={
   standard:['dihac','BTL-SSDI-001','dihac-ssdi-preview-v1','mock_firm'],
   incomplete:['dihac','BTL-SSDI-001','dihac-ssdi-preview-v1','mock_firm'],
-  injury:['nil','NIL-MVA-PREVIEW','nil-mva-preview-v1','mock_firm'],
+  injury:['nil','NIL-MVA-PREVIEW','nil-mva-preview-v1','mock_nil_destination'],
+  story_btl:['dihac','DIHAC-STORY-PREVIEW','dihac-story-preview-v2','mock_btl_destination'],
+  story_nil:['dihac','DIHAC-STORY-PREVIEW','dihac-story-preview-v2','mock_nil_destination'],
   single_channel:['lfma','LFMA-SERVICES-PREVIEW','lfma-services-preview-v1','mock_agency'],
   intake_automation:['lfma','LFMA-SERVICES-PREVIEW','lfma-services-preview-v1','mock_agency'],
   full_system:['lfma','LFMA-SERVICES-PREVIEW','lfma-services-preview-v1','mock_agency']
@@ -66,15 +69,19 @@ export function buildServer(){
     const expires=Date.now()-1800000;
     for(const [k,v] of records)if(v.created_ms<expires)records.delete(k);
     if(route.endsWith('/capture')){
-      if(!exact(['test_id','fixture'])||typeof data.fixture!=='string'||!Object.hasOwn(fixtures,data.fixture))return json(400,{error:'Use a fixed synthetic fixture only'});
+      if(typeof data.fixture!=='string'||!Object.hasOwn(fixtures,data.fixture))return json(400,{error:'Use a fixed synthetic fixture only'});
+      const isStory = ['story_btl','story_nil'].includes(data.fixture);
+      if(isStory&&(!exact(['test_id','fixture','share_consent'])||data.share_consent!==true))return json(403,{error:'Affirmative sharing is required for a story test'});
+      if(!isStory&&!exact(['test_id','fixture']))return json(400,{error:'Use a fixed synthetic fixture only'});
       let record=records.get(data.test_id);
       if(record)return record.fixture===data.fixture?json(200,visible(record)):json(409,{error:'Fixture already set'});
       if(records.size>=200)return json(429,{error:'Preview is busy; retry later'});
       const lead_id=randomUUID(), claim_id=randomUUID(), now=new Date();
       const [domain_id,campaign_id,page_id,partner]=sources[data.fixture];
+      const handoff_allowed=isStory||fixtures[data.fixture].callback_consent===true;
       record={test_id:data.test_id,is_test:true,environment:'staging',fixture:data.fixture,lead_id,claim_id,
         domain_id,campaign_id,session_id:data.test_id,page_id,
-        consent_text_version:'synthetic-preview-v1',consent_timestamp:fixtures[data.fixture].callback_consent?now.toISOString():null,
+        consent_text_version:'synthetic-preview-v1',consent_timestamp:handoff_allowed?now.toISOString():null,share_consent:isStory?true:null,handoff_allowed,
         answers:fixtures[data.fixture],trustedform_cert_url:null,delivery_id:randomUUID(),partner,agency_brief:agency[data.fixture]??null,
         created_ms:+now,events:[],requests:new Map()};
       append(record,partner==='mock_agency'?'brief_captured':'lead_captured','capture');records.set(data.test_id,record);
@@ -84,7 +91,7 @@ export function buildServer(){
     const record=records.get(data.test_id);
     if(!record)return json(404,{error:'Test expired or does not exist'});
     if(record.requests.has(data.request_id))return record.requests.get(data.request_id)===data.status?json(200,visible(record)):json(409,{error:'Conflicting retry'});
-    if(!record.answers.callback_consent)return json(409,{error:'This demo holds the incomplete fixture; no handoff simulated'});
+    if(!record.handoff_allowed)return json(409,{error:'This demo holds the incomplete fixture; no handoff simulated'});
     if(!transitions[record.events.at(-1).event_type].includes(data.status))return json(409,{error:'Out of order or duplicate outcome'});
     append(record,data.status,data.request_id);return json(200,visible(record));
   });

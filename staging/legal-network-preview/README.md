@@ -1,25 +1,18 @@
-# Marketing Apes legal network | synthetic preview
+# DIHAC story-first | Synthetic staging build
 
-**LFMA sells paid marketing and operating services. DIHAC is the separate consumer network.** A firm can buy services without joining the network. NIL is the first local injury intake door. BTL handles consumer intake and the simulated firm receipt and status trail.
+DIHAC is the consumer entry point. A person starts with a statement. DIHAC can suggest the BTL network for mass tort or abuse or the separate NIL network for auto accidents or personal injury. LFMA sells paid marketing and operating services independently. SSDI remains a standalone regression on /dihac/ssdi/, not a DIHAC network route or default launch lane.
 
-| Brand | Preview route | Current production Render service |
-|---|---|---|
-| DIHAC | /dihac/ and /dihac/ssdi/ | dihac-site (domains/main, publish dihac) |
-| NIL | /nil/ | nil-site (nil-site/main; verify domain attachment before a release) |
-| BTL | /btl/ | btl-site (domains/main, publish btl) |
-| LFMA | /lfma/ and /lfma/brief/ | lfma-site (domains/main, publish lfma) |
+## Run and review
 
-Run `node --test preview.test.mjs`. Then `DEMO_MODE=synthetic node preview.mjs` and open http://localhost:8787/. Use the landing pages with the same tab to trace their events. Test identifiers expire after 30 minutes or a process restart. The server accepts fixed fixtures only. It has no provider credentials or outbound connectors, no live form, no cross-site analytics, no real buyer delivery, no phone or email, and no real customer records.
+Run `node --test preview.test.mjs`. Start with `DEMO_MODE=synthetic node preview.mjs` and open http://localhost:8787/. Try the abuse, accident, and unclear examples. Choose not to share on a clear example; there should be no receipt. Choose to share, and follow /btl/ or /nil/handoff/ for that network's simulated receipt and outcome. Try a separate LFMA sample brief at /lfma/. Static stage resources remain noindex.
 
-## Render setup
+This is a fictional demo using browser-local routing rules, not a legal model or real case triage. Narrative text is not sent, stored in session storage, added to URLs, or passed to analytics. The server receives a fixed route fixture and sends no outbound traffic. Simulated receipt and outcome IDs are retained in memory for 30 minutes or until a process restart. Ambiguous or conflicting facts ask one clarifying question; if still unresolved, offer a public resource. Do not promise human review before a staffed queue exists.
 
-Use the isolated source branch `stage/legal-network-preview-20261202`. The standalone Blueprint is `staging/legal-network-preview/render.yaml`, not the repo-root production Blueprint. The standalone free preview has automatic deploys and PR previews disabled. Its only config value is DEMO_MODE=synthetic. Do not repoint production services or use the older lfma/feat/btl-quiz-only BTL staging site to submit tests: that site's source points at a live Make webhook.
+Render's standalone Blueprint is staging/legal-network-preview/render.yaml. Do not apply the root production Blueprint. Keep preview deployments manual, noindex and synthetic. Do not submit tests through the older BTL staging homepage that points to a live Make webhook.
 
 ## Production release gates
 
-1. Do not sync this Blueprint with production. The DIHAC network and LFMA commercial pipeline stay separate at data and routing level. DIHAC/NIL consumer submissions enter the BTL capture and routing pipeline; LFMA briefs go to the agency CRM, never to a firm.
-2. Enable one real consumer route first: existing BTL-SSDI-001, with source domain distinct from the campaign identifier. Reconcile existing Meta, Sheets, BigQuery and delivery receipts privately; keep original firm assignment and do not replay missing receipts. Confirm participating firm's criteria, current capacity, test destination, and outcome owner. No artificial acceptance or signed statuses.
-3. Before allowing real data, approve page disclosures and consent by channel; validate required TrustedForm capture/retention; separate staging and production BigQuery/Make/Sofia configuration. Production capture must retain claim/lead/session IDs, campaign/page/source attribution, consent evidence, and TrustedForm where required. Keep personal data out of browser analytics.
-4. Bind staging-only storage, router and authorized test destination. Verify duplicate capture and handoff protection across retries and restarts using durable keys; the preview's in-memory behavior isn't a production persistence test. Verify affirmative firm receipt and returned outcome against the same delivery ID.
-5. LFMA paid scopes: confirm pricing, owner, CRM destination and approved reply before accepting real briefs. Proof before launch: one LFMA staging brief in the agency CRM; one SSDI test end to end; one NIL test only after its route and consent are approved.
-6. Production release, outbound activation and ad spend remain separate gates.
+- Approve legal reference sources, answer boundaries, actual pilot geography, referral and membership terms, data-handling and consent with the appropriate owner or counsel. Test disagreements, conflicting facts and lack of coverage; the demo heuristics are never a production classifier.
+- Keep BTL and NIL routing and destinations separate. Activate only the first partner that confirms criteria, accepting capacity, test destination and status owner. LFMA agency requests go only to the agency CRM.
+- Before accepting real data, bind staging-only storage and approved test connectors. Verify one same-ID test receipt and returned disposition and verify duplicate protection across retries and restarts. Capture consent evidence and TrustedForm where applicable. Do not replay legacy leads merely because a receipt is missing.
+- Production releases, calls, emails, paid placement and ad spend require their separate activation. No traffic purchase before the chosen route can be verified. No SSDI auto-route until its lane is explicitly decided.

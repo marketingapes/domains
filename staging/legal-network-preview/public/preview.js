@@ -29,11 +29,12 @@ if(actions){
   let fixture,pending;
   function show(record){
     if(Boolean(record.agency_brief)!==(document.body.dataset.kind==='agency'))return say('Open a test from the matching intake page.');
+    if(!record.agency_brief && (record.partner==='mock_nil_destination')!==(document.body.dataset.kind==='nil'))return say('Open the test from its own network.');
     list.replaceChildren(...record.events.map(event=>{const li=document.createElement('li');li.textContent=labels[event.event_type]+' · '+new Date(event.happened_at).toLocaleTimeString();return li;}));
-    const possible=record.answers.callback_consent?allowed[record.events.at(-1).event_type]:[];
+    const possible=record.handoff_allowed?allowed[record.events.at(-1).event_type]:[];
     actions.hidden=!possible.length;
     buttons.forEach(button=>{button.hidden=!possible.includes(button.dataset.status);});
-    say(record.agency_brief??(record.answers.callback_consent?'Test lead '+record.lead_id:'Incomplete sample: held in intake. No firm handoff.'));
+    say(record.agency_brief??(record.handoff_allowed?'Test lead '+record.lead_id:'Incomplete sample: held in intake. No firm handoff.'));
   }
   (async()=>{
     try{
