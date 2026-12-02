@@ -6,7 +6,7 @@
 <title>Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai</title>
 <link rel="canonical" href="https://doihaveaclaim.ai/ssdi/glassman/">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#0a1730">
+<meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="GLASSMAN-SSDI-002">
 <meta name="ee-page-id" content="dihac-ssdi-glassman">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoIHaveAClaim.ai">
@@ -95,42 +95,49 @@ input,select{text-align:center;text-align-last:center}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style id="v2">
-/* v2 look: night-blue glass, one real photo on the check, a live "matching" canvas behind every screen. */
-:root{--bg:#060f24;--bg2:#0b1a3d;--glass:rgba(16,32,72,.55);--edge:rgba(140,180,255,.22);--blue:#2f73ff;--blue2:#7aa7ff;--mint:#38e2b0}
-body{background:var(--bg)}
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+/* v2 look, DIHAC brand: deep green-black night, mint primary, aqua accent. Glass check card, live "matching" canvas. */
+:root{--bg:#071412;--bg2:#0b201c;--glass:rgba(14,40,34,.58);--edge:rgba(117,240,189,.22);--blue:#75f0bd;--blue2:#b8ffdc;--mint:#75f0bd;--aqua:#64ddeb;--ink:#f3f8f4;--mute:#a8bbb4;--line:rgba(117,240,189,.18)}
+body{background:var(--bg);color:var(--ink)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
 .feed{position:relative;z-index:1}
 .card{background:transparent!important;isolation:isolate}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(120% 70% at 50% -10%,rgba(47,115,255,.35),transparent 60%),
-  radial-gradient(80% 50% at 100% 100%,rgba(56,226,176,.12),transparent 60%)}
+  radial-gradient(120% 70% at 50% -10%,rgba(117,240,189,.18),transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,rgba(100,221,235,.10),transparent 60%)}
 #check::before{background:
-  linear-gradient(180deg,rgba(6,15,36,.35) 0%,rgba(6,15,36,.78) 38%,var(--bg) 78%),
+  linear-gradient(180deg,rgba(7,20,18,.30) 0%,rgba(7,20,18,.80) 36%,var(--bg) 76%),
   url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-960.jpg) center 18%/cover no-repeat}
 @media(min-width:900px){#check::before{background:
-  linear-gradient(90deg,var(--bg) 0%,rgba(6,15,36,.86) 45%,rgba(6,15,36,.35) 100%),
+  linear-gradient(90deg,var(--bg) 0%,rgba(7,20,18,.86) 45%,rgba(7,20,18,.30) 100%),
   url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-1472.jpg) right center/cover no-repeat}}
 h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
-h1,h2{background:linear-gradient(180deg,#fff 30%,#c9dbff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top{background:linear-gradient(180deg,rgba(6,15,36,.92),rgba(6,15,36,0))}
-.logo{font-size:17px}.logo b{color:var(--blue2)}
-.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:#cfe0ff;background:rgba(47,115,255,.16);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(56,226,176,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(56,226,176,0)}100%{box-shadow:0 0 0 0 rgba(56,226,176,0)}}
-.panel{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);border-radius:28px}
-.prog{height:8px;background:rgba(255,255,255,.08)}.prog i{background:linear-gradient(90deg,var(--blue),var(--mint))}
-#qBody .opts button{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;transition:transform .15s,border-color .15s,background .15s}
-#qBody .opts button:hover,#qBody .opts button:focus-visible{border-color:var(--blue2);background:rgba(47,115,255,.18);transform:translateY(-1px)}
-select,input{background:rgba(6,15,36,.6);border:1px solid var(--edge);border-radius:14px}
-.btn{background:linear-gradient(135deg,#2f73ff,#5a8dff);box-shadow:0 14px 40px rgba(47,115,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn:hover{filter:brightness(1.08)}
-.ghost{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid var(--edge)}
+h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
+.logo{font-size:17px;color:#fff}.logo b{color:var(--mint)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:var(--blue2);background:rgba(117,240,189,.10);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(117,240,189,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(117,240,189,0)}100%{box-shadow:0 0 0 0 rgba(117,240,189,0)}}
+.panel{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);border-radius:28px;padding:22px}
+.meta{font-size:12px;color:var(--mute)}
+.prog{height:8px;background:rgba(255,255,255,.08)}.prog i{background:linear-gradient(90deg,var(--mint),var(--aqua))}
+.qh{font-size:22px}
+#qBody .opts{gap:12px}
+#qBody .opts button{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;min-height:58px;font-size:18px;transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:hover,#qBody .opts button:focus-visible{border-color:var(--mint);background:rgba(117,240,189,.14);transform:translateY(-1px)}
+select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-radius:14px;color:var(--ink);min-height:56px;font-size:17px}
+.btn{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;box-shadow:0 14px 40px rgba(117,240,189,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.05)}
+.ghost{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid var(--edge);color:var(--ink)!important}
 .result.good b{color:var(--mint)}
 .result:focus,.result:focus-visible{outline:none}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,#qBody .opts button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .list li{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.steps b{background:linear-gradient(135deg,#2f73ff,#38e2b0)}
-.art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
-.rail button.on{background:linear-gradient(180deg,var(--blue),var(--mint))}
+.list li span{background:var(--mint);color:#062a20}
+.steps b{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20}
+.art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)) hue-rotate(-70deg) saturate(.9)}
+.rail button.on{background:linear-gradient(180deg,var(--mint),var(--aqua))}
+.sofia{font-size:14px}.sofia a{color:var(--mint)}
+.fine,.disclosure{color:#87a49a}.fine a,.disclosure a{color:var(--mute)}
 /* screen entrance */
 .card .in>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .card.seen .in>*{opacity:1;transform:none}
@@ -153,8 +160,8 @@ select,input{background:rgba(6,15,36,.6);border:1px solid var(--edge);border-rad
   const draw=()=>{x.clearRect(0,0,W,H);const L=140*(devicePixelRatio||1);
     for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
     for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-      if(d<L){x.strokeStyle='rgba(122,167,255,'+(1-d/L)*.35+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
-    for(const p of P){x.fillStyle='rgba(160,195,255,.9)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+      if(d<L){x.strokeStyle='rgba(117,240,189,'+(1-d/L)*.35+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    for(const p of P){x.fillStyle='rgba(184,255,220,.85)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
     raf=requestAnimationFrame(draw);};
   if(!R){size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw();});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
@@ -189,7 +196,7 @@ select,input{background:rgba(6,15,36,.6);border:1px solid var(--edge);border-rad
         </form>
       </div>
     </div>
-    <p class="sofia">Rather talk? Call Sofia, our AI guide: <a href="tel:+12135137977">213-513-7977</a></p>
+    <p class="sofia">Rather talk? Call Sofia: <a href="tel:+12135137977">213-513-7977</a></p>
     <p class="fine"><strong>ATTORNEY ADVERTISING.</strong> Jeffrey Glassman Injury Lawyers · One International Place, Suite 1810, Boston, MA 02110 · (617) 777-7777. Marketing Apes operates this page for inquiries to the firm; your details go only to the firm and the service providers running this campaign. Not legal advice; no attorney-client relationship until the firm accepts in writing. Not affiliated with SSA. No outcome is guaranteed. Prior results do not guarantee a similar outcome. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
       </div>
 </section>
