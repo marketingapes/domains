@@ -78,6 +78,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      // Answers came from the check, so the firm page is only the consult request form: no questions, no result block.
+      assert.equal(await page.locator('#qBody').isVisible(), false);
+      assert.match(await page.locator('#submitBtn').innerText(), /Request my consult/);
       assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
       assert.match(await page.locator('#disclosure').innerText(), /you agree Marketing Apes and Jeffrey Glassman Injury Lawyers may call or text you/);
       await fill();

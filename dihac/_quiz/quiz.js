@@ -46,7 +46,7 @@
   }
 
   /* ---- quiz ---- (two looks: 'card' = Glassman pages.css markup; 'chat' = BTL friendly.css thread/dock markup) */
-  var Q = C.questions, idx = 0, A = {}, started = false, result = null;
+  var Q = C.questions, idx = 0, A = {}, started = false, result = null, handedOff = false;
   var chat = !!$('thread'), contact = $('contactWrap');
   var body = $('qBody'), count = $('qCount') || $('chatCount'), bar = $('qProg') || $('meterFill'), thread = $('thread'), dock = $('dock');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +117,9 @@
     var B = {}; Q.forEach(function (q) { if (typeof h.answers[q.key] === 'string') B[q.key] = h.answers[q.key]; });
     A = B; var save = idx; idx = Q.length;
     if (outcome() === 'INCOMPLETE') { A = {}; idx = save; return; }
-    started = true;
+    started = true; handedOff = true;
+    /* Answers came from the check: this page is just the consult request form (no questions shown again). */
+    document.documentElement.classList.add('ee-handoff');
   })();
   function finish() {
     result = outcome(); progress();
@@ -167,6 +169,7 @@
       var top = anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
       window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }
+    if (handedOff && !nf) { body.innerHTML = ''; contact.hidden = false; var f0 = $('first_name') || $('full_name'); if (f0) f0.focus({ preventScroll: true }); return; }
     if (chat) { say([[nf ? C.copy.nf_title : C.copy.ok_title, nf ? 's' : 'note'], [nf ? C.copy.nf_text : C.copy.ok_text, 's']], showForm); return; }
     body.innerHTML = '';
     var r = el('div', nf ? 'result' : 'result good'); r.tabIndex = -1;

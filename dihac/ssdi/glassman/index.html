@@ -181,6 +181,8 @@ h1,h2{background:none;-webkit-background-clip:initial;background-clip:initial;co
 .rail button.on{background:var(--gold)}
 .sofia a{color:var(--gold)}
 .fine{color:#9fb3c2}.fine a{color:var(--mute)}
+.ee-handoff #quizCard>.meta,.ee-handoff #quizCard>.prog,.ee-handoff #qBody{display:none}.ee-handoff #contactWrap{margin-top:0}
+.formhead{font-weight:700;font-size:18px;margin:0 0 12px;max-width:none}.panel .formhead{color:#122b3e}
 </style>
 </head>
 <body>
@@ -234,12 +236,13 @@ h1,h2{background:none;-webkit-background-clip:initial;background-clip:initial;co
       <div id="qBody" aria-live="polite"></div>
       <div id="contactWrap" hidden>
         <form id="leadForm" novalidate>
+          <p class="formhead">Request your free consult with Jeffrey Glassman Injury Lawyers</p>
           <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl"><input type="hidden" name="xxTrustedFormPingUrl" id="xxTrustedFormPingUrl">
           <div class="two"><div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required><span class="ferr" id="first_name-e" aria-live="polite"></span></div><div class="field"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required><span class="ferr" id="last_name-e" aria-live="polite"></span></div></div>
           <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
           <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
-          <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Submit my details <span aria-hidden="true">→</span></button>
-          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Submit my details</span>,” you agree <span data-tf-element-role="consent-advertiser-name">Marketing Apes</span> and <span data-tf-element-role="consent-advertiser-name">Jeffrey Glassman Injury Lawyers</span> may call or text you, including by automated means. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
+          <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Request my consult <span aria-hidden="true">→</span></button>
+          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Request my consult</span>,” you agree <span data-tf-element-role="consent-advertiser-name">Marketing Apes</span> and <span data-tf-element-role="consent-advertiser-name">Jeffrey Glassman Injury Lawyers</span> may call or text you, including by automated means. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -311,7 +314,7 @@ window.BTL_CAMPAIGN = {
   copy: {
     ok_title: 'You may qualify for a free SSDI review.',
     ok_text: 'Send your details and Jeffrey Glassman Injury Lawyers will reach out for a free review.',
-    ok_button: 'Submit my details',
+    ok_button: 'Request my consult',
     nf_title: 'Thanks for answering.',
     nf_text: 'This review isn’t a fit right now. Leave your details and we’ll let you know about other options.',
     nf_button: 'Keep me posted'
