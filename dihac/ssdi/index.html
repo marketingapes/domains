@@ -137,7 +137,8 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 .steps b{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20}
 .art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)) hue-rotate(-70deg) saturate(.9)}
 .rail button.on{background:linear-gradient(180deg,var(--mint),var(--aqua))}
-.sofia{font-size:14px}.sofia a{color:var(--mint)}
+.big{font-size:19px;line-height:1.5}.list li{font-size:18px}.steps small{font-size:16px}
+.sofia{font-size:15px}.sofia a{color:var(--mint)}
 .fine,.disclosure{color:#87a49a}.fine a,.disclosure a{color:var(--mute)}
 /* screen entrance */
 .card .in>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -177,9 +178,9 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 
 <section class="card" data-screen="check" id="check" aria-label="Eligibility check">
   <div class="in">
-    <span class="kicker"><i></i>Free claim check · Social Security Disability</span>
+    <span class="kicker"><i></i>Free · Ages 48–64 · No cost to check</span>
     <h1 class="lead">Can’t work because of your health?</h1>
-    <p class="big">Free. Six taps. See if a firm is taking cases like yours.</p>
+    <p class="big">You paid into Social Security for years. Six taps to see if a firm can help you claim it.</p>
     <div class="panel" id="quizCard" aria-label="SSDI eligibility check">
       <p class="preview-flag" id="previewFlag" hidden>Preview: test mode, submissions are marked as tests</p>
       <div class="meta"><span>Eligibility check</span><span id="qCount">1 of 6</span></div>
@@ -215,21 +216,21 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
       <rect x="92" y="84" width="96" height="9" rx="4.5" fill="#fff" opacity=".4"/><rect x="92" y="104" width="106" height="9" rx="4.5" fill="#fff" opacity=".4"/><rect x="92" y="124" width="80" height="9" rx="4.5" fill="#fff" opacity=".4"/>
       <circle cx="210" cy="150" r="26" fill="#1f6bff"/><text x="210" y="158" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="22" fill="#fff">$</text>
     </svg>
-    <h2>SSDI is money you already paid into.</h2>
-    <p class="big">If you worked and paid Social Security taxes, and a medical condition keeps you from working for a year or more, SSDI can pay you monthly.</p>
+    <h2>You paid in. It’s yours to claim.</h2>
+    <p class="big">If you worked and paid Social Security taxes, and your health keeps you from working, Social Security Disability can pay you every month.</p>
     <button class="btn ghost" data-go="check">See if I qualify</button>
   </div>
 </section>
 
 <section class="card" data-screen="who" aria-label="Who this review is for">
   <div class="in">
-    <h2>This free check is for you if…</h2>
+    <h2>This is for you if…</h2>
     <ul class="list">
-      <li><span>✓</span>You’re 48 to 64</li>
-      <li><span>✓</span>A health condition stopped you from working</li>
-      <li><span>✓</span>A doctor has treated your condition</li>
-      <li><span>✓</span>You don’t get disability payments yet</li>
-      <li><span>✓</span>You don’t already have a lawyer for it</li>
+      <li><span>✓</span>You’re between 48 and 64</li>
+      <li><span>✓</span>Your health made you stop working</li>
+      <li><span>✓</span>You’ve seen a doctor about it</li>
+      <li><span>✓</span>You’re not getting disability checks yet</li>
+      <li><span>✓</span>You don’t have a lawyer for this yet</li>
     </ul>
     <button class="btn" data-go="check">That sounds like me</button>
   </div>
@@ -244,8 +245,8 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
       <circle cx="150" cy="60" r="18" fill="#1f6bff"/><text x="150" y="67" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="18" fill="#fff">?</text>
       <circle cx="270" cy="140" r="18" fill="#3ee6b0"/><path d="M261 140l6 6 12-12" stroke="#062a20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <h2>The paperwork is the hard part.</h2>
-    <p class="big">Applications ask for medical records, work history and deadlines that are easy to miss. A disability lawyer handles that. Their fees are set by federal rules and are usually paid only if you win.</p>
+    <h2>You shouldn’t have to fight the paperwork alone.</h2>
+    <p class="big">Many people are turned down the first time. A disability lawyer handles the forms, records and deadlines for you, and their fee is usually paid only if you win.</p>
     <button class="btn" data-go="check">See if I qualify</button>
   </div>
 </section>
@@ -254,9 +255,9 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
   <div class="in">
     <h2>What happens next</h2>
     <div class="steps">
-      <div><b>1</b><span><strong>Answer 6 quick questions</strong><small>Tap answers. No medical records or Social Security number.</small></span></div>
-      <div><b>2</b><span><strong>See your result right away</strong><small>Before we ask for your number.</small></span></div>
-      <div><b>3</b><span><strong>If you qualify, you’re matched with a firm</strong><small>A disability firm reviews it for free. No cost, no obligation.</small></span></div>
+      <div><b>1</b><span><strong>Answer 6 quick questions</strong><small>Just tap. No medical records, no Social Security number.</small></span></div>
+      <div><b>2</b><span><strong>See your answer right away</strong><small>Before anyone asks for your phone number.</small></span></div>
+      <div><b>3</b><span><strong>If you qualify, we show you a firm</strong><small>You choose to reach out. The review is free, with no obligation.</small></span></div>
     </div>
     <button class="btn" data-go="check">Start the check</button>
   </div>
@@ -317,7 +318,7 @@ window.BTL_CAMPAIGN = {
     { key: 'state', type: 'state', text: 'Which state do you live in?' },
     { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_54','48 to 54'],['55_64','55 to 64'],['65_plus','65 or older']] },
     { key: 'stopped', text: 'When did you stop working?', opts: [['still_working','I’m still working'],['under_1yr','Less than a year ago'],['1_5yr','1 to 5 years ago'],['over_5yr','More than 5 years ago']] },
-    { key: 'doctor', text: 'Are you under a doctor’s care for your condition right now?', opts: [['yes','Yes'],['before','Not now, but I was treated'],['no','No']] },
+    { key: 'doctor', text: 'Are you seeing a doctor for your condition right now?', opts: [['yes','Yes'],['before','Not now, but I have before'],['no','No']] },
     { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] },
     { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] }
   ],
