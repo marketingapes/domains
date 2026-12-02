@@ -1,0 +1,15 @@
+{
+  "name": "DoIHaveAClaim.ai",
+  "short_name": "Claim Check",
+  "description": "Free claim check: see if a firm is taking cases like yours.",
+  "start_url": "/ssdi/?utm_source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071412",
+  "theme_color": "#071412",
+  "icons": [
+    {"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
