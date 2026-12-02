@@ -46,7 +46,7 @@
   }
 
   /* ---- quiz ---- (two looks: 'card' = Glassman pages.css markup; 'chat' = BTL friendly.css thread/dock markup) */
-  var Q = C.questions, idx = 0, A = {}, started = false, result = null;
+  var Q = C.questions, idx = 0, A = {}, started = false, result = null, handedOff = false;
   var chat = !!$('thread'), contact = $('contactWrap');
   var body = $('qBody'), count = $('qCount') || $('chatCount'), bar = $('qProg') || $('meterFill'), thread = $('thread'), dock = $('dock');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +117,9 @@
     var B = {}; Q.forEach(function (q) { if (typeof h.answers[q.key] === 'string') B[q.key] = h.answers[q.key]; });
     A = B; var save = idx; idx = Q.length;
     if (outcome() === 'INCOMPLETE') { A = {}; idx = save; return; }
-    started = true;
+    started = true; handedOff = true;
+    /* Answers came from the check: this page is just the consult request form (no questions shown again). */
+    document.documentElement.classList.add('ee-handoff');
   })();
   function finish() {
     result = outcome(); progress();
@@ -138,8 +140,10 @@
       push('quiz_qualified', { result: result, handoff: 'firm_offer', lane: L ? L.id : 'default' });
       body.innerHTML = '';
       var q = el('div', 'result good'); q.tabIndex = -1;
-      q.appendChild(el('b', '', C.copy.ok_title)); q.appendChild(el('p', '', C.copy.ok_text));
-      var go = el('button', 'btn wide', C.copy.ok_button + ' →'); go.type = 'button';
+      var cp = (L && L.copy) || C.copy; /* a lane can name its firm: 'Glassman is taking claims like yours' */
+      if (cp.ok_kicker) q.appendChild(el('span', 'match', cp.ok_kicker));
+      q.appendChild(el('b', '', cp.ok_title)); q.appendChild(el('p', '', cp.ok_text));
+      var go = el('button', 'btn wide', cp.ok_button + ' →'); go.type = 'button';
       go.addEventListener('click', function () { push('firm_page_click', { result: result, lane: L ? L.id : 'default' }); handoff(dest, mapped); });
       q.appendChild(go); body.appendChild(q);
       var row0 = el('p', 'backrow'), bk0 = el('button', 'back', '← Change an answer'); bk0.type = 'button';
@@ -165,6 +169,7 @@
       var top = anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
       window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }
+    if (handedOff && !nf) { body.innerHTML = ''; contact.hidden = false; var f0 = $('first_name') || $('full_name'); if (f0) f0.focus({ preventScroll: true }); return; }
     if (chat) { say([[nf ? C.copy.nf_title : C.copy.ok_title, nf ? 's' : 'note'], [nf ? C.copy.nf_text : C.copy.ok_text, 's']], showForm); return; }
     body.innerHTML = '';
     var r = el('div', nf ? 'result' : 'result good'); r.tabIndex = -1;

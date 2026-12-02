@@ -11,7 +11,7 @@ const legacyIntake = execFileSync('git', ['show', '4349045:btl/glassman/ssdi/int
 const evidence = process.env.EVIDENCE_DIR || '/tmp/glassman-consent-evidence';
 await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {}) });
-const version = 'glassman-ssdi-002-consent-marketing-apes-2026-11-06-v1';
+const version = 'glassman-ssdi-002-consent-firm-first-2026-12-02-v1';
 let passed = 0;
 try {
  for (const door of ['', 'quiz/', 'talk-to-sofia/']) for (const checked of [false, true]) {
@@ -54,7 +54,7 @@ try {
   await open();
   assert.equal(await page.locator('#leadForm input[type=checkbox]').count(),0); // one tap-to-agree line, no checkboxes
   const callText=await page.locator('#callDisclosure').innerText();
-  assert.match(callText,/^By tapping “Request my free call,” you agree that Marketing Apes and Jeffrey Glassman Injury Lawyers/);
+  assert.match(callText,/^By tapping “Request my free call,” you agree that Jeffrey Glassman Injury Lawyers and Marketing Apes/);
   for(const re of [/may call and text you/,/AI or prerecorded voice/,/Calls are recorded/,/not a condition of any purchase or service/,/Msg frequency varies/,/Msg & data rates may apply/,/Reply STOP to opt out, HELP for help/]) assert.match(callText,re);
   assert.equal(await page.getByRole('link',{name:'SMS Terms',exact:true}).getAttribute('href'),'https://besttortlawyers.com/sms-terms/');
   const notice=await page.locator('#campaignPrivacy').innerText();
