@@ -48,11 +48,11 @@ test('contact mapping never splits an ambiguous full name or grants email outrea
 });
 test('one tap-to-agree line covers calls and texts, with no consent checkbox on the live pages',()=>{
   const intake=readFileSync(new URL('intake.js',root),'utf8');
-  assert.match(intake,/glassman-ssdi-002-consent-marketing-apes-2026-11-06-v1/);
+  assert.match(intake,/glassman-ssdi-002-consent-firm-first-2026-12-02-v1/);
   assert.doesNotMatch(intake,/glassman-ssdi-002-consent-clickwrap-2026-11-05|id="consent_sms"/);
   const body = intake.match(/var consentBody = '([^']+)';/)?.[1];
   assert.ok(body);
-  for (const re of [/Marketing Apes and Jeffrey Glassman Injury Lawyers/,/may call and text you/,/AI or prerecorded voice/,/Calls are recorded/,
+  for (const re of [/Jeffrey Glassman Injury Lawyers and Marketing Apes/,/may call and text you/,/AI or prerecorded voice/,/Calls are recorded/,
     /Consent is not a condition of any purchase or service/,/Msg frequency varies/,/Msg & data rates may apply/,/Reply STOP to opt out, HELP for help/]) assert.match(body,re);
   assert.match(intake,/var agreed = clickwrap \|\| !!\(callsBox && callsBox\.checked\);/);
   assert.match(intake,/calls: \{ granted: agreed, text: callDisclosure/);

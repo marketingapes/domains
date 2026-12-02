@@ -76,7 +76,7 @@ const cases = [
       }
       // Returning from a qualified result must replace, not retain, its consent and route.
       await open();
-      assert.match(await page.locator('#callDisclosure').innerText(),/Marketing Apes and Jeffrey Glassman Injury Lawyers/);
+      assert.match(await page.locator('#callDisclosure').innerText(),/Jeffrey Glassman Injury Lawyers and Marketing Apes/);
       await page.getByRole('button',{name:'← Change an answer',exact:true}).click();
       assert.equal(await page.locator('#contactWrap').isVisible(),false);
       await page.locator('#qBody').getByRole('button',{name:/^Yes(?:$| )/}).click();
@@ -127,11 +127,11 @@ const cases = [
       for (const [label,answers,outcome,route] of [['qualified',standard,'QUALIFIED','sofia_transfer'],['uncertain',['48 to 64','Not sure','Yes','No','No'],'FIRM_REVIEW','sofia_confirm']]) {
         await open('MA',answers);await fill();
         assert.equal(await page.locator('#submitBtn').textContent(),'Request my free call →');
-        assert.match(await page.locator('#callDisclosure').innerText(),/Marketing Apes and Jeffrey Glassman Injury Lawyers/);
+        assert.match(await page.locator('#callDisclosure').innerText(),/Jeffrey Glassman Injury Lawyers and Marketing Apes/);
         await page.locator('#submitBtn').click();await page.locator('#formDone').waitFor({state:'visible'});
         const latest=sent.at(-1);assert.equal(latest.screening.web_outcome,outcome);assert.equal(latest.routing.route,route);
         assert.equal(latest.request_type,'screened_inquiry');assert.equal(latest.followup_request,undefined);
-        assert.equal(latest.consent.version,'glassman-ssdi-002-consent-marketing-apes-2026-11-06-v1');
+        assert.equal(latest.consent.version,'glassman-ssdi-002-consent-firm-first-2026-12-02-v1');
         // 2026-11-18: no conversion on the form page; the record tells the thank-you page this view is a real lead.
         assert.equal((await page.evaluate(()=>window.dataLayer)).filter(e=>e.event==='generate_lead').length,0);
         await page.waitForFunction(()=>window.__thankYou,null,{timeout:4000});
