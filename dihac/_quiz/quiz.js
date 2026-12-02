@@ -138,8 +138,10 @@
       push('quiz_qualified', { result: result, handoff: 'firm_offer', lane: L ? L.id : 'default' });
       body.innerHTML = '';
       var q = el('div', 'result good'); q.tabIndex = -1;
-      q.appendChild(el('b', '', C.copy.ok_title)); q.appendChild(el('p', '', C.copy.ok_text));
-      var go = el('button', 'btn wide', C.copy.ok_button + ' →'); go.type = 'button';
+      var cp = (L && L.copy) || C.copy; /* a lane can name its firm: 'Glassman is taking claims like yours' */
+      if (cp.ok_kicker) q.appendChild(el('span', 'match', cp.ok_kicker));
+      q.appendChild(el('b', '', cp.ok_title)); q.appendChild(el('p', '', cp.ok_text));
+      var go = el('button', 'btn wide', cp.ok_button + ' →'); go.type = 'button';
       go.addEventListener('click', function () { push('firm_page_click', { result: result, lane: L ? L.id : 'default' }); handoff(dest, mapped); });
       q.appendChild(go); body.appendChild(q);
       var row0 = el('p', 'backrow'), bk0 = el('button', 'back', '← Change an answer'); bk0.type = 'button';

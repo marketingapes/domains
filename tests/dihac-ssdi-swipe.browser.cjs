@@ -73,9 +73,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
       await answer(glassman);
-      assert.match(await page.locator('#qBody').innerText(), /A firm is taking SSDI cases like yours/);
+      assert.match(await page.locator('#qBody').innerText(), /Jeffrey Glassman Injury Lawyers is taking SSDI cases like yours/);
       assert.equal(await page.locator('#contactWrap').isVisible(), false);
-      await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
+      await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
@@ -108,7 +108,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await page.evaluate(() => sessionStorage.clear());
         await page.goto(origin + '/ssdi/');
         await answer(list, state);
-        await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
+        const txt = await page.locator('#qBody').innerText();
+        if (/Glassman/.test(txt)) assert.match(txt, /Jeffrey Glassman Injury Lawyers is taking/);
+        else assert.match(txt, /A law firm is taking SSDI cases like yours/); // Go Referral is never named
+        await page.locator('#qBody').getByRole('button', {name:/^Request my/}).click();
         await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
         return new URL(page.url()).pathname;
       }
