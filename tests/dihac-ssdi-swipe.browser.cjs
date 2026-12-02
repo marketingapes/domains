@@ -51,7 +51,7 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       // 2. Not a fit: submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
       await answer(notAFit);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about potential claims/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
