@@ -83,6 +83,7 @@ label{font-size:14px;color:var(--mute);display:grid;gap:6px}
 #qBody .opts{display:grid;gap:10px;margin-top:12px}
 #qBody .opts button{appearance:none;width:100%;text-align:center;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:52px;font:600 17px Figtree,sans-serif;cursor:pointer}
 #qBody .opts button:hover{border-color:var(--blue2)}
+.result .btn{display:block;width:100%;margin:14px 0 4px;text-align:center}.result .qs{margin-top:10px}
 .backrow{margin:8px 0 0}.result b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}.result.good b{color:var(--mint)}.result p{margin-top:8px;max-width:none}
 .field{display:grid;gap:6px;margin-bottom:10px;text-align:center}.field label{font-size:14px;color:var(--mute)}
 input,select{text-align:center;text-align-last:center}
@@ -103,7 +104,7 @@ input,select{text-align:center;text-align-last:center}
 <section class="card" data-screen="check" id="check" aria-label="Eligibility check">
   <div class="in">
     <h1 class="lead">Can’t work because of your health?</h1>
-    <p class="big">See if you may have a Social Security Disability claim. Six taps, about a minute.</p>
+    <p class="big">A free tool that checks your situation against the SSDI criteria firms are taking right now. Six taps.</p>
     <div class="panel" id="quizCard" aria-label="SSDI eligibility check">
       <p class="preview-flag" id="previewFlag" hidden>Preview: test mode, submissions are marked as tests</p>
       <div class="meta"><span>Eligibility check</span><span id="qCount">1 of 6</span></div>
@@ -231,7 +232,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
-  qualified_redirect: '/ssdi/glassman/', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  qualified_redirect: '/ssdi/glassman/', nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
@@ -246,12 +247,14 @@ window.BTL_CAMPAIGN = {
     { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] }
   ],
   copy: {
-    ok_title: 'Good news: you may qualify.',
-    ok_text: 'Taking you to the firm that reviews cases like yours.',
-    ok_button: 'Continue',
-    nf_title: 'This review isn’t a match right now.',
-    nf_text: 'Leave your details. If we find a firm taking claims like yours, we’ll send you their info so you can reach out.',
-    nf_button: 'Find me a firm'
+    ok_title: 'You may qualify.',
+    ok_text: 'A firm is taking SSDI cases like yours right now. Visit their page to request a free review.',
+    ok_button: 'Visit their page',
+    nf_title: 'Not a match for the open criteria right now.',
+    nf_text: 'You can still search for an SSDI lawyer near you.',
+    nf_button: 'Find me a firm',
+    nf_search: 'Search SSDI lawyers near me',
+    nf_form_lead: 'Or leave your details. If a firm opens criteria that fit you, we’ll send you their info.'
   }
 };
 </script>

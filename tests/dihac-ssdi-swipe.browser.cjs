@@ -48,8 +48,9 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
 
-      // 2. Not a fit: submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
+      // 2. Not a fit: Google search fallback first; optional form submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
       await answer(notAFit);
+      assert.match(await page.locator('#qBody a.btn').getAttribute('href'), /^https:\/\/www\.google\.com\/search\?q=social\+security\+disability\+lawyer\+near\+me$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
@@ -67,6 +68,9 @@ const notAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
       await answer(qualifies);
+      assert.match(await page.locator('#qBody').innerText(), /A firm is taking SSDI cases like yours/);
+      assert.equal(await page.locator('#contactWrap').isVisible(), false);
+      await page.locator('#qBody').getByRole('button', {name:/^Visit their page/}).click();
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
