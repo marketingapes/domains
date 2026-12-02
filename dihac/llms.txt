@@ -10,6 +10,8 @@ Free, low-friction intake. Sofia is an AI assistant, not an attorney. If a parti
 
 Canonical page: https://doihaveaclaim.ai/
 
+Claim check (tap-to-answer): https://doihaveaclaim.ai/check/ — pick what happened (car accident, out of work because of health, harmed by a medication, product or someone's actions), answer a few questions, see a result. A result is not a legal opinion.
+
 ## What this site is not
 
 - Not a law firm or a case-value calculator
