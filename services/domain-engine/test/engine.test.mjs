@@ -78,6 +78,15 @@ test('test leads never fire conversions (?test=1, synthetic flag, header)', asyn
   }
 });
 
+test('a test lead in a firm (LawRuler) lane is held and never reaches Make', async () => {
+  hits.length = 0;
+  const j = await (await post(lead({ test: { synthetic: true } }))).json();
+  assert.match(j.receipt_id, /^HELD-/); assert.equal(hits.length, 0);
+  hits.length = 0;
+  await post(lead({ campaign_id: 'DIHAC-MVA-001', test: { synthetic: true } }));
+  assert.equal(hits.length, 1); assert.equal(hits[0].url, '/intake');
+});
+
 test('not-a-fit and review leads are stored but fire nothing', async () => {
   for (const o of ['NOT_A_FIT', 'FIRM_REVIEW']) {
     hits.length = 0;
