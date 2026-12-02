@@ -46,7 +46,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await page.$$eval('.btn', bs => bs.filter(b => getComputedStyle(b).position === 'fixed').length), 0);
       await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
       assert.ok(tf.includes('/trustedform.js'));
-      await page.locator('#check [data-next]').click();
+      assert.equal(await page.locator('#check [data-next]').count(), 0); // screen 1 is the check only, no Learn more button
+      await page.locator('h1.lead').click();
+      await page.keyboard.press('ArrowDown');
       await page.waitForFunction(() => document.querySelector('[data-screen=what]').getBoundingClientRect().top < 5);
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
