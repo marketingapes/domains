@@ -49,7 +49,7 @@ const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
       await page.getByLabel('Your state', {exact:true}).selectOption('MA');
       for (const a of standard) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /Marketing Apes and Jeffrey Glassman Injury Lawyers may call and text me/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree Marketing Apes and Jeffrey Glassman Injury Lawyers may call or text you/);
       for (const [id, v] of Object.entries({first_name:'Offline',last_name:'Test',email:'offline@example.invalid',phone:'2025550100'})) await page.locator('#' + id).fill(v);
       await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
       assert.equal(sent.length, 1);
