@@ -22,6 +22,8 @@ const fake = http.createServer(async (req, res) => {
 const listen = s => new Promise(r => s.listen(0, '127.0.0.1', () => r(s.address().port)));
 const F = `http://127.0.0.1:${await listen(fake)}`;
 
+// Render exposes the service's env at build time, so the tests pin every switch themselves.
+for (const k of ['FORCE_TEST', 'META_TEST_EVENT_CODE', 'ENGINE_API_URL', 'ENGINE_API_HOSTPORT']) delete process.env[k];
 Object.assign(process.env, {
   DOMAIN_KEY: 'dihac', MAKE_HOOK_INTAKE: `${F}/intake`, MAKE_HOOK_SOCIAL: `${F}/social`, ENGINE_API_TOKEN: 'test-token',
   RELAY_DISABLED: '0', CAPI_ENABLED: '1', META_CAPI_TOKEN: 'capi-token', META_GRAPH_BASE: `${F}/graph`,
