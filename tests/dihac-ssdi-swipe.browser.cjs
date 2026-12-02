@@ -36,7 +36,8 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         for (const a of list) await page.locator('#qBody').getByRole('button', {name:new RegExp('^' + a + '(?:$| )')}).click();
       }
       async function fill() {
-        for (const [id, v] of Object.entries({first_name:'Offline',last_name:'Test',email:'offline@example.invalid',phone:'2025550100'})) await page.locator('#' + id).fill(v);
+        const names = (await page.locator('#full_name').count()) ? {full_name:'Offline Test'} : {first_name:'Offline',last_name:'Test'};
+        for (const [id, v] of Object.entries(Object.assign(names, {email:'offline@example.invalid',phone:'2025550100'}))) await page.locator('#' + id).fill(v);
       }
 
       // 1. General check: check first, learn-more screens after, no firm named, no fixed CTA, TrustedForm loads.
