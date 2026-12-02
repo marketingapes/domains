@@ -3,11 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai</title>
 <link rel="canonical" href="https://doihaveaclaim.ai/ssdi/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#071412">
+<link rel="manifest" href="/assets/app/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Claim Check">
+<link rel="apple-touch-icon" href="/assets/app/icon-180.png">
 <meta name="ee-campaign" content="DIHAC-CLAIM-001">
 <meta name="ee-page-id" content="dihac-ssdi-check">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoIHaveAClaim.ai">
@@ -97,6 +103,10 @@ input,select{text-align:center;text-align-last:center}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style id="v2">
+.top{padding-top:env(safe-area-inset-top)}.card{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.fs{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));width:36px;height:36px;border-radius:12px;border:1px solid rgba(117,240,189,.22);background:rgba(7,20,18,.5);color:#b8ffdc;display:grid;place-items:center;cursor:pointer}
+.fs[hidden]{display:none}
+.fs:focus-visible{outline:3px solid #64ddeb;outline-offset:2px}
 /* v2 look, DIHAC brand: deep green-black night, mint primary, aqua accent. Glass check card, live "matching" canvas. */
 :root{--bg:#071412;--bg2:#0b201c;--glass:rgba(14,40,34,.58);--edge:rgba(117,240,189,.22);--blue:#75f0bd;--blue2:#b8ffdc;--mint:#75f0bd;--aqua:#64ddeb;--ink:#f3f8f4;--mute:#a8bbb4;--line:rgba(117,240,189,.18)}
 body{background:var(--bg);color:var(--ink)}
@@ -153,7 +163,7 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 </style>
 </head>
 <body>
-<header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">Social Security Disability</span></header>
+<header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">Social Security Disability</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
 
 <canvas id="net" aria-hidden="true"></canvas>
@@ -184,6 +194,12 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
         if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track){window.ttq.track(n,p);const sd=TT_STD[e.event];if(sd&&!sent[sd]){sent[sd]=1;window.ttq.track(sd,{content_name:'ssdi_check',content_type:'product'});}}}catch(_){}}},250);};
     dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
   }
+  /* Full screen: shown only where the browser supports it (Android, desktop). iPhone has no page full screen API. */
+  const fsBtn=document.getElementById('fsBtn'),de=document.documentElement;
+  if(fsBtn&&(de.requestFullscreen||de.webkitRequestFullscreen)){fsBtn.hidden=false;
+    fsBtn.addEventListener('click',()=>{try{const on=document.fullscreenElement||document.webkitFullscreenElement;
+      if(on){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+      else{(de.requestFullscreen||de.webkitRequestFullscreen).call(de);window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'ee_fullscreen'});}}catch(_){}});}
   /* screen entrance (cards are parsed after this script, so wait for the DOM) */
   const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.2});
   const watch=()=>document.querySelectorAll('.card').forEach(el=>seenIO.observe(el));
