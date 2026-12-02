@@ -93,15 +93,83 @@ input,select{text-align:center;text-align-last:center}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.hint i{animation:none}}
 @media(max-height:640px){.card{padding-top:64px}.art{width:200px}h1{font-size:34px}h2{font-size:28px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="v2">
+/* v2 look: night-blue glass, one real photo on the check, a live "matching" canvas behind every screen. */
+:root{--bg:#060f24;--bg2:#0b1a3d;--glass:rgba(16,32,72,.55);--edge:rgba(140,180,255,.22);--blue:#2f73ff;--blue2:#7aa7ff;--mint:#38e2b0}
+body{background:var(--bg)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.feed{position:relative;z-index:1}
+.card{background:transparent!important;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 70% at 50% -10%,rgba(47,115,255,.35),transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,rgba(56,226,176,.12),transparent 60%)}
+#check::before{background:
+  linear-gradient(180deg,rgba(6,15,36,.35) 0%,rgba(6,15,36,.78) 38%,var(--bg) 78%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-960.jpg) center 18%/cover no-repeat}
+@media(min-width:900px){#check::before{background:
+  linear-gradient(90deg,var(--bg) 0%,rgba(6,15,36,.86) 45%,rgba(6,15,36,.35) 100%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-1472.jpg) right center/cover no-repeat}}
+h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
+h1,h2{background:linear-gradient(180deg,#fff 30%,#c9dbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:linear-gradient(180deg,rgba(6,15,36,.92),rgba(6,15,36,0))}
+.logo{font-size:17px}.logo b{color:var(--blue2)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:#cfe0ff;background:rgba(47,115,255,.16);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(56,226,176,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(56,226,176,0)}100%{box-shadow:0 0 0 0 rgba(56,226,176,0)}}
+.panel{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);border-radius:28px}
+.prog{height:8px;background:rgba(255,255,255,.08)}.prog i{background:linear-gradient(90deg,var(--blue),var(--mint))}
+#qBody .opts button{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:hover,#qBody .opts button:focus-visible{border-color:var(--blue2);background:rgba(47,115,255,.18);transform:translateY(-1px)}
+select,input{background:rgba(6,15,36,.6);border:1px solid var(--edge);border-radius:14px}
+.btn{background:linear-gradient(135deg,#2f73ff,#5a8dff);box-shadow:0 14px 40px rgba(47,115,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid var(--edge)}
+.result.good b{color:var(--mint)}
+.result:focus,.result:focus-visible{outline:none}
+.list li{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.steps b{background:linear-gradient(135deg,#2f73ff,#38e2b0)}
+.art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.rail button.on{background:linear-gradient(180deg,var(--blue),var(--mint))}
+/* screen entrance */
+.card .in>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.card.seen .in>*{opacity:1;transform:none}
+.card.seen .in>*:nth-child(2){transition-delay:.06s}.card.seen .in>*:nth-child(3){transition-delay:.12s}
+.card.seen .in>*:nth-child(4){transition-delay:.18s}.card.seen .in>*:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.card .in>*{opacity:1;transform:none;transition:none}.kicker i{animation:none}#net{display:none}}
+</style>
 </head>
 <body>
 <header class="top"><span class="logo">DoIHaveAClaim<b>.ai</b></span><span class="tag">Social Security Disability</span></header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
 
+<canvas id="net" aria-hidden="true"></canvas>
+<script>
+{ /* HTML5 canvas: drifting nodes that link when close: "your answers being matched to open criteria". Off under reduced motion. */
+  const c=document.getElementById('net'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,P=[],raf;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*d;H=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    const n=Math.round(Math.min(70,innerWidth*innerHeight/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*d,vy:(Math.random()-.5)*.25*d,r:(Math.random()*1.6+.6)*d}));};
+  const draw=()=>{x.clearRect(0,0,W,H);const L=140*(devicePixelRatio||1);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+      if(d<L){x.strokeStyle='rgba(122,167,255,'+(1-d/L)*.35+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    for(const p of P){x.fillStyle='rgba(160,195,255,.9)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+    raf=requestAnimationFrame(draw);};
+  if(!R){size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
+  /* screen entrance (cards are parsed after this script, so wait for the DOM) */
+  const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.2});
+  const watch=()=>document.querySelectorAll('.card').forEach(el=>seenIO.observe(el));
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',watch):watch();
+}
+</script>
+
 <main class="feed" id="feed">
 
 <section class="card" data-screen="check" id="check" aria-label="Eligibility check">
   <div class="in">
+    <span class="kicker"><i></i>Matched · Free SSDI review</span>
     <h1 class="lead">You may qualify. Last step.</h1>
     <p class="big">Send your details for a free SSDI review with Jeffrey Glassman Injury Lawyers.</p>
     <div class="panel" id="quizCard" aria-label="SSDI eligibility check">
