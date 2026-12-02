@@ -11,7 +11,7 @@ const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
   try {
     for (const width of [390, 1280]) {
       const ctx = await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
-      const page = await ctx.newPage(), sent = [], errors = [];
+      const page = await ctx.newPage(), sent = [], errors = [], tf = [];
       page.on('pageerror', e => errors.push(String(e)));
       await ctx.route('**/*', async route => {
         const req = route.request(), url = new URL(req.url());
@@ -20,6 +20,7 @@ const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
           sent.push(JSON.parse(new URLSearchParams(req.postData()).get('payload')));
           return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:'received',receipt_id:'BTLK-0000000000',mode:'test'})});
         }
+        if (url.hostname === 'api.trustedform.com') tf.push(url.pathname);
         if (url.origin !== origin) return route.abort();
         const local = path.resolve(root, '.' + decodeURIComponent(url.pathname) + (url.pathname.endsWith('/') ? 'index.html' : ''));
         assert.ok(local.startsWith(root + path.sep));
@@ -33,6 +34,10 @@ const standard = ['48 to 64', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await page.locator('#quizCard').isVisible(), true);
       assert.equal(await page.$$eval('.btn', bs => bs.filter(b => getComputedStyle(b).position === 'fixed').length), 0);
       assert.ok(await page.evaluate(() => window.dataLayer.some(e => e.event === 'ee_screen_view' && e.screen === 'check')));
+
+      // TrustedForm loads from the page itself (DIHAC Tag Manager does not load it).
+      await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
+      assert.ok(tf.includes('/trustedform.js'));
 
       // 2. Next goes to the next screen; the CTA comes back to the check.
       await page.locator('#check [data-next]').click();

@@ -187,8 +187,10 @@
   });
 
   /* staging / preview: no Tag Manager, so load TrustedForm directly */
-  if (location.hostname !== (C.prod_host || 'besttortlawyers.com')) {
-    var p = $('previewFlag'); if (p) p.hidden = false;
+  /* DIHAC: Tag Manager does not load TrustedForm, so C.trustedform_direct loads it on production too. */
+  var offProd = location.hostname !== (C.prod_host || 'besttortlawyers.com');
+  if (offProd) { var p = $('previewFlag'); if (p) p.hidden = false; }
+  if (offProd || C.trustedform_direct) {
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://api.trustedform.com/trustedform.js?field=xxTrustedFormCertUrl&use_tagged_consent=true&l=' + Date.now() + Math.random();
     document.head.appendChild(s);
