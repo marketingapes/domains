@@ -101,7 +101,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.match(await page.locator('#qCount').innerText(), /1 of 6/);
       assert.equal(sent.length, 0);
 
-      // 5. Lane waterfall: overlap goes to Glassman; Glassman-excluded but Go-fit goes to /ssdi/review/ (BTL-SSDI-001).
+      // 5. Lane waterfall (Go Referral first): overlap goes to Go Referral; Go-excluded (CA) but Glassman-fit goes to Glassman.
       async function laneFor(list, state) {
         await page.evaluate(() => sessionStorage.clear());
         await page.goto(origin + '/ssdi/');
@@ -110,14 +110,15 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
         return new URL(page.url()).pathname;
       }
-      assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/');
-      assert.equal(await laneFor(both, 'ND'), '/ssdi/review/');
+      assert.equal(await laneFor(both, 'CA'), '/ssdi/glassman/');
+      assert.equal(await laneFor(both, 'MA'), '/ssdi/review/');
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/');
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('#disclosure').innerText(), /Marketing Apes and a participating law firm may call or text you/);
       assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/review\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
+      assert.equal(await page.locator('#callNow').getAttribute('href'), 'tel:+18884478016');
       p = sent.pop();
       assert.equal(p.campaign_id, 'BTL-SSDI-001');
       assert.equal(p.tenant_id, 'btl');

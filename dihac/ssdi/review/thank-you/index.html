@@ -42,10 +42,17 @@ a.btn{display:inline-block;border-radius:999px;background:var(--blue);color:#fff
 <main><div class="in">
   <span class="logo">DoIHaveAClaim<b>.ai</b></span>
   <div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#062a20" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h1>Request received.</h1>
-  <p id="lede">A participating law firm’s intake team will reach out by call or text during business hours. Keep your phone nearby.</p>
-  <p>Rather talk now? Call Sofia: <a href="tel:+12135137977" style="color:#fff;font-weight:800">213-513-7977</a></p>
+  <h1>Your review is ready. Call now.</h1>
+  <p id="lede">Call from the phone number you just entered. A disability intake specialist will pick up and start your free review.</p>
+  <a class="btn" id="callNow" href="tel:+18884478016">Call (888) 447-8016</a>
+  <p id="hours" style="font-size:14px">Open Monday–Friday, 9:30 AM–6:00 PM Eastern.</p>
+  
   <p class="fine">Attorney advertising. Not legal advice. No outcome is guaranteed. Reply STOP to any text to opt out. <a href="/privacy.html">Privacy</a></p>
 </div></main>
+<script>(function(){var b=document.getElementById('callNow');if(b)b.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'buyer_call_click',campaign_id:'BTL-SSDI-001',page_id:'dihac-ssdi-review-thank-you'});try{if(typeof fbq==='function')fbq('trackCustom','DIHAC_BuyerCall',{claim_type:'ssdi',lane:'go'});}catch(e){}});
+/* Outside the buyer's hours: say when to call instead of implying someone picks up now. */
+try{var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(q){p[q.type]=q.value});
+var m=+p.hour*60+ +p.minute,open=['Sat','Sun'].indexOf(p.weekday)<0&&m>=570&&m<1080;
+if(!open){document.querySelector('h1').textContent='Your review is ready.';document.getElementById('lede').textContent='Call from the phone number you just entered during business hours, and a disability intake specialist will start your free review.';}}catch(e){}})();</script>
 </body>
 </html>

@@ -333,15 +333,15 @@ window.BTL_CAMPAIGN = {
     { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] },
     { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']] }
   ],
-  /* Buyer lanes, in priority order. dq = general answers that rule a lane out; map = that firm page's own answers.
+  /* Buyer lanes, in priority order (Kyle 2026-12-02: Go Referral first, Glassman takes what Go Referral can't). dq = general answers that rule a lane out; map = that firm page's own answers.
      Criteria are each buyer's own: Glassman (GLASSMAN-SSDI-002, 2026-11-10 v2); Go Referral (BTL-SSDI-001, 2026-11-24 age 55-64). */
   lanes: [
-    { id: 'glassman', url: '/ssdi/glassman/',
-      dq: { state: ['ND','SD','AK','HI'], age: ['under_48','65_plus'], stopped: ['still_working','over_5yr'], doctor: ['no'], benefits: ['yes'], lawyer: ['yes'] },
-      map: function (a) { return { state: a.state, age: '48_64', stopped_work_5yr: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } },
     { id: 'go', url: '/ssdi/review/',
       dq: { state: ['CA','CO'], age: ['under_48','48_54','65_plus'], stopped: ['still_working','under_1yr'], doctor: ['no','before'], benefits: ['yes'], lawyer: ['yes'] },
-      map: function (a) { return { state: a.state, age: '55_64', out_of_work: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } }
+      map: function (a) { return { state: a.state, age: '55_64', out_of_work: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } },
+    { id: 'glassman', url: '/ssdi/glassman/',
+      dq: { state: ['ND','SD','AK','HI'], age: ['under_48','65_plus'], stopped: ['still_working','over_5yr'], doctor: ['no'], benefits: ['yes'], lawyer: ['yes'] },
+      map: function (a) { return { state: a.state, age: '48_64', stopped_work_5yr: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; } }
   ],
   copy: {
     ok_title: 'You may qualify.',
