@@ -127,11 +127,15 @@
        map() that turns the general answers into that firm page's answers. First lane that fits wins; none = not a fit. */
     var L = null;
     if (C.lanes && result !== 'INCOMPLETE') {
-      for (var li = 0; li < C.lanes.length && !L; li++) {
+      var fits = [];
+      for (var li = 0; li < C.lanes.length; li++) {
         var ln = C.lanes[li], out = false;
         for (var dk in ln.dq) if (ln.dq[dk].indexOf(A[dk]) >= 0) out = true;
-        if (!out) L = ln;
+        if (!out) fits.push(ln);
       }
+      /* choose_lane (optional, page config): pick among the lanes that fit, e.g. a 3:1 split between buyers.
+         Without it the first lane that fits wins. */
+      L = C.choose_lane ? (C.choose_lane(fits, A) || null) : (fits[0] || null);
       result = L ? 'QUALIFIED' : 'NOT_A_FIT';
     }
     /* Tool mode (DIHAC): a qualifying result shows where to go; the person chooses to visit the firm's page. */
