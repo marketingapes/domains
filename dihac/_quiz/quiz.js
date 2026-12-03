@@ -186,9 +186,11 @@
       var x = el('a', 'btn ghost wide', l[0] + ' →'); x.href = l[1]; x.target = '_blank'; x.rel = 'noopener';
       x.addEventListener('click', function () { push('nf_help_click', { help: l[2] || 'link' }); }); r.appendChild(x);
     });
-    if (nf && C.nf_search_url && !(nr && nr.quiet)) {
-      var a = el('a', 'btn wide', (C.copy.nf_search || 'Search for a lawyer near you') + ' →'); a.href = C.nf_search_url; a.target = '_blank'; a.rel = 'noopener';
-      a.addEventListener('click', function () { push('search_fallback_click'); }); r.appendChild(a);
+    if (nf && !(nr && nr.quiet)) {
+      if (C.nf_search_url) {
+        var a = el('a', 'btn wide', (C.copy.nf_search || 'Search for a lawyer near you') + ' →'); a.href = C.nf_search_url; a.target = '_blank'; a.rel = 'noopener';
+        a.addEventListener('click', function () { push('search_fallback_click'); }); r.appendChild(a);
+      }
       if (C.copy.nf_form_lead) r.appendChild(el('p', 'qs', C.copy.nf_form_lead));
     }
     body.appendChild(r);

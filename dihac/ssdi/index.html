@@ -349,7 +349,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
-  nf_search_url: 'https://www.google.com/search?q=social+security+disability+lawyer+near+me', accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
@@ -369,25 +369,22 @@ window.BTL_CAMPAIGN = {
      Glassman-only to Glassman. The live switch (Make data store 217760 via hook) can pause Go Referral without a deploy;
      if the switch can't be read, Go Referral is treated as paused (Glassman is never shorted). The draw is kept per visit. */
   /* Not a match should feel as good as a match: say why in plain words, and give a real next step. */
+  /* Not a match: say why in plain words (no spin), then offer the nationwide search. We never sell details to firms;
+     we send the person their options and they take the step. Already-covered cases get no offer. */
   nf_reason: function (A) {
-    var SSA = ['Apply directly with Social Security (ssa.gov)', 'https://www.ssa.gov/disability', 'ssa'];
-    var CALL = ['Call Social Security: 1-800-772-1213', 'tel:+18007721213', 'ssa_call'];
-    if (A.benefits === 'yes') return { kicker: 'Good news', title: 'You’re already getting disability payments.', quiet: true,
-      text: 'You don’t need a new claim. If your benefits are ever reviewed, reduced or stopped, come back and check again. It takes a minute.' };
-    if (A.lawyer === 'yes') return { kicker: 'You’re covered', title: 'You already have someone in your corner.', quiet: true,
-      text: 'Stick with your lawyer. They know your case best. If anything changes, you can always check again here.' };
-    if (A.age === '65_plus') return { kicker: 'Helpful to know', title: 'At 65 and up, retirement benefits usually take over.', quiet: true,
-      text: 'Social Security can tell you exactly which benefit fits you. It’s free to ask.', links: [CALL, SSA] };
-    if (A.stopped === 'still_working') return { kicker: 'Glad you’re working', title: 'Disability claims are for when you can’t work.',
-      text: 'If that changes, come back. The check takes about a minute. Want us to keep you in mind? Leave your details below.' };
-    if (A.stopped === 'under_1yr') return { kicker: 'It’s early, and that’s okay', title: 'Firms usually take these once you’ve been out of work about a year.',
-      text: 'Leave your details below and we’ll text you when that window opens, or apply directly with Social Security now.', links: [SSA] };
-    if (A.age === 'under_48') return { kicker: 'You still have options', title: 'The firms taking cases right now are focused on ages 48 to 64.',
-      text: 'You can still apply directly with Social Security today. Leave your details below and we’ll text you if a firm starts taking claims like yours.', links: [SSA] };
-    if (A.doctor === 'no') return { kicker: 'One step first', title: 'Firms look for a record of care before they take a case.',
-      text: 'Once you’re seeing a doctor, check again. It takes about a minute. Want a reminder? Leave your details below.', links: [SSA] };
-    return { kicker: 'Not today, but it can change', title: 'No firm is taking claims exactly like yours in your area right now.',
-      text: 'Firms change what they take all the time. Leave your details and we’ll text you if one opens up, or apply directly with Social Security.', links: [SSA] };
+    var K = 'Why it’s not a match';
+    if (A.benefits === 'yes') return { kicker: K, quiet: true, title: 'You’re already getting disability payments.',
+      text: 'The firms we work with take new claims only. If your benefits are ever reviewed, reduced or stopped, you can check again here.' };
+    if (A.lawyer === 'yes') return { kicker: K, quiet: true, title: 'You already have a lawyer for this claim.',
+      text: 'The firms we work with take people who don’t have a lawyer yet. If that changes, you can check again here.' };
+    var why = A.age === '65_plus' ? 'The firms we work with only take people ages 48 to 64. At 65 and up, Social Security retirement benefits usually apply.'
+      : A.age === 'under_48' ? 'The firms we work with only take people ages 48 to 64 right now.'
+      : A.stopped === 'still_working' ? 'The firms we work with only take people who have stopped working.'
+      : A.stopped === 'under_1yr' ? 'The firms we work with only take people who have been out of work about a year or more.'
+      : A.stopped === 'over_5yr' ? 'The firms we work with right now only take people who stopped working within the last 5 years.'
+      : A.doctor === 'no' ? 'The firms we work with only take people who are being treated by a doctor.'
+      : 'The firms we work with don’t take claims in your state right now.';
+    return { kicker: K, title: 'The firms we work with can’t take this one.', text: why + ' That doesn’t mean you don’t have a claim.' };
   },
   choose_lane: function (fits) {
     var R = window.__eeRoute || { go_on: false, go_share: 0 };
@@ -415,16 +412,15 @@ window.BTL_CAMPAIGN = {
     ok_title: 'You may qualify.',
     ok_text: 'A firm is taking SSDI cases like yours right now. Visit their page to request a free review.',
     ok_button: 'Visit their page',
-    nf_title: 'No firm is taking claims exactly like yours today.',
-    nf_text: 'That can change, and you still have good options. Here’s where to go next.',
-    nf_button: 'Text me when a firm opens',
-    nf_search: 'Search SSDI lawyers near me',
-    nf_form_lead: 'Want a heads-up? Leave your details and we’ll text you if a firm starts taking claims like yours. Free, no obligation.'
+    nf_title: 'The firms we work with can’t take this one.',
+    nf_text: 'That doesn’t mean you don’t have a claim.',
+    nf_button: 'Start my nationwide search',
+    nf_form_lead: 'Want us to look further? Our system will search nationwide for a firm that may take claims like yours. It looks for 24 hours, then sends you what it finds. We don’t sell your details to firms. We only send you options, and you decide whether to take the next step.'
   }
 };
 </script>
 <script>/* Routing switch: read once on load; the check needs it only at the end. */
 (function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
-<script src="/_quiz/quiz.js?v=20261203c" defer></script>
+<script src="/_quiz/quiz.js?v=20261203d" defer></script>
 </body>
 </html>
