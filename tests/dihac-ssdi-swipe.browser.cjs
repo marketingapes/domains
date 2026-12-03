@@ -17,6 +17,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
     for (const width of [390, 1280]) {
       const ctx = await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
       const page = await ctx.newPage(), sent = [], errors = [], tf = [];
+      let sw = {go_on:true, go_share:1}; // routing switch (Make data store); per-case below
       page.on('pageerror', e => errors.push(String(e)));
       await ctx.route('**/*', async route => {
         const req = route.request(), url = new URL(req.url());
@@ -24,6 +25,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
           assert.equal(url.hostname, 'hook.us2.make.com');
           sent.push(JSON.parse(new URLSearchParams(req.postData()).get('payload')));
           return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:'received',receipt_id:'BTLK-0000000000',mode:'test'})});
+        }
+        if (url.hostname === 'hook.us2.make.com' && url.pathname === '/nuawgxy9v5thqn3s1brjtk93d5n1937j') {
+          if (!sw) return route.abort(); // switch unreachable
+          return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(sw)});
         }
         if (url.hostname === 'api.trustedform.com') tf.push(url.pathname);
         if (url.origin !== origin) return route.abort();
@@ -119,9 +124,19 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
         return new URL(page.url()).pathname;
       }
-      assert.equal(await laneFor(both, 'CA'), '/ssdi/glassman/');
-      assert.equal(await laneFor(both, 'MA'), '/ssdi/review/');
-      assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/');
+      // 3 Glassman : 1 Go Referral where both fit, read from the live switch; draw is per visit.
+      sw = {go_on:true, go_share:1};
+      assert.equal(await laneFor(both, 'CA'), '/ssdi/glassman/'); // Glassman-only state
+      assert.equal(await laneFor(both, 'MA'), '/ssdi/review/');   // both fit, draw lands on Go Referral
+      sw = {go_on:true, go_share:0};
+      assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/'); // both fit, draw lands on Glassman
+      sw = null;
+      assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/'); // switch unreachable: Go Referral treated as paused
+      sw = {go_on:false, go_share:1};
+      await page.evaluate(() => sessionStorage.clear()); await page.goto(origin + '/ssdi/'); await answer(goOnly, 'TX');
+      assert.equal(await page.locator('#qBody').getByRole('button', {name:/^Request my/}).count(), 0); // Go-only case, Go paused: no match
+      sw = {go_on:true, go_share:0};
+      assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/'); // Go-only case goes to Go Referral even at share 0
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('#disclosure').innerText(), /a participating law firm and Marketing Apes may call or text you/);
       assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
