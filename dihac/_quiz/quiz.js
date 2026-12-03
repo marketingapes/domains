@@ -192,6 +192,10 @@
         a.addEventListener('click', function () { push('search_fallback_click'); }); r.appendChild(a);
       }
       if (C.copy.nf_form_lead) r.appendChild(el('p', 'qs', C.copy.nf_form_lead));
+      if (nr && nr.chips && nr.chips.length) {
+        if (nr.chips_label) r.appendChild(el('p', 'qs', nr.chips_label));
+        var ul = el('ul', 'sent'); nr.chips.forEach(function (c) { ul.appendChild(el('li', '', c)); }); r.appendChild(ul);
+      }
     }
     body.appendChild(r);
     var row = el('p', 'backrow'), bk = el('button', 'back', '← Change an answer'); bk.type = 'button';

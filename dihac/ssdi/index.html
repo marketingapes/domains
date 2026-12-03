@@ -101,6 +101,9 @@ input,select{text-align:center;text-align-last:center}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.hint i{animation:none}}
 @media(max-height:640px){.card{padding-top:64px}.art{width:200px}h1{font-size:34px}h2{font-size:28px}}
 .result.kind{border:1px solid rgba(245,197,66,.35);background:rgba(245,197,66,.06);border-radius:20px;padding:18px}.result.kind .match{color:#f5c542;background:rgba(245,197,66,.12);border-color:rgba(245,197,66,.35)}.btn.ghost.wide{margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#leadForm .field{margin-bottom:8px}#leadForm input{min-height:52px;text-align:left;text-align-last:left;padding:0 16px;width:100%}
+.sent{list-style:none;margin:12px auto 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:440px}.sent li{font-size:13px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:var(--ink)}.sent li::before{content:"\2713  ";color:var(--mint);font-weight:700}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style id="v2">
@@ -231,11 +234,11 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
       <div id="contactWrap" hidden>
         <form id="leadForm" novalidate>
           <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl"><input type="hidden" name="xxTrustedFormPingUrl" id="xxTrustedFormPingUrl">
-          <div class="two"><div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required><span class="ferr" id="first_name-e" aria-live="polite"></span></div><div class="field"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required><span class="ferr" id="last_name-e" aria-live="polite"></span></div></div>
-          <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
-          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="full_name">Full name</label><input id="full_name" name="full_name" autocomplete="name" maxlength="120" placeholder="Full name" required><span class="ferr" id="full_name-e" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
           <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Find me a firm <span aria-hidden="true">→</span></button>
-          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Find me a firm</span>,” you agree <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span> may call or text you about firms taking claims like yours, including by automated means. We don’t share your details with a firm. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
+          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Find me a firm</span>,” you agree <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span> may call, text or email you about firms taking claims like yours, including by automated means. We don’t share your details with a firm. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -384,7 +387,9 @@ window.BTL_CAMPAIGN = {
       : A.stopped === 'over_5yr' ? 'The firms we work with right now only take people who stopped working within the last 5 years.'
       : A.doctor === 'no' ? 'The firms we work with only take people who are being treated by a doctor.'
       : 'The firms we work with don’t take claims in your state right now.';
-    return { kicker: K, title: 'The firms we work with can’t take this one.', text: why + ' That doesn’t mean you don’t have a claim.' };
+    var AG = {under_48:'Under 48','48_54':'Age 48 to 54','55_64':'Age 55 to 64','65_plus':'65 or older'}, ST = {still_working:'Still working',under_1yr:'Out of work under a year','1_5yr':'Out of work 1 to 5 years',over_5yr:'Out of work 5+ years'};
+    var chips = [A.state ? 'Lives in ' + A.state : '', AG[A.age] || '', ST[A.stopped] || '', A.doctor === 'yes' ? 'Seeing a doctor' : A.doctor === 'before' ? 'Has seen a doctor' : '', A.benefits === 'no' ? 'Not on disability yet' : '', A.lawyer === 'no' ? 'No lawyer yet' : ''].filter(Boolean);
+    return { kicker: K, title: 'The firms we work with can’t take this one.', text: why + ' That doesn’t mean you don’t have a claim.', chips: chips, chips_label: 'Your search will use:' };
   },
   choose_lane: function (fits) {
     var R = window.__eeRoute || { go_on: false, go_share: 0 };
@@ -415,12 +420,12 @@ window.BTL_CAMPAIGN = {
     nf_title: 'The firms we work with can’t take this one.',
     nf_text: 'That doesn’t mean you don’t have a claim.',
     nf_button: 'Start my nationwide search',
-    nf_form_lead: 'Want us to look further? Our system will search nationwide for a firm that may take claims like yours. It looks for 24 hours, then sends you what it finds. We don’t sell your details to firms. We only send you options, and you decide whether to take the next step.'
+    nf_form_lead: 'Want us to look further? We’ll search nationwide for 24 hours and send you any firm that may take claims like yours. We never sell your details to firms. You get the options. You take the step.'
   }
 };
 </script>
 <script>/* Routing switch: read once on load; the check needs it only at the end. */
 (function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
-<script src="/_quiz/quiz.js?v=20261203d" defer></script>
+<script src="/_quiz/quiz.js?v=20261203e" defer></script>
 </body>
 </html>

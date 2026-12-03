@@ -67,7 +67,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await page.locator('#qBody a.btn').count(), 0);
       assert.match(await page.locator('#submitBtn').innerText(), /Start my nationwide search/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about firms taking claims like yours/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call, text or email you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
