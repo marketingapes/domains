@@ -4,5 +4,6 @@ Disallow: /pricing
 Disallow: /order
 Disallow: /anti-agency
 Disallow: /privacy
+Disallow: /james
 
 Sitemap: https://marketingapes.com/sitemap.xml
