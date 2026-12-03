@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1
 .card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:72px 30px 40px 22px;overflow:hidden}
 .card:nth-child(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .in{width:min(460px,100%);text-align:center;display:grid;gap:18px;justify-items:center}
-.top{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;justify-content:center;padding:0 18px;z-index:5;background:linear-gradient(180deg,rgba(10,23,48,.95),rgba(10,23,48,0))}
+.top{position:fixed;inset:0 0 auto 0;height:68px;display:flex;align-items:center;justify-content:center;padding:0 18px;z-index:5;background:linear-gradient(180deg,rgba(10,23,48,.95),rgba(10,23,48,0))}
 .logo{font-weight:800;font-size:16px;letter-spacing:-.01em}.logo b{color:var(--blue2)}
 .tag{display:none}
 .rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
@@ -66,7 +66,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .steps div{display:grid;justify-items:center;gap:8px}
 .steps b{width:44px;height:44px;border-radius:14px;background:var(--blue);display:grid;place-items:center;font-size:18px}
 .steps strong{display:block;color:var(--ink)}.steps small{color:var(--mute);font-size:15px}
-.fine{font-size:12px;color:#7f8db0;max-width:44ch;line-height:1.45}
+.fine{font-size:12px;color:#7f8db0;width:100%;max-width:none;line-height:1.45}
 .fine a{color:var(--mute)}
 
 /* the check */
@@ -125,7 +125,7 @@ body{background:var(--bg);color:var(--ink)}
 h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
 h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
-.logo{font-size:17px;color:#fff}.logo b{color:var(--mint)}
+.logo{font-size:21px;color:#fff}.logo b{color:var(--mint)}
 .kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:var(--blue2);background:rgba(117,240,189,.10);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(117,240,189,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(117,240,189,0)}100%{box-shadow:0 0 0 0 rgba(117,240,189,0)}}
@@ -159,11 +159,19 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 @media(prefers-reduced-motion:reduce){.card .in>*{opacity:1;transform:none;transition:none}.kicker i{animation:none}#net{display:none}}
 .result .match{display:inline-block;font:700 12px/1 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#062a20;background:var(--mint);padding:7px 11px;border-radius:999px;margin-bottom:10px}
 .result.good b{font-size:21px}
-.logo{display:inline-flex;align-items:center;gap:8px}.logo .mk{height:28px;width:auto;display:block}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .mk{height:44px;width:auto;display:block}
+/* motion: the match moment plays the traffic light (red, yellow, green check) above the result */
+.result.good::before{content:"";display:block;width:44px;height:72px;margin:0 auto 12px;background:url(/assets/brand/mark-animated.svg) center/contain no-repeat;animation:matchpop .55s cubic-bezier(.2,1.4,.4,1) both}
+.result.good{animation:matchin .45s ease-out both}
+@keyframes matchpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes matchin{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#qBody .opts button{transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.result.good,.result.good::before{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">Social Security Disability</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+<header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">Social Security Disability</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
 
 <canvas id="net" aria-hidden="true"></canvas>
