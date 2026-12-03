@@ -20,8 +20,7 @@
 <meta property="og:title" content="Is it time to collect Social Security? Take the free check.">
 <meta property="og:description" content="Six taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/ssdi/review/">
-<script>/* Tag Manager on the production host only; previews load nothing. */
-if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
+<!-- SSDI is a sensitive intake surface: do not load shared analytics or ad tags here. Measure durable receipts first-party. -->
 <meta name="description" content="Swipe through what SSDI is, who this review is for, and what happens next. Then take the free 6-question check.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -193,17 +192,6 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
     raf=requestAnimationFrame(draw);};
   if(!R){size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw();});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw();});}
-  /* Audience mirror (production only): every screen viewed and every check step goes to Meta + TikTok as custom
-     events with claim_type, so people who only scroll still build the SSDI audience. No answers, no PII. */
-  const AUD={ee_screen_view:'DIHAC_Screen',ee_cta_click:'DIHAC_CTA',quiz_start:'DIHAC_CheckStart',quiz_step:'DIHAC_CheckStep',
-    quiz_qualified:'DIHAC_Qualified',quiz_not_qualified:'DIHAC_NotAFit',firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
-  if(location.hostname==='doihaveaclaim.ai'){
-    window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
-    const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
-      let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
-        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track)window.ttq.track(n,p);}catch(_){}}},250);};
-    dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
-  }
   /* Full screen: shown only where the browser supports it (Android, desktop). iPhone has no page full screen API. */
   const fsBtn=document.getElementById('fsBtn'),de=document.documentElement;
   if(fsBtn&&(de.requestFullscreen||de.webkitRequestFullscreen)){fsBtn.hidden=false;
@@ -276,7 +264,7 @@ const cards=[...document.querySelectorAll('.card')];
 window.dataLayer=window.dataLayer||[];
 const push=(event,extra)=>window.dataLayer.push(Object.assign({event,domain_id:'doihaveaclaim.ai',claim_type:'ssdi',page_id:'dihac-ssdi-review',campaign_id:'BTL-SSDI-001',tenant_id:'btl'},extra||{}));
 
-/* progress rail + screen tracking (screen_view feeds per-claim audiences) */
+/* Progress rail and local screen-view state; no vendor transport is loaded here. */
 rail.innerHTML=cards.map((c,i)=>`<button aria-label="Screen ${i+1}" data-i="${i}"></button>`).join('');
 const dots=[...rail.children];
 dots.forEach(d=>d.addEventListener('click',()=>cards[+d.dataset.i].scrollIntoView()));
