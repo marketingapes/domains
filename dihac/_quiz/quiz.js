@@ -174,11 +174,19 @@
       window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     }
     if (handedOff && !nf) { body.innerHTML = ''; contact.hidden = false; var f0 = $('first_name') || $('full_name'); if (f0) f0.focus({ preventScroll: true }); return; }
-    if (chat) { say([[nf ? C.copy.nf_title : C.copy.ok_title, nf ? 's' : 'note'], [nf ? C.copy.nf_text : C.copy.ok_text, 's']], showForm); return; }
+    /* nf_reason (optional, page config): a kind, specific answer for WHY it's not a match today, plus useful next steps. */
+    var nr = nf && C.nf_reason ? (C.nf_reason(A) || null) : null;
+    var nTitle = (nr && nr.title) || C.copy.nf_title, nText = (nr && nr.text) || C.copy.nf_text;
+    if (chat) { say([[nf ? nTitle : C.copy.ok_title, nf ? 's' : 'note'], [nf ? nText : C.copy.ok_text, 's']], showForm); return; }
     body.innerHTML = '';
-    var r = el('div', nf ? 'result' : 'result good'); r.tabIndex = -1;
-    r.appendChild(el('b', '', nf ? C.copy.nf_title : C.copy.ok_title)); r.appendChild(el('p', '', nf ? C.copy.nf_text : C.copy.ok_text));
-    if (nf && C.nf_search_url) {
+    var r = el('div', nf ? 'result kind' : 'result good'); r.tabIndex = -1;
+    if (nf && nr && nr.kicker) r.appendChild(el('span', 'match', nr.kicker));
+    r.appendChild(el('b', '', nf ? nTitle : C.copy.ok_title)); r.appendChild(el('p', '', nf ? nText : C.copy.ok_text));
+    if (nf && nr && nr.links) nr.links.forEach(function (l) {
+      var x = el('a', 'btn ghost wide', l[0] + ' →'); x.href = l[1]; x.target = '_blank'; x.rel = 'noopener';
+      x.addEventListener('click', function () { push('nf_help_click', { help: l[2] || 'link' }); }); r.appendChild(x);
+    });
+    if (nf && C.nf_search_url && !(nr && nr.quiet)) {
       var a = el('a', 'btn wide', (C.copy.nf_search || 'Search for a lawyer near you') + ' →'); a.href = C.nf_search_url; a.target = '_blank'; a.rel = 'noopener';
       a.addEventListener('click', function () { push('search_fallback_click'); }); r.appendChild(a);
       if (C.copy.nf_form_lead) r.appendChild(el('p', 'qs', C.copy.nf_form_lead));
@@ -186,6 +194,7 @@
     body.appendChild(r);
     var row = el('p', 'backrow'), bk = el('button', 'back', '← Change an answer'); bk.type = 'button';
     bk.addEventListener('click', function () { contact.hidden = true; idx = Q.length - 1; render(true); }); row.appendChild(bk); body.appendChild(row);
+    if (nr && nr.quiet) { r.focus({ preventScroll: true }); return; } /* nothing to sell: no search, no form */
     showForm(r); r.focus({ preventScroll: true });
   }
 
