@@ -364,6 +364,20 @@ window.BTL_CAMPAIGN = {
   ],
   /* Buyer lanes, in priority order (Kyle 2026-12-02: Go Referral first, Glassman takes what Go Referral can't). dq = general answers that rule a lane out; map = that firm page's own answers.
      Criteria are each buyer's own: Glassman (GLASSMAN-SSDI-002, 2026-11-10 v2); Go Referral (BTL-SSDI-001, 2026-11-24 age 55-64). */
+  /* Split (Kyle 2026-12-03): where BOTH firms fit, 3 to Glassman : 1 to Go Referral. Go-only cases go to Go Referral,
+     Glassman-only to Glassman. The live switch (Make data store 217760 via hook) can pause Go Referral without a deploy;
+     if the switch can't be read, Go Referral is treated as paused (Glassman is never shorted). The draw is kept per visit. */
+  choose_lane: function (fits) {
+    var R = window.__eeRoute || { go_on: false, go_share: 0 };
+    var f = fits.filter(function (l) { return l.id !== 'go' || R.go_on; });
+    var go = f.filter(function (l) { return l.id === 'go'; })[0], gl = f.filter(function (l) { return l.id === 'glassman'; })[0];
+    if (go && gl) {
+      var d = null; try { d = sessionStorage.getItem('dihac_ssdi_draw'); } catch (e) {}
+      if (d === null) { d = String(Math.random()); try { sessionStorage.setItem('dihac_ssdi_draw', d); } catch (e) {} }
+      return parseFloat(d) < (R.go_share || 0) ? go : gl;
+    }
+    return f[0] || null;
+  },
   lanes: [
     { id: 'go', url: '/ssdi/review/',
       dq: { state: ['CA','CO'], age: ['under_48','48_54','65_plus'], stopped: ['still_working','under_1yr'], doctor: ['no','before'], benefits: ['yes'], lawyer: ['yes'] },
@@ -387,6 +401,8 @@ window.BTL_CAMPAIGN = {
   }
 };
 </script>
-<script src="/_quiz/quiz.js?v=20261202c" defer></script>
+<script>/* Routing switch: read once on load; the check needs it only at the end. */
+(function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
+<script src="/_quiz/quiz.js?v=20261203a" defer></script>
 </body>
 </html>

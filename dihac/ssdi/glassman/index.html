@@ -350,6 +350,6 @@ document.addEventListener('DOMContentLoaded',()=>{try{const h=JSON.parse(session
   if(!h||!h.answers)return;const L={state:a=>a.state?'Lives in '+a.state:'',age:a=>a.age==='48_64'?'Age 48 to 64':'',stopped_work_5yr:a=>a.stopped_work_5yr==='yes'?'Stopped working in the last 5 years':'',doctor:a=>a.doctor==='yes'?'Treated by a doctor':'',benefits:a=>a.benefits==='no'?'Not getting disability yet':'',lawyer:a=>a.lawyer==='no'?'No lawyer yet':''};const ul=document.getElementById('sentList');
   Object.keys(L).forEach(k=>{const t=L[k](h.answers);if(t){const li=document.createElement('li');li.textContent=t;ul.append(li);}});}catch(_){}});
 </script>
-<script src="/_quiz/quiz.js?v=20261202c" defer></script>
+<script src="/_quiz/quiz.js?v=20261203a" defer></script>
 </body>
 </html>
