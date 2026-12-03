@@ -61,9 +61,13 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 
       // 2. Not a fit: Google search fallback first; optional form submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
       await answer(notAFit);
-      assert.match(await page.locator('#qBody a.btn').getAttribute('href'), /^https:\/\/www\.google\.com\/search\?q=social\+security\+disability\+lawyer\+near\+me$/);
+      // Not a match: says why plainly, then offers the nationwide search (form); no Google fallback on DIHAC SSDI.
+      assert.match(await page.locator('#qBody .result.kind').innerText(), /only take people ages 48 to 64/);
+      assert.match(await page.locator('#qBody .result.kind').innerText(), /search nationwide/);
+      assert.equal(await page.locator('#qBody a.btn').count(), 0);
+      assert.match(await page.locator('#submitBtn').innerText(), /Start my nationwide search/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about firms taking claims like yours/);
+      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call, text or email you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
@@ -154,7 +158,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/');
       await answer(goOnly, 'CA');
-      assert.match(await page.locator('#qBody').innerText(), /Not a match/);
+      assert.match(await page.locator('#qBody').innerText(), /firms we work with can’t take this one/);
 
       assert.deepEqual(errors, []);
       await ctx.close();
