@@ -199,11 +199,15 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
     quiz_qualified:'DIHAC_Qualified',quiz_not_qualified:'DIHAC_NotAFit',firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
   /* TikTok can only optimize on standard events: check start = Contact (CONSULT), once per page load. */
   const TT_STD={quiz_start:'Contact'},sent={};
+  /* Meta blocks every DIHAC_* custom event on this pixel as "unverified" and restricts Lead/Contact (health
+     category; seen in the pixel config 2026-12-03). Standard ViewContent and CompleteRegistration still pass,
+     so the check also sends those, once each per page load. The campaign optimizes on ViewContent = check start. */
+  const FB_STD={quiz_start:'ViewContent',quiz_qualified:'CompleteRegistration',quiz_not_qualified:'CompleteRegistration'},fsent={};
   if(location.hostname==='doihaveaclaim.ai'){
     window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
     const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
       let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
-        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track){window.ttq.track(n,p);const sd=TT_STD[e.event];if(sd&&!sent[sd]){sent[sd]=1;window.ttq.track(sd,{content_name:'ssdi_check',content_type:'product'});}}}catch(_){}}},250);};
+        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function'){window.fbq('trackCustom',n,p);const fs=FB_STD[e.event];if(fs&&!fsent[fs]){fsent[fs]=1;window.fbq('track',fs);}}}catch(_){}try{if(window.ttq&&window.ttq.track){window.ttq.track(n,p);const sd=TT_STD[e.event];if(sd&&!sent[sd]){sent[sd]=1;window.ttq.track(sd,{content_name:'ssdi_check',content_type:'product'});}}}catch(_){}}},250);};
     dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
   }
   /* Full screen: shown only where the browser supports it (Android, desktop). iPhone has no page full screen API. */
