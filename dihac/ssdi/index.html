@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1
 .card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:72px 30px 40px 22px;overflow:hidden}
 .card:nth-child(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .in{width:min(460px,100%);text-align:center;display:grid;gap:18px;justify-items:center}
-.top{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;justify-content:center;padding:0 18px;z-index:5;background:linear-gradient(180deg,rgba(10,23,48,.95),rgba(10,23,48,0))}
+.top{position:fixed;inset:0 0 auto 0;height:68px;display:flex;align-items:center;justify-content:center;padding:0 18px;z-index:5;background:linear-gradient(180deg,rgba(10,23,48,.95),rgba(10,23,48,0))}
 .logo{font-weight:800;font-size:16px;letter-spacing:-.01em}.logo b{color:var(--blue2)}
 .tag{display:none}
 .rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
@@ -125,7 +125,7 @@ body{background:var(--bg);color:var(--ink)}
 h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
 h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
-.logo{font-size:17px;color:#fff}.logo b{color:var(--mint)}
+.logo{font-size:21px;color:#fff}.logo b{color:var(--mint)}
 .kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:var(--blue2);background:rgba(117,240,189,.10);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(117,240,189,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(117,240,189,0)}100%{box-shadow:0 0 0 0 rgba(117,240,189,0)}}
@@ -159,7 +159,7 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 @media(prefers-reduced-motion:reduce){.card .in>*{opacity:1;transform:none;transition:none}.kicker i{animation:none}#net{display:none}}
 .result .match{display:inline-block;font:700 12px/1 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#062a20;background:var(--mint);padding:7px 11px;border-radius:999px;margin-bottom:10px}
 .result.good b{font-size:21px}
-.logo{display:inline-flex;align-items:center;gap:8px}.logo .mk{height:28px;width:auto;display:block}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .mk{height:44px;width:auto;display:block}
 /* motion: the match moment plays the traffic light (red, yellow, green check) above the result */
 .result.good::before{content:"";display:block;width:44px;height:72px;margin:0 auto 12px;background:url(/assets/brand/mark-animated.svg) center/contain no-repeat;animation:matchpop .55s cubic-bezier(.2,1.4,.4,1) both}
 .result.good{animation:matchin .45s ease-out both}
