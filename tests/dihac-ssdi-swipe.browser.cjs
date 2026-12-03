@@ -61,7 +61,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 
       // 2. Not a fit: Google search fallback first; optional form submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
       await answer(notAFit);
-      assert.match(await page.locator('#qBody a.btn').getAttribute('href'), /^https:\/\/www\.google\.com\/search\?q=social\+security\+disability\+lawyer\+near\+me$/);
+      // Kind, reason-specific answer (under 48): says why, offers Social Security directly, then the lawyer search and the heads-up form.
+      assert.match(await page.locator('#qBody .result.kind').innerText(), /focused on ages 48 to 64/);
+      assert.equal(await page.locator('#qBody a.btn', {hasText:'Social Security'}).getAttribute('href'), 'https://www.ssa.gov/disability');
+      assert.match(await page.locator('#qBody a.btn', {hasText:'Search SSDI lawyers'}).getAttribute('href'), /^https:\/\/www\.google\.com\/search\?q=social\+security\+disability\+lawyer\+near\+me$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call or text you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
@@ -154,7 +157,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/');
       await answer(goOnly, 'CA');
-      assert.match(await page.locator('#qBody').innerText(), /Not a match/);
+      assert.match(await page.locator('#qBody').innerText(), /No firm is taking claims exactly like yours/);
 
       assert.deepEqual(errors, []);
       await ctx.close();
