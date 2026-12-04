@@ -196,7 +196,7 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
   /* Audience mirror (production only): every screen viewed and every check step goes to Meta + TikTok as custom
      events with claim_type, so people who only scroll still build the SSDI audience. No answers, no PII. */
   const AUD={ee_screen_view:'DIHAC_Screen',ee_cta_click:'DIHAC_CTA',quiz_start:'DIHAC_CheckStart',quiz_step:'DIHAC_CheckStep',
-    quiz_qualified:'DIHAC_Qualified',quiz_not_qualified:'DIHAC_NotAFit',firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
+    /* no result events (qualified / not a fit) go to ad platforms: screening outcomes stay first-party */firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
   /* TikTok can only optimize on standard events: check start = Contact (CONSULT), once per page load. */
   const TT_STD={quiz_start:'Contact'},sent={};
   if(location.hostname==='doihaveaclaim.ai'){
