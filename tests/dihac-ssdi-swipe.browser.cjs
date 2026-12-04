@@ -61,11 +61,13 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 
       // 2. Not a fit: Google search fallback first; optional form submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
       await answer(notAFit);
-      // Not a match: says why plainly, then offers the nationwide search (form); no Google fallback on DIHAC SSDI.
+      // Not a match: says why plainly, gives two free options now (SSA, NOSSCR), then offers an honest 24h re-check of our own firms.
       assert.match(await page.locator('#qBody .result.kind').innerText(), /only take people ages 48 to 64/);
-      assert.match(await page.locator('#qBody .result.kind').innerText(), /search nationwide/);
-      assert.equal(await page.locator('#qBody a.btn').count(), 0);
-      assert.match(await page.locator('#submitBtn').innerText(), /Start my nationwide search/);
+      assert.match(await page.locator('#qBody .result.kind').innerText(), /check the firms we work with/);
+      assert.doesNotMatch(await page.locator('#qBody .result.kind').innerText(), /nationwide/);
+      assert.equal(await page.locator('#qBody a.btn').count(), 2);
+      assert.equal(await page.locator('#qBody a.btn').first().getAttribute('href'), 'https://www.ssa.gov/disability');
+      assert.match(await page.locator('#submitBtn').innerText(), /Keep checking for me/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call, text or email you about firms taking claims like yours/);
       assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
