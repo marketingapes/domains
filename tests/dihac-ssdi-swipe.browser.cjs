@@ -59,27 +59,14 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
 
-      // 2. Not a fit: Google search fallback first; optional form submits to DoIHaveAClaim.ai (DIHAC-CLAIM-001), never to the firm.
+      // 2. Not a fit: says why plainly and gives two free options now (SSA, NOSSCR). No re-check promise, no contact form, nothing posted.
       await answer(notAFit);
-      // Not a match: says why plainly, gives two free options now (SSA, NOSSCR), then offers an honest 24h re-check of our own firms.
       assert.match(await page.locator('#qBody .result.kind').innerText(), /only take people ages 48 to 64/);
-      assert.match(await page.locator('#qBody .result.kind').innerText(), /check the firms we work with/);
-      assert.doesNotMatch(await page.locator('#qBody .result.kind').innerText(), /nationwide/);
+      assert.doesNotMatch(await page.locator('#qBody .result.kind').innerText(), /nationwide|24 hours|keep checking|check the firms we work with|text you/i);
       assert.equal(await page.locator('#qBody a.btn').count(), 2);
       assert.equal(await page.locator('#qBody a.btn').first().getAttribute('href'), 'https://www.ssa.gov/disability');
-      assert.match(await page.locator('#submitBtn').innerText(), /Keep checking for me/);
-      assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /you agree DoIHaveAClaim\.ai \(Marketing Apes\) may call, text or email you about firms taking claims like yours/);
-      assert.doesNotMatch(await page.locator('#disclosure').innerText(), /Glassman/);
-      await fill();
-      await Promise.all([page.waitForURL(/\/ssdi\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
-      let p = sent.pop();
-      assert.equal(p.campaign_id, 'DIHAC-CLAIM-001');
-      assert.equal(p.tenant_id, 'dihac');
-      assert.equal(p.request_type, 'quiz_not_qualified');
-      assert.equal(p.screening.web_outcome, 'NOT_A_FIT');
-      assert.equal(p.test.synthetic, true);
-      assert.equal(p.attribution.utm_source, 'facebook');
+      assert.equal(await page.locator('#contactWrap').isVisible(), false);
+      assert.equal(sent.length, 0);
 
       // 3. Qualifies: handed to the firm page with answers carried; firm-named consent; GLASSMAN-SSDI-002.
       await page.evaluate(() => sessionStorage.clear());
@@ -97,7 +84,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.match(await page.locator('#disclosure').innerText(), /you agree Jeffrey Glassman Injury Lawyers and Marketing Apes may call or text you/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/glassman\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
-      p = sent.pop();
+      let p = sent.pop();
       assert.equal(p.campaign_id, 'GLASSMAN-SSDI-002');
       assert.equal(p.tenant_id, 'glassman');
       assert.equal(p.page_id, 'dihac-ssdi-glassman');
