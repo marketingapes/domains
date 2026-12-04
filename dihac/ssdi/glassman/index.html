@@ -222,7 +222,7 @@ h1,h2{background:none;-webkit-background-clip:initial;background-clip:initial;co
     window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
     const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
       let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
-        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function')window.fbq('trackCustom',n,p);}catch(_){}try{if(window.ttq&&window.ttq.track)window.ttq.track(n,p);}catch(_){}}},250);};
+        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function'){window.fbq('trackCustom',n,p);/* Meta core setup drops custom events on this domain; check start also goes as standard ViewContent, once per load, so SSDI ads can optimize on it */if(e.event==='quiz_start'&&!window.__eeVC){window.__eeVC=1;window.fbq('track','ViewContent',{content_name:'ssdi_check'});}}}catch(_){}try{if(window.ttq&&window.ttq.track)window.ttq.track(n,p);}catch(_){}}},250);};
     dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
   }
   /* Full screen: shown only where the browser supports it (Android, desktop). iPhone has no page full screen API. */
