@@ -537,7 +537,7 @@ footer a{color:#dbe6ea}
     dl.push(o);
     /* Standard funnel names (GA4 funnel tag in GTM-PHC7459M): quiz_start, quiz_step, quiz_qualified, quiz_not_qualified. No answers, no PII. */
     var std={ee_form_start:'quiz_start',ee_form_step_complete:'quiz_step',ee_prequal_pass:'quiz_qualified',ee_prequal_fail:'quiz_not_qualified'}[ev];
-    if(ev==='ee_prequal_pass' && extra && extra.prequal_tier==='C') std='quiz_not_qualified';
+    if(ev==='ee_prequal_pass' && extra && (extra.prequal_tier==='C'||extra.prequal_tier==='R')) std='quiz_not_qualified';
     if(std){ var s={event:std,campaign_id:CONFIG.CAMPAIGN_ID,tenant_id:CONFIG.TENANT_ID,page_id:CONFIG.PAGE_ID}; if(extra&&extra.step) s.step=extra.step; dl.push(s); }
   }
   function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
@@ -577,7 +577,10 @@ footer a{color:#dbe6ea}
       else setTimeout(function(){ show(3); },220);
     }
     if(n==='annual_billed'){
-      var tier = (val('oon_2015_2026')==='yes' && e.target.value==='1m_plus') ? 'A' :
+      /* 'Another role / not sure' is not scored as a provider decision-maker: it is stored for review but never
+         counts as Tier A/B, so it gets no booking link and fires no Lead conversion (keeps ad learning on real providers). */
+      var tier = (val('role')==='other_unsure') ? 'R' :
+                 (val('oon_2015_2026')==='yes' && e.target.value==='1m_plus') ? 'A' :
                  (e.target.value==='below') ? 'C' : 'B';
       document.getElementById('prequal_tier').value = tier;
       track('ee_form_step_complete',{step:3, answer:e.target.value, prequal_tier:tier});
@@ -594,7 +597,7 @@ footer a{color:#dbe6ea}
   function sid(){ var k='mp_submission_id', v; try{ v=sessionStorage.getItem(k); }catch(e){}
     if(!v){ v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);})); try{sessionStorage.setItem(k,v);}catch(e){} }
     return v; }
-  var OUTCOME={A:'TIER_A_1M_PLUS',B:'TIER_B_NEAR_OR_UNSURE',C:'TIER_C_BELOW'};
+  var OUTCOME={A:'TIER_A_1M_PLUS',B:'TIER_B_NEAR_OR_UNSURE',C:'TIER_C_BELOW',R:'REVIEW_ROLE_UNCLEAR'};
   /* After a stored request the visitor goes to the thank-you page. That page fires the lead conversion (generate_lead)
      once, only for a real, first-time, qualified request: tier A or B. Tier C (below the range), duplicates and ?test=1
      get the same page with no conversion. A 'no' on out-of-network billing goes to the not-a-fit page, which loads no tags. */
