@@ -372,7 +372,7 @@ window.BTL_CAMPAIGN = {
      Glassman-only to Glassman. The live switch (Make data store 217760 via hook) can pause Go Referral without a deploy;
      if the switch can't be read, Go Referral is treated as paused (Glassman is never shorted). The draw is kept per visit. */
   /* Not a match should feel as good as a match: say why in plain words, and give a real next step. */
-  /* Not a match: say why in plain words (no spin), then offer the nationwide search. We never sell details to firms;
+  /* Not a match: say why in plain words (no spin), then two free options now (SSA, NOSSCR) and an honest offer: we re-check our own firm network for 24 hours and text either way. We never sell details to firms;
      we send the person their options and they take the step. Already-covered cases get no offer. */
   nf_reason: function (A) {
     var K = 'Why it’s not a match';
@@ -389,7 +389,8 @@ window.BTL_CAMPAIGN = {
       : 'The firms we work with don’t take claims in your state right now.';
     var AG = {under_48:'Under 48','48_54':'Age 48 to 54','55_64':'Age 55 to 64','65_plus':'65 or older'}, ST = {still_working:'Still working',under_1yr:'Out of work under a year','1_5yr':'Out of work 1 to 5 years',over_5yr:'Out of work 5+ years'};
     var chips = [A.state ? 'Lives in ' + A.state : '', AG[A.age] || '', ST[A.stopped] || '', A.doctor === 'yes' ? 'Seeing a doctor' : A.doctor === 'before' ? 'Has seen a doctor' : '', A.benefits === 'no' ? 'Not on disability yet' : '', A.lawyer === 'no' ? 'No lawyer yet' : ''].filter(Boolean);
-    return { kicker: K, title: 'The firms we work with can’t take this one.', text: why + ' That doesn’t mean you don’t have a claim.', chips: chips, chips_label: 'Your search will use:' };
+    return { kicker: K, title: 'The firms we work with can’t take this one.', text: why + ' That doesn’t mean you don’t have a claim. Two free options you can use today:', chips: chips, chips_label: 'We’ll check for:',
+      links: [['Apply with Social Security', 'https://www.ssa.gov/disability', 'ssa'], ['Find a disability lawyer near you (NOSSCR)', 'tel:+18456821881', 'nosscr']] };
   },
   choose_lane: function (fits) {
     var R = window.__eeRoute || { go_on: false, go_share: 0 };
@@ -419,8 +420,8 @@ window.BTL_CAMPAIGN = {
     ok_button: 'Visit their page',
     nf_title: 'The firms we work with can’t take this one.',
     nf_text: 'That doesn’t mean you don’t have a claim.',
-    nf_button: 'Start my nationwide search',
-    nf_form_lead: 'Want us to look further? We’ll search nationwide for 24 hours and send you any firm that may take claims like yours. We never sell your details to firms. You get the options. You take the step.'
+    nf_button: 'Keep checking for me',
+    nf_form_lead: 'Want us to keep checking? For the next 24 hours we’ll check the firms we work with for one taking claims like yours, and text you either way. We never sell your details to firms. You get the options. You take the step.'
   }
 };
 </script>
