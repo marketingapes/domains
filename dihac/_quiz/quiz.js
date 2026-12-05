@@ -211,7 +211,9 @@
   function sid() { var k = 'btl_sid_' + C.campaign_id; try { var v = sessionStorage.getItem(k); if (v) return v; } catch (e) {}
     var u = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : r & 3 | 8).toString(16); }));
     try { sessionStorage.setItem(k, u); } catch (e) {} return u; }
-  var pending = false, done = false, form = $('leadForm');
+  var form = $('leadForm');
+  if (!form) { render(false); return; }
+  var pending = false, done = false;
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (pending || done || !result || (!C.lanes && outcome() !== result) || result === 'INCOMPLETE' || outcome() === 'INCOMPLETE') return;
     var ok = true, st = $('formStatus'); st.className = 'status'; st.textContent = '';
