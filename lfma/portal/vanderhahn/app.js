@@ -11,7 +11,7 @@ let open = location.hash.startsWith('#lead=') ? decodeURIComponent(location.hash
 const drafts = {};   // lead_uid -> unsaved form values, so a background refresh never wipes what someone is typing
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = v => v == null ? '—' : '$' + Number(v).toLocaleString(undefined, {maximumFractionDigits: 0});
+const money = v => v == null ? '—' : '$' + Number(v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const day = v => { const d = new Date(v); return !v || isNaN(d) ? '—' : d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); };
 const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
 const words = s => String(s || '').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
@@ -112,12 +112,51 @@ function leadCard(l) {
   return h;
 }
 
+function reviews() {
+  return feed.leads.filter(l => !l.is_test && inquiryKinds.has(l.kind));
+}
+function reviewCounts() {
+  const rows = reviews();
+  return {a: rows.filter(l => /^A(?:\s|$)/.test(l.tier || '')).length, b: rows.filter(l => /^B(?:\s|$)/.test(l.tier || '')).length,
+    c: rows.filter(l => /^C(?:\s|$)/.test(l.tier || '')).length, pending: rows.filter(l => !l.status.status).length,
+    fit: rows.filter(l => l.status.status === 'Not a fit').length};
+}
+const csvCell = v => {
+  let s = String(v ?? '');
+  if (typeof v !== 'number' && /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+};
+function csvRows(kind) {
+  if (kind === 'reviews') return [['Request ID', 'Submitted UTC', 'Screening tier', 'Role', 'Practice type', 'Source', 'Firm status', 'Signed'],
+    ...reviews().map(l => [l.lead_uid, l.first_seen, l.tier || 'Unrated', l.role, l.org_type, cameFrom(l).src,
+      l.status.status || 'Awaiting review', l.status.signed ? 'Yes' : 'Not recorded'])];
+  const m = feed.marketing;
+  if (!m) return null;
+  const t = breakdown(feed.leads), c = reviewCounts();
+  return [['Metric', 'Value'], ['Campaign', feed.campaign_id], ['Exported data as of UTC', feed.generated_at],
+    ['Media spend USD', m.spend_as_of ? m.spend_total : null], ['Media budget USD', m.ad_budget], ['Remaining media budget USD', m.spend_as_of ? m.ad_budget_remaining : null],
+    ['Spend synced as of Pacific date', m.spend_as_of], ['Updates signups (separate activity)', t.signups],
+    ['Provider review requests', t.inquiries], ['Screened Tier A', c.a], ['Screened Tier B', c.b], ['Screened Tier C', c.c],
+    ['Awaiting firm status', c.pending], ['Firm marked not a fit', c.fit], ['Firm-recorded signed', feed.counts.signed],
+    ['Readme', 'Screening is not firm acceptance. Signups and requests are separate activities, not a unique-person total.']];
+}
+function downloadCsv(kind) {
+  if (!session || !feed || !['reviews', 'summary'].includes(kind)) return;
+  const rows = csvRows(kind);
+  if (!rows) return;
+  const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url;
+  a.download = 'multiplan-' + kind + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function leadsView() {
-  const c = feed.counts, by = c.by_status || {}, totals = breakdown(feed.leads);
-  const stats = [['', totals.signups, 'Updates signups'], ['', totals.inquiries, 'Review requests'], [' hot', c.no_status, 'Need a status'], ['', by['Contacted'] || 0, 'Contacted'], ['', by['Consult booked'] || 0, 'Consults booked'], [' win', c.signed, 'Signed']];
+  const c = feed.counts, by = c.by_status || {}, totals = breakdown(feed.leads), quality = reviewCounts();
+  const stats = [['', totals.signups, 'Updates signups'], ['', totals.inquiries, 'Review requests'], [' hot', quality.pending, 'Reviews awaiting firm status'], ['', by['Contacted'] || 0, 'Contacted'], ['', by['Consult booked'] || 0, 'Consults booked'], [' win', c.signed, 'Signed']];
   const chips = [['all', 'All'], ['none', 'Needs status']].concat(feed.statuses.map(s => [s, s]));
   const list = visible();
   return `<div class="stats">${stats.map(s => `<div class="stat${s[0]}"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>
+    <p class="notes">Review requests: Tier A ${esc(quality.a)} · Tier B ${esc(quality.b)} · Tier C ${esc(quality.c)}. Screening is not firm acceptance. <button class="btn ghost" data-export="reviews">Download review requests CSV</button></p>
     <div class="bar"><input type="search" id="q" placeholder="Search name, practice, email, state" value="${esc(search)}" aria-label="Search leads">
       <div class="chips">${chips.map(([k, t]) => `<button class="chip" data-filter="${esc(k)}" aria-pressed="${filter === k}">${esc(t)}</button>`).join('')}
       ${c.test_leads ? `<button class="chip" data-tests aria-pressed="${showTests}">Show ${esc(c.test_leads)} test${c.test_leads === 1 ? '' : 's'}</button>` : ''}</div></div>
@@ -128,20 +167,20 @@ function leadsView() {
 function marketingView() {
   const m = feed.marketing;
   if (!m) return '<div class="empty">Your access does not include the marketing view.</div>';
-  const pct = m.ad_budget ? Math.min(100, Math.round(100 * (m.spend_total || 0) / m.ad_budget)) : 0;
+  const pct = m.ad_budget && m.spend_as_of ? Math.min(100, Math.round(100 * (m.spend_total || 0) / m.ad_budget)) : 0;
   const totals = breakdown(feed.leads);
   const link = a => safeUrl(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)}</a>` : '';
   return `<div class="cards">
-    <div class="card"><h3>Ad budget</h3><div class="kv"><span>Spent so far</span><b>${money(m.spend_total)} of ${money(m.ad_budget)}</b></div>
-      <div class="meter"><i data-w="${pct}"></i></div><div class="kv"><span>Left to spend</span><b>${money(m.ad_budget_remaining)}</b></div>
-      <div class="kv"><span>Spend read on</span><b>${esc(m.spend_as_of || 'No spend yet')}</b></div></div>
+    <div class="card"><h3>Ad budget</h3><div class="kv"><span>Spent so far</span><b>${m.spend_as_of ? money(m.spend_total) : 'Not available'} of ${money(m.ad_budget)}</b></div>
+      <div class="meter"><i data-w="${pct}"></i></div><div class="kv"><span>Left to spend</span><b>${m.spend_as_of ? money(m.ad_budget_remaining) : '—'}</b></div>
+      <div class="kv"><span>Spend synced (Pacific)</span><b>${esc(m.spend_as_of || 'Not available')}</b></div></div>
     <div class="card"><h3>Campaign activity</h3><div class="kv"><span>Updates signups</span><b>${esc(totals.signups)}</b></div>
       <div class="kv"><span>Provider review requests</span><b>${esc(totals.inquiries)}</b></div><div class="kv"><span>Firm-reported signed</span><b>${esc(feed.counts.signed)}</b></div>
       <p class="muted">These are captured activities, not paid conversion totals. The source label alone does not prove paid attribution.</p></div>
     <div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
       <div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div></div>
     <div class="card"><h3>Ads running for you</h3><div class="links">${m.ads.map(link).join('') || '<span class="muted">No previews filed yet.</span>'}</div></div>
-    <div class="card"><h3>Files</h3><div class="links">${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
+    <div class="card"><h3>Files &amp; downloads</h3><div class="links"><button class="btn ghost" data-export="summary">Download campaign summary CSV</button>${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
   </div>`;
 }
 
@@ -167,6 +206,7 @@ function render() {
 
 main.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.export) return downloadCsv(t.dataset.export);
   if (t.dataset.tab) { tab = t.dataset.tab; error = notice = ''; return render(); }
   if (t.dataset.filter) { filter = t.dataset.filter; return render(); }
   if ('tests' in t.dataset) { showTests = !showTests; return render(); }
