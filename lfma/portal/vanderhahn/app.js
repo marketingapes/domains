@@ -23,7 +23,7 @@ function breakdown(leads) {
   return {signups: real.filter(l => l.kind === 'Updates signup').length,
     inquiries: real.filter(l => inquiryKinds.has(l.kind)).length};
 }
-const BADGE = {'New': 'new', 'Contacted': 'blue', 'Consult booked': 'blue', 'Retained': 'ok', 'Not a fit': 'off', 'No response': 'off'};
+const BADGE = {'New': 'new', 'Contacted': 'blue', 'Consult booked': 'blue', 'Consult held': 'blue', 'Retained': 'ok', 'Not a fit': 'off', 'No response': 'off'};
 const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 
 async function post(path, payload, auth) {
