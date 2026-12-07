@@ -33,6 +33,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://besttortlawyers.com/vanderhahn/multiplan/">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
+<!-- Meta dataset 1210492827616258 (Best Tort Lawyers, unrestricted). The older dataset 673552078259404, fired by Tag Manager,
+     has Meta data restrictions that suppress Lead, so the MULTIPLAN-PILOT-001 website ad sets count on this one. Page code is the
+     ONLY source for this dataset (Tag Manager does not send to it), so there is no double fire. PageView here; Lead on the thank-you page. -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -594,6 +599,8 @@ footer a{color:#dbe6ea}
   function sid(){ var k='mp_submission_id', v; try{ v=sessionStorage.getItem(k); }catch(e){}
     if(!v){ v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);})); try{sessionStorage.setItem(k,v);}catch(e){} }
     return v; }
+  /* Meta browser id and click id cookies, sent with the request so the server-side Lead can carry them (no PII). */
+  function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
   var OUTCOME={A:'TIER_A_1M_PLUS',B:'TIER_B_NEAR_OR_UNSURE',C:'TIER_C_BELOW'};
   /* After a stored request the visitor goes to the thank-you page. That page fires the lead conversion (generate_lead)
      once, only for a real, first-time, qualified request: tier A or B. Tier C (below the range), duplicates and ?test=1
@@ -620,7 +627,8 @@ footer a{color:#dbe6ea}
       screening:{web_outcome:OUTCOME[tier],prequal_tier:tier,answers:{role:val('role'),oon_2015_2026:val('oon_2015_2026'),annual_billed:val('annual_billed')}},
       consent:{version:CONFIG.CONSENT_VERSION,captured_at:now,page_url:location.href,method:'clickwrap_submit_button',calls:{granted:true,text:consentText},sms:{granted:true,text:consentText}},
       attribution:{utm_source:qs.get('utm_source')||'',utm_medium:qs.get('utm_medium')||'',utm_campaign:qs.get('utm_campaign')||'',utm_content:qs.get('utm_content')||'',utm_term:qs.get('utm_term')||'',
-        gclid:qs.get('gclid')||'',fbclid:qs.get('fbclid')||'',ttclid:qs.get('ttclid')||'',referrer:document.referrer,landing_url:location.href},
+        gclid:qs.get('gclid')||'',fbclid:qs.get('fbclid')||'',ttclid:qs.get('ttclid')||'',referrer:document.referrer,landing_url:location.href,
+        fbp:ck('_fbp'),fbc:ck('_fbc'),user_agent:navigator.userAgent||''},
       callback:{window:(tier==='A'&&CONFIG.BOOKING_URL)?'self_book_offered':'office_callback_after_review'},
       test:{synthetic:isTest}};
     btn.disabled=true; btn.textContent='Sending…';

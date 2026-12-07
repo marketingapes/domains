@@ -10,8 +10,8 @@
 <!-- QUALIFIED page. This is the only MultiPlan page that fires the lead conversion.
      Tag Manager (BTL web container GTM-PHC7459M) loads here ONLY for a real, first-time, qualified request arriving straight
      from the review page, which leaves {conv:true, real:true, kind:'qualified', receipt} in sessionStorage 'ee_mp_thanks' for
-     10 minutes. The container's generate_lead trigger then sends the Lead conversion once (Meta, Google Ads, TikTok, GA4, OpenAI),
-     with lead_id = the receipt for dedupe. A reload, a shared link, ?test=1, a duplicate, or a tier C request loads no tags.
+     10 minutes. The container's generate_lead trigger then sends the Lead conversion once (Google Ads, TikTok, GA4, OpenAI),
+     with lead_id = the receipt for dedupe. Meta Lead goes from this page to dataset 1210492827616258 (see the script below). A reload, a shared link, ?test=1, a duplicate, or a tier C request loads no tags.
      dataLayer gets the receipt only: no names, phones, emails, organizations or answers. -->
 <script>(function(w,d){var K='ee_mp_thanks',r=null;try{r=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
 w.__mpThanks=r;
@@ -21,7 +21,11 @@ try{r.conv=false;sessionStorage.setItem(K,JSON.stringify(r))}catch(e){return}
 w.dataLayer=w.dataLayer||[];
 w.dataLayer.push({event:'generate_lead',page_id:'btl-vanderhahn-multiplan-thank-you',campaign_id:'MULTIPLAN-PILOT-001',tenant_id:'vanderhahn',lead_id:r.receipt});
 w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);})(window,document);</script>
+j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);
+/* Meta Lead to dataset 1210492827616258 (unrestricted). Dataset 673552078259404 in Tag Manager suppresses Lead (Meta data restriction),
+   so this page sends the one Lead here, same gate as above, eventID = the receipt so the server-side copy dedupes. No PII. */
+!function(f,b,e,v,n,t){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;b.head.appendChild(t)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');
+w.fbq('init','1210492827616258');w.fbq('trackSingle','1210492827616258','Lead',{},{eventID:r.receipt});})(window,document);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
