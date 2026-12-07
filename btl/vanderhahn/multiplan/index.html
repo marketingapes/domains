@@ -32,6 +32,14 @@
 <link rel="image_src" href="https://besttortlawyers.com/vanderhahn/multiplan/images/og-multiplan.jpg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://besttortlawyers.com/vanderhahn/multiplan/">
+<!-- A/B split "mp-easy-form-2026-12". a = the page as it was (3 questions, 6 contact fields). b = the easy version (first question at the
+     top of the screen, 2 questions, 5 contact fields). SPLIT = share of new visitors who get b: 0 = everyone a, 1 = everyone b.
+     The choice sticks per browser (localStorage) and is written into the address as ?v=a or ?v=b before Tag Manager loads, so GA4
+     can report page views and quiz events per version with no Tag Manager change. ?v=a / ?v=b in a link forces a version. No PII. -->
+<script>(function(w,d){var SPLIT=0.5,v,m=/[?&]v=([ab])(?:&|$)/.exec(location.search);
+try{v=m?m[1]:localStorage.getItem('mp_ab');if(v!=='a'&&v!=='b')v=Math.random()<SPLIT?'b':'a';localStorage.setItem('mp_ab',v)}catch(e){if(v!=='a'&&v!=='b')v='a'}
+w.__mpV=v;d.documentElement.className+=' v'+v;
+if(!m){try{history.replaceState(null,'',location.pathname+location.search+(location.search?'&':'?')+'v='+v+location.hash)}catch(e){}}})(window,document);</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
 <!-- Meta dataset 1210492827616258 (Best Tort Lawyers, unrestricted). The older dataset 673552078259404, fired by Tag Manager,
      has Meta data restrictions that suppress Lead, so the MULTIPLAN-PILOT-001 website ad sets count on this one. Page code is the
@@ -238,6 +246,35 @@ footer p{margin:0 0 12px;max-width:90ch}
 footer .flinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
 footer a{color:#dbe6ea}
 
+/* ===== Version b (easy page): first question on the first screen of a phone ===== */
+.only-b{display:none}
+html.vb .only-a{display:none!important}
+html.vb .only-b{display:block}
+html.vb .hero{padding:14px 0 70px}
+html.vb .hero-inner{padding-top:20px}
+html.vb .hero .eyebrow,html.vb .seen,html.vb .byline{display:none}
+html.vb .hero h1{font-size:clamp(1.6rem,5.2vw,3rem);margin:0 auto 10px;max-width:20ch}
+html.vb .lede{font-size:1rem;line-height:1.45}
+html.vb .qcard{margin-top:-54px}
+html.vb .qhead{padding:12px 20px}
+html.vb .qbody{padding:18px 20px 20px}
+html.vb legend{font-size:1.22rem}
+html.vb .hint{margin-bottom:12px}
+html.vb .opt label{min-height:54px}
+html.vb [data-step="2"] .back{display:none}
+.proof{display:none;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line);text-align:left;font-size:.84rem;color:var(--muted)}
+html.vb .proof{display:flex}
+.proof img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--emerald-2);flex:none}
+.proof strong{display:block;color:var(--text);font-size:.92rem}
+.callrow{text-align:center;margin:18px auto 0;font-size:.95rem;color:var(--muted)}
+.callrow a{color:var(--emerald);font-weight:700;display:inline-block;padding:10px 6px}
+@media (min-width:760px){
+  html.vb .hero{padding:22px 0 84px}
+  html.vb .hero-inner{padding-top:40px}
+  html.vb .hero h1{margin-bottom:14px}
+  html.vb .lede{font-size:1.12rem}
+}
+
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -255,7 +292,8 @@ footer a{color:#dbe6ea}
   <div class="wrap hero-inner">
     <p class="eyebrow">MultiPlan antitrust review · For healthcare providers</p>
     <h1>Were your out-of-network claims cut by <em>MultiPlan</em> or <em>Zelis</em> repricing?</h1>
-    <p class="lede">Lawsuits allege MultiPlan (now Claritev) and major insurers worked together to push out-of-network payments down, and a separate lawsuit makes similar claims about Zelis. Billed commercial plans out-of-network in <span style="white-space:nowrap">2015–2026?</span> Answer 3 quick questions to see if your practice may qualify.</p>
+    <p class="lede only-b">Healthcare providers: answer 2 quick questions to see if your practice may qualify for a free review with the attorney.</p>
+    <p class="lede only-a">Lawsuits allege MultiPlan (now Claritev) and major insurers worked together to push out-of-network payments down, and a separate lawsuit makes similar claims about Zelis. Billed commercial plans out-of-network in <span style="white-space:nowrap">2015–2026?</span> Answer 3 quick questions to see if your practice may qualify.</p>
     <div class="seen"><span>Seen these on your remits?</span><b>MultiPlan</b><b>Claritev</b><b>Data iSight</b><b>Viant</b><b>NCN</b><b>Zelis</b></div>
     <div class="byline">
       <picture><source srcset="images/devin-avatar.webp" type="image/webp"><img src="images/devin-avatar.jpg" alt="Devin van der Hahn" width="46" height="46"></picture>
@@ -267,7 +305,7 @@ footer a{color:#dbe6ea}
 <main>
   <!-- THE ONE FOCUSED OBJECT -->
   <div class="qcard" id="check" aria-live="polite">
-    <div class="qhead"><span><b>Provider check</b> · 3 questions</span><span id="qcount">1 of 3</span></div>
+    <div class="qhead"><span><b>Provider check</b> · <span id="qtotal">3 questions</span></span><span id="qcount">1 of 3</span></div>
     <div class="bar"><i id="qbar"></i></div>
     <form class="qbody" id="leadForm" novalidate>
       <!-- Step 1 -->
@@ -322,7 +360,7 @@ footer a{color:#dbe6ea}
           <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
           <div class="field"><label for="state">State</label>
             <select id="state" name="state" required><option value="">Select…</option></select></div>
-          <div class="field"><label for="org_type">Organization type</label>
+          <div class="field only-a"><label for="org_type">Organization type</label>
             <select id="org_type" name="org_type"><option value="">Select…</option><option>Physician practice or group</option><option>Facility or center</option><option>Laboratory</option><option>Ambulance service</option><option>Other</option></select></div>
         </div>
         <p class="consent" id="consentText">By clicking "Request a time with Devin," I agree that VanderHahn LLP and Best Tort Lawyers (operated by Marketing Apes LLC) may contact me by phone, text and email at the details above about this review, including with automated technology and an AI assistant, and calls may be recorded. Consent is not a condition of any service. Message and data rates may apply. Reply STOP to opt out. I agree to the <a href="https://besttortlawyers.com/privacy-policy/">Privacy Policy</a> and <a href="https://besttortlawyers.com/terms-and-conditions/">Terms</a>.</p>
@@ -365,7 +403,13 @@ footer a{color:#dbe6ea}
       <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>No patient records or uploads</span>
       <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>You talk to the attorney directly</span>
     </div>
+    <div class="proof">
+      <picture><source srcset="images/devin-avatar.webp" type="image/webp"><img src="images/devin-avatar.jpg" alt="Devin van der Hahn" width="44" height="44"></picture>
+      <div><strong>Devin van der Hahn</strong>Managing Partner &amp; Founder, VanderHahn LLP. The first conversation is free.</div>
+    </div>
   </div>
+  <!-- Tap to call: version b only, and only once CONFIG.CALL_NUMBER is set. Not sticky. -->
+  <p class="callrow" id="callRow" hidden>Prefer to talk? <a id="callLink" href="#">Call</a></p>
 
   <!-- Criteria -->
   <section>
@@ -463,9 +507,9 @@ footer a{color:#dbe6ea}
   <section>
     <div class="wrap center">
       <p class="eyebrow" style="color:var(--emerald)">How it works</p>
-      <h2 style="margin-top:10px">From three answers to a real conversation</h2>
+      <h2 style="margin-top:10px" data-b="From two answers to a real conversation">From three answers to a real conversation</h2>
       <div class="steps">
-        <div class="stepcard reveal"><h3>Answer 3 questions</h3><p>Your role, your out-of-network billing years and a rough billed-charges range. About a minute.</p></div>
+        <div class="stepcard reveal"><h3 data-b="Answer 2 questions">Answer 3 questions</h3><p data-b="Your out-of-network billing years and a rough billed-charges range. Under a minute.">Your role, your out-of-network billing years and a rough billed-charges range. About a minute.</p></div>
         <div class="stepcard reveal"><h3>The firm checks the criteria</h3><p>VanderHahn LLP reviews your answers to confirm a conversation makes sense.</p></div>
         <div class="stepcard reveal"><h3>Talk with the attorney</h3><p>Devin's office reaches out to set a time that works for you.</p></div>
       </div>
@@ -492,8 +536,8 @@ footer a{color:#dbe6ea}
     <div class="wrap">
       <p class="eyebrow">Pull up a seat</p>
       <h2>See if your practice may qualify</h2>
-      <p>Three questions, about a minute. If it looks like a fit, you'll set up a time to talk it through with the attorney.</p>
-      <a class="btn" href="#check">Start the 3 questions →</a>
+      <p data-b="Two questions, under a minute. If it looks like a fit, you'll set up a time to talk it through with the attorney.">Three questions, about a minute. If it looks like a fit, you'll set up a time to talk it through with the attorney.</p>
+      <a class="btn" href="#check" data-b="Start the 2 questions →">Start the 3 questions →</a>
     </div>
     <picture><source srcset="images/devin-sofa-wide.webp" type="image/webp"><img src="images/devin-sofa-wide.jpg" alt="Devin van der Hahn seated on a teal sofa with an open seat beside him" loading="lazy"></picture>
   </section>
@@ -523,6 +567,9 @@ footer a{color:#dbe6ea}
     // Option D (Kyle, 2026-11-18): Tier A (billed OON + $1M+/yr) books straight onto Devin's calendar;
     // Tier B/C go to Kyle first, then an office callback. Empty = everyone gets the callback message.
     BOOKING_URL: "",            // Devin's calendar link — paste here when he sends it
+    // Tap to call (version b only). Empty = no call link shown. Set to the approved number, e.g. "+15551234567".
+    CALL_NUMBER: "",
+    EXPERIMENT_ID: "mp-easy-form-2026-12",
     TENANT_ID: "vanderhahn",
     DOMAIN_ID: "besttortlawyers.com",
     PAGE_ID: "btl-vanderhahn-multiplan",
@@ -532,18 +579,20 @@ footer a{color:#dbe6ea}
   };
   /* ========================================== */
 
+  var V = window.__mpV==='b' ? 'b' : 'a';          // A/B version, set in <head>
+  var TOTAL = V==='b' ? 2 : 3, FIRST = V==='b' ? '2' : '1';   // b skips the role question
   var NOT_FIT_URL='/vanderhahn/multiplan/not-a-fit/';
   var dl = window.dataLayer = window.dataLayer || [];
   var fired = {};
   function track(ev, extra, once){
     if(once && fired[ev]) return; fired[ev]=1;
-    var o = {event:ev, ee_system_id:sysId, campaign_id:CONFIG.CAMPAIGN_ID, tenant_id:CONFIG.TENANT_ID, page_id:CONFIG.PAGE_ID, vertical:CONFIG.VERTICAL};
+    var o = {event:ev, ee_system_id:sysId, campaign_id:CONFIG.CAMPAIGN_ID, tenant_id:CONFIG.TENANT_ID, page_id:CONFIG.PAGE_ID, vertical:CONFIG.VERTICAL, ab_variant:V};
     for(var k in extra) o[k]=extra[k];
     dl.push(o);
     /* Standard funnel names (GA4 funnel tag in GTM-PHC7459M): quiz_start, quiz_step, quiz_qualified, quiz_not_qualified. No answers, no PII. */
     var std={ee_form_start:'quiz_start',ee_form_step_complete:'quiz_step',ee_prequal_pass:'quiz_qualified',ee_prequal_fail:'quiz_not_qualified'}[ev];
     if(ev==='ee_prequal_pass' && extra && extra.prequal_tier==='C') std='quiz_not_qualified';
-    if(std){ var s={event:std,campaign_id:CONFIG.CAMPAIGN_ID,tenant_id:CONFIG.TENANT_ID,page_id:CONFIG.PAGE_ID}; if(extra&&extra.step) s.step=extra.step; dl.push(s); }
+    if(std){ var s={event:std,campaign_id:CONFIG.CAMPAIGN_ID,tenant_id:CONFIG.TENANT_ID,page_id:CONFIG.PAGE_ID,ab_variant:V}; if(extra&&extra.step) s.step=extra.step; dl.push(s); }
   }
   function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
   var sysId = uid('EE');
@@ -564,19 +613,20 @@ footer a{color:#dbe6ea}
   // stepper
   var form=document.getElementById('leadForm'), steps=form.querySelectorAll('.step');
   var bar=document.getElementById('qbar'), count=document.getElementById('qcount');
-  var trail=['1'];
+  var trail=[FIRST];
   function show(id, push){
     steps.forEach(function(s){s.classList.toggle('on', s.dataset.step===String(id));});
     if(push!==false && trail[trail.length-1]!==String(id)) trail.push(String(id));
-    var n = {1:1,2:2,3:3}[id];
-    bar.style.width = n ? ((n-1)/3*100+8)+'%' : '100%';
-    count.textContent = n ? (n+' of 3') : (id==='4'||id==4 ? 'Last step' : '');
+    var n = {1:1,2:2,3:3}[id]; if(n && V==='b') n = n-1;
+    bar.style.width = n ? ((n-1)/TOTAL*100+8)+'%' : '100%';
+    count.textContent = n ? (n+' of '+TOTAL) : (id==='4'||id==4 ? 'Last step' : '');
   }
   function val(name){var c=form.querySelector('input[name="'+name+'"]:checked');return c?c.value:'';}
   form.addEventListener('change', function(e){
     var n=e.target.name;
     if(n==='role'){ track('ee_form_start',{},true); setTimeout(function(){show(2)},220); }
     if(n==='oon_2015_2026'){
+      track('ee_form_start',{},true);   /* first tap in version b; already sent in version a */
       track('ee_form_step_complete',{step:2, answer:e.target.value});
       if(e.target.value==='no'){ track('ee_prequal_fail',{reason:'no_oon'}); setTimeout(function(){ location.assign(NOT_FIT_URL + location.search); },260); }
       else setTimeout(function(){ show(3); },220);
@@ -590,7 +640,7 @@ footer a{color:#dbe6ea}
     }
   });
   form.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){
-    trail.pop(); show(trail[trail.length-1]||1,false);
+    trail.pop(); show(trail[trail.length-1]||FIRST,false);
   });});
   form.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)});});
 
@@ -630,6 +680,7 @@ footer a{color:#dbe6ea}
         gclid:qs.get('gclid')||'',fbclid:qs.get('fbclid')||'',ttclid:qs.get('ttclid')||'',referrer:document.referrer,landing_url:location.href,
         fbp:ck('_fbp'),fbc:ck('_fbc'),user_agent:navigator.userAgent||''},
       callback:{window:(tier==='A'&&CONFIG.BOOKING_URL)?'self_book_offered':'office_callback_after_review'},
+      experiment:{id:CONFIG.EXPERIMENT_ID,variant:V},
       test:{synthetic:isTest}};
     btn.disabled=true; btn.textContent='Sending…';
     var ctl = window.AbortController ? new AbortController() : null; var to = ctl ? setTimeout(function(){ctl.abort();},20000) : null;
@@ -657,6 +708,17 @@ footer a{color:#dbe6ea}
 
   document.getElementById('bookBtn').addEventListener('click',function(){ track('ee_booking_click',{prequal_tier:document.getElementById('prequal_tier').value},true); });
 
+  // version b: copy that names the number of questions, and the optional tap-to-call link
+  if(V==='b'){
+    document.getElementById('qtotal').textContent='2 questions';
+    document.querySelectorAll('[data-b]').forEach(function(el){ el.textContent=el.getAttribute('data-b'); });
+    var cd=(CONFIG.CALL_NUMBER.match(/\d/g)||[]).join(''); if(cd.length===11&&cd[0]==='1') cd=cd.slice(1);
+    if(cd.length===10){ var cl=document.getElementById('callLink'); cl.href='tel:+1'+cd;
+      cl.textContent='Call ('+cd.slice(0,3)+') '+cd.slice(3,6)+'-'+cd.slice(6);
+      cl.addEventListener('click',function(){ track('ee_call_click',{},true); });
+      document.getElementById('callRow').hidden=false; }
+  }
+
   // card view + chip expanders
   document.querySelectorAll('.chip.more').forEach(function(b){b.addEventListener('click',function(){b.closest('.who').classList.add('open');});});
 
@@ -669,7 +731,7 @@ footer a{color:#dbe6ea}
   },{threshold:.25}) : null;
   document.querySelectorAll('.reveal, #check').forEach(function(el){ if(io) io.observe(el); else { el.classList.add('in'); }});
   if(!io) document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%';});
-  show(1,false);
+  show(FIRST,false);
 })();
 </script>
 </body>
