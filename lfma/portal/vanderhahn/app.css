@@ -63,3 +63,5 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .notes{font-size:12.5px;color:var(--muted);margin-top:18px}
 .foot{max-width:1120px;margin:0 auto;padding:0 16px 28px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 @media (max-width:760px){.lead-head{grid-template-columns:1fr auto}.lead-head .came,.lead-head .kind{display:none}.lead-body{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+.ad-card{grid-column:1/-1}.ad-card>p{font-size:.875rem;margin:0 0 12px}.ad-creatives{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),330px));gap:16px}.ad-creative{margin:0;min-width:0}.ad-creative img{display:block;width:100%;height:auto;aspect-ratio:auto;border:1px solid var(--line);border-radius:8px}.ad-creative figcaption{display:flex;flex-direction:column;gap:3px;padding:8px 0;font-size:.875rem}.ad-creative figcaption span{color:var(--muted)}
