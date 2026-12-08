@@ -1,131 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NWVHNTVK');</script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watch the machine work — Live Demo</title>
-<meta name="description" content="One man built an intake machine that turns ad clicks into signed retainers. Watch it work, live.">
-<style>
-:root{
-  --bg:#0a0e14; --bg2:#101724; --card:#141c2c; --line:#232f47;
-  --gold:#d4a94e; --gold2:#f0c96a; --txt:#eef2f8; --mut:#93a1b8; --green:#3ddc84;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-.hero{padding:56px 0 28px;text-align:center}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);border:1px solid rgba(61,220,132,.35);background:rgba(61,220,132,.08);padding:8px 16px;border-radius:999px;margin-bottom:22px}
-.live .dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-h1{font-size:clamp(34px,8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:14px}
-h1 .g{color:var(--gold)}
-.sub{font-size:17px;color:var(--mut);max-width:46ch;margin:0 auto}
-.sub b{color:var(--txt)}
-.sec{padding:26px 0}
-.sec h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.paths{display:grid;gap:12px}
-.path{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--txt);transition:transform .12s,border-color .12s}
-.path:active{transform:scale(.98)}
-.path:hover{border-color:var(--gold)}
-.path .t{font-size:20px;font-weight:800;margin-bottom:4px}
-.path .d{font-size:14px;color:var(--mut)}
-.path .go{float:right;font-size:22px;color:var(--gold);line-height:1}
-.callcard{background:linear-gradient(135deg,#1a1430,#101724);border:1px solid var(--gold);border-radius:20px;padding:28px 24px;text-align:center}
-.callcard .num{font-size:30px;font-weight:800;letter-spacing:-.01em;color:var(--gold2);margin:10px 0 6px}
-.callcard .note{font-size:14px;color:var(--mut)}
-.bigbtn{display:block;background:var(--gold);color:#131007;font-weight:800;font-size:18px;text-align:center;padding:18px;border-radius:16px;text-decoration:none;margin-top:18px}
-.bigbtn:active{transform:scale(.98)}
-.ghostbtn{display:block;border:1px solid var(--line);color:var(--txt);font-weight:700;font-size:16px;text-align:center;padding:16px;border-radius:16px;text-decoration:none;margin-top:12px;background:var(--card)}
-.steps{display:grid;gap:10px}
-.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;align-items:flex-start}
-.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:#131007;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
-.step .t{font-weight:800;font-size:16px;margin-bottom:2px}
-.step .b{font-size:14px;color:var(--mut)}
-.proof{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
-.proof ul{list-style:none;display:grid;gap:10px}
-.proof li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.proof li .ck{color:var(--green);font-weight:800;flex:0 0 22px}
-.proof li .sub2{display:block;font-size:13px;color:var(--mut)}
-footer{padding:30px 0 46px;text-align:center;color:var(--mut);font-size:13px}
-footer b{color:var(--txt)}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="ee-brand" content="lawfirmmarketingapes.com">
+<meta name="ee-page-type" content="demo">
+<meta name="ee-campaign" content="LFMA-DEMO">
+<title>Watch your own intake run | Law Firm Marketing Apes</title>
+<meta name="description" content="Type your firm name, pick your practice and watch what a person sees from the ad to your intake desk. One minute. Nothing to install.">
+<link rel="canonical" href="https://lawfirmmarketingapes.com/demo/">
+<!-- noindex until Kyle approves launch -->
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Watch your own intake run in one minute">
+<meta property="og:description" content="Your firm name, your practice, your state. See every step a person takes before they reach you.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Law Firm Marketing Apes">
-<meta property="og:title" content="Watch the machine work — Live Demo">
-<meta property="og:description" content="One man built an intake machine that turns ad clicks into signed retainers. Watch it work, live.">
 <meta property="og:url" content="https://lawfirmmarketingapes.com/demo/">
 <meta property="og:image" content="https://lawfirmmarketingapes.com/assets/share/default.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Law Firm Marketing Apes. One Gorilla + AI. Marketing and intake, with the loop closed.">
+<meta property="og:site_name" content="Law Firm Marketing Apes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Watch the machine work — Live Demo">
-<meta name="twitter:description" content="One man built an intake machine that turns ad clicks into signed retainers. Watch it work, live.">
-<meta name="twitter:image" content="https://lawfirmmarketingapes.com/assets/share/default.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pilot/pilot.css">
+<link rel="stylesheet" href="/demo/demo.css">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWVHNTVK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-<div class="wrap">
-  <div class="hero">
-    <span class="live"><span class="dot"></span>Live demo</span>
-    <h1>Watch the <span class="g">machine</span> work.</h1>
-    <p class="sub">One man built an intake machine that turns ad clicks into <b>signed retainers</b>. Everything below is live — tap it and see.</p>
-  </div>
-
-  <div class="sec">
-    <h2>Three ways in</h2>
-    <div class="paths">
-      <a class="path" href="https://nearestinjurylawyers.com/mva-pi/"><span class="go">→</span><div class="t">Form + call</div><div class="d">Fill the form, Sofia calls you back in minutes.</div></a>
-      <a class="path" href="https://nearestinjurylawyers.com/mva-pi/quiz/"><span class="go">→</span><div class="t">Quiz</div><div class="d">Two minutes of questions. Qualify, and the firm knows you're coming.</div></a>
-      <a class="path" href="https://nearestinjurylawyers.com/mva-pi/talk-to-sofia/"><span class="go">→</span><div class="t">Talk to Sofia</div><div class="d">Call the AI intake agent right now. She qualifies you live.</div></a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="c">
+    <a class="logo" href="/"><i aria-hidden="true"></i>Law Firm Marketing Apes</a>
+    <div class="navr">
+      <a href="#proof">Real numbers</a>
+      <a class="keep" href="#run">Run my demo</a>
     </div>
   </div>
+</nav>
 
-  <div class="sec">
-    <h2>Hear it yourself</h2>
-    <div class="callcard">
-      <div style="font-size:15px;font-weight:700">Tap to call the live demo line</div>
-      <div class="num">+1 (213) 513-7977</div>
-      <div class="note">Tex answers, then hands you to Sofia.<br>Same voice throughout — the handoff is announced, never a surprise.</div>
-      <a class="bigbtn" href="tel:+12135137977">Call now</a>
+<main id="main">
+<section class="hero" id="run">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="c">
+    <p class="eyebrow">One minute · nothing to install</p>
+    <h1><span class="w" style="animation-delay:.1s">Watch</span> <span class="w" style="animation-delay:.18s">your</span> <span class="w" style="animation-delay:.26s">own</span> <span class="b"><span class="w" style="animation-delay:.42s">intake</span> <span class="w" style="animation-delay:.5s">run.</span></span></h1>
+    <p class="sub">Type your firm name and pick your practice. You will see exactly what a person sees from the ad to your intake desk, and the page your firm gets that shows every inquiry and what it cost.</p>
+    <form id="setupForm" class="setup" autocomplete="off">
+      <label class="f"><span>Firm name</span><input id="dFirm" required maxlength="80" placeholder="Your firm"></label>
+      <label class="f"><span>Practice</span>
+        <select id="dPractice">
+          <optgroup label="Plaintiff"><option value="mva">Car and truck accidents</option><option value="tort">Mass tort</option><option value="ssdi">Social Security disability</option><option value="wc">Workers' compensation</option><option value="med">Medical malpractice</option></optgroup>
+          <optgroup label="Other practices"><option value="fam">Family law</option><option value="emp">Employment</option><option value="imm">Immigration</option><option value="est">Estate planning and probate</option><option value="biz">Business and commercial</option><option value="crim">Criminal defense</option></optgroup>
+        </select></label>
+      <label class="f"><span>State</span><input id="dState" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="CA"></label>
+      <button class="btn btn-p" type="submit" data-ee-cta="demo_run">Run my demo <span class="arr" aria-hidden="true">&rarr;</span></button>
+    </form>
+    <p class="fine">Nothing you type here is sent anywhere. The demo runs in your browser.</p>
+
+    <div id="stageWrap" hidden>
+      <ol class="steps" id="demoSteps"><li>1 Your questions</li><li>2 The text</li><li>3 They confirm</li><li>4 Sent to you</li></ol>
+      <div class="stage">
+        <div class="phone" aria-live="polite">
+          <div class="screen"><div class="sbar"><span>What the person sees</span><span id="scrNo">1 / 4</span></div><div id="screen"></div></div>
+        </div>
+        <div class="side">
+          <h3>This is <span id="sideFirm" style="color:var(--neon)">your firm</span>'s intake</h3>
+          <p>Most firms pay for names and then chase them. Here the person answers your questions, gets a text, and confirms their own details before your team ever sees them. People who do not confirm are not sent and do not count.</p>
+          <div class="result" id="resultBox" hidden>
+            <div class="hd"><span id="rFirm">Results page</span><span class="live"><i></i>Demo view</span></div>
+            <div class="row"><div><b>Sample Person</b><small id="rWhat"></small></div><span class="chip a">Confirmed</span></div>
+            <div class="row" style="margin-top:8px"><div><b>Came from</b><small>Meta ad · "Question" version · today</small></div><span class="chip o">Not called yet</span></div>
+            <p class="plain" id="rPlain"></p>
+            <p class="sample">Sample record for this demo. Not a real person.</p>
+          </div>
+          <div class="dctl"><button class="btn btn-o" type="button" id="demoNext">Next step</button></div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="sec">
-    <h2>The proof board</h2>
-    <p style="color:var(--mut);font-size:15px;margin-bottom:14px">Every lead, every call, every recording — one board. This is what the firm sees.</p>
-    <a class="ghostbtn" href="https://lawfirmmarketingapes.com/portal/phillips/">Open the Phillips portal →</a>
+<section class="s alt" id="fitWrap" hidden>
+  <div class="c qual">
+    <p class="kick">Three questions</p>
+    <h2 class="h">Is this worth <em>a 15 minute call?</em></h2>
+    <p class="lead">Answer three questions and you get a straight read on where your intake is losing people. If it is a fit, Kyle replies today with two times. If it is not, he will say so.</p>
+    <form id="qualForm" class="panel">
+      <div class="fg">
+        <label class="f"><span>Do you run ads now?</span><select name="ads" required><option value="">Choose one</option><option value="yes">Yes</option><option value="stopped">We stopped</option><option value="no">No</option></select></label>
+        <label class="f"><span>Monthly ad budget</span><select name="budget" required><option value="">Choose one</option><option value="under_1500">Under $1,500</option><option value="1500_5000">$1,500 to $5,000</option><option value="5000_15000">$5,000 to $15,000</option><option value="over_15000">Over $15,000</option></select></label>
+        <label class="f w"><span>How fast does someone call a new inquiry?</span><select name="speed" required><option value="">Choose one</option><option value="5_min">Within 5 minutes</option><option value="hour">Within the hour</option><option value="same_day">Same day</option><option value="next_day">Next day or later</option><option value="unsure">Not sure</option></select></label>
+        <label class="f"><span>Firm</span><input id="qFirm" name="firm_name" required maxlength="160"></label>
+        <label class="f"><span>Practice</span><input id="qPractice" name="practice" required maxlength="80"></label>
+        <label class="f"><span>Your name</span><input name="contact_name" required maxlength="120" autocomplete="name"></label>
+        <label class="f"><span>Work email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label class="f w"><span>Mobile phone</span><input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+      </div>
+      <p class="fine">By sending this you ask Marketing Apes LLC to contact you about marketing services at the email and phone above. No list, no newsletter.</p>
+      <div class="ctas" style="margin-top:18px"><button class="btn btn-p" type="submit" data-ee-cta="demo_request">Get my read and a call time <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+      <div id="fitNote" class="note fit" hidden></div>
+    </form>
   </div>
+</section>
 
-  <div class="sec">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div><div class="t">The ad runs</div><div class="b">Facebook and TikTok lead ads catch people at the moment they're hurt.</div></div></div>
-      <div class="step"><div class="n">2</div><div><div class="t">Sofia qualifies — fast</div><div class="b">She's a fast qualifier, not an interrogator. Tell her what happened, in your own words. She grabs what matters and moves.</div></div></div>
-      <div class="step"><div class="n">3</div><div><div class="t">Live transfer to the firm</div><div class="b">Qualified callers go straight to the firm's intake desk while they're still on the line. Missed ones get retried automatically.</div></div></div>
+<section class="s" id="proof">
+  <div class="c">
+    <p class="kick rv">Not a mockup</p>
+    <h2 class="h rv">The same system, <em>one firm's first week.</em></h2>
+    <p class="lead rv">A firm hired me to find medical providers with a specific payment dispute. The ads went on December 1. These are the real numbers from the first seven days.</p>
+    <div class="g4">
+      <div class="card stat rv"><h3 data-count="322" data-pre="$">$322</h3><p>in ad spend</p></div>
+      <div class="card stat rv" style="--d:.08s"><h3 data-count="6">6</h3><p>practices passed the screening and asked the firm to review their situation</p></div>
+      <div class="card stat rv" style="--d:.16s"><h3 data-count="54" data-pre="About $">About $54</h3><p>in ad spend for each one</p></div>
+      <div class="card stat rv" style="--d:.24s"><h3>4 of 6</h3><p>said they bill more than $1 million a year out of network</p></div>
     </div>
+    <p class="honest rv"><b>No one has signed yet.</b> It has been a week. Results vary by case type, market, budget and the firm's own intake. You would see your own numbers the same way, good and bad.</p>
   </div>
-</div>
+</section>
+</main>
 
-<div class="proof">
-  <div class="wrap">
-    <h2 style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Live right now</h2>
-    <ul>
-      <li><span class="ck">✓</span><span>3 intake pages live<span class="sub2">form + call · quiz · talk to Sofia — all posting to the intake engine</span></span></li>
-      <li><span class="ck">✓</span><span>Retry engine armed<span class="sub2">fires at 8am — missed transfers get called back automatically</span></span></li>
-      <li><span class="ck">✓</span><span>Portal locked down<span class="sub2">lead data behind a token gate — nothing public</span></span></li>
-      <li><span class="ck">✓</span><span>Facebook + TikTok pipes connected<span class="sub2">lead forms flow straight into the machine</span></span></li>
-    </ul>
+<footer>
+  <div class="c">
+    <div>&copy; 2026 Marketing Apes LLC · Law Firm Marketing Apes · 2020 Monte Vista Drive, Vista, CA 92084</div>
+    <div><a href="/disclosures.html">Disclosures</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></div>
+    <div class="legal">Part of the Marketing Apes Network. Marketing Apes is a marketing company, not a law firm, and does not give legal advice. The fee is for marketing services, not for referrals or signed cases. Results vary by case type, market, budget and the firm's own intake. Past results do not guarantee future results.</div>
   </div>
-</div>
-
-<div class="wrap">
-  <footer><b>Built by one man and his machines.</b><br>No forms here submit anything — this page is a demo. The live pages above are the real thing.</footer>
-</div>
+</footer>
+<script src="/demo/config.js"></script>
+<script src="/demo/demo.js"></script>
+<script src="/pilot/motion.js"></script>
 </body>
 </html>
