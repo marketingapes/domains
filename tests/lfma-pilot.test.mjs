@@ -5,12 +5,12 @@ import {runInNewContext} from 'node:vm';
 const read=p=>readFileSync(new URL('../lfma/'+p,import.meta.url),'utf8');
 const offer=read('pilot/index.html'),start=read('pilot/start/index.html'),js=read('pilot/pilot.js'),disclosures=read('disclosures.html');
 
-test('pilot checkout ships switched off: no payment link, no webhooks',()=>{
+test('pilot checkout switches point only at QuickBooks and Make',()=>{
   const window={};runInNewContext(read('pilot/config.js'),{window});
-  assert.equal(window.LFMA_PILOT.checkoutUrl,null);
-  assert.equal(window.LFMA_PILOT.orderUrl,null);
-  assert.equal(window.LFMA_PILOT.onboardingUrl,null);
-  assert.equal(window.LFMA_PILOT.priceUsd,'2500.00');
+  const c=window.LFMA_PILOT;
+  assert.match(c.checkoutUrl,/^https:\/\/connect\.intuit\.com\/portal\/app\/CommerceNetwork\/view\/scs-v1-31918ccb/);
+  for(const u of [c.orderUrl,c.onboardingUrl])assert.match(u,/^https:\/\/hook\.us2\.make\.com\/[a-z0-9]{16,64}$/);
+  assert.equal(c.priceUsd,'2500.00');
   for(const html of [offer,start])assert.doesNotMatch(html,/hook\.us2\.make\.com|connect\.intuit\.com|zapier/i);
 });
 test('pay button only accepts an Intuit-hosted link and order posts only to Make',()=>{

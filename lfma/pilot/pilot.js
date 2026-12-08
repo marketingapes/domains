@@ -42,7 +42,7 @@
     el.hidden = false;
   }
   function post(url, payload) {
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } /* simple request: no CORS preflight */, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return true; });
   }
   function setStep(n) {

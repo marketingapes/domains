@@ -1,7 +1,9 @@
 # LFMA $2,500 pilot checkout (LFMA-PILOT-2500)
 
-Status: DRAFT. Everything is switched off in `lfma/pilot/config.js`. No payment link, webhook, Make scenario
-or BigQuery table has been created. Nothing emails anyone.
+Status: ON since 2026-12-08 (Kyle's ask). Live: the QuickBooks link, the order + setup webhook (Make scenario
+7361368, hook 3160754), BigQuery table `pilot_order_events`, and an email to Kyle for each form. NOT built yet:
+payment detection (scenario 2), the automatic welcome email (3) and results page creation (5). Until then Kyle
+sees the payment in QuickBooks and the welcome email is sent by hand.
 
 ## What a firm does
 
