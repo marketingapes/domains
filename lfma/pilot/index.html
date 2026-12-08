@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NWVHNTVK');</script>
@@ -23,7 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pilot/pilot.css">
 </head>
 <body>
@@ -31,9 +32,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <div class="c">
-    <a class="logo" href="/"><span aria-hidden="true">&#x1F98D;</span> Law Firm Marketing Apes</a>
+    <a class="logo" href="/"><i aria-hidden="true"></i>Law Firm Marketing Apes</a>
     <div class="navr">
-      <a href="#proof">A live example</a>
+      <a href="#proof">Live example</a>
+      <a href="#how">How it works</a>
       <a href="#after">After you pay</a>
       <a class="keep" href="#start">Start the pilot</a>
     </div>
@@ -42,60 +44,82 @@
 
 <main id="main">
 <section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
   <div class="c hero-g">
     <div>
       <p class="eyebrow">The pilot · for plaintiff firms</p>
-      <h1>A $2,500 pilot, <span class="b">and you see every number.</span></h1>
+      <h1><span class="w" style="animation-delay:0.10s">A</span> <span class="w" style="animation-delay:0.18s">$2,500</span> <span class="w" style="animation-delay:0.26s">pilot,</span> <span class="b"><span class="w" style="animation-delay:0.42s">and</span> <span class="w" style="animation-delay:0.50s">you</span> <span class="w" style="animation-delay:0.58s">see</span> <span class="w" style="animation-delay:0.66s">every</span> <span class="w" style="animation-delay:0.74s">number.</span></span></h1>
       <p class="sub">I build one campaign for one case type: the ads, the screening questions written to your criteria, and your own results page. Then I run it for 30 days. You see every inquiry, where it came from and what it cost.</p>
       <div class="ctas">
-        <a class="btn btn-p" href="#start" data-ee-cta="pilot_hero_start">Start the pilot · $2,500</a>
+        <a class="btn btn-p" href="#start" data-ee-cta="pilot_hero_start">Start the pilot · $2,500 <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-o" href="mailto:kyleg@marketingapes.com?subject=LFMA%20pilot" data-ee-cta="pilot_hero_talk">Talk to Kyle first</a>
       </div>
-      <p class="fine">No contract. No monthly fee. No promised number of inquiries or signed cases.</p>
+      <p class="fine">$2,500, one time. Your ad budget is separate. No contract. No monthly fee. No promised number of inquiries or signed cases.</p>
     </div>
-    <div class="panel" aria-labelledby="buyH">
-      <h2 id="buyH">What the $2,500 covers</h2>
-      <div class="line"><span>Campaign build: ads, screening questions, tracking</span><strong>Included</strong></div>
-      <div class="line"><span>Your own results page (Perspective)</span><strong>Included</strong></div>
-      <div class="line"><span>30 days of management</span><strong>Included</strong></div>
-      <div class="line"><span>One-time fee</span><strong>$2,500</strong></div>
-      <p class="fine">Your ad budget is separate. You set it and prepay it before ads run, every dollar of it goes to the ads, and you see the spend.</p>
+    <div class="replay" aria-label="Replay of one firm's real first week">
+      <div class="rp-top"><span class="live"><i></i>Replay · one firm's first week</span><span id="rpDay">Day 7 of 7</span></div>
+      <div class="rp-kpis">
+        <div class="kpi"><b id="rpSpend">$322</b><span>Ad spend</span></div>
+        <div class="kpi"><b id="rpCount">6</b><span>Screened inquiries</span></div>
+        <div class="kpi"><b id="rpCost">$54</b><span>Spend per inquiry</span></div>
+      </div>
+      <div class="bar"><i id="rpBar" style="width:100%"></i></div>
+      <div class="rows" id="rpRows"><div class="row"><div>Inquiry 1<small>Passed screening · asked the firm for a review</small></div><span class="chip a">Over $1M a year</span></div><div class="row"><div>Inquiry 2<small>Passed screening · asked the firm for a review</small></div><span class="chip a">Over $1M a year</span></div><div class="row"><div>Inquiry 3<small>Passed screening · asked the firm for a review</small></div><span class="chip o">Under $1M</span></div><div class="row"><div>Inquiry 4<small>Passed screening · asked the firm for a review</small></div><span class="chip a">Over $1M a year</span></div><div class="row"><div>Inquiry 5<small>Passed screening · asked the firm for a review</small></div><span class="chip a">Over $1M a year</span></div><div class="row"><div>Inquiry 6<small>Passed screening · asked the firm for a review</small></div><span class="chip o">Under $1M</span></div></div>
+      <div class="rp-foot"><span>Sped up. The final numbers are real. Names removed.</span><b>Signed so far: 0</b></div>
     </div>
   </div>
 </section>
 
-<section class="s alt" id="proof">
+<div class="ticker" aria-hidden="true"><div><span>The ads</span><span><em>/</em></span><span>The screening</span><span><em>/</em></span><span>The follow-up</span><span><em>/</em></span><span>Your own results page</span><span><em>/</em></span><span>Every inquiry</span><span><em>/</em></span><span>Every dollar</span><span><em>/</em></span><span>The ads</span><span><em>/</em></span><span>The screening</span><span><em>/</em></span><span>The follow-up</span><span><em>/</em></span><span>Your own results page</span><span><em>/</em></span><span>Every inquiry</span><span><em>/</em></span><span>Every dollar</span><span><em>/</em></span></div></div>
+
+<section class="s" id="proof">
   <div class="c">
-    <p class="kick">A live example</p>
-    <h2 class="h">One firm, the first seven days.</h2>
-    <p class="lead">A firm hired me to find medical providers with a specific payment dispute. The ads went on December 1. These are the real numbers from the first week.</p>
+    <p class="kick rv">A live example</p>
+    <h2 class="h rv">One firm. <em>The first seven days.</em></h2>
+    <p class="lead rv">A firm hired me to find medical providers with a specific payment dispute. The ads went on December 1. These are the real numbers from the first week.</p>
     <div class="g4">
-      <div class="card"><h3>$322</h3><p>in ad spend</p></div>
-      <div class="card"><h3>6</h3><p>practices passed the screening and asked the firm to review their situation</p></div>
-      <div class="card"><h3>About $54</h3><p>in ad spend for each one</p></div>
-      <div class="card"><h3>4 of 6</h3><p>said they bill more than $1 million a year out of network</p></div>
+      <div class="card stat rv"><h3 data-count="322" data-pre="$">$322</h3><p>in ad spend</p></div>
+      <div class="card stat rv" style="--d:.08s"><h3 data-count="6">6</h3><p>practices passed the screening and asked the firm to review their situation</p></div>
+      <div class="card stat rv" style="--d:.16s"><h3 data-count="54" data-pre="About $">About $54</h3><p>in ad spend for each one</p></div>
+      <div class="card stat rv" style="--d:.24s"><h3>4 of 6</h3><p>said they bill more than $1 million a year out of network</p></div>
     </div>
-    <p class="lead" style="margin:24px 0 0"><b>No one has signed yet.</b> It has been a week. The firm's intake person is calling them from the firm's own page, where every inquiry, its answers and the ad it came from are listed. You get the same view of your campaign, good numbers and bad.</p>
+    <p class="honest rv"><b>No one has signed yet.</b> It has been a week. The firm's intake person is calling them from the firm's own page, where every inquiry, its answers and the ad it came from are listed. You get the same view of your campaign, good numbers and bad.</p>
   </div>
 </section>
 
-<section class="s" id="included">
+<section class="s alt" id="how">
   <div class="c">
-    <p class="kick">What you get</p>
-    <h2 class="h">One campaign, built and run for you.</h2>
-    <div class="g3">
-      <div class="card"><h3>The ads</h3><p>Written and built for your case type and the states you choose. Your counsel approves the ads and the screening before anything runs.</p></div>
-      <div class="card"><h3>The screening</h3><p>Questions written to your criteria. People who don't fit are not sent to you. People who do are sent to your intake with their answers.</p></div>
-      <div class="card"><h3>Your results page</h3><p>A private page for your firm that lists every inquiry, its answers, the ad it came from and the spend so far.</p></div>
+    <p class="kick rv">What you get</p>
+    <h2 class="h rv">One campaign, <em>built and run for you.</em></h2>
+    <p class="lead rv">Four parts, connected, so nothing gets lost between the ad and your intake desk.</p>
+    <div class="flow rv">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>The ads</h3><p>Built for your case type and the states you choose. Your counsel approves them first.</p></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></div><h3>The screening</h3><p>Questions written to your criteria. People who don't fit are not sent to you.</p></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Your intake</h3><p>People who fit reach your team with their answers attached.</p></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Your results page</h3><p>Every inquiry, its answers, the ad it came from and the spend so far.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="c">
+    <div class="kyle rv">
+      <img src="/assets/kyle-headshot-200.jpg" width="200" height="250" alt="Kyle Gosselin" loading="lazy">
+      <div>
+        <blockquote>I can't promise how many inquiries you will get or how many you will sign. I can promise you will see every one, where it came from and what it cost.</blockquote>
+        <cite>Kyle Gosselin · Marketing Apes · 760-521-1485</cite>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="s alt" id="after">
   <div class="c">
-    <p class="kick">After you pay</p>
-    <h2 class="h">What happens, in order.</h2>
-    <div class="g4">
+    <p class="kick rv">After you pay</p>
+    <h2 class="h rv">What happens, <em>in order.</em></h2>
+    <div class="tl">
+      <span class="fill" aria-hidden="true"></span>
       <div class="card"><span class="num">1</span><h3>Welcome email</h3><p>Your receipt comes from QuickBooks. A welcome email follows with a link to your campaign setup questions.</p></div>
       <div class="card"><span class="num">2</span><h3>Setup questions</h3><p>About ten minutes: your criteria, turn-downs, states, intake phone and hours, and who should see results.</p></div>
       <div class="card"><span class="num">3</span><h3>Kickoff</h3><p>Kyle confirms your answers, sends the ads and screening for your approval, and sends a separate invoice for your ad budget.</p></div>
@@ -106,13 +130,14 @@
 
 <section class="s" id="start">
   <div class="c">
-    <div class="form" aria-labelledby="startH">
-      <p class="kick">Start the pilot</p>
-      <h2 id="startH">$2,500, one time.</h2>
-      <p style="color:var(--g300)">Tell me who you are and what you want to run. Then pay securely through QuickBooks.</p>
-      <ol class="steps" aria-label="Steps"><li class="on">1. Your firm</li><li>2. Pay in QuickBooks</li><li>3. Setup questions</li><li>4. Kickoff</li></ol>
-      <div id="previewNote" hidden></div>
-      <form id="orderForm">
+    <div class="order">
+      <div class="form rv" aria-labelledby="startH">
+        <p class="kick">Start the pilot</p>
+        <h2 id="startH">$2,500, one time.</h2>
+        <p style="color:var(--muted)">Tell me who you are and what you want to run. Then pay securely through QuickBooks.</p>
+        <ol class="steps" aria-label="Steps"><li class="on">1. Your firm</li><li>2. Pay in QuickBooks</li><li>3. Setup questions</li><li>4. Kickoff</li></ol>
+        <div id="previewNote" hidden></div>
+        <form id="orderForm">
         <div class="fg">
           <label class="f"><span>Firm name</span><input name="firm_name" required maxlength="160" autocomplete="organization"></label>
           <label class="f"><span>Your name</span><input name="contact_name" required maxlength="120" autocomplete="name"></label>
@@ -130,7 +155,7 @@
         <label class="chk"><input type="checkbox" name="terms_ack" value="yes" required><span>I understand the $2,500 is a one-time fee for marketing services (the campaign build, a results page and 30 days of management). Ad budget is separate and prepaid by my firm. No number of inquiries or signed cases is promised. I agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>, and to be contacted about this order by email, phone or text.</span></label>
         <button class="btn btn-p" id="orderBtn" type="submit">Continue to payment</button>
       </form>
-      <div id="orderState" role="status" hidden></div>
+        <div id="orderState" role="status" hidden></div>
       <div id="payStep" hidden>
         <p style="color:var(--g300);margin-bottom:14px">Pay with a card or bank transfer on QuickBooks. Use <b id="payEmail"></b> at checkout. Your welcome email with the setup questions is sent once the payment shows in QuickBooks, usually within the hour.</p>
         <div class="ctas">
@@ -138,7 +163,19 @@
           <a class="btn btn-o" id="previewNext" href="/pilot/start/" hidden>Preview: see the setup questions</a>
         </div>
         <p class="fine">Order reference <span class="ref" id="payRef"></span>. Card and bank details are only ever entered on QuickBooks, never on this site.</p>
+        </div>
       </div>
+      <aside class="sum rv" style="--d:.12s" aria-label="Your order">
+        <h3>Your order</h3>
+        <p class="firm" id="sumFirm">Your firm</p>
+        <p class="what" id="sumWhat">One case type, your states</p>
+        <div class="line"><span>Campaign build</span><strong>Included</strong></div>
+        <div class="line"><span>Your results page</span><strong>Included</strong></div>
+        <div class="line"><span>30 days of management</span><strong>Included</strong></div>
+        <div class="line"><span>Ad budget (separate, later)</span><strong id="sumBudget">You set it</strong></div>
+        <div class="line total"><span>Due today</span><strong>$2,500</strong></div>
+        <p class="fine">Paid on QuickBooks by card or bank transfer. No contract and no automatic renewal.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -155,6 +192,13 @@
     <details><summary>How many firms can start this month?</summary><p>A few. Each campaign is built by hand. If the month is full when you pay, I will tell you your start date the same day.</p></details>
   </div>
 </section>
+
+<section class="s final">
+  <div class="c">
+    <h2 class="h rv">See every number. <em>Start with one campaign.</em></h2>
+    <div class="ctas rv"><a class="btn btn-p" href="#start" data-ee-cta="pilot_final_start">Start the pilot · $2,500 <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -166,5 +210,6 @@
 </footer>
 <script src="/pilot/config.js"></script>
 <script src="/pilot/pilot.js"></script>
+<script src="/pilot/motion.js"></script>
 </body>
 </html>
