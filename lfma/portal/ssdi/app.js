@@ -288,6 +288,13 @@ main.addEventListener('submit', async e => {
     } catch (err) { saving = ''; if (err.status === 401) return signOut('Your session ended. Sign in again.'); error = err.message; render(); }
   }
 });
-document.querySelector('#refresh').addEventListener('click', () => load());
+document.querySelector('#refresh').addEventListener('click', async e => {
+  // Show that the click did something: the numbers often do not change, so the button has to say so itself.
+  const b = e.currentTarget, u = document.querySelector('#updated');
+  b.disabled = true; b.textContent = 'Refreshing…';
+  await load();
+  b.disabled = false; b.textContent = 'Refresh';
+  if (!error && feed) { u.textContent = 'Refreshed just now'; setTimeout(() => { if (feed) u.textContent = 'Updated ' + stamp(feed.generated_at); }, 4000); }
+});
 document.querySelector('#lock').addEventListener('click', () => signOut(''));
 load();
