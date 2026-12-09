@@ -189,6 +189,23 @@ function leadsView() {
     <p class="notes">${Object.values(feed.data_notes || {}).map(esc).join(' ')} Only leads actually handed to your firm are listed.</p>`;
 }
 
+/* What happened so far, as cost per person at each step (Kyle 2026-12-09). Spend is the campaign ledger's real ad spend;
+ * the people are the leads on this page. A step with nobody in it shows words, never a made-up number. */
+function soFar(m, t, spent) {
+  if (spent == null || !t.total) return '';
+  const real = feed.leads.filter(l => !l.is_test), qualified = real.filter(l => l.tier === 'Qualified').length, reached = t.reached + t.signed;
+  const per = n => n ? money(spent / n) : '—';
+  const rows = [['People who asked for help and were handed to you', t.total, per(t.total) + ' each'],
+    ['Of those, passed our screening questions', qualified, qualified ? per(qualified) + ' each' : 'None yet'],
+    ['Reached by your team so far', reached, reached ? per(reached) + ' per conversation' : 'Nobody reached yet'],
+    ['Signed as clients', t.signed, t.signed ? per(t.signed) + ' per signed client' : 'No signed clients yet']];
+  const open = t.waiting + t.unreached;
+  return `<div class="card wide"><h3>What has happened so far</h3>
+    <p class="sofar">${money(spent)} of ad spend has gone into this campaign${m.spend_as_of ? ' (counted through ' + esc(m.spend_as_of) + ')' : ''}. Here is what each step has cost.</p>
+    ${rows.map(r => `<div class="kv"><span>${esc(r[0])}</span><b>${esc(r[1])} · ${esc(r[2])}</b></div>`).join('')}
+    ${open ? `<p class="sofar">${plural(open, 'person is', 'people are')} still open: waiting on a first call or not reached yet. Every one reached brings the cost per conversation down.</p>` : ''}</div>`;
+}
+
 function marketingView() {
   const m = feed.marketing, t = tally();
   if (!m) return '<div class="empty">Your access does not include the marketing view.</div>';
@@ -201,7 +218,7 @@ function marketingView() {
     : `<div class="card"><h3>Lead package</h3><div class="kv"><span>Paid</span><b>${money(m.lead_package || m.paid_total)}</b></div>
       <div class="kv"><span>Leads handed to you so far</span><b>${esc(t.total)}</b></div>
       <p class="muted">You paid for leads, not for ad spend. Ad spend on this campaign is ours.</p></div>`;
-  return `<div class="cards">${budget}
+  return `<div class="cards">${soFar(m, t, spent)}${budget}
     <div class="card"><h3>What it produced</h3><div class="kv"><span>Leads handed to you</span><b>${esc(t.total)}</b></div>
       <div class="kv"><span>Reached</span><b>${esc(t.reached + t.signed)}</b></div><div class="kv"><span>Signed</span><b>${esc(t.signed)}</b></div>
       <div class="kv"><span>Cost per signed client</span><b>${t.signed && spent != null && m.ad_budget ? money(spent / t.signed) : t.signed ? '—' : 'No signed clients yet'}</b></div></div>
