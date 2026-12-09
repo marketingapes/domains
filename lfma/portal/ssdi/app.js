@@ -86,10 +86,28 @@ function visible() {
   const q = search.trim().toLowerCase();
   return feed.leads.filter(l => {
     if (l.is_test) return false;
-    if (filter !== 'all' && stage(l) !== filter) return false;
+    if (filter === 'calls' ? !(l.calls || []).length : filter !== 'all' && stage(l) !== filter) return false;
     if (!q) return true;
     return [l.name, l.email, l.phone, l.state, l.kind, l.tier, l.source, l.ad.label, l.lead_uid, l.status.status].some(v => String(v || '').toLowerCase().includes(q));
   });
+}
+
+/* Recorded transfer calls on this lead, shown next to what the firm reported. The transcript and the player link only
+   arrive for people who can see contact details; the link opens CallRail's own player and needs no CallRail login. */
+function callsBlock(l) {
+  const calls = l.calls || [];
+  if (!calls.length) return '';
+  const said = l.status.status ? 'Status on this lead: ' + l.status.status + (l.status.source === 'firm_report' ? ' (from your report)' : '')
+    : 'No outcome has been reported for this lead yet.';
+  const lines = t => String(t).split(/(?=\b(?:Agent|Caller): )/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = /^(Agent|Caller): ([\s\S]*)$/.exec(x); return m ? `<p><b>${m[1] === 'Agent' ? 'Intake' : 'Caller'}:</b> ${esc(m[2])}</p>` : `<p>${esc(x)}</p>`; }).join('');
+  return '<div class="calls"><h3>Recorded call' + (calls.length > 1 ? 's' : '') + '</h3>' + calls.map(c => {
+    const mins = c.seconds ? Math.max(1, Math.round(c.seconds / 60)) + ' min' : '', play = safeUrl(c.player);
+    return `<div class="call"><p><b>${esc([stamp(c.at), mins, c.answered_by ? 'answered by ' + c.answered_by.toLowerCase() : ''].filter(Boolean).join(' · '))}</b></p>
+      ${c.summary ? `<p>${esc(c.summary)}</p>` : ''}<p class="muted">${esc(said)}</p>
+      ${play ? `<a class="btn ghost" href="${esc(play)}" target="_blank" rel="noopener noreferrer">Listen to the recording</a>` : ''}
+      ${c.transcript ? `<details><summary>Read the transcript</summary><div class="transcript">${lines(c.transcript)}</div></details>` : ''}
+      ${c.transcript == null && c.player == null ? '<p class="muted">The recording and transcript need access to contact details.</p>' : ''}</div>`; }).join('') + '</div>';
 }
 
 function leadCard(l) {
@@ -100,7 +118,7 @@ function leadCard(l) {
   let h = `<article class="lead" id="lead-${esc(l.lead_uid)}">
     <button class="lead-head" data-open="${esc(l.lead_uid)}" aria-expanded="${isOpen}">
       <span class="who"><b>${esc(title(l))}</b><span>${esc(sub || (feed.viewer.contact ? '' : 'Contact details need more access'))}</span></span>
-      <span class="kind">${l.tier ? `<span class="badge${l.tier === 'Qualified' ? ' blue' : ''}">${esc(l.tier)}</span>` : ''}</span>
+      <span class="kind">${l.tier ? `<span class="badge${l.tier === 'Qualified' ? ' blue' : ''}">${esc(l.tier)}</span>` : ''}${(l.calls || []).length ? ' <span class="badge rec">Recorded call</span>' : ''}</span>
       <span class="came"><b>Handed to you ${esc(day(d.at))}</b><span>${esc(c.src)}</span></span>
       <span>${statusBadge(l)}</span>
     </button>`;
@@ -122,7 +140,7 @@ function leadCard(l) {
     h += '<div class="quick">' + (l.phone ? `<a class="btn ghost" href="tel:${esc(tel(l.phone))}">Call</a>` : '') +
          (l.email ? `<a class="btn ghost" href="mailto:${esc(encodeURI(l.email))}">Email</a>` : '') + '</div>';
   }
-  h += '</section><section class="form"><h3>Status</h3>';
+  h += callsBlock(l) + '</section><section class="form"><h3>Status</h3>';
   if (!can) return h + `<p class="muted">${statusBadge(l)} Your access can view leads but not change status.</p></section></div></article>`;
   const last = fromReport ? 'From your report' + (l.status.at ? ', received ' + esc(stamp(l.status.at)) : '') + '. Save here to update it.'
     : l.status.at ? 'Last saved ' + esc(stamp(l.status.at)) + (l.status.by ? ' by ' + esc(l.status.by) : '') : 'No status saved yet';
@@ -182,6 +200,7 @@ function leadsView() {
   const stats = [['', t.total, 'Handed to you', 'all'], [' hot', t.waiting, 'Waiting on a first call', 'waiting'], ['', t.unreached, 'Not reached yet', 'unreached'],
     ['', t.reached, 'Reached', 'reached'], ['', t.closed, 'Not a fit', 'closed'], [' win', t.signed, 'Signed', 'signed']];
   const chips = [['all', 'All'], ['waiting', 'Waiting on a first call'], ['unreached', 'Not reached yet'], ['reached', 'Reached'], ['closed', 'Not a fit'], ['signed', 'Signed']];
+  if (feed.leads.some(l => !l.is_test && (l.calls || []).length)) chips.push(['calls', 'Has a recorded call']);
   return `${truth(t)}<div class="stats">${stats.map(s => `<div class="stat${s[0]}"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>
     ${callFirstView()}
     <div class="bar"><input type="search" id="q" placeholder="Search name, phone, email, state" value="${esc(search)}" aria-label="Search leads">
