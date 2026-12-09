@@ -71,7 +71,7 @@ function statusBadge(l) {
   if (l.status.signed) return `<span class="badge ok">Signed${s && s !== 'Retained' ? ' · ' + esc(s) : ''}</span>`;
   return s ? `<span class="badge ${BADGE[s] || ''}">${esc(s)}${from}</span>` : '<span class="badge new">Waiting on a first call</span>';
 }
-// Ads are shown as pictures only. Never link out to the ad itself.
+// Ad pictures for the Marketing tab. The lead card never links out to an ad; the Marketing tab keeps its preview links (Kyle, Dec 9).
 const shots = (body.dataset.adShots || '').split(';').map(x => x.split('|')).filter(x => /^ads\/[\w-]+\.(jpg|png|webp)$/.test(x[0])).map(x => ({src: x[0], label: x[1] || 'Ad'}));
 function cameFrom(l) { return {src: SOURCE[l.source] || words(l.source) || 'Unknown', ad: l.ad.label || '', url: safeUrl(l.ad.url)}; }
 function title(l) { return l.name || 'Lead ' + l.lead_uid; }
@@ -226,7 +226,7 @@ function marketingView() {
       <div class="kv"><span>Cost per signed client</span><b>${t.signed && spent != null && m.ad_budget ? money(spent / t.signed) : t.signed ? '—' : 'No signed clients yet'}</b></div></div>
     <div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
       ${m.ad_budget ? `<div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div>` : ''}</div>
-    <div class="card wide"><h3>Ads running for you</h3>${shots.length ? `<div class="shots">${shots.map(a => `<figure><img src="${esc(a.src)}" alt="${esc(a.label)}" loading="lazy"><figcaption>${esc(a.label)}</figcaption></figure>`).join('')}</div>` : '<span class="muted">Ad pictures are being added.</span>'}</div>
+    <div class="card wide"><h3>Ads running for you</h3>${shots.length ? `<div class="shots">${shots.map(a => `<figure><img src="${esc(a.src)}" alt="${esc(a.label)}" loading="lazy"><figcaption>${esc(a.label)}</figcaption></figure>`).join('')}</div>` : ''}<div class="links">${m.ads.map(link).join('') || (shots.length ? '' : '<span class="muted">No previews filed yet.</span>')}</div></div>
     <div class="card"><h3>Files</h3><div class="links">${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
   </div>`;
 }
