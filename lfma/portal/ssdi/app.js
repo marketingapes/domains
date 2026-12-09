@@ -1,0 +1,274 @@
+/* Perspective for the SSDI firms (Kyle 2026-12-07): the same CRM page VanderHahn has, one per firm, in plain words.
+ * What we handed you, who you reached, who is still waiting, who signed, and who to call first.
+ * The page ships with zero data: leads come from GET <hub>/portal/<client>/basic with the session header, and a
+ * status save is POST <hub>/portal/<client>/basic/leads/<lead>/status. The session lives in sessionStorage only.
+ * One firm per page (body data-client); a firm's sign-in never opens another firm's page. */
+const body = document.body, hub = body.dataset.hub, client = body.dataset.client, main = document.querySelector('#main');
+const KEY = 'perspective-session-' + client;
+const RELOAD_SECONDS = 120, CALL_FIRST = 10;
+let session = sessionStorage.getItem(KEY) || '', feed = null, error = '', notice = '', email = '', codeSent = false;
+let tab = 'leads', filter = 'all', search = '', saving = '', timer = null;
+let open = location.hash.startsWith('#lead=') ? decodeURIComponent(location.hash.slice(6)) : '';
+const drafts = {};   // lead_uid -> unsaved form values, so a background refresh never wipes what someone is typing
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => v == null ? '—' : '$' + Number(v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const day = v => { const d = new Date(v); return !v || isNaN(d) ? '—' : d.toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); };
+const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
+const words = s => String(s || '').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const SOURCE = {facebook: 'Facebook / Instagram', tiktok: 'TikTok', google: 'Google', direct: 'Direct visit'};
+const BADGE = {'New': 'new', 'Contacted': 'blue', 'Consult booked': 'blue', 'Retained': 'ok', 'Not a fit': 'off', 'No response': 'off'};
+const VIA = {lawruler: 'Posted to your LawRuler', callgrid_no_call: 'Accepted by your call line, but no call was connected', firm_report: 'Listed on your report'};
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const tel = p => String(p || '').replace(/[^+0-9]/g, '');
+const delivery = l => l.delivery || {at: l.first_seen, via: '', confirmed: false, firm_report_status: '', firm_report: ''};
+
+/* Where each lead stands, in the firm's words. A lead is one of these and only one. */
+function stage(l) {
+  const s = l.status.status;
+  if (l.status.signed || s === 'Retained') return 'signed';
+  if (s === 'Contacted' || s === 'Consult booked' || s === 'Consult held') return 'reached';
+  if (s === 'Not a fit') return 'closed';
+  if (s === 'No response') return 'unreached';
+  return 'waiting';   // handed over, no outcome from the firm yet
+}
+function tally() {
+  const t = {total: 0, waiting: 0, unreached: 0, reached: 0, closed: 0, signed: 0};
+  feed.leads.filter(l => !l.is_test).forEach(l => { t.total++; t[stage(l)]++; });
+  return t;
+}
+/* Who to call first: people nobody has called yet (newest first), then people not reached yet (newest first). */
+function callFirst() {
+  const real = feed.leads.filter(l => !l.is_test), by = (a, b) => String(delivery(b).at).localeCompare(String(delivery(a).at));
+  return real.filter(l => stage(l) === 'waiting').sort(by).concat(real.filter(l => stage(l) === 'unreached').sort(by)).slice(0, CALL_FIRST);
+}
+
+async function post(path, payload, auth) {
+  const r = await fetch(hub + '/portal/' + client + path, {method: 'POST', cache: 'no-store', credentials: 'omit',
+    headers: Object.assign({'Content-Type': 'application/json'}, auth ? {Authorization: 'Bearer ' + session} : {}), body: JSON.stringify(payload)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(typeof j.detail === 'string' ? j.detail : 'That did not work. Try again.'); e.status = r.status; throw e; }
+  return j;
+}
+
+function signOut(msg) { session = ''; feed = null; open = ''; sessionStorage.removeItem(KEY); error = msg || ''; clearTimeout(timer); render(); }
+
+async function load(quiet) {
+  if (!session) return render();
+  try {
+    const r = await fetch(hub + '/portal/' + client + '/basic', {headers: {Authorization: 'Bearer ' + session}, cache: 'no-store', credentials: 'omit'});
+    if (r.status === 401 || r.status === 403) return signOut(r.status === 403 ? 'Sign in with your own email.' : 'Your session ended. Sign in again.');
+    if (!r.ok) throw new Error('The workspace could not load. Try Refresh.');
+    feed = await r.json(); if (!quiet) error = '';
+  } catch (e) { if (!quiet || !feed) error = e.message || 'The workspace could not load.'; }
+  render();
+  clearTimeout(timer); timer = setTimeout(() => load(true), RELOAD_SECONDS * 1000);
+}
+
+function statusBadge(l) {
+  const s = l.status.status, from = l.status.source === 'firm_report' ? ' · your report' : '';
+  if (l.status.signed) return `<span class="badge ok">Signed${s && s !== 'Retained' ? ' · ' + esc(s) : ''}</span>`;
+  return s ? `<span class="badge ${BADGE[s] || ''}">${esc(s)}${from}</span>` : '<span class="badge new">Waiting on a first call</span>';
+}
+function cameFrom(l) { return {src: SOURCE[l.source] || words(l.source) || 'Unknown', ad: l.ad.label || '', url: safeUrl(l.ad.url)}; }
+function title(l) { return l.name || 'Lead ' + l.lead_uid; }
+function why(l) {
+  const d = delivery(l);
+  if (stage(l) === 'unreached') return 'Not reached yet' + (d.firm_report_status ? ' (your report: ' + d.firm_report_status + ')' : '');
+  if (d.via === 'callgrid_no_call') return 'Accepted by your call line, no call connected';
+  return 'No call logged yet';
+}
+
+function visible() {
+  const q = search.trim().toLowerCase();
+  return feed.leads.filter(l => {
+    if (l.is_test) return false;
+    if (filter !== 'all' && stage(l) !== filter) return false;
+    if (!q) return true;
+    return [l.name, l.email, l.phone, l.state, l.kind, l.tier, l.source, l.ad.label, l.lead_uid, l.status.status].some(v => String(v || '').toLowerCase().includes(q));
+  });
+}
+
+function leadCard(l) {
+  const c = cameFrom(l), d = delivery(l), isOpen = open === l.lead_uid, can = feed.viewer.can_edit;
+  const fromReport = l.status.source === 'firm_report';
+  const f = drafts[l.lead_uid] || {status: l.status.status || '', consult_date: l.status.consult_date || '', signed: l.status.signed, note: l.status.note || ''};
+  const sub = [l.state, l.kind].filter(Boolean).join(' · ');
+  let h = `<article class="lead" id="lead-${esc(l.lead_uid)}">
+    <button class="lead-head" data-open="${esc(l.lead_uid)}" aria-expanded="${isOpen}">
+      <span class="who"><b>${esc(title(l))}</b><span>${esc(sub || (feed.viewer.contact ? '' : 'Contact details need more access'))}</span></span>
+      <span class="kind">${l.tier ? `<span class="badge${l.tier === 'Qualified' ? ' blue' : ''}">${esc(l.tier)}</span>` : ''}</span>
+      <span class="came"><b>Handed to you ${esc(day(d.at))}</b><span>${esc(c.src)}</span></span>
+      <span>${statusBadge(l)}</span>
+    </button>`;
+  if (!isOpen) return h + '</article>';
+  h += '<div class="lead-body"><section class="contact"><h3>Follow up</h3><dl>';
+  if (feed.viewer.contact) {
+    h += `<dt>Name</dt><dd>${esc(l.name || '—')}</dd>`;
+    h += `<dt>Phone</dt><dd>${l.phone ? `<a href="tel:${esc(tel(l.phone))}">${esc(l.phone)}</a>` : '—'}</dd>`;
+    h += `<dt>Email</dt><dd>${l.email ? `<a href="mailto:${esc(encodeURI(l.email))}">${esc(l.email)}</a>` : '—'}</dd><dt>State</dt><dd>${esc(l.state || '—')}</dd>`;
+  }
+  h += `<dt>Asked for help</dt><dd>${esc(stamp(l.first_seen))} · ${esc(l.kind || 'Web lead')}</dd>`;
+  h += `<dt>Our screening</dt><dd>${esc(l.tier || 'Not screened')}</dd>`;
+  h += `<dt>Handed to you</dt><dd>${esc(stamp(d.at))}${VIA[d.via] ? ' · ' + esc(VIA[d.via]) : ''}</dd>`;
+  h += `<dt>Confirmed by text</dt><dd>${d.confirmed ? 'Yes, they tapped the link and confirmed their details' : 'No confirmation on record'}</dd>`;
+  if (d.firm_report_status) h += `<dt>Your last report</dt><dd>${esc(d.firm_report_status)}${d.firm_report ? ' <span class="muted">(' + esc(d.firm_report) + ')</span>' : ''}</dd>`;
+  h += `<dt>Came from</dt><dd>${esc(c.src)}${c.ad ? ' · ' + (c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.ad)}</a>` : esc(c.ad)) : ''}</dd>`;
+  h += `<dt>Lead ID</dt><dd>${esc(l.lead_uid)}</dd></dl>`;
+  if (feed.viewer.contact && (l.email || l.phone)) {
+    h += '<div class="quick">' + (l.phone ? `<a class="btn ghost" href="tel:${esc(tel(l.phone))}">Call</a>` : '') +
+         (l.email ? `<a class="btn ghost" href="mailto:${esc(encodeURI(l.email))}">Email</a>` : '') + '</div>';
+  }
+  h += '</section><section class="form"><h3>Status</h3>';
+  if (!can) return h + `<p class="muted">${statusBadge(l)} Your access can view leads but not change status.</p></section></div></article>`;
+  const last = fromReport ? 'From your report' + (l.status.at ? ', received ' + esc(stamp(l.status.at)) : '') + '. Save here to update it.'
+    : l.status.at ? 'Last saved ' + esc(stamp(l.status.at)) + (l.status.by ? ' by ' + esc(l.status.by) : '') : 'No status saved yet';
+  h += `<form data-lead="${esc(l.lead_uid)}"><div class="row2"><div><label for="st">Where is this lead?</label><select id="st" name="status" required>
+      <option value="">Choose a status</option>${feed.statuses.map(s => `<option${f.status === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label for="cd">Consult date</label><input id="cd" type="date" name="consult_date" value="${esc(f.consult_date)}"></div></div>
+      <label class="check"><input type="checkbox" name="signed"${f.signed ? ' checked' : ''}> Signed as a client</label>
+      <label for="nt">Notes (only your firm and Marketing Apes see these)</label><textarea id="nt" name="note" maxlength="1000">${esc(f.note)}</textarea>
+      <div class="save"><button class="btn" type="submit"${saving === l.lead_uid ? ' disabled' : ''}>${saving === l.lead_uid ? 'Saving…' : 'Save status'}</button>
+      <span class="saved">${last}</span></div>
+      ${open === l.lead_uid && error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}${open === l.lead_uid && notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ''}
+    </form></section></div></article>`;
+  return h;
+}
+
+/* The firm's own truth, in one paragraph. Counts only what is on record; nothing is rounded up. */
+function truth(t) {
+  if (!t.total) return '<div class="truth">No leads have been handed to you yet. Each one appears here the moment it is.</div>';
+  const parts = [`We have handed you <b>${plural(t.total, 'lead', 'leads')}</b>.`];
+  parts.push(t.reached + t.signed ? `You have reached <b>${t.reached + t.signed}</b>.` : 'None are marked as reached yet.');
+  if (t.waiting) parts.push(`<b>${t.waiting}</b> ${t.waiting === 1 ? 'is' : 'are'} still waiting on a first call.`);
+  if (t.unreached) parts.push(`<b>${t.unreached}</b> could not be reached so far.`);
+  if (t.closed) parts.push(`<b>${t.closed}</b> ${t.closed === 1 ? 'was' : 'were'} closed as not a fit.`);
+  parts.push(t.signed ? `<b>${t.signed} signed.</b>` : '<b>None signed yet.</b>');
+  return `<div class="truth">${parts.join(' ')}<small>This is what is on record right now: your saved statuses first, then your latest report. If it looks wrong, set the status on the lead and it updates here.</small></div>`;
+}
+function callFirstView() {
+  const list = callFirst();
+  if (!list.length) return '';
+  return `<section class="callfirst"><h2>Call these ${list.length === 1 ? 'person' : list.length + ' people'} first</h2>
+    <p>People nobody has called yet come first, newest on top. Then people you have not reached yet.</p><ol>${list.map(l => `<li>
+      <button class="linkish" data-jump="${esc(l.lead_uid)}">${esc(title(l))}</button>
+      <span>${esc(why(l))} · handed to you ${esc(day(delivery(l).at))}</span>
+      ${feed.viewer.contact && l.phone ? `<a class="btn" href="tel:${esc(tel(l.phone))}">Call ${esc(l.phone)}</a>` : `<button class="btn ghost" data-jump="${esc(l.lead_uid)}">Open</button>`}
+    </li>`).join('')}</ol></section>`;
+}
+
+const csvCell = v => {
+  let s = String(v ?? '');
+  if (typeof v !== 'number' && /^[\s﻿]*[=+@-]|^[\t\r\n]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+};
+function downloadCsv() {
+  if (!session || !feed) return;
+  const rows = [['Lead ID', 'Asked for help UTC', 'Handed to you UTC', 'How', 'Our screening', 'Came from', 'Status', 'Status from', 'Your last report', 'Signed']]
+    .concat(feed.leads.filter(l => !l.is_test).map(l => { const d = delivery(l); return [l.lead_uid, l.first_seen, d.at, VIA[d.via] || '', l.tier, cameFrom(l).src,
+      l.status.status || 'Waiting on a first call', l.status.source === 'firm_report' ? 'Your report' : l.status.status ? 'Saved here' : '', d.firm_report_status, l.status.signed ? 'Yes' : 'No']; }));
+  const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url;
+  a.download = client + '-ssdi-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function leadsView() {
+  const t = tally(), list = visible();
+  const stats = [['', t.total, 'Handed to you', 'all'], [' hot', t.waiting, 'Waiting on a first call', 'waiting'], ['', t.unreached, 'Not reached yet', 'unreached'],
+    ['', t.reached, 'Reached', 'reached'], ['', t.closed, 'Not a fit', 'closed'], [' win', t.signed, 'Signed', 'signed']];
+  const chips = [['all', 'All'], ['waiting', 'Waiting on a first call'], ['unreached', 'Not reached yet'], ['reached', 'Reached'], ['closed', 'Not a fit'], ['signed', 'Signed']];
+  return `${truth(t)}<div class="stats">${stats.map(s => `<div class="stat${s[0]}"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>
+    ${callFirstView()}
+    <div class="bar"><input type="search" id="q" placeholder="Search name, phone, email, state" value="${esc(search)}" aria-label="Search leads">
+      <div class="chips">${chips.map(([k, n]) => `<button class="chip" data-filter="${esc(k)}" aria-pressed="${filter === k}">${esc(n)}</button>`).join('')}</div>
+      <button class="btn ghost" data-export="leads">Download CSV</button></div>
+    ${list.length ? list.map(leadCard).join('') : `<div class="empty">${t.total ? 'No leads match this view.' : 'No leads yet.'}</div>`}
+    <p class="notes">${Object.values(feed.data_notes || {}).map(esc).join(' ')} Only leads actually handed to your firm are listed.</p>`;
+}
+
+function marketingView() {
+  const m = feed.marketing, t = tally();
+  if (!m) return '<div class="empty">Your access does not include the marketing view.</div>';
+  const link = a => safeUrl(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)}</a>` : '';
+  const spent = m.spend_as_of ? m.spend_total : null;
+  const pct = m.ad_budget && spent != null ? Math.min(100, Math.round(100 * spent / m.ad_budget)) : 0;
+  const budget = m.ad_budget ? `<div class="card"><h3>Ad budget</h3><div class="kv"><span>Spent so far</span><b>${spent == null ? 'Not available' : money(spent)} of ${money(m.ad_budget)}</b></div>
+      <div class="meter"><i data-w="${pct}"></i></div><div class="kv"><span>Left to spend</span><b>${spent == null ? '—' : money(m.ad_budget_remaining)}</b></div>
+      <div class="kv"><span>Spend counted through</span><b>${esc(m.spend_as_of || 'Not available')}</b></div></div>`
+    : `<div class="card"><h3>Lead package</h3><div class="kv"><span>Paid</span><b>${money(m.lead_package || m.paid_total)}</b></div>
+      <div class="kv"><span>Leads handed to you so far</span><b>${esc(t.total)}</b></div>
+      <p class="muted">You paid for leads, not for ad spend. Ad spend on this campaign is ours.</p></div>`;
+  return `<div class="cards">${budget}
+    <div class="card"><h3>What it produced</h3><div class="kv"><span>Leads handed to you</span><b>${esc(t.total)}</b></div>
+      <div class="kv"><span>Reached</span><b>${esc(t.reached + t.signed)}</b></div><div class="kv"><span>Signed</span><b>${esc(t.signed)}</b></div>
+      <div class="kv"><span>Cost per signed client</span><b>${t.signed && spent != null && m.ad_budget ? money(spent / t.signed) : t.signed ? '—' : 'No signed clients yet'}</b></div></div>
+    <div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
+      ${m.ad_budget ? `<div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div>` : ''}</div>
+    <div class="card"><h3>Ads running for you</h3><div class="links">${m.ads.map(link).join('') || '<span class="muted">No previews filed yet.</span>'}</div></div>
+    <div class="card"><h3>Files</h3><div class="links">${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
+  </div>`;
+}
+
+function signInView() {
+  return `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email. We email you a 6-digit code. No password.</p>
+    <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>
+    ${codeSent ? '<label for="code">6-digit code</label><input id="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>' : ''}
+    <div class="save"><button class="btn" type="submit">${codeSent ? 'Open workspace' : 'Email me a code'}</button>${codeSent ? '<button class="btn ghost" type="button" id="resend">Send a new code</button>' : ''}</div>
+    ${error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ''}</form>`;
+}
+
+function render() {
+  const active = document.activeElement, keep = active && active.id === 'q';
+  document.querySelector('#refresh').hidden = document.querySelector('#lock').hidden = !session;
+  document.querySelector('#updated').textContent = feed ? 'Updated ' + stamp(feed.generated_at) : '';
+  if (!session) { main.innerHTML = signInView(); return; }
+  if (!feed) { main.innerHTML = `<div class="empty">${error ? esc(error) : 'Loading…'}</div>`; return; }
+  main.innerHTML = `<div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="leads" aria-selected="${tab === 'leads'}">Leads</button>
+    <button class="tab" role="tab" data-tab="marketing" aria-selected="${tab === 'marketing'}">Marketing</button></div>` + (tab === 'leads' ? leadsView() : marketingView());
+  main.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  if (keep) { const q = document.querySelector('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+}
+
+main.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.export) return downloadCsv();
+  if (t.dataset.tab) { tab = t.dataset.tab; error = notice = ''; return render(); }
+  if (t.dataset.filter) { filter = t.dataset.filter; return render(); }
+  if (t.dataset.jump) { open = t.dataset.jump; filter = 'all'; search = ''; error = notice = ''; render();
+    const el = document.getElementById('lead-' + open); if (el) el.scrollIntoView({block: 'start'}); return; }
+  if (t.dataset.open) { open = open === t.dataset.open ? '' : t.dataset.open; error = notice = ''; return render(); }
+  if (t.id === 'resend') { try { await post('/login', {email}); notice = 'A new code is on its way.'; error = ''; } catch (err) { error = err.message; notice = ''; } return render(); }
+});
+main.addEventListener('input', e => {
+  if (e.target.id === 'q') { search = e.target.value; return render(); }
+  const f = e.target.closest('form[data-lead]');
+  if (f) drafts[f.dataset.lead] = {status: f.status.value, consult_date: f.consult_date.value, signed: f.signed.checked, note: f.note.value};
+});
+main.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'login') {
+    email = f.email.value.trim().toLowerCase(); error = notice = '';
+    try {
+      if (codeSent) { const j = await post('/verify', {email, code: f.code.value.trim()}); session = j.session; sessionStorage.setItem(KEY, session); codeSent = false; return load(); }
+      await post('/login', {email}); codeSent = true; notice = 'Check your email for the code.';
+    } catch (err) { error = err.message; }
+    render(); const c = document.querySelector('#code'); if (c) c.focus();
+    return;
+  }
+  if (f.dataset.lead) {
+    const uid = f.dataset.lead, payload = {status: f.status.value, consult_date: f.consult_date.value || null, signed: f.signed.checked, note: f.note.value};
+    drafts[uid] = {status: payload.status, consult_date: payload.consult_date || '', signed: payload.signed, note: payload.note};
+    saving = uid; error = notice = ''; render();
+    try {
+      await post('/basic/leads/' + encodeURIComponent(uid) + '/status', payload, true);
+      delete drafts[uid]; notice = 'Saved.'; saving = ''; await load(true); notice = 'Saved.'; render();
+    } catch (err) { saving = ''; if (err.status === 401) return signOut('Your session ended. Sign in again.'); error = err.message; render(); }
+  }
+});
+document.querySelector('#refresh').addEventListener('click', () => load());
+document.querySelector('#lock').addEventListener('click', () => signOut(''));
+load();
