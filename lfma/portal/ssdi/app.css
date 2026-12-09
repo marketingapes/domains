@@ -75,3 +75,4 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .callfirst .btn{padding:6px 12px;text-decoration:none;display:inline-block}
 .linkish{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--navy);cursor:pointer;text-align:left}.linkish:hover{text-decoration:underline}
 @media (max-width:760px){.callfirst li{grid-template-columns:24px 1fr auto}.callfirst li span{display:none}}
+.card.wide{grid-column:1/-1}.card.wide .kv b{text-align:right}.sofar{margin:0 0 8px;font-size:14.5px}.card.wide .kv+.sofar{margin:12px 0 0;color:var(--muted)}
