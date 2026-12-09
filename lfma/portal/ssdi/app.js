@@ -5,6 +5,15 @@
  * One firm per page (body data-client); a firm's sign-in never opens another firm's page. */
 const body = document.body, hub = body.dataset.hub, client = body.dataset.client, main = document.querySelector('#main');
 const KEY = 'perspective-session-' + client;
+/* A firm with several campaigns (Phillips, Kyle 2026-12-09) gets one view per campaign on the same page: body
+ * data-campaigns="id|Label;id|Label". The pick rides in ?c= and is sent to the hub as ?campaign=. A page without
+ * data-campaigns (Glassman, Go Referral) behaves exactly as before. */
+const CAMPAIGNS = (body.dataset.campaigns || '').split(';').map(x => x.split('|')).filter(x => /^[a-z0-9-]{2,30}$/.test(x[0])).map(x => ({id: x[0], label: x[1] || x[0]}));
+let campaign = CAMPAIGNS.length ? (CAMPAIGNS.find(c => c.id === new URLSearchParams(location.search).get('c')) || CAMPAIGNS[0]).id : '';
+const qs = () => campaign ? '?campaign=' + encodeURIComponent(campaign) : '';
+const SYSTEM = body.dataset.firmSystem || '';   // the firm's own system, named on the page ("Litify"); empty for the SSDI firms
+const WAITING = body.dataset.waitingLabel || 'Waiting on a first call';
+const CALL_FIRST_ON = body.dataset.callFirst !== 'off';
 const RELOAD_SECONDS = 120, CALL_FIRST = 10;
 let session = sessionStorage.getItem(KEY) || '', feed = null, error = '', notice = '', email = '', codeSent = false;
 let tab = 'leads', filter = 'all', search = '', saving = '', timer = null;
@@ -17,9 +26,10 @@ const day = v => { const d = new Date(v); return !v || isNaN(d) ? '—' : d.toLo
 const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
 const words = s => String(s || '').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-const SOURCE = {facebook: 'Facebook / Instagram', tiktok: 'TikTok', google: 'Google', direct: 'Direct visit'};
+const SOURCE = {facebook: 'Facebook / Instagram', tiktok: 'TikTok', google: 'Google', direct: 'Direct visit', website: 'Website form', legacy: 'Old lead list', litify: 'Your Litify report'};
 const BADGE = {'New': 'new', 'Contacted': 'blue', 'Consult booked': 'blue', 'Retained': 'ok', 'Not a fit': 'off', 'No response': 'off'};
-const VIA = {lawruler: 'Posted to your LawRuler', callgrid_no_call: 'Accepted by your call line, but no call was connected', firm_report: 'Listed on your report'};
+const VIA = {lawruler: 'Posted to your LawRuler', callgrid_no_call: 'Accepted by your call line, but no call was connected', firm_report: 'Listed on your report',
+  litify: 'On your Litify report', litify_post: 'Posted to your Litify. Not on the daily report yet', not_in_litify: 'We have this lead on record. It is not on your Litify report'};
 const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
 const tel = p => String(p || '').replace(/[^+0-9]/g, '');
 const delivery = l => l.delivery || {at: l.first_seen, via: '', confirmed: false, firm_report_status: '', firm_report: ''};
@@ -45,7 +55,7 @@ function callFirst() {
 }
 
 async function post(path, payload, auth) {
-  const r = await fetch(hub + '/portal/' + client + path, {method: 'POST', cache: 'no-store', credentials: 'omit',
+  const r = await fetch(hub + '/portal/' + client + path + (auth ? qs() : ''), {method: 'POST', cache: 'no-store', credentials: 'omit',
     headers: Object.assign({'Content-Type': 'application/json'}, auth ? {Authorization: 'Bearer ' + session} : {}), body: JSON.stringify(payload)});
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(typeof j.detail === 'string' ? j.detail : 'That did not work. Try again.'); e.status = r.status; throw e; }
@@ -57,7 +67,7 @@ function signOut(msg) { session = ''; feed = null; open = ''; sessionStorage.rem
 async function load(quiet) {
   if (!session) return render();
   try {
-    const r = await fetch(hub + '/portal/' + client + '/basic', {headers: {Authorization: 'Bearer ' + session}, cache: 'no-store', credentials: 'omit'});
+    const r = await fetch(hub + '/portal/' + client + '/basic' + qs(), {headers: {Authorization: 'Bearer ' + session}, cache: 'no-store', credentials: 'omit'});
     if (r.status === 401 || r.status === 403) return signOut(r.status === 403 ? 'Sign in with your own email.' : 'Your session ended. Sign in again.');
     if (!r.ok) throw new Error('The workspace could not load. Try Refresh.');
     feed = await r.json(); if (!quiet) error = '';
@@ -69,16 +79,19 @@ async function load(quiet) {
 function statusBadge(l) {
   const s = l.status.status, from = l.status.source === 'firm_report' ? ' · your report' : '';
   if (l.status.signed) return `<span class="badge ok">Signed${s && s !== 'Retained' ? ' · ' + esc(s) : ''}</span>`;
-  return s ? `<span class="badge ${BADGE[s] || ''}">${esc(s)}${from}</span>` : '<span class="badge new">Waiting on a first call</span>';
+  return s ? `<span class="badge ${BADGE[s] || ''}">${esc(s)}${from}</span>` : `<span class="badge new">${esc(WAITING)}</span>`;
 }
 // Ad pictures for the Marketing tab. The lead card never links out to an ad; the Marketing tab keeps its preview links (Kyle, Dec 9).
-const shots = (body.dataset.adShots || '').split(';').map(x => x.split('|')).filter(x => /^ads\/[\w-]+\.(jpg|png|webp)$/.test(x[0])).map(x => ({src: x[0], label: x[1] || 'Ad'}));
+const cap = s => s.replace(/(^|-)([a-z0-9])/g, (_, a, b) => b.toUpperCase());
+const shotList = () => (body.dataset['adShots' + cap(campaign)] ?? body.dataset.adShots ?? '').split(';').map(x => x.split('|')).filter(x => /^ads\/[\w-]+\.(jpg|png|webp)$/.test(x[0])).map(x => ({src: x[0], label: x[1] || 'Ad'}));
+let shots = shotList();
 function cameFrom(l) { return {src: SOURCE[l.source] || words(l.source) || 'Unknown', ad: l.ad.label || '', url: safeUrl(l.ad.url)}; }
 function title(l) { return l.name || 'Lead ' + l.lead_uid; }
 function why(l) {
   const d = delivery(l);
   if (stage(l) === 'unreached') return 'Not reached yet' + (d.firm_report_status ? ' (your report: ' + d.firm_report_status + ')' : '');
   if (d.via === 'callgrid_no_call') return 'Accepted by your call line, no call connected';
+  if (d.via === 'not_in_litify') return 'Not on your Litify report';
   return 'No call logged yet';
 }
 
@@ -88,7 +101,7 @@ function visible() {
     if (l.is_test) return false;
     if (filter === 'calls' ? !(l.calls || []).length : filter !== 'all' && stage(l) !== filter) return false;
     if (!q) return true;
-    return [l.name, l.email, l.phone, l.state, l.kind, l.tier, l.source, l.ad.label, l.lead_uid, l.status.status].some(v => String(v || '').toLowerCase().includes(q));
+    return [l.name, l.email, l.phone, l.state, l.kind, l.tier, l.role, l.source, l.ad.label, l.lead_uid, l.status.status].some(v => String(v || '').toLowerCase().includes(q));
   });
 }
 
@@ -114,12 +127,13 @@ function leadCard(l) {
   const c = cameFrom(l), d = delivery(l), isOpen = open === l.lead_uid, can = feed.viewer.can_edit;
   const fromReport = l.status.source === 'firm_report';
   const f = drafts[l.lead_uid] || {status: l.status.status || '', consult_date: l.status.consult_date || '', signed: l.status.signed, note: l.status.note || ''};
-  const sub = [l.state, l.kind].filter(Boolean).join(' · ');
+  const sub = [l.state, l.role || l.kind].filter(Boolean).join(' · ');
+  const got = d.via === 'litify' ? 'On your Litify ' : d.via === 'litify_post' ? 'Posted to your Litify ' : d.via === 'not_in_litify' ? 'Came in ' : 'Handed to you ';
   let h = `<article class="lead" id="lead-${esc(l.lead_uid)}">
     <button class="lead-head" data-open="${esc(l.lead_uid)}" aria-expanded="${isOpen}">
       <span class="who"><b>${esc(title(l))}</b><span>${esc(sub || (feed.viewer.contact ? '' : 'Contact details need more access'))}</span></span>
       <span class="kind">${l.tier ? `<span class="badge${l.tier === 'Qualified' ? ' blue' : ''}">${esc(l.tier)}</span>` : ''}${(l.calls || []).length ? ' <span class="badge rec">Recorded call</span>' : ''}</span>
-      <span class="came"><b>Handed to you ${esc(day(d.at))}</b><span>${esc(c.src)}</span></span>
+      <span class="came"><b>${got}${esc(day(d.at))}</b><span>${esc(c.src)}</span></span>
       <span>${statusBadge(l)}</span>
     </button>`;
   if (!isOpen) return h + '</article>';
@@ -129,10 +143,17 @@ function leadCard(l) {
     h += `<dt>Phone</dt><dd>${l.phone ? `<a href="tel:${esc(tel(l.phone))}">${esc(l.phone)}</a>` : '—'}</dd>`;
     h += `<dt>Email</dt><dd>${l.email ? `<a href="mailto:${esc(encodeURI(l.email))}">${esc(l.email)}</a>` : '—'}</dd><dt>State</dt><dd>${esc(l.state || '—')}</dd>`;
   }
-  h += `<dt>Asked for help</dt><dd>${esc(stamp(l.first_seen))} · ${esc(l.kind || 'Web lead')}</dd>`;
-  h += `<dt>Our screening</dt><dd>${esc(l.tier || 'Not screened')}</dd>`;
-  h += `<dt>Handed to you</dt><dd>${esc(stamp(d.at))}${VIA[d.via] ? ' · ' + esc(VIA[d.via]) : ''}</dd>`;
-  h += `<dt>Confirmed by text</dt><dd>${d.confirmed ? 'Yes, they tapped the link and confirmed their details' : 'No confirmation on record'}</dd>`;
+  if (SYSTEM) {   // a firm whose own system is the record (Phillips, Litify): say what that system shows, never a handoff we can't show
+    h += `<dt>Came in</dt><dd>${esc(day(l.first_seen))} · ${esc(l.kind || 'Lead')}</dd>`;
+    if (l.role) h += `<dt>Case type</dt><dd>${esc(l.role)}</dd>`;
+    if (l.tier) h += `<dt>Our follow-up</dt><dd>${esc(l.tier)}</dd>`;
+    h += `<dt>${esc(SYSTEM)}</dt><dd>${esc(VIA[d.via] || '—')}</dd>`;
+  } else {
+    h += `<dt>Asked for help</dt><dd>${esc(stamp(l.first_seen))} · ${esc(l.kind || 'Web lead')}</dd>`;
+    h += `<dt>Our screening</dt><dd>${esc(l.tier || 'Not screened')}</dd>`;
+    h += `<dt>Handed to you</dt><dd>${esc(stamp(d.at))}${VIA[d.via] ? ' · ' + esc(VIA[d.via]) : ''}</dd>`;
+    h += `<dt>Confirmed by text</dt><dd>${d.confirmed ? 'Yes, they tapped the link and confirmed their details' : 'No confirmation on record'}</dd>`;
+  }
   if (d.firm_report_status) h += `<dt>Your last report</dt><dd>${esc(d.firm_report_status)}${d.firm_report ? ' <span class="muted">(' + esc(d.firm_report) + ')</span>' : ''}</dd>`;
   h += `<dt>Came from</dt><dd>${esc(c.src)}${c.ad ? ' · ' + esc(c.ad) : ''}</dd>`;
   h += `<dt>Lead ID</dt><dd>${esc(l.lead_uid)}</dd></dl>`;
@@ -159,6 +180,7 @@ function leadCard(l) {
 /* The firm's own truth, in one paragraph. Counts only what is on record; nothing is rounded up. */
 function truth(t) {
   if (!t.total) return '<div class="truth">No leads have been handed to you yet. Each one appears here the moment it is.</div>';
+  if (SYSTEM) return truthSystem(t);
   const parts = [`We have handed you <b>${plural(t.total, 'lead', 'leads')}</b>.`];
   parts.push(t.reached + t.signed ? `You have reached <b>${t.reached + t.signed}</b>.` : 'None are marked as reached yet.');
   if (t.waiting) parts.push(`<b>${t.waiting}</b> ${t.waiting === 1 ? 'is' : 'are'} still waiting on a first call.`);
@@ -167,8 +189,19 @@ function truth(t) {
   parts.push(t.signed ? `<b>${t.signed} signed.</b>` : '<b>None signed yet.</b>');
   return `<div class="truth">${parts.join(' ')}<small>This is what is on record right now: your saved statuses first, then your latest report. If it looks wrong, set the status on the lead and it updates here.</small></div>`;
 }
+/* The same paragraph for a firm whose own system is the record: what is on the report, what is not, and the outcomes. */
+function truthSystem(t) {
+  const real = feed.leads.filter(l => !l.is_test), missing = real.filter(l => delivery(l).via === 'not_in_litify').length, on = t.total - missing;
+  const parts = [`This campaign has <b>${plural(t.total, 'lead', 'leads')}</b> on record.`, `<b>${on}</b> ${on === 1 ? 'is' : 'are'} on your ${esc(SYSTEM)} report.`];
+  if (missing) parts.push(`<b>${missing}</b> we have on record ${missing === 1 ? 'is' : 'are'} not on your ${esc(SYSTEM)} report.`);
+  if (t.unreached) parts.push(`<b>${t.unreached}</b> could not be reached.`);
+  if (t.closed) parts.push(`<b>${t.closed}</b> ${t.closed === 1 ? 'was' : 'were'} turned down.`);
+  if (t.reached) parts.push(`<b>${t.reached}</b> ${t.reached === 1 ? 'is' : 'are'} in progress.`);
+  parts.push(t.signed ? `<b>${t.signed} signed.</b>` : '<b>None signed yet.</b>');
+  return `<div class="truth">${parts.join(' ')}<small>This is what is on record right now: a status saved here first, then your latest ${esc(SYSTEM)} report. If it looks wrong, set the status on the lead and it updates here.</small></div>`;
+}
 function callFirstView() {
-  const list = callFirst();
+  const list = CALL_FIRST_ON ? callFirst() : [];
   if (!list.length) return '';
   return `<section class="callfirst"><h2>Call these ${list.length === 1 ? 'person' : list.length + ' people'} first</h2>
     <p>People nobody has called yet come first, newest on top. Then people you have not reached yet.</p><ol>${list.map(l => `<li>
@@ -187,19 +220,19 @@ function downloadCsv() {
   if (!session || !feed) return;
   const rows = [['Lead ID', 'Asked for help UTC', 'Handed to you UTC', 'How', 'Our screening', 'Came from', 'Status', 'Status from', 'Your last report', 'Signed']]
     .concat(feed.leads.filter(l => !l.is_test).map(l => { const d = delivery(l); return [l.lead_uid, l.first_seen, d.at, VIA[d.via] || '', l.tier, cameFrom(l).src,
-      l.status.status || 'Waiting on a first call', l.status.source === 'firm_report' ? 'Your report' : l.status.status ? 'Saved here' : '', d.firm_report_status, l.status.signed ? 'Yes' : 'No']; }));
+      l.status.status || WAITING, l.status.source === 'firm_report' ? 'Your report' : l.status.status ? 'Saved here' : '', d.firm_report_status, l.status.signed ? 'Yes' : 'No']; }));
   const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
   const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url;
-  a.download = client + '-ssdi-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.download = (body.dataset.slug || client + '-ssdi') + (campaign ? '-' + campaign : '') + '-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function leadsView() {
   const t = tally(), list = visible();
-  const stats = [['', t.total, 'Handed to you', 'all'], [' hot', t.waiting, 'Waiting on a first call', 'waiting'], ['', t.unreached, 'Not reached yet', 'unreached'],
+  const stats = [['', t.total, SYSTEM ? 'Leads on record' : 'Handed to you', 'all'], [' hot', t.waiting, WAITING, 'waiting'], ['', t.unreached, 'Not reached yet', 'unreached'],
     ['', t.reached, 'Reached', 'reached'], ['', t.closed, 'Not a fit', 'closed'], [' win', t.signed, 'Signed', 'signed']];
-  const chips = [['all', 'All'], ['waiting', 'Waiting on a first call'], ['unreached', 'Not reached yet'], ['reached', 'Reached'], ['closed', 'Not a fit'], ['signed', 'Signed']];
+  const chips = [['all', 'All'], ['waiting', WAITING], ['unreached', 'Not reached yet'], ['reached', 'Reached'], ['closed', 'Not a fit'], ['signed', 'Signed']];
   if (feed.leads.some(l => !l.is_test && (l.calls || []).length)) chips.push(['calls', 'Has a recorded call']);
   return `${truth(t)}<div class="stats">${stats.map(s => `<div class="stat${s[0]}"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>
     ${callFirstView()}
@@ -207,7 +240,7 @@ function leadsView() {
       <div class="chips">${chips.map(([k, n]) => `<button class="chip" data-filter="${esc(k)}" aria-pressed="${filter === k}">${esc(n)}</button>`).join('')}</div>
       <button class="btn ghost" data-export="leads">Download CSV</button></div>
     ${list.length ? list.map(leadCard).join('') : `<div class="empty">${t.total ? 'No leads match this view.' : 'No leads yet.'}</div>`}
-    <p class="notes">${Object.values(feed.data_notes || {}).map(esc).join(' ')} Only leads actually handed to your firm are listed.</p>`;
+    <p class="notes">${Object.values(feed.data_notes || {}).map(esc).join(' ')} ${SYSTEM ? '' : 'Only leads actually handed to your firm are listed.'}</p>`;
 }
 
 /* What happened so far, as cost per person at each step (Kyle 2026-12-09). Spend is the campaign ledger's real ad spend;
@@ -216,15 +249,19 @@ function soFar(m, t, spent) {
   if (spent == null || !t.total) return '';
   const real = feed.leads.filter(l => !l.is_test), qualified = real.filter(l => l.tier === 'Qualified').length, reached = t.reached + t.signed;
   const per = n => n ? money(spent / n) : '—';
-  const rows = [['People who asked for help and were handed to you', t.total, per(t.total) + ' each'],
-    ['Of those, passed our screening questions', qualified, qualified ? per(qualified) + ' each' : 'None yet'],
-    ['Reached by your team so far', reached, reached ? per(reached) + ' per conversation' : 'Nobody reached yet'],
-    ['Signed as clients', t.signed, t.signed ? per(t.signed) + ' per signed client' : 'No signed clients yet']];
+  const onReport = real.filter(l => delivery(l).via === 'litify').length;
+  const rows = SYSTEM ? [['People who asked for help', t.total, per(t.total) + ' each'],
+    ['Of those, on your ' + SYSTEM + ' report', onReport, onReport ? per(onReport) + ' each' : 'None yet']]
+    : [['People who asked for help and were handed to you', t.total, per(t.total) + ' each'],
+    ['Of those, passed our screening questions', qualified, qualified ? per(qualified) + ' each' : 'None yet']];
+  rows.push(...(SYSTEM ? [] : [['Reached by your team so far', reached, reached ? per(reached) + ' per conversation' : 'Nobody reached yet']]),
+    ['Signed as clients', t.signed, t.signed ? per(t.signed) + ' per signed client' : 'No signed clients yet']);
   const open = t.waiting + t.unreached;
   return `<div class="card wide"><h3>What has happened so far</h3>
     <p class="sofar">${money(spent)} of ad spend has gone into this campaign${m.spend_as_of ? ' (counted through ' + esc(m.spend_as_of) + ')' : ''}. Here is what each step has cost.</p>
     ${rows.map(r => `<div class="kv"><span>${esc(r[0])}</span><b>${esc(r[1])} · ${esc(r[2])}</b></div>`).join('')}
-    ${open ? `<p class="sofar">${plural(open, 'person is', 'people are')} still open: waiting on a first call or not reached yet. Every one reached brings the cost per conversation down.</p>` : ''}</div>`;
+    ${open && !SYSTEM ? `<p class="sofar">${plural(open, 'person is', 'people are')} still open: waiting on a first call or not reached yet. Every one reached brings the cost per conversation down.</p>` : ''}
+    ${m.note ? `<p class="sofar">${esc(m.note)}</p>` : ''}</div>`;
 }
 
 function marketingView() {
@@ -236,15 +273,18 @@ function marketingView() {
   const budget = m.ad_budget ? `<div class="card"><h3>Ad budget</h3><div class="kv"><span>Spent so far</span><b>${spent == null ? 'Not available' : money(spent)} of ${money(m.ad_budget)}</b></div>
       <div class="meter"><i data-w="${pct}"></i></div><div class="kv"><span>Left to spend</span><b>${spent == null ? '—' : money(m.ad_budget_remaining)}</b></div>
       <div class="kv"><span>Spend counted through</span><b>${esc(m.spend_as_of || 'Not available')}</b></div></div>`
+    : m.paid_total == null && !m.lead_package ? `<div class="card"><h3>Ad spend</h3><div class="kv"><span>Spent so far</span><b>${spent == null ? 'No ad spend' : money(spent)}</b></div>
+      ${spent == null ? '' : `<div class="kv"><span>Spend counted through</span><b>${esc(m.spend_as_of)}</b></div>`}
+      <p class="muted">${esc(m.note || 'No invoice is filed for this campaign.')}</p></div>`
     : `<div class="card"><h3>Lead package</h3><div class="kv"><span>Paid</span><b>${money(m.lead_package || m.paid_total)}</b></div>
       <div class="kv"><span>Leads handed to you so far</span><b>${esc(t.total)}</b></div>
       <p class="muted">You paid for leads, not for ad spend. Ad spend on this campaign is ours.</p></div>`;
   return `<div class="cards">${soFar(m, t, spent)}${budget}
-    <div class="card"><h3>What it produced</h3><div class="kv"><span>Leads handed to you</span><b>${esc(t.total)}</b></div>
+    <div class="card"><h3>What it produced</h3><div class="kv"><span>${SYSTEM ? 'Leads on record' : 'Leads handed to you'}</span><b>${esc(t.total)}</b></div>
       <div class="kv"><span>Reached</span><b>${esc(t.reached + t.signed)}</b></div><div class="kv"><span>Signed</span><b>${esc(t.signed)}</b></div>
-      <div class="kv"><span>Cost per signed client</span><b>${t.signed && spent != null && m.ad_budget ? money(spent / t.signed) : t.signed ? '—' : 'No signed clients yet'}</b></div></div>
-    <div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
-      ${m.ad_budget ? `<div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div>` : ''}</div>
+      <div class="kv"><span>Cost per signed client</span><b>${t.signed && spent != null && (m.ad_budget || SYSTEM) ? money(spent / t.signed) : t.signed ? '—' : 'No signed clients yet'}</b></div></div>
+    ${m.paid_total == null ? '' : `<div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
+      ${m.ad_budget ? `<div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div>` : ''}</div>`}
     <div class="card wide"><h3>Ads running for you</h3>${shots.length ? `<div class="shots">${shots.map(a => `<figure><img src="${esc(a.src)}" alt="${esc(a.label)}" loading="lazy"><figcaption>${esc(a.label)}</figcaption></figure>`).join('')}</div>` : ''}<div class="links">${m.ads.map(link).join('') || (shots.length ? '' : '<span class="muted">No previews filed yet.</span>')}</div></div>
     <div class="card"><h3>Files</h3><div class="links">${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
   </div>`;
@@ -264,7 +304,9 @@ function render() {
   document.querySelector('#updated').textContent = feed ? 'Updated ' + stamp(feed.generated_at) : '';
   if (!session) { main.innerHTML = signInView(); return; }
   if (!feed) { main.innerHTML = `<div class="empty">${error ? esc(error) : 'Loading…'}</div>`; return; }
-  main.innerHTML = `<div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="leads" aria-selected="${tab === 'leads'}">Leads</button>
+  if (campaign && feed.campaign_id !== campaign) { main.innerHTML = '<div class="empty">Loading…</div>'; return; }   // never show one campaign's leads under another's name
+  const picker = CAMPAIGNS.length ? `<div class="camps" role="group" aria-label="Campaign">${CAMPAIGNS.map(c => `<button class="camp" data-campaign="${esc(c.id)}" aria-pressed="${c.id === campaign}">${esc(c.label)}</button>`).join('')}</div>` : '';
+  main.innerHTML = picker + `<div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="leads" aria-selected="${tab === 'leads'}">Leads</button>
     <button class="tab" role="tab" data-tab="marketing" aria-selected="${tab === 'marketing'}">Marketing</button></div>` + (tab === 'leads' ? leadsView() : marketingView());
   main.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   if (keep) { const q = document.querySelector('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
@@ -273,6 +315,11 @@ function render() {
 main.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.export) return downloadCsv();
+  if (t.dataset.campaign && t.dataset.campaign !== campaign) {
+    campaign = t.dataset.campaign; shots = shotList(); feed = null; open = ''; filter = 'all'; search = ''; error = notice = '';
+    history.replaceState(null, '', location.pathname + '?c=' + encodeURIComponent(campaign));
+    render(); return load();
+  }
   if (t.dataset.tab) { tab = t.dataset.tab; error = notice = ''; return render(); }
   if (t.dataset.filter) { filter = t.dataset.filter; return render(); }
   if (t.dataset.jump) { open = t.dataset.jump; filter = 'all'; search = ''; error = notice = ''; render();
