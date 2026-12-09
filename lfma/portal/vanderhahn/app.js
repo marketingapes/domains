@@ -56,7 +56,7 @@ function statusBadge(l) {
 function cameFrom(l) {
   const src = SOURCE[l.source] || words(l.source) || 'Unknown';
   const ad = l.ad.label && l.ad.label !== 'welcome' ? l.ad.label : '';
-  return {src, ad, url: safeUrl(l.ad.url)};
+  return {src, ad};
 }
 function title(l) { return l.name ? l.name : (KIND[l.kind] || words(l.kind) || 'Lead'); }
 
@@ -91,7 +91,7 @@ function leadCard(l) {
   }
   h += `<dt>Role</dt><dd>${esc(words(l.role) || '—')}</dd><dt>Practice type</dt><dd>${esc(l.org_type || '—')}</dd>`;
   h += `<dt>Came in</dt><dd>${esc(stamp(l.first_seen))} · ${esc(KIND[l.kind] || words(l.kind))}${l.tier ? ' · Tier ' + esc(l.tier) : ''}</dd>`;
-  h += `<dt>Came from</dt><dd>${esc(c.src)}${c.ad ? ' · ' + (c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.ad)}</a>` : esc(c.ad)) : ''}</dd></dl>`;
+  h += `<dt>Came from</dt><dd>${esc(c.src)}${c.ad ? ' · ' + esc(c.ad) : ''}${c.ad && feed.marketing ? ' · <button class="btn ghost" type="button" data-tab="marketing">View campaign ad captures</button>' : ''}</dd></dl>`;
   h += `<dl><dt>Lead ID</dt><dd>${esc(l.lead_uid)}</dd></dl>`;
   if (feed.viewer.contact && !l.is_test && (l.email || l.phone)) {
     h += '<div class="quick">' + (l.phone ? `<a class="btn ghost" href="tel:${esc(l.phone.replace(/[^+0-9]/g, ''))}">Call</a>` : '') +
@@ -164,6 +164,48 @@ function leadsView() {
     <p class="notes">${Object.values(feed.data_notes || {}).map(esc).join(' ')}</p>`;
 }
 
+// This capture is public ad artwork, not private campaign data. Render it only in
+// the authorized Marketing view for this exact client and campaign.
+const MULTIPLAN_CAPTURE = Object.freeze({
+  label: 'MultiPlan & Zelis Provider Updates',
+  placement: 'Facebook mobile feed',
+  captured_on: '2026-12-08',
+  image_path: '/portal/vanderhahn/ad-previews/multiplan-mobile-feed-2026-12-08.jpg',
+  alt: 'Best Tort Lawyers ad for healthcare providers and facilities about MultiPlan and Zelis repricing. Button: See details.'
+});
+
+function adImagePath(path) {
+  if (typeof path !== 'string' || !/^[a-z0-9-]+$/.test(client)) return '';
+  const prefix = '/portal/' + client + '/ad-previews/';
+  return path.startsWith(prefix) && /^[a-z0-9][a-z0-9._-]*\.(?:jpe?g|png|webp)$/i.test(path.slice(prefix.length)) ? path : '';
+}
+function adExternalLink(value, kind) {
+  if (typeof value !== 'string') return '';
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+    if (kind === 'drive') return u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+\/view\/?$/.test(u.pathname) ? u.href : '';
+    if (u.hostname === 'fb.me' && /^\/[\w-]+\/?$/.test(u.pathname) && !u.search && !u.hash) return u.href;
+    return u.hostname === 'www.instagram.com' && /^\/(?:p|reel)\/[\w-]+\/?$/.test(u.pathname) && !u.search && !u.hash ? u.href : '';
+  } catch { return ''; }
+}
+function adCreativeCards(data) {
+  if (!session || data?.client !== client || !data.marketing) return '<p class="muted">No approved ad captures filed yet.</p>';
+  const manifest = Array.isArray(data.marketing.ad_creatives) ? data.marketing.ad_creatives : [];
+  const approved = manifest.filter(a => a && a.campaign_id === data.campaign_id && adImagePath(a.image_path) && /^\d{4}-\d{2}-\d{2}$/.test(a.captured_on || ''));
+  const creatives = approved.length ? approved : (client === 'vanderhahn' && data.campaign_id === 'MULTIPLAN-PILOT-001' ? [MULTIPLAN_CAPTURE] : []);
+  return creatives.map(a => {
+    const image = adImagePath(a.image_path);
+    const drive = a.drive_verified === true ? adExternalLink(a.drive_url, 'drive') : '';
+    const preview = a.preview_verified === true ? adExternalLink(a.preview_url, 'preview') : '';
+    return `<figure class="ad-creative">
+      <img src="${esc(image)}" alt="${esc(a.alt || a.label || 'Campaign ad screenshot')}" loading="lazy" decoding="async" width="330" height="550">
+      <figcaption><b>${esc(a.label || 'Ad capture')}</b><span>${esc(a.placement || 'Placement not specified')} · Captured ${esc(a.captured_on)}</span></figcaption>
+      ${drive || preview ? `<div class="links">${drive ? `<a href="${esc(drive)}" target="_blank" rel="noopener noreferrer">Download capture from Drive</a>` : ''}${preview ? `<a href="${esc(preview)}" target="_blank" rel="noopener noreferrer">Open shareable preview</a>` : ''}</div>` : ''}
+    </figure>`;
+  }).join('') || '<p class="muted">No approved ad captures filed yet.</p>';
+}
+
 function marketingView() {
   const m = feed.marketing;
   if (!m) return '<div class="empty">Your access does not include the marketing view.</div>';
@@ -179,7 +221,7 @@ function marketingView() {
       <p class="muted">These are captured activities, not paid conversion totals. The source label alone does not prove paid attribution.</p></div>
     <div class="card"><h3>Invoice</h3><div class="kv"><span>${esc(m.invoices || 'Invoice')}</span><b>${money(m.paid_total)} paid</b></div>
       <div class="kv"><span>Ad budget</span><b>${money(m.ad_budget)}</b></div><div class="kv"><span>Management</span><b>${money(m.fees)}</b></div></div>
-    <div class="card"><h3>Ads running for you</h3><div class="links">${m.ads.map(link).join('') || '<span class="muted">No previews filed yet.</span>'}</div></div>
+    <section class="card ad-card" aria-label="Campaign ad captures"><h3>Campaign ad captures</h3><p class="muted">See the ad as it appeared in the feed. A dated capture does not indicate current delivery.</p><div class="ad-creatives">${adCreativeCards(feed)}</div></section>
     <div class="card"><h3>Files &amp; downloads</h3><div class="links"><button class="btn ghost" data-export="summary">Download campaign summary CSV</button>${m.files.map(link).join('') || '<span class="muted">No files filed yet.</span>'}</div></div>
   </div>`;
 }
