@@ -23,6 +23,7 @@ automatic call, CRM enrollment, or submission-success message.
 | `sitemap.xml` | Lists only the public homepage |
 | `privacy/index.html` | Existing preview policy; still noindex and excluded from the sitemap pending review |
 | `pricing/index.html`, `order/index.html`, `anti-agency/index.html` | Existing unfinished pages; retain their noindex directives and remain outside the sitemap |
+| `templates/firm-demo/` | Reusable firm-facing demo page template (firm types its name, watches the intake steps, gets an on-page read). Offer section is a marked placeholder. No form endpoint, nothing is sent. noindex, excluded in robots.txt, not linked from the site |
 | `james/index.html` | Private capabilities page for a partner conversation (James / LATTROS); noindex, excluded in robots.txt, not linked from the site |
 | `404.html` | Existing not-found page |
 | `favicon.svg`, `site.webmanifest` | Existing supporting assets |
