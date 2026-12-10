@@ -102,7 +102,7 @@
 
   // Fit read: plain rules, shown to the firm exactly as scored.
   function fit(f) {
-    var speed = f.speed.value, ads = f.ads.value, budget = f.budget.value, out = [];
+    var speed = f.elements.speed.value, ads = f.elements.ads.value, budget = f.elements.budget.value, out = [];
     if (speed === 'next_day' || speed === 'unsure') out.push('Your slowest point is the first call. People who confirm and wait a day rarely answer. Fix that before spending more on ads.');
     else out.push('Calling inside the hour is the part most firms miss. You have it, so more of what you pay for should turn into conversations.');
     if (ads === 'yes') out.push('You already run ads, so the first job is showing you which of them produce people your firm actually wants.');
@@ -118,7 +118,7 @@
     note.hidden = false; note.className = 'note ok fit'; note.innerHTML = '';
     var d = el('div'); d.appendChild(el('b', '', 'Your read:'));
     lines.forEach(function (t) { d.appendChild(el('p', '', t)); }); note.appendChild(d);
-    track('ee_demo_fit_read', { first_call_speed: qf.speed.value, runs_ads: qf.ads.value, ad_budget: qf.budget.value });
+    track('ee_demo_fit_read', { first_call_speed: qf.elements.speed.value, runs_ads: qf.elements.ads.value, ad_budget: qf.elements.budget.value });
   });
   track('ee_page_view');
 })();
