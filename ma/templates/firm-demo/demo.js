@@ -100,8 +100,24 @@
     $('fitNote').hidden = true;
     $('stageWrap').hidden = false;
     go(0);
-    $('stageWrap').focus();
+    var art = $('pressScene'), board = $('engineConsole');
+    board.hidden = false;
+    art.classList.remove('is-pressing');
+    board.classList.remove('is-running');
+    // Flush style once so a second Enter press replays both effects.
+    void board.offsetWidth;
+    art.classList.add('is-pressing');
+    board.classList.add('is-running');
+    // Hold the scene in view so the viewer sees the key press before the reveal.
+    window.clearTimeout(state.revealTimer);
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) board.focus();
+    else state.revealTimer = window.setTimeout(function () {
+      if (document.activeElement === form.querySelector('button') || form.contains(document.activeElement) ||
+          document.activeElement === document.body) board.focus();
+    }, 500);
   });
+  $('showWorkflow').addEventListener('click', function () { $('stageWrap').focus(); });
   $('demoNext').addEventListener('click', function () {
     if (state.step === 4) {
       state.booked = true;
