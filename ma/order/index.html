@@ -527,7 +527,7 @@
           <div><label for="type">You are a</label><select id="type" name="type"><option value="firm">Law firm</option><option value="aggregator">Lead buyer / network</option><option value="agency">Agency</option></select></div>
           <div><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" required autocomplete="name"></div>
           <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          <div><label for="phone">Mobile (for the confirmation text)</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
           <div><label for="transfer_number">Intake line for live transfers</label><input id="transfer_number" name="transfer_number" type="tel" placeholder="(555) 555-5555"></div>
         </div>
       </fieldset>
@@ -567,12 +567,13 @@
         <button class="btn cta btn-big" type="submit" data-cta-id="order_submit">Place the order <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3 1.4-1.4Z"/></svg></button>
       </div>
       <p class="err" id="err">Something didn't send. Email <a href="mailto:kyleg@marketingapes.com" style="color:var(--cyan)">kyleg@marketingapes.com</a> and we'll take it from there.</p>
-      <p class="form-note">Nothing is charged here. Kyle confirms the order within the hour, sends the secure payment link, and the campaign goes live once it's paid. Flat marketing fees; nothing is contingent on case outcomes.</p>
+      <p class="form-note">Nothing is charged or launched here. Marketing Apes reviews your request before sending payment or launch instructions. Flat marketing fees; nothing is contingent on case outcomes.</p>
     </form>
 
     <section class="thanks" id="thanks" aria-live="polite">
-      <h2>Receipt not verified.</h2>
-      <p>This page cannot confirm that your request was saved. No payment or launch has been confirmed. If you need confirmation, <a href="mailto:kyleg@marketingapes.com">contact Marketing Apes</a> rather than resubmitting.</p>
+      <h2 id="receipt-title">Receipt not verified.</h2>
+      <p id="receipt-detail">We could not confirm that your request was saved. No payment or launch has been confirmed.</p>
+      <p><a href="mailto:kyleg@marketingapes.com">Contact Marketing Apes</a> if you need help. If the receipt was not verified, check with us before sending again.</p>
     </section>
 
     <p class="fine-print">Marketing Apes is a marketing company, not a law firm. Firms are responsible for their own advertising compliance.</p>
@@ -604,17 +605,32 @@
       var fd = new FormData(form), data = {};
       fd.forEach(function(v,k){ if (k === 'case_types') { data.case_types = (data.case_types ? data.case_types + ', ' : '') + v; } else { data[k] = v; } });
       data.case_types = data.case_types || '';
-      data.source_url = location.href;
+      data.source_url = location.origin + location.pathname;
       data.tenant_id = EE_TENANT.tenant_id;
-      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+      var btn = form.querySelector('button[type=submit]');
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = 'Sending…';
       document.getElementById('err').style.display = 'none';
-      fetch(ORDER_HOOK, {method:'POST', mode:'no-cors', body: new URLSearchParams(data)})
-        .then(function(){
-          window.dataLayer.push({event:'ee_order_request_attempted',tenant_id:EE_TENANT.tenant_id,domain:EE_TENANT.domain});
-          form.style.display = 'none'; document.getElementById('thanks').style.display = 'block';
-          document.getElementById('thanks').scrollIntoView({behavior:'smooth'});
+      function showReceipt(confirmed) {
+        if (confirmed) {
+          document.getElementById('receipt-title').textContent = 'Request received.';
+          document.getElementById('receipt-detail').textContent = 'Marketing Apes recorded your request. Nothing has been charged or launched.';
+        }
+        form.style.display = 'none';
+        var receipt = document.getElementById('thanks');
+        receipt.style.display = 'block';
+        receipt.scrollIntoView({behavior:'smooth'});
+      }
+      // A generic Make acknowledgement is not a saved order. The order
+      // scenario emits exactly {"ok":true} only after the Buyer Board write.
+      fetch(ORDER_HOOK, {method:'POST', credentials:'omit', redirect:'error', body:new URLSearchParams(data), signal:AbortSignal.timeout(22000)})
+        .then(function(res){
+          if (res.status !== 200 || !/^application\/json(?:\s*;|\s*$)/i.test(res.headers.get('Content-Type') || '')) return false;
+          return res.json().then(function(body){
+            return !!body && Object.keys(body).length === 1 && body.ok === true;
+          });
         })
-        .catch(function(){ btn.disabled = false; btn.textContent = 'Place the order'; document.getElementById('err').style.display = 'block'; });
+        .then(showReceipt, function(){ showReceipt(false); });
     });
   </script>
 </body>
