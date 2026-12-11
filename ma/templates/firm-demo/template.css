@@ -19,3 +19,22 @@ h1{font-size:clamp(2.6rem,5.25vw,5rem);margin:12px 0 18px} h2{font-size:clamp(1.
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem}footer a{margin-right:14px}footer .legal{margin-top:10px;max-width:88ch}
 @media(max-width:780px){.c{width:calc(100% - 32px)}.hero{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{letter-spacing:.05em;font-size:.65rem}}
 @media(max-width:390px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.setup{grid-template-columns:1fr 1fr}.setup .f:nth-child(2){grid-column:1/-1;grid-row:2}.setup .btn{grid-row:3}.mast{gap:8px}}
+
+/* The original artwork is still the launch frame. The key lights up and the scene reacts on Enter. */
+.art{position:relative;isolation:isolate}.art img{transform-origin:45% 78%}
+.key-light{position:absolute;top:85%;left:47%;width:17%;height:9%;border-radius:30%;background:var(--neon);filter:blur(10px);opacity:0;transform:translate(-50%,-50%) rotate(-13deg);pointer-events:none;mix-blend-mode:screen}
+.is-pressing img{animation:ape-press .62s cubic-bezier(.2,.7,.24,1)}
+.is-pressing .key-light{animation:key-flash .72s ease-out}
+@keyframes ape-press{0%,100%{transform:none}38%{transform:translateY(3px) scale(1.018)}}
+@keyframes key-flash{0%,100%{opacity:0}28%{opacity:.95}60%{opacity:.5}}
+.console{margin:0 0 22px;padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at 83% 0,#1d3828,transparent 47%),#0b120e;border:1px solid #345742;border-radius:20px;box-shadow:0 18px 66px #0008;scroll-margin-top:15px}
+.console-head,.console-foot{display:flex;justify-content:space-between;gap:14px;align-items:center}.console-head{align-items:flex-start}.console-head h2{margin-top:8px}.console-copy{color:var(--muted);margin:11px 0 18px}
+.console-tag{border:1px solid #4c7759;padding:6px 8px;border-radius:6px;text-align:center}.console-dot{display:inline-block;border-radius:100%;width:7px;height:7px;margin:1px 6px 1px 0;background:var(--neon);box-shadow:0 0 14px var(--neon)}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{min-width:0;padding:clamp(15px,3vw,25px);background:#090e0b;border:1px solid #2f4b38;border-radius:14px}.metric h3{font-size:1rem;letter-spacing:0;line-height:1.25}.value{font-size:clamp(1.55rem,4vw,3.2rem);font-weight:750;letter-spacing:-.07em;line-height:1.15;margin:10px 0;color:var(--muted);font-variant-numeric:tabular-nums}.value strong{color:var(--neon)}.value span:not(.sr-only){font-weight:400;font-size:.65em;margin-inline:.15em}
+.spark{display:block;width:100%;max-height:100px;overflow:visible}.spark .grid-lines{stroke:#283e30;fill:none;stroke-width:1}.spark-line{stroke:var(--neon);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #3dff8a77)}.spark circle{fill:var(--neon)}
+.is-running{animation:console-rise .55s ease-out both}.is-running .spark-line{stroke-dasharray:1;animation:signal-draw 1s cubic-bezier(.2,.7,.24,1) both}.is-running .spark circle{animation:signal-dot 1s ease-out both}
+@keyframes console-rise{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:none}}@keyframes signal-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes signal-dot{0%,70%{opacity:0}100%{opacity:1}}
+.console-foot{margin-top:15px}.console-foot .fine{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:540px){.metric-grid{grid-template-columns:1fr}.console-foot{align-items:stretch;flex-direction:column}.console-head{flex-wrap:wrap}.console-tag{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.art.is-pressing img,.is-pressing .key-light,.is-running,.is-running .spark-line,.is-running .spark circle{animation:none}}
