@@ -1,130 +1,77 @@
-<!DOCTYPE html>
-<html lang="en" class="nojs">
+<!doctype html>
+<html lang="en">
 <head>
-<!-- Google Tag Manager (same container as the marketingapes.com home page) -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMVJ33');</script>
-<!-- End Google Tag Manager -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <meta name="ee-brand" content="marketingapes.com">
 <meta name="ee-page-type" content="demo-template">
 <meta name="ee-campaign" content="MA-FIRM-DEMO-TEMPLATE">
-<title>Watch your own intake run | Marketing Apes</title>
-<meta name="description" content="Type your firm name, pick your practice and watch what a person sees from the ad to your intake desk. One minute. Nothing to install.">
+<title>Evolution Engine · Firm Demo | Marketing Apes</title>
+<meta name="description" content="Run a sample law firm campaign. See the page, ads, Sofia, intake and the record in Perspective.">
 <link rel="canonical" href="https://marketingapes.com/templates/firm-demo/">
-<!-- TEMPLATE: stays noindex. Copy the folder, fill the offer block, then decide on indexing. -->
-<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="template.css">
+<link rel="stylesheet" href="template.css?v=2">
+<script src="demo.js?v=2" defer></script>
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMVJ33" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main">
-  <div class="c">
-    <a class="logo" href="/"><i aria-hidden="true"></i>Marketing Apes</a>
-    <div class="navr">
-      <a href="#see">What you see</a>
-      <a class="keep" href="#run">Run my demo</a>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
-<section class="hero" id="run">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="c">
-    <p class="eyebrow">One minute · nothing to install</p>
-    <h1><span class="w" style="animation-delay:.1s">Watch</span> <span class="w" style="animation-delay:.18s">your</span> <span class="w" style="animation-delay:.26s">own</span> <span class="b"><span class="w" style="animation-delay:.42s">intake</span> <span class="w" style="animation-delay:.5s">run.</span></span></h1>
-    <p class="sub">Type your firm name and pick your practice. You will see exactly what a person sees from the ad to your intake desk, and the page your firm gets that shows every inquiry.</p>
-    <form id="setupForm" class="setup" autocomplete="off">
-      <label class="f"><span>Firm name</span><input id="dFirm" required maxlength="80" placeholder="Your firm"></label>
+<header class="c mast"><a href="/" class="logo"><i aria-hidden="true"></i> Marketing Apes</a><span class="tag">SIMULATION · NO LIVE ACTIONS</span></header>
+<main id="main" class="c">
+<section id="run" class="hero" aria-labelledby="title">
+ <div class="hero-copy"><p class="kick">Evolution Engine / Firm Demo</p>
+ <h1 id="title">Run my campaign.<br><em>Hit Enter.</em></h1>
+ <p class="lead">See what happens when marketing and intake work together. Try one campaign for your firm, then see what Perspective records.</p>
+ <div id="controls" hidden><form id="setupForm" class="setup" autocomplete="off" method="post">
+      <label class="f"><span>Firm name</span><input id="dFirm" maxlength="80" placeholder="Your firm"></label>
       <label class="f"><span>Practice</span>
         <select id="dPractice">
           <optgroup label="Plaintiff"><option value="mva">Car and truck accidents</option><option value="tort">Mass tort</option><option value="ssdi">Social Security disability</option><option value="wc">Workers' compensation</option><option value="med">Medical malpractice</option></optgroup>
           <optgroup label="Other practices"><option value="fam">Family law</option><option value="emp">Employment</option><option value="imm">Immigration</option><option value="est">Estate planning and probate</option><option value="biz">Business and commercial</option><option value="crim">Criminal defense</option></optgroup>
         </select></label>
-      <label class="f"><span>State</span><input id="dState" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="CA"></label>
-      <button class="btn btn-p" type="submit" data-ee-cta="demo_run">Run my demo <span class="arr" aria-hidden="true">&rarr;</span></button>
+      <label class="f"><span>State</span><input id="dState" maxlength="2" pattern="[A-Za-z]{2}" value="CA" placeholder="CA"></label>
+      <button class="btn btn-p" type="submit">Run my campaign <kbd aria-hidden="true">Enter ↵</kbd></button>
     </form>
-    <p class="fine">Nothing you type here is sent anywhere. The demo runs in your browser.</p>
-
-    <div id="stageWrap" hidden>
-      <ol class="steps" id="demoSteps"><li>1 Your questions</li><li>2 The text</li><li>3 They confirm</li><li>4 Sent to you</li></ol>
-      <div class="stage">
-        <div class="phone" aria-live="polite">
-          <div class="screen"><div class="sbar"><span>What the person sees</span><span id="scrNo">1 / 4</span></div><div id="screen"></div></div>
-        </div>
-        <div class="side">
-          <h3>This is <span id="sideFirm" style="color:var(--neon)">your firm</span>'s intake</h3>
-          <p>Most firms pay for names and then chase them. Here the person answers your questions, gets a text, and confirms their own details before your team ever sees them. People who do not confirm are not sent and do not count.</p>
-          <div class="result" id="resultBox" hidden>
-            <div class="hd"><span id="rFirm">Results page</span><span class="live"><i></i>Demo view</span></div>
-            <div class="row"><div><b>Sample Person</b><small id="rWhat"></small></div><span class="chip a">Confirmed</span></div>
-            <div class="row" style="margin-top:8px"><div><b>Came from</b><small>Meta ad · "Question" version · today</small></div><span class="chip o">Not called yet</span></div>
-            <p class="plain" id="rPlain"></p>
-            <p class="sample">Sample record for this demo. Not a real person.</p>
-          </div>
-          <div class="dctl"><button class="btn btn-o" type="button" id="demoNext">Next step</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
+    
+ <p class="fine">Sample data only. No ads launch, no calls or texts go out, and nothing you enter leaves your browser.</p></div>
+ <noscript><p class="fine">Enable JavaScript to run the simulation. The five steps are outlined below.</p></noscript></div>
+ <figure class="art"><img src="press-enter.svg" width="1440" height="810" alt="Marketing Apes gorilla at the Evolution Engine console, ready to hit Enter"></figure>
 </section>
-
-<section class="s alt" id="fitWrap" hidden>
+<section id="see" aria-label="Campaign workflow">
+ <ol id="demoSteps" class="steps">
+  <li><span>01</span><strong>Page</strong><small>Build the landing page</small></li>
+  <li><span>02</span><strong>Ads</strong><small>Preview the creative</small></li>
+  <li><span>03</span><strong>Sofia</strong><small>Follow up after an inquiry</small></li>
+  <li><span>04</span><strong>Intake</strong><small>See if a consult is booked</small></li>
+  <li><span>05</span><strong>Perspective</strong><small>Read the record</small></li>
+ </ol>
+ <div id="stageWrap" class="stage" hidden tabindex="-1">
+  <div class="stagebar"><span id="stageLabel"></span><span id="scrNo"></span></div>
+  <div id="screen" class="screen" aria-live="polite"></div>
+  <div class="dctl"><button class="btn btn-o" type="button" id="demoBack">Back</button><button class="btn btn-p" type="button" id="demoNext">Next step</button></div>
+ </div>
+</section>
+<section class="fit-section" id="fitWrap" hidden>
   <div class="c qual">
     <p class="kick">Three questions</p>
     <h2 class="h">Where is your intake <em>losing people?</em></h2>
     <p class="lead">Answer three questions and you get a straight read, right here on the page. No name, email or phone is asked for and nothing is sent.</p>
-    <form id="qualForm" class="panel">
+    <form id="qualForm" class="panel" method="post">
       <div class="fg">
         <label class="f"><span>Do you run ads now?</span><select name="ads" required><option value="">Choose one</option><option value="yes">Yes</option><option value="stopped">We stopped</option><option value="no">No</option></select></label>
         <label class="f"><span>Monthly ad budget</span><select name="budget" required><option value="">Choose one</option><option value="under_1500">Under $1,500</option><option value="1500_5000">$1,500 to $5,000</option><option value="5000_15000">$5,000 to $15,000</option><option value="over_15000">Over $15,000</option></select></label>
         <label class="f w"><span>How fast does someone call a new inquiry?</span><select name="speed" required><option value="">Choose one</option><option value="5_min">Within 5 minutes</option><option value="hour">Within the hour</option><option value="same_day">Same day</option><option value="next_day">Next day or later</option><option value="unsure">Not sure</option></select></label>
       </div>
-      <div class="ctas" style="margin-top:18px"><button class="btn btn-p" type="submit" data-ee-cta="demo_fit_read">Show my read <span class="arr" aria-hidden="true">&rarr;</span></button></div>
-      <div id="fitNote" class="note fit" hidden></div>
+      <div class="ctas" style="margin-top:18px"><button class="btn btn-p" type="submit">Show my read <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+      <div id="fitNote" class="note" role="status" hidden></div>
     </form>
   </div>
 </section>
 
-<section class="s" id="see">
-  <div class="c">
-    <p class="kick rv">No promises, just the record</p>
-    <h2 class="h rv">What your firm <em>can see.</em></h2>
-    <p class="lead rv">We do not lead with best-case numbers. Results vary by case type, market, budget and your own intake. What we can promise is that you see every step, good and bad, in plain words.</p>
-    <div class="g3">
-      <div class="card rv"><h3>Every inquiry, one page</h3><p>Each confirmed person shows up on your results page with their answers, the ad they came from and what it cost.</p></div>
-      <div class="card rv" style="--d:.08s"><h3>The calls themselves</h3><p>When a call is recorded, the recording and transcript sit on that person's record, so you can hear what happened.</p></div>
-      <div class="card rv" style="--d:.16s"><h3>Where each one stands</h3><p>Status moves as your team works the file: called, reached, consult, signed or not. You see where people drop off.</p></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== TEMPLATE SLOT: OFFER =====
-     Replace this whole section with the real offer once it is decided:
-     headline, what the firm gets, price or terms, one call to action, and the disclosure line.
-     Do not ship a copy of this page to a firm with the placeholder still showing. -->
-<section class="s alt" id="offer" data-template-slot="offer">
-  <div class="c">
-    <div class="slot">
-      <p class="slot-tag">Template placeholder &middot; offer goes here</p>
-      <h2 class="h">[Offer headline]</h2>
-      <p class="lead">[One or two sentences: what the firm gets and what happens next.]</p>
-      <div class="g3">
-        <div class="card"><h3>[What is included]</h3><p>[Placeholder]</p></div>
-        <div class="card"><h3>[Price or terms]</h3><p>[Placeholder]</p></div>
-        <div class="card"><h3>[How to start]</h3><p>[Placeholder call to action]</p></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- Optional firm-specific offer belongs below the simulation. No price or booking link is assumed here. -->
+<section class="endcap" aria-labelledby="endTitle"><p class="kick">Try it before you buy</p><h2 id="endTitle">Your marketing. Your intake. <em>Your record.</em></h2><p>See the page, the creative and the intake outcome together, including when a consult doesn’t book.</p><a href="#run" class="text-link">Back to the demo ↑</a></section>
 </main>
-
 <footer>
   <div class="c">
     <div>&copy; 2026 Marketing Apes LLC &middot; 2020 Monte Vista Drive, Vista, CA 92084</div>
@@ -132,8 +79,6 @@
     <div class="legal">Part of the Marketing Apes Network. Marketing Apes is a marketing company, not a law firm, and does not give legal advice. Results vary by case type, market, budget and the firm's own intake. Past results do not guarantee future results. The demo on this page uses sample records, not real people.</div>
   </div>
 </footer>
-<script src="config.js"></script>
-<script src="demo.js"></script>
-<script src="motion.js"></script>
+
 </body>
 </html>
