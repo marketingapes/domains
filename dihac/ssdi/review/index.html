@@ -243,14 +243,15 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
           <div class="field"><label class="sr" for="full_name">Full name</label><input id="full_name" name="full_name" autocomplete="name" maxlength="120" placeholder="Full name" required><span class="ferr" id="full_name-e" aria-live="polite"></span></div>
           <div class="field"><label class="sr" for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
           <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
+          <div class="field"><label class="sr" for="date_of_birth">Date of birth (MM/DD/YYYY)</label><input id="date_of_birth" name="date_of_birth" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="Date of birth (MM/DD/YYYY)" required><span class="ferr" id="date_of_birth-e" aria-live="polite"></span></div>
           <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Request my consult <span aria-hidden="true">→</span></button>
-          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Request my consult</span>,” you agree <span data-tf-element-role="consent-advertiser-name">a participating law firm</span> and <span data-tf-element-role="consent-advertiser-name">Marketing Apes</span> may call or text you, including by automated means. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
+          <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Request my consult</span>,” you agree <span data-tf-element-role="consent-advertiser-name">Marketing Apes</span> and <span data-tf-element-role="consent-advertiser-name">Go Referral</span> may call or text you about your disability claim, including by automated means, and that Marketing Apes may share the details you give here, including your date of birth, with Go Referral. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
     
-    <p class="fine"><strong>ATTORNEY ADVERTISING.</strong> Marketing Apes operates this page for a participating law firm. Not legal advice; no attorney-client relationship until a firm accepts in writing. Not affiliated with SSA. No outcome is guaranteed. Not available in CA or CO. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
+    <p class="fine"><strong>ATTORNEY ADVERTISING.</strong> Marketing Apes operates this page and connects SSDI claimants with Go Referral, which reviews claims for participating law firms. Not legal advice; no attorney-client relationship until a firm accepts in writing. Not affiliated with SSA. No outcome is guaranteed. Not available in CA or CO. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
       </div>
 </section>
 
@@ -299,12 +300,16 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'BTL-SSDI-001', tenant_id: 'btl', page_id: 'dihac-ssdi-review', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
-  /* buyer (Go Referral) is never named on the site; Make 6777650 posts QUALIFIED page leads to CallGrid (7165731) */
+  /* One SSDI funnel, many buyers (Kyle 2026-12-11). Every buyer a lead may go to is named in #disclosure, one
+     consent-advertiser-name span each; adding a buyer means a new span and a new consent_version.
+     Buyers now: Go Referral (LeadProsper, needs date_of_birth). Glassman has its own page (/ssdi/glassman/)
+     and is never named here, so this page's consent text can go to Go Referral as-is. */
+  buyers: ['Go Referral'],
   accept_handoff: true, nf_redirect: '/ssdi/', handoff_key: 'dihac_ssdi_answers',
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650 */
   thank_you: '/ssdi/review/thank-you/',
   criteria_version: 'btl-ssdi-001-criteria-2026-11-24-age55-64-nocitizen',
-  consent_version: 'dihac-ssdi-review-consent-short-v1-2026-12-02',
+  consent_version: 'dihac-ssdi-review-consent-goreferral-dob-v2-2026-12-11',
   states: 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '),
   questions: [
     { key: 'state', type: 'state', text: 'Which state do you live in?', dq: ['CA','CO'] },
@@ -316,7 +321,7 @@ window.BTL_CAMPAIGN = {
   ],
   copy: {
     ok_title: 'You may qualify for a free SSDI review.',
-    ok_text: 'Send your details and a participating law firm’s intake team will reach out. Nothing is guaranteed.',
+    ok_text: 'Send your details and Go Referral’s intake team will reach out about a free case review. Nothing is guaranteed.',
     ok_button: 'Request my consult',
     nf_title: 'Not a match right now.',
     nf_text: 'Taking you back to the check.',
@@ -330,6 +335,6 @@ document.addEventListener('DOMContentLoaded',()=>{try{const h=JSON.parse(session
   if(!h||!h.answers)return;const L={state:a=>a.state?'Lives in '+a.state:'',age:a=>a.age==='55_64'?'Age 55 to 64':'',out_of_work:a=>a.out_of_work==='yes'?'Out of work a year or more':'',doctor:a=>a.doctor==='yes'?'Treated by a doctor':'',benefits:a=>a.benefits==='no'?'Not getting disability yet':'',lawyer:a=>a.lawyer==='no'?'No lawyer yet':''};const ul=document.getElementById('sentList');
   Object.keys(L).forEach(k=>{const t=L[k](h.answers);if(t){const li=document.createElement('li');li.textContent=t;ul.append(li);}});}catch(_){}});
 </script>
-<script src="/_quiz/quiz.js?v=20261203e" defer></script>
+<script src="/_quiz/quiz.js?v=20261211a" defer></script>
 </body>
 </html>

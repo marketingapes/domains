@@ -131,9 +131,23 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       sw = {go_on:true, go_share:0};
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/'); // Go-only case goes to Go Referral even at share 0
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      assert.match(await page.locator('#disclosure').innerText(), /a participating law firm and Marketing Apes may call or text you/);
+      // One SSDI funnel, many buyers: consent names every buyer (Go Referral now) and never Glassman.
+      const disc = await page.locator('#disclosure').innerText();
+      assert.match(disc, /you agree Marketing Apes and Go Referral may call or text you about your disability claim/);
+      assert.match(disc, /including your date of birth, with Go Referral/);
       assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
       await fill();
+      // Date of birth is required (Go Referral needs it) and must be a real date for an adult.
+      await page.locator('#submitBtn').click();
+      assert.equal(await page.locator('#date_of_birth-e').innerText(), 'Required.');
+      await page.locator('#date_of_birth').fill('02/30/1965');
+      await page.locator('#submitBtn').click();
+      assert.match(await page.locator('#date_of_birth-e').innerText(), /MM\/DD\/YYYY/);
+      await page.locator('#date_of_birth').fill('01/01/2015');
+      await page.locator('#submitBtn').click();
+      assert.match(await page.locator('#date_of_birth-e').innerText(), /MM\/DD\/YYYY/);
+      assert.equal(sent.length, 0);
+      await page.locator('#date_of_birth').fill('3/7/1965');
       await Promise.all([page.waitForURL(/\/ssdi\/review\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
       assert.equal(await page.locator('#callNow').getAttribute('href'), 'tel:+18884478016');
       p = sent.pop();
@@ -143,6 +157,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(p.screening.web_outcome, 'QUALIFIED');
       assert.equal(p.screening.answers.age, '55_64');
       assert.equal(p.screening.answers.out_of_work, 'yes');
+      assert.equal(p.contact.date_of_birth, '1965-03-07');
+      assert.equal(p.consent.version, 'dihac-ssdi-review-consent-goreferral-dob-v2-2026-12-11');
+      assert.match(p.consent.text, /Go Referral/);
+      assert.doesNotMatch(JSON.stringify(p), /glassman/i);
       // Neither lane fits (CA + stopped over 5 years) -> not a fit on the check.
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/');
