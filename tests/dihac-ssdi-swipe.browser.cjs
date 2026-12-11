@@ -108,7 +108,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
 
       // 5. Lane waterfall (Go Referral first): overlap goes to Go Referral; Go-excluded (CA) but Glassman-fit goes to Glassman.
       async function laneFor(list, state) {
-        await page.evaluate(() => sessionStorage.clear());
+        // A fresh visitor each time: first-touch attribution in localStorage would otherwise carry an earlier
+        // /ssdi/glassman/ landing page into the Go Referral payload (that lead would then be held back by the Glassman block).
+        await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
         await page.goto(origin + '/ssdi/');
         await answer(list, state);
         const txt = await page.locator('#qBody').innerText();
