@@ -45,13 +45,13 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         for (const [id, v] of Object.entries(Object.assign(names, {email:'offline@example.invalid',phone:'2025550100'}))) await page.locator('#' + id).fill(v);
       }
 
-      // 1. General check: check first, learn-more screens after, no firm named, no fixed CTA, TrustedForm loads.
+      // 1. General check: check first, no firm named or contact form.
       await page.goto(origin + '/ssdi/?utm_source=facebook&fbclid=abc');
       assert.deepEqual(await page.$$eval('.card', c => c.map(x => x.dataset.screen)), ['check', 'what', 'who', 'why', 'next']);
       assert.doesNotMatch(await page.locator('main').innerText(), /Glassman|ATTORNEY ADVERTISING/i);
       assert.equal(await page.$$eval('.btn', bs => bs.filter(b => getComputedStyle(b).position === 'fixed').length), 0);
-      await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
-      assert.ok(tf.includes('/trustedform.js'));
+      assert.equal(await page.locator('#leadForm').count(), 0);
+      assert.equal(tf.length, 0);
       assert.equal(await page.locator('#check [data-next]').count(), 0); // screen 1 is the check only, no Learn more button
       await page.locator('h1.lead').click();
       await page.keyboard.press('ArrowDown');
@@ -59,14 +59,30 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.locator('[data-screen=what] [data-go=check]').click();
       await page.waitForFunction(() => Math.abs(document.getElementById('check').getBoundingClientRect().top) < 5);
 
-      // 2. Not a fit: says why plainly and gives two free options now (SSA, NOSSCR). No re-check promise, no contact form, nothing posted.
+      async function assertResources(scope) {
+        assert.equal(await scope.getByRole('link', {name: /Social Security disability benefits/}).getAttribute('href'), 'https://www.ssa.gov/disability');
+        assert.equal(await scope.getByRole('link', {name: /Call NOSSCR/}).getAttribute('href'), 'tel:+18456821881');
+        assert.doesNotMatch(await scope.innerText(), /nationwide|24 hours|keep checking|text you|we’re on it/i);
+        assert.equal(await page.locator('#leadForm').count(), 0);
+        assert.equal(sent.length, 0);
+      }
+
+      // 2. Every no-match outcome gives resources immediately, including people with a lawyer or benefits.
       await answer(notAFit);
-      assert.match(await page.locator('#qBody .result.kind').innerText(), /only take people ages 48 to 64/);
-      assert.doesNotMatch(await page.locator('#qBody .result.kind').innerText(), /nationwide|24 hours|keep checking|check the firms we work with|text you/i);
-      assert.equal(await page.locator('#qBody a.btn').count(), 2);
-      assert.equal(await page.locator('#qBody a.btn').first().getAttribute('href'), 'https://www.ssa.gov/disability');
-      assert.equal(await page.locator('#contactWrap').isVisible(), false);
-      assert.equal(sent.length, 0);
+      const result = page.locator('#qBody .result.kind');
+      assert.match(await result.innerText(), /available match in our network right now/);
+      await assertResources(result);
+      for (const answers of [
+        ['48 to 54', '1 to 5 years ago', 'Yes', 'Yes', 'No'],
+        ['48 to 54', '1 to 5 years ago', 'Yes', 'No', 'Yes'],
+      ]) {
+        await page.goto(origin + '/ssdi/');
+        await answer(answers);
+        await assertResources(result);
+      }
+      // Old bookmarks still work and show resources without assuming a request was received.
+      await page.goto(origin + '/ssdi/thank-you/');
+      await assertResources(page.locator('main'));
 
       // 3. Qualifies: handed to the firm page with answers carried; firm-named consent; GLASSMAN-SSDI-002.
       await page.evaluate(() => sessionStorage.clear());
@@ -77,6 +93,8 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
+      await page.waitForFunction(() => document.querySelector('script[src*="api.trustedform.com/trustedform.js"]'));
+      assert.ok(tf.includes('/trustedform.js'));
       // Answers came from the check, so the firm page is only the consult request form: no questions, no result block.
       assert.equal(await page.locator('#qBody').isVisible(), false);
       assert.match(await page.locator('#submitBtn').innerText(), /Request my consult/);
@@ -127,7 +145,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/'); // switch unreachable: Go Referral treated as paused
       sw = {go_on:false, go_share:1};
       await page.evaluate(() => sessionStorage.clear()); await page.goto(origin + '/ssdi/'); await answer(goOnly, 'TX');
-      assert.equal(await page.locator('#qBody').getByRole('button', {name:/^Request my/}).count(), 0); // Go-only case, Go paused: no match
+      assert.match(await result.innerText(), /available match in our network right now/);
+      assert.doesNotMatch(await result.innerText(), /within the last 5 years|don’t take claims in your state/);
+      await assertResources(result); // Go-only case with Go paused
       sw = {go_on:true, go_share:0};
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/'); // Go-only case goes to Go Referral even at share 0
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
@@ -147,7 +167,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/');
       await answer(goOnly, 'CA');
-      assert.match(await page.locator('#qBody').innerText(), /firms we work with can’t take this one/);
+      await assertResources(result);
 
       assert.deepEqual(errors, []);
       await ctx.close();
