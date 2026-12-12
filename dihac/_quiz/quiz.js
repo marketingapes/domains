@@ -141,6 +141,9 @@
     /* Tool mode (DIHAC): a qualifying result shows where to go; the person chooses to visit the firm's page. */
     if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && (L || C.qualified_redirect)) {
       var dest = L ? L.url : C.qualified_redirect, mapped = L && L.map ? L.map(A) : A;
+      /* instant_handoff (optional, page config): skip the "Match found" tap and land straight on the firm page's consult
+         form, which already says "Match found". Not counted as firm_page_click: that event means the person chose to tap. */
+      if (C.instant_handoff) { push('quiz_qualified', { result: result, handoff: 'instant', lane: L ? L.id : 'default' }); return handoff(dest, mapped); }
       push('quiz_qualified', { result: result, handoff: 'firm_offer', lane: L ? L.id : 'default' });
       body.innerHTML = '';
       var q = el('div', 'result good'); q.tabIndex = -1;

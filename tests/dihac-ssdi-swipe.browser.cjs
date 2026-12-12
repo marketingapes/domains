@@ -72,10 +72,10 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
       await answer(glassman);
-      assert.match(await page.locator('#qBody').innerText(), /Jeffrey Glassman Injury Lawyers is taking SSDI cases like yours/);
-      assert.equal(await page.locator('#contactWrap').isVisible(), false);
-      await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
+      // A match lands straight on the firm page (no extra tap on the check), and that tap is not reported as a firm click.
       await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
+      assert.match(await page.locator('main').innerText(), /Match found/);
+      assert.match(await page.locator('main').innerText(), /Glassman is ready to review your claim/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
       // Answers came from the check, so the firm page is only the consult request form: no questions, no result block.
       assert.equal(await page.locator('#qBody').isVisible(), false);
@@ -110,12 +110,11 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await page.evaluate(() => sessionStorage.clear());
         await page.goto(origin + '/ssdi/');
         await answer(list, state);
-        const txt = await page.locator('#qBody').innerText();
-        if (/Glassman/.test(txt)) assert.match(txt, /Jeffrey Glassman Injury Lawyers is taking/);
-        else assert.match(txt, /A law firm is taking SSDI cases like yours/); // Go Referral is never named
-        await page.locator('#qBody').getByRole('button', {name:/^Request my/}).click();
         await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
-        return new URL(page.url()).pathname;
+        const path = new URL(page.url()).pathname, txt = await page.locator('main').innerText();
+        if (path === '/ssdi/glassman/') assert.match(txt, /Glassman is ready to review your claim/);
+        else { assert.match(txt, /A law firm is ready to review your claim/); assert.doesNotMatch(txt, /Glassman/); } // Go Referral is never named
+        return path;
       }
       // 3 Glassman : 1 Go Referral where both fit, read from the live switch; draw is per visit.
       sw = {go_on:true, go_share:1};
@@ -127,7 +126,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/'); // switch unreachable: Go Referral treated as paused
       sw = {go_on:false, go_share:1};
       await page.evaluate(() => sessionStorage.clear()); await page.goto(origin + '/ssdi/'); await answer(goOnly, 'TX');
-      assert.equal(await page.locator('#qBody').getByRole('button', {name:/^Request my/}).count(), 0); // Go-only case, Go paused: no match
+      assert.equal(new URL(page.url()).pathname, '/ssdi/'); assert.equal(await page.locator('#qBody .result.kind').count(), 1); // Go-only case, Go paused: no match, stays on the check
       sw = {go_on:true, go_share:0};
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/'); // Go-only case goes to Go Referral even at share 0
       assert.equal(await page.locator('#contactWrap').isVisible(), true);

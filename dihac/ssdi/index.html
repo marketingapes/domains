@@ -352,6 +352,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 <script>
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
+  instant_handoff: true, /* a match lands straight on the firm page's consult form: on 2026-12-04, 47 starts gave ~7 taps on the match button and 0 leads */
   accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
@@ -424,6 +425,6 @@ window.BTL_CAMPAIGN = {
 </script>
 <script>/* Routing switch: read once on load; the check needs it only at the end. */
 (function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
-<script src="/_quiz/quiz.js?v=20261203e" defer></script>
+<script src="/_quiz/quiz.js?v=20261204a" defer></script>
 </body>
 </html>
