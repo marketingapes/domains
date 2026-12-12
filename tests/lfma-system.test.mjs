@@ -34,19 +34,28 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(room, /hook\.us2\.make\.com\/dwzmtn5xbkdrt6pjvli9jgy3auppobbi/);
   assert.match(room, /fictional/i);
   const home = await text('lfma/index.html');
-  // Homepage rebuilt Dec 2026 to tell the story (ad to signed client) with one next step: book time with Kyle.
+  // Homepage rebuilt Dec 2026 to tell the story (ad to signed client). Dec 12: it leads with Kyle personally, in his own voice, with one next step: work with Kyle.
+  assert.match(home, /<h1>AI is here\. <em>I&nbsp;know how to use it\.<\/em><\/h1>/);
+  assert.ok(home.indexOf('class="hero-photo"') > 0 && home.indexOf('class="hero-photo"') < home.indexOf('id="story"'), 'Kyle is in the hero');
+  assert.match(home, /which ones became signed clients/);
+  assert.match(home, /You work with me, not an agency/);
+  assert.match(home, /I give you perspective, <em>based on results\.<\/em>/);
+  // First person only: Kyle says "I", never "we", "us" or "our".
+  const words = home.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+  assert.doesNotMatch(words, /\b(we|us|our|ours)\b/i);
+  assert.doesNotMatch(home, /Book time with Kyle/);
   assert.match(home, /href="\/campaign-offer-special\/perspective\/"/);
   assert.match(home, /<form[^>]*\bid="firmForm"/);
   assert.match(home, /id="fBrief"/);
   assert.match(home, /id="fStates"/);
   assert.match(home, /function sendToKyle\(/);
-  assert.match(home, /<button type="submit" class="btn block" id="buildBtn">Book time with Kyle<\/button>/);
+  assert.match(home, /<button type="submit" class="btn block" id="buildBtn">Work with Kyle<\/button>/);
   assert.match(home, /The Campaign Pilot/);
   assert.match(home, /\$2,500/);
   // No expired offer, no outcome or cost claims, no promised results.
   assert.doesNotMatch(home, /Holiday Sprint|holiday-sprint-v4|2026-12-01|Cyber Monday|Black Friday|October 19/);
   assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|paid for itself/i);
-  assert.match(home, /We don't promise a number of cases/);
+  assert.match(home, /I don't promise a number of cases/);
   // Every link that leaves the homepage opens in a new tab, so the visitor never loses the form.
   for (const tag of home.match(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1];
@@ -67,7 +76,7 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.doesNotMatch(home, /position:\s*(fixed|sticky)/);
   assert.match(await text('lfma/disclosures.html'), /not a law firm/i);
   // Files the page and the email point at must exist.
-  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
+  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-840.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
     await stat(new URL('../lfma/assets/' + f, import.meta.url));
   }
   for (const site of ['https://besttortlawyers.com/', 'https://nearestinjurylawyers.com/', 'https://doihaveaclaim.ai/']) assert.ok(home.includes('href="' + site + '"'), site);
