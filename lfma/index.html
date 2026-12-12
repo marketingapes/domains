@@ -163,6 +163,22 @@ button, input { font: inherit; color: inherit; }
 .site small { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
 .site p { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
+/* Demo band */
+.demo-band { display: grid; gap: 28px; align-items: center; border: 1px solid var(--neon-line); border-radius: 24px; padding: clamp(22px, 4vw, 44px); background: linear-gradient(180deg, var(--neon-soft), transparent 75%), var(--panel); box-shadow: 0 0 60px rgba(61, 255, 138, .12); }
+.demo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: d; }
+.demo-steps li { position: relative; background: rgba(5, 8, 6, .7); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 14px 52px; }
+.demo-steps li::before { content: counter(d); counter-increment: d; position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--mono); color: #03170b; background: var(--neon); }
+.demo-steps b { display: block; font: 700 16px/1.25 var(--display); font-stretch: 105%; }
+.demo-steps span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+/* What it costs */
+.costs { display: grid; gap: 14px; }
+.cost { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 20px; display: grid; gap: 8px; }
+.cost.first { border-color: var(--neon-line); background: linear-gradient(180deg, var(--neon-soft), transparent 70%), var(--panel); }
+.cost small { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--neon); }
+.cost .amt { font: 900 clamp(38px, 6vw, 54px)/1 var(--display); font-stretch: 116%; color: var(--neon); text-shadow: 0 0 28px rgba(61, 255, 138, .3); }
+.cost.second .amt { color: var(--ink); text-shadow: none; }
+.cost p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+
 /* Kyle's story */
 .story-grid { display: grid; gap: 28px; align-items: start; }
 .quote { margin: 0; border-left: 3px solid var(--neon); padding: 6px 0 6px 18px; font: 700 clamp(20px, 2.6vw, 26px)/1.3 var(--display); font-stretch: 105%; }
@@ -219,6 +235,7 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
 @media (min-width: 980px) {
   .hero-grid { grid-template-columns: 1.12fr .88fr; gap: 56px; }
   .story-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  .demo-band { grid-template-columns: 1.05fr .95fr; gap: 48px; }
   .persp-grid { grid-template-columns: .95fr 1.05fr; gap: 48px; }
   .cards.c4 { grid-template-columns: repeat(4, 1fr); }
   .path { grid-template-columns: repeat(6, 1fr); }
@@ -246,7 +263,7 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
         <span class="eyebrow">Kyle Gosselin · 20 years of law firm marketing</span>
         <h1>AI is here. <em>I&nbsp;know how to use it.</em></h1>
         <p class="lede">I'm Kyle. I run your ads, screen every inquiry on your criteria, hand it to your intake team, and show you which ones became signed clients. You work with me, not an agency.</p>
-        <div class="actions"><a class="btn" href="#start">Work with Kyle</a><a class="btn ghost" href="/campaign-offer-special/perspective/" target="_blank" rel="noopener">See a sample report</a></div>
+        <div class="actions"><a class="btn" href="#start">Work with Kyle</a><a class="btn ghost" href="/firm-demo/" target="_blank" rel="noopener" data-demo-run="hero">Run your firm's demo</a></div>
         <div class="creds" aria-label="Partner status"><a class="cred" href="https://www.google.com/partners/agency?id=4951017547" target="_blank" rel="noopener"><i aria-hidden="true"></i>Google Premier Partner 2026</a><span class="cred"><i aria-hidden="true"></i>Meta Business Partner</span></div>
       </div>
       <figure class="hero-photo">
@@ -255,6 +272,26 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
       </figure>
     </div>
   </header>
+
+  <!-- The demo: what gets a firm in the door -->
+  <section id="see-it">
+    <div class="wrap">
+      <div class="demo-band">
+        <div class="stack">
+          <span class="eyebrow">The demo · one minute · nothing to install</span>
+          <h2>Watch your own <em>intake run.</em></h2>
+          <p class="body">Type your firm name and pick your practice. You see exactly what a person sees, from the ad to your intake desk, and the screen your firm gets for every inquiry. Nothing you type is sent anywhere.</p>
+          <div class="actions"><a class="btn" href="/firm-demo/" target="_blank" rel="noopener" data-demo-run="band">Run your firm's demo</a></div>
+        </div>
+        <ol class="demo-steps" aria-label="What the demo shows">
+          <li><b>Your questions</b><span>Sofia asks what your firm needs to know.</span></li>
+          <li><b>The text</b><span>The person gets a link to confirm.</span></li>
+          <li><b>They confirm</b><span>Their details and consent, saved.</span></li>
+          <li><b>Sent to you</b><span>It lands on your firm's screen.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <!-- Kyle's story: why he built it -->
   <section id="story">
@@ -371,16 +408,16 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
     <div class="wrap">
       <div class="start-grid">
         <div class="stack">
-          <span class="eyebrow">The Campaign Pilot</span>
-          <h2>Start with me on <em>one campaign.</em></h2>
-          <div class="price">$2,500</div>
-          <p class="body">Flat. One case type, one market. You pick both. You and I agree on the dates and the screening rules before anything runs.</p>
+          <span class="eyebrow">What it costs a firm</span>
+          <h2>Two options. <em>Plain prices.</em></h2>
+          <div class="costs">
+            <div class="cost first"><small>The Campaign Pilot · the easy start</small><div class="amt">$2,500</div><p>Flat. One campaign, one case type, one market. You pick both. You get the ads, Sofia's screening, the confirm step, your own Perspective, and a plain readout at the end.</p></div>
+            <div class="cost second"><small>The full system</small><div class="amt">$30,000</div><p>Your firm's whole system, built and run. A CRM for your firm. All your marketing and your domains, managed. AI doing the intake. Perspective on top, all on one record.</p></div>
+          </div>
           <ul class="incl">
             <li><b>Me, directly.</b> No account managers in between.</li>
-            <li><b>Ads, pages and screening</b> built around your criteria.</li>
-            <li><b>The confirm step</b> on every inquiry, with proof of consent.</li>
-            <li><b>Your own Perspective</b> for the whole pilot.</li>
-            <li><b>A plain readout at the end:</b> what ran, what came in, what your team confirmed.</li>
+            <li><b>All or none.</b> I don't just fix your Google or your Facebook. It's the whole system, on one record.</li>
+            <li><b>Dates and screening rules</b> agreed before anything runs.</li>
           </ul>
           <div class="pills"><span class="pill">Your ad budget is separate. You set it.</span><span class="pill">No automatic renewal</span></div>
           <p class="fine">I don't promise a number of cases. I promise you will see what happened. Each ad platform reviews ads on its own schedule and can restrict some case types.</p>
@@ -496,6 +533,7 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
     }).then(function () { sending = false; btn.disabled = false; res.focus(); });
   });
 
+  document.querySelectorAll('a[data-demo-run]').forEach(function (a) { a.addEventListener('click', function () { track('lfma_firm_demo_open', { placement: a.getAttribute('data-demo-run') }); }); });
   document.querySelectorAll('a[data-demo-line]').forEach(function (a) { a.addEventListener('click', function () { track('lfma_demo_line_tap', { placement: a.getAttribute('data-demo-line') }); }); });
 })();
 </script>

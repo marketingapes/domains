@@ -44,6 +44,22 @@ test('public system copy stays inside the claim boundary', async () => {
   const words = home.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   assert.doesNotMatch(words, /\b(we|us|our|ours)\b/i);
   assert.doesNotMatch(home, /Book time with Kyle/);
+  // The demo is prominent, and the cost block shows two prices only: the pilot and the full system.
+  assert.match(home, /href="\/firm-demo\/"[^>]*data-demo-run="hero"/);
+  assert.match(home, /href="\/firm-demo\/"[^>]*data-demo-run="band"/);
+  assert.match(home, /What it costs a firm/);
+  assert.match(home, /\$30,000/);
+  assert.match(home, /I don't just fix your Google or your Facebook/);
+  assert.match(home, /A CRM for your firm\. All your marketing and your domains, managed\. AI doing the intake\./);
+  assert.deepEqual([...new Set(home.match(/\$[\d,]+/g))].sort(), ['$2,500', '$30,000']);
+  const demo = await text('lfma/firm-demo/index.html');
+  assert.doesNotMatch(demo, /placeholder ·|\[Offer|\[Placeholder|data-template-slot/i);
+  assert.match(demo, /\$2,500/);
+  assert.match(demo, /\$30,000/);
+  assert.match(demo, /GTM-NWVHNTVK/);
+  assert.match(demo, /not a law firm/i);
+  assert.match(demo, /Part of the Marketing Apes Network/);
+  for (const f of ['template.css', 'demo.js', 'motion.js', 'config.js']) await stat(new URL('../lfma/firm-demo/' + f, import.meta.url));
   // Sofia, the AI prequal bot, is step two of the four steps.
   assert.match(home, /<h3>Sofia prequalifies<\/h3>/);
   assert.match(home, /Sofia is my AI prequal bot/);
@@ -57,7 +73,7 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(home, /\$2,500/);
   // No expired offer, no outcome or cost claims, no promised results.
   assert.doesNotMatch(home, /Holiday Sprint|holiday-sprint-v4|2026-12-01|Cyber Monday|Black Friday|October 19/);
-  assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|paid for itself/i);
+  assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|\$5K|paid for itself/i);
   assert.match(home, /I don't promise a number of cases/);
   // Every link that leaves the homepage opens in a new tab, so the visitor never loses the form.
   for (const tag of home.match(/<a\b[^>]*>/g)) {
