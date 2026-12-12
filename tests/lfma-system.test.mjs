@@ -95,7 +95,7 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.doesNotMatch(home, /position:\s*(fixed|sticky)/);
   assert.match(await text('lfma/disclosures.html'), /not a law firm/i);
   // Files the page and the email point at must exist.
-  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-840.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
+  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/tiktok.png', 'platforms/youtube.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-840.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
     await stat(new URL('../lfma/assets/' + f, import.meta.url));
   }
   for (const site of ['https://besttortlawyers.com/', 'https://nearestinjurylawyers.com/', 'https://doihaveaclaim.ai/']) assert.ok(home.includes('href="' + site + '"'), site);
