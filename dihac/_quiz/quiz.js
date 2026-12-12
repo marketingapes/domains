@@ -206,11 +206,22 @@
 
   /* ---- submit ---- */
   function e164(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? '+1' + d : ''; }
+  /* MM/DD/YYYY (or M/D/YYYY, dashes or dots) -> YYYY-MM-DD; '' unless a real calendar date for an age of 18 to 100 */
+  function isoDob(v) { var m = String(v || '').trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/); if (!m) return '';
+    var mo = +m[1], d = +m[2], y = +m[3], t = new Date(Date.UTC(y, mo - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return '';
+    var n = new Date(), age = n.getFullYear() - y - ((n.getMonth() + 1 < mo || (n.getMonth() + 1 === mo && n.getDate() < d)) ? 1 : 0);
+    return age >= 18 && age <= 100 ? y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d : ''; }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
   function err(id, m) { var e = $(id + '-e'), i = $(id); if (e) e.textContent = m || ''; if (i) { if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); } }
   function sid() { var k = 'btl_sid_' + C.campaign_id; try { var v = sessionStorage.getItem(k); if (v) return v; } catch (e) {}
     var u = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : r & 3 | 8).toString(16); }));
     try { sessionStorage.setItem(k, u); } catch (e) {} return u; }
+  /* C.capture_ip: look up the visitor's public IP once (buyers such as Go Referral require it). Never blocks the form. */
+  var clientIp = '';
+  if (C.capture_ip && window.fetch) { try { fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); }).then(function (j) { if (j && /^[0-9a-fA-F:.]{3,45}$/.test(j.ip || '')) clientIp = j.ip; })
+    .catch(function () {}); } catch (e) {} }
   var pending = false, done = false, form = $('leadForm');
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (pending || done || !result || (!C.lanes && outcome() !== result) || result === 'INCOMPLETE' || outcome() === 'INCOMPLETE') return;
@@ -221,6 +232,13 @@
     if (full && val('full_name') && !last) { err('full_name', 'Please enter your first and last name.'); ok = false; }
     if (val('email') && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(val('email'))) { err('email', 'Please enter a valid email.'); ok = false; }
     if (val('phone') && !e164(val('phone'))) { err('phone', 'Please enter a 10-digit US mobile number.'); ok = false; }
+    /* Date of birth: only on pages that ask for it (buyers such as Go Referral require it). Sent as YYYY-MM-DD. */
+    var dob = $('date_of_birth') ? isoDob(val('date_of_birth')) : null;
+    if ($('date_of_birth')) { if (!val('date_of_birth')) { err('date_of_birth', 'Required.'); ok = false; }
+      else if (!dob) { err('date_of_birth', 'Please enter your date of birth as MM/DD/YYYY.'); ok = false; } else err('date_of_birth', ''); }
+    /* ZIP: only on pages that ask for it (Go Referral requires it). */
+    if ($('zip_code')) { if (!val('zip_code')) { err('zip_code', 'Required.'); ok = false; }
+      else if (!/^\d{5}$/.test(val('zip_code'))) { err('zip_code', 'Please enter a 5-digit ZIP code.'); ok = false; } else err('zip_code', ''); }
     if (!ok) { push('lead_submit_error', { reason: 'validation' }); var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
     var nf = result === 'NOT_A_FIT', now = new Date().toISOString(), disc = $('disclosure').textContent.replace(/\s+/g, ' ').trim();
     var answers = {}; for (var k in A) answers[k] = A[k]; answers.web_outcome = result;
@@ -238,6 +256,9 @@
       page_url: location.origin + location.pathname, callback: { window: '', label: '' },
       attribution: attribution(), test: { synthetic: isTest }
     };
+    if (dob) payload.contact.date_of_birth = dob; /* pages without the field send the same payload as before */
+    if ($('zip_code')) payload.contact.zip_code = val('zip_code');
+    if (C.capture_ip && clientIp) payload.client = { ip_address: clientIp }; /* buyers such as Go Referral require the submitter's IP */
     pending = true; var btn = $('submitBtn'); btn.disabled = true; push('lead_submit_attempt');
     fetch(C.endpoint, { method: 'POST', body: new URLSearchParams({ payload: JSON.stringify(payload), submission_id: payload.submission_id }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.receipt_id) throw new Error('bad'); return j; }); })
