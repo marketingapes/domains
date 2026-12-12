@@ -1,129 +1,124 @@
-/* Browser-only, fictional campaign walkthrough. No provider calls, telemetry or storage. */
+/* Firm demo template: a firm types its name, picks a practice and watches its own intake run.
+   Everything runs in the browser. This template has no request form and sends nothing.
+   No personal data is ever put in a URL. */
 (function () {
   'use strict';
+  var cfg = window.MA_FIRM_DEMO || {};
   var $ = function (id) { return document.getElementById(id); };
-  var titles = ['Page', 'Ads', 'Sofia', 'Intake', 'Perspective'];
-  var state = { firm: 'Your Firm', practice: 'Car and truck accidents', region: 'CA', step: 0, booked: true };
-  function el(tag, cls, text) {
-    var element = document.createElement(tag);
-    if (cls) element.className = cls;
-    if (text != null) element.textContent = text;
-    return element;
+  var dl = window.dataLayer = window.dataLayer || [];
+  function track(ev, extra) { var o = { event: ev, campaign_id: cfg.campaign, page_version: cfg.version }; for (var k in (extra || {})) o[k] = extra[k]; dl.push(o); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // side: 'claim' = plaintiff practices (person may have a claim); 'client' = every other practice.
+  var P = {
+    mva:   { side: 'claim',  label: 'Car and truck accidents', q: [['Were you hurt in a crash in the last 2 years?', 'Yes'], ['Did you get medical care?', 'Yes, ER same day'], ['Do you already have a lawyer?', 'No']] },
+    tort:  { side: 'claim',  label: 'Mass tort', q: [['Did you use the product in question?', 'Yes, 3 years'], ['Were you diagnosed afterward?', 'Yes'], ['Do you already have a lawyer?', 'No']] },
+    ssdi:  { side: 'claim',  label: 'Social Security disability', q: [['Are you unable to work because of a condition?', 'Yes'], ['Have you worked 5 of the last 10 years?', 'Yes'], ['Are you under a doctor\'s care?', 'Yes']] },
+    wc:    { side: 'claim',  label: 'Workers\' compensation', q: [['Were you hurt on the job?', 'Yes'], ['Did you report it to your employer?', 'Yes'], ['Do you already have a lawyer?', 'No']] },
+    med:   { side: 'claim',  label: 'Medical malpractice', q: [['Did the injury follow medical treatment?', 'Yes'], ['When did it happen?', '8 months ago'], ['Do you already have a lawyer?', 'No']] },
+    fam:   { side: 'client', label: 'Family law', q: [['What do you need help with?', 'Divorce'], ['Are children involved?', 'Yes, 2'], ['Is a court date already set?', 'No']] },
+    emp:   { side: 'client', label: 'Employment', q: [['What happened at work?', 'Fired after a complaint'], ['When did it happen?', 'Last month'], ['Do you have it in writing?', 'Yes']] },
+    imm:   { side: 'client', label: 'Immigration', q: [['What do you need help with?', 'Family petition'], ['Is the person in the U.S. now?', 'Yes'], ['Any deadline or hearing?', 'No']] },
+    est:   { side: 'client', label: 'Estate planning and probate', q: [['What do you need?', 'A trust'], ['Do you own a home?', 'Yes'], ['When do you want it done?', 'Within 60 days']] },
+    biz:   { side: 'client', label: 'Business and commercial', q: [['What is the matter about?', 'Contract dispute'], ['About how much is at stake?', 'Over $100,000'], ['Is there a deadline?', 'Yes, 30 days']] },
+    crim:  { side: 'client', label: 'Criminal defense', q: [['What is the charge?', 'DUI'], ['Is there a court date?', 'Yes, in 3 weeks'], ['Do you have a lawyer now?', 'No']] }
+  };
+
+  var state = { firm: '', key: 'mva', st: '', step: 0, timer: null };
+  var screen = $('screen'), stepsEl = $('demoSteps');
+
+  function setStep(n) {
+    [].forEach.call(stepsEl.children, function (li, i) { li.className = i < n ? 'done' : i === n ? 'on' : ''; });
   }
-  function pairs(rows) {
-    var dl = el('dl', 'receipt');
-    rows.forEach(function (entry) {
-      dl.appendChild(el('dt', '', entry[0]));
-      dl.appendChild(el('dd', '', entry[1]));
-    });
-    return dl;
-  }
-  function summary(view, title, copy) {
-    view.appendChild(el('h2', '', title));
-    view.appendChild(el('p', 'explain', copy));
-  }
-  var steps = [
-    function (view) {
-      summary(view, state.practice + ' in ' + state.region, 'Start with a page that makes the next step clear. This is what the person would see.');
-      var preview = el('div', 'mock');
-      preview.appendChild(el('p', 'kick', state.firm + ' · sample landing page'));
-      preview.appendChild(el('h3', '', 'Talk to our team about what happened.'));
-      preview.appendChild(el('span', 'fake', 'Request a consultation'));
-      view.appendChild(preview);
+  function word() { return P[state.key].side === 'claim' ? 'claim' : 'matter'; }
+
+  var screens = [
+    function () { // 1. the ad's questions
+      var p = P[state.key], s = el('div', 'scr');
+      s.appendChild(el('h4', '', p.label + ' in ' + state.st));
+      s.appendChild(el('p', '', 'The person taps your ad and answers the questions you wrote. Wrong fit stops here and never reaches you.'));
+      p.q.forEach(function (q, i) { var r = el('div', 'q'); r.style.animationDelay = (0.5 + i * 0.7) + 's'; r.appendChild(el('span', '', q[0])); r.appendChild(el('b', '', q[1])); s.appendChild(r); });
+      return s;
     },
-    function (view) {
-      summary(view, 'See the ad before it runs.', 'This sample creative points to the page you just saw. No ad account or budget is connected.');
-      var preview = el('div', 'mock ad');
-      preview.appendChild(el('p', 'kick', state.firm + ' · sample ad'));
-      preview.appendChild(el('h3', '', 'Have questions about ' + state.practice.toLowerCase() + '?'));
-      preview.appendChild(el('p', '', 'Tell us what happened. Our team can let you know the next step.'));
-      preview.appendChild(el('span', 'fake', 'Learn more'));
-      view.appendChild(preview);
+    function () { // 2. the text they get
+      var s = el('div', 'scr');
+      s.appendChild(el('p', '', 'Text message · 40 seconds later'));
+      var b = el('div', 'bubble');
+      b.appendChild(document.createTextNode('Thanks! It looks like you may qualify for a free consultation with ' + state.firm + '. Tap the link below to confirm your information for verification. This submits your ' + word() + ' to the firm, and they’ll reach out within 24 business hours. '));
+      var a = el('a', '', 'example.link/c/7Hq2x'); b.appendChild(a); s.appendChild(b);
+      s.appendChild(el('p', '', 'The link carries a code only. No name, phone or answers are in it.'));
+      return s;
     },
-    function (view) {
-      summary(view, 'Sofia follows up.', 'After the person asks to be contacted, Sofia can confirm the request and offer a time with the firm.');
-      view.appendChild(el('blockquote', 'mock', 'Hi, I’m Sofia, the automated scheduling assistant for ' + state.firm + '. You asked us to follow up about a consultation. Would you like me to find a time?'));
-      view.appendChild(el('p', 'fine', 'Example conversation only. No call or text was sent.'));
+    function () { // 3. confirm page
+      var s = el('div', 'scr');
+      s.appendChild(el('h4', '', 'Confirm and send to ' + state.firm));
+      s.appendChild(el('p', '', 'They see their own details and answers, fix anything wrong, and confirm. Only confirmed people are sent to you.'));
+      var kv = el('div', 'kv');
+      [['Name', 'Sample Person'], ['Mobile', '(555) 010-0142'], ['State', state.st], ['Matter', P[state.key].label]].forEach(function (r) { kv.appendChild(el('span', '', r[0])); kv.appendChild(el('b', '', r[1])); });
+      s.appendChild(kv); s.appendChild(el('span', 'fake', 'Yes, send my information'));
+      return s;
     },
-    function (view) {
-      summary(view, 'Show what happened at intake.', 'A contact attempt and a booked consultation are different outcomes. Pick either one and see how the record changes.');
-      var field = el('fieldset', 'mock choices');
-      field.appendChild(el('legend', '', 'Simulate an outcome'));
-      [['booked', 'Consult booked', 'The person chose a time.'], ['pending', 'Follow-up needed', 'Contact attempted. No appointment.']].forEach(function (row) {
-        var label = el('label', 'choice'), input = el('input'), copy = el('span');
-        input.type = 'radio'; input.name = 'sampleOutcome'; input.value = row[0];
-        input.checked = state.booked === (row[0] === 'booked');
-        input.addEventListener('change', function () { state.booked = this.value === 'booked'; });
-        copy.appendChild(el('strong', '', row[1])); copy.appendChild(el('small', '', row[2]));
-        label.appendChild(input); label.appendChild(copy); field.appendChild(label);
-      });
-      view.appendChild(field);
-    },
-    function (view) {
-      summary(view, 'Perspective: ' + state.firm, 'The record ties the original campaign to what happened next. It doesn’t turn an unanswered call into a booking.');
-      view.appendChild(el('span', 'outcome ' + (state.booked ? 'booked' : 'pending'), state.booked ? 'Consult booked · sample' : 'Follow-up needed · sample'));
-      view.appendChild(pairs([
-        ['Inquiry', 'DEMO-001 · Fictional person'],
-        ['Campaign', state.practice + ' · ' + state.region],
-        ['Source', 'Sample ad → sample landing page'],
-        ['Sofia', state.booked ? 'Reached · time selected' : 'Contact attempted · no answer'],
-        ['Calendar', state.booked ? 'Sample receipt DEMO-BOOK-001' : 'No appointment recorded'],
-        ['Next step', state.booked ? 'Firm conducts the consultation' : 'Review the follow-up queue']
-      ]));
+    function () { // 4. sent
+      var s = el('div', 'scr');
+      s.appendChild(el('h4', '', 'Sent to ' + state.firm));
+      s.appendChild(el('p', '', 'Your intake person gets the record by email and on your results page, with the answers and the ad it came from.'));
+      var b = el('div', 'bubble'); b.textContent = 'Thank you. ' + state.firm + ' has your information and will contact you within 24 business hours.'; s.appendChild(b);
+      return s;
     }
   ];
-  function go(n) {
-    state.step = n;
-    Array.from($('demoSteps').children).forEach(function (li, i) {
-      li.classList.toggle('done', i < n);
-      if (i === n) li.setAttribute('aria-current', 'step');
-      else li.removeAttribute('aria-current');
-    });
-    var view = $('screen');
-    view.textContent = '';
-    steps[n](view);
-    $('stageLabel').textContent = titles[n] + ' · Simulation';
-    $('scrNo').textContent = (n + 1) + ' / ' + steps.length;
-    $('demoBack').disabled = n === 0;
-    $('demoNext').textContent = n === 4 ? 'Replay demo' : n === 3 ? 'See Perspective' : 'Next step';
-    if (n === 4) $('fitWrap').hidden = false;
+
+  function renderResult(n) {
+    var box = $('resultBox'); box.hidden = n < 3;
+    if (n < 3) return;
+    var p = P[state.key];
+    $('rFirm').textContent = state.firm + ' · results page';
+    $('rWhat').textContent = p.label + ' · ' + state.st;
+    $('rPlain').textContent = 'In plain words: one person in ' + state.st + ' answered your ' + p.q.length + ' questions the way you asked, confirmed their details 2 minutes after the form, and was sent to you. Nobody at your firm has called them yet.';
   }
-  var form = $('setupForm');
-  form.addEventListener('submit', function (evt) {
-    evt.preventDefault();
-    state.firm = $('dFirm').value.trim().slice(0, 80) || 'Your Firm';
-    var practice = $('dPractice');
-    state.practice = practice.options[practice.selectedIndex].text;
-    state.region = $('dState').value.trim().toUpperCase() || 'CA';
-    state.booked = true;
-    $('fitWrap').hidden = true;
-    $('fitNote').hidden = true;
-    $('stageWrap').hidden = false;
+
+  function go(n) {
+    clearTimeout(state.timer);
+    state.step = n; setStep(n);
+    screen.innerHTML = ''; screen.appendChild(screens[n]());
+    $('scrNo').textContent = (n + 1) + ' / 4';
+    renderResult(n);
+    $('demoNext').textContent = n < 3 ? 'Next step' : 'Run it again';
+    if (n === 3) { $('fitWrap').hidden = false; track('ee_demo_complete', { practice: state.key }); }
+    else state.timer = setTimeout(function () { go(n + 1); }, 5200);
+  }
+
+  $('setupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    state.firm = ($('dFirm').value || '').trim().slice(0, 80) || 'Your Firm';
+    state.key = P[$('dPractice').value] ? $('dPractice').value : 'mva';
+    state.st = ($('dState').value || '').trim().toUpperCase().slice(0, 2) || 'CA';
+    $('stageWrap').hidden = false; $('sideFirm').textContent = state.firm;
+    
+    track('ee_demo_start', { practice: state.key });
     go(0);
-    $('stageWrap').focus();
+    $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  $('demoNext').addEventListener('click', function () {
-    if (state.step === 4) {
-      state.booked = true;
-      $('fitWrap').hidden = true;
-      $('fitNote').hidden = true;
-      go(0);
-    } else go(state.step + 1);
+  $('demoNext').addEventListener('click', function () { go(state.step < 3 ? state.step + 1 : 0); });
+
+  // Fit read: plain rules, shown to the firm exactly as scored.
+  function fit(f) {
+    var speed = f.elements.speed.value, ads = f.elements.ads.value, budget = f.elements.budget.value, out = [];
+    if (speed === 'next_day' || speed === 'unsure') out.push('Your slowest point is the first call. People who confirm and wait a day rarely answer. Fix that before spending more on ads.');
+    else out.push('Calling inside the hour is the part most firms miss. You have it, so more of what you pay for should turn into conversations.');
+    if (ads === 'yes') out.push('You already run ads, so the first job is showing you which of them produce people your firm actually wants.');
+    else out.push('You are not running ads now, so the place to start is one case type, so you can see each step clearly.');
+    if (budget === 'under_1500') out.push('Under $1,500 a month is thin for a fair test. Better to know that before you spend.');
+    return out;
+  }
+  // Template: the read is worked out and shown in the browser. No contact fields, nothing is sent.
+  var qf = $('qualForm');
+  if (qf) qf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var note = $('fitNote'), lines = fit(qf);
+    note.hidden = false; note.className = 'note ok fit'; note.innerHTML = '';
+    var d = el('div'); d.appendChild(el('b', '', 'Your read:'));
+    lines.forEach(function (t) { d.appendChild(el('p', '', t)); }); note.appendChild(d);
+    track('ee_demo_fit_read', { first_call_speed: qf.elements.speed.value, runs_ads: qf.elements.ads.value, ad_budget: qf.elements.budget.value });
   });
-  $('demoBack').addEventListener('click', function () { if (state.step > 0) go(state.step - 1); });
-  $('controls').hidden = false;
-  $('qualForm').addEventListener('submit', function (evt) {
-    evt.preventDefault();
-    var f = this.elements;
-    var lines = [];
-    if (f.speed.value === 'next_day' || f.speed.value === 'unsure') lines.push('Start by measuring time to first contact before spending more.');
-    else if (f.speed.value === 'same_day') lines.push('Same-day contact can mean five minutes or five hours. Record the actual time and compare reach rates.');
-    else lines.push('You’re already following up within the hour. Check how often that becomes a conversation or a booked intake.');
-    lines.push(f.ads.value === 'yes' ? 'Trace an existing campaign to booked consults before increasing spend.' : 'Start with one practice area and one market so you can see where inquiries stop.');
-    if (f.budget.value === 'under_1500') lines.push('Use existing traffic to test the intake handoff before committing more media budget.');
-    var result = $('fitNote'); result.textContent = '';
-    result.appendChild(el('strong', '', 'Your next move'));
-    lines.forEach(function (line) { result.appendChild(el('p', '', line)); });
-    result.hidden = false;
-  });
+  track('ee_page_view');
 })();

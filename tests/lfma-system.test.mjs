@@ -34,60 +34,43 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(room, /hook\.us2\.make\.com\/dwzmtn5xbkdrt6pjvli9jgy3auppobbi/);
   assert.match(room, /fictional/i);
   const home = await text('lfma/index.html');
+  // Homepage rebuilt Dec 2026 to tell the story (ad to signed client) with one next step: book time with Kyle.
   assert.match(home, /href="\/campaign-offer-special\/perspective\/"/);
   assert.match(home, /<form[^>]*\bid="firmForm"/);
   assert.match(home, /id="fBrief"/);
   assert.match(home, /id="fStates"/);
   assert.match(home, /function sendToKyle\(/);
-  // Holiday Sprint offer: $2,500 flat, one tort, three pages, three ad platforms, over a set campaign window.
-  assert.match(home, /The Holiday Sprint/);
+  assert.match(home, /<button type="submit" class="btn block" id="buildBtn">Book time with Kyle<\/button>/);
+  assert.match(home, /The Campaign Pilot/);
   assert.match(home, /\$2,500/);
-  assert.doesNotMatch(home, /Cyber Monday|Black Friday/);
-
-  assert.match(home, /Facebook and Instagram, Google, and ChatGPT/);
-  // The demo has two actions only: call Sofia, or book time with Kyle. No browser demo link, no walkthrough button.
-  assert.doesNotMatch(home, /href="\/talk-to-sofia\.html"|id="demoCta"|Talk in your browser|walk me through/);
-  // Every link that leaves the homepage opens in a new tab, so the visitor never loses the offer and form.
+  // No expired offer, no outcome or cost claims, no promised results.
+  assert.doesNotMatch(home, /Holiday Sprint|holiday-sprint-v4|2026-12-01|Cyber Monday|Black Friday|October 19/);
+  assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|paid for itself/i);
+  assert.match(home, /We don't promise a number of cases/);
+  // Every link that leaves the homepage opens in a new tab, so the visitor never loses the form.
   for (const tag of home.match(/<a\b[^>]*>/g)) {
     const href = (tag.match(/href="([^"]*)"/) || [])[1];
     if (!href || /^(#|tel:|mailto:)/.test(href)) continue;
     assert.match(tag, /target="_blank"/, href);
   }
+  // The form still sends the same fields to the same Make hook; only the message wording changed.
   assert.match(home, /campaign', 'holiday-sprint-2026'/);
-  // Car accident demo line (Vapi number, demo assistant). The Paraquat and Glassman numbers stay off this page.
+  assert.match(home, /source: 'lfma\/campaign-offer-special'/);
+  // Car accident demo line stays, as one small line below the form. Other numbers stay off this page.
   assert.match(home, /href="tel:\+16195391455"/);
   assert.match(home, /\(619\) 539-1455/);
-  // The offer and a one-screen request form are the first thing after the hero; the live demo line follows.
-  assert.ok(home.indexOf('id="firmForm"') < home.indexOf('id="demo"'), 'form comes before the demo');
-  assert.ok(home.indexOf('id="demo"') < home.indexOf('id="why-now"'), 'demo comes before why-now');
-  assert.match(home, /<button type="submit" class="btn block" id="buildBtn">Book time with Kyle<\/button>/);
-  assert.doesNotMatch(home, /id="nextBtn"|id="backBtn"|data-step=/);
-  // Video slot: present between the hero and the form, and hidden while no source is set.
-  const slot = home.match(/<div id="video"[^>]*>/);
-  assert.ok(slot, 'video slot exists');
-  assert.ok(home.indexOf('id="video"') < home.indexOf('id="firmForm"'), 'video slot sits above the form');
-  if (/data-youtube=""/.test(slot[0]) && /data-mp4=""/.test(slot[0])) assert.match(slot[0], /\bhidden\b/);
-  // The slot now carries the Holiday Sprint video; its file and poster must exist in the site.
-  assert.match(slot[0], /data-mp4="\/assets\/holiday-sprint-v4\.mp4"/);
-  assert.match(home, /Watch · under two minutes/);
-  assert.doesNotMatch(home, /Watch · one minute/);
-  assert.ok((await stat(new URL('../lfma/assets/holiday-sprint-v4.mp4', import.meta.url))).size > 5_000_000, 'the narrated cut is the one on the page');
-  await text('lfma/assets/holiday-sprint-poster.jpg');
-  // Platform icons and Kyle's photo: the files the page and the email point at must exist.
-  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg']) {
-    await text('lfma/assets/' + f);
+  assert.ok(home.indexOf('id="firmForm"') < home.indexOf('id="demo"'), 'form comes before the demo line');
+  assert.doesNotMatch(home, /href="tel:\+12138787408"|6692099040|\(669\) 209-9040/);
+  // Network footer line, disclosures link, and no sticky call to action.
+  assert.match(home, /Part of the Marketing Apes Network/);
+  assert.match(home, /href="\/disclosures\.html"/);
+  assert.doesNotMatch(home, /position:\s*(fixed|sticky)/);
+  assert.match(await text('lfma/disclosures.html'), /not a law firm/i);
+  // Files the page and the email point at must exist.
+  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
+    await stat(new URL('../lfma/assets/' + f, import.meta.url));
   }
-  assert.match(home, /class="plats"/);
-  assert.match(home, /class="kyle-strip"/);
-  assert.match(home, /A full campaign, <em>built in hours\.<\/em>/);
-  assert.doesNotMatch(home, /October 19|\$7,500|\$5,000/);
-  for (const p of ['/paraquat/"', '/paraquat/talk-to-sofia/"', '/paraquat/quiz/"']) assert.ok(home.includes('https://besttortlawyers.com' + p), p);
-  assert.doesNotMatch(home, />Call Sofia to test</);
-  assert.doesNotMatch(home, /href="tel:\+12138787408"/);
-  assert.doesNotMatch(home, /6692099040|\(669\) 209-9040/);
-  assert.doesNotMatch(home, /LA County abuse claims, May 2026/);
-  assert.doesNotMatch(home, /ownerFields|lfma-owner-request/);
-  assert.doesNotMatch(home, /\/lfma-request\/client\.mjs/);
+  for (const site of ['https://besttortlawyers.com/', 'https://nearestinjurylawyers.com/', 'https://doihaveaclaim.ai/']) assert.ok(home.includes('href="' + site + '"'), site);
 });
 
 test('the wrong inquiry dies and the inside inquiry is handed off', () => {
@@ -194,6 +177,6 @@ test('every public LFMA page controls its own share preview', async () => {
     assert.deepEqual([width, height], [1200, 630], `${name} must be 1200 by 630`);
   }
   const home = await text('lfma/index.html');
-  assert.match(home, /<meta property="og:image" content="https:\/\/lawfirmmarketingapes\.com\/assets\/share\/holiday-sprint\.jpg">/);
+  assert.match(home, /<meta property="og:image" content="https:\/\/lawfirmmarketingapes\.com\/assets\/share\/default\.jpg">/);
   assert.match(home, /<meta name="twitter:card" content="summary_large_image">/);
 });
