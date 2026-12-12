@@ -1,0 +1,59 @@
+{
+  "domain_key": "dihac",
+  "domain_id": "doihaveaclaim.ai",
+  "brand": "Do I Have A Claim",
+  "allowed_origins": [
+    "https://doihaveaclaim.ai",
+    "https://www.doihaveaclaim.ai",
+    "https://dihac-site.onrender.com"
+  ],
+  "tracking": {
+    "meta_pixel_id": "947766107786966",
+    "meta_event": "QuizLead",
+    "ga4_event": "generate_lead",
+    "fire_on": [
+      "QUALIFIED"
+    ]
+  },
+  "campaigns": [
+    {
+      "campaign_id": "GLASSMAN-SSDI-002",
+      "lane": "disability",
+      "page": "/ssdi/",
+      "firm": "Glassman",
+      "tort": "SSDI",
+      "delivery": "lawruler",
+      "status": "ready",
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
+    },
+    {
+      "campaign_id": "DIHAC-MVA-001",
+      "lane": "accident",
+      "page": "/check/accident/",
+      "firm": null,
+      "tort": "MVA",
+      "delivery": "email_kyle_interim",
+      "status": "ready",
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
+    },
+    {
+      "campaign_id": "DIHAC-CLAIM-001",
+      "lane": "injury",
+      "page": "/check/injury/",
+      "firm": null,
+      "tort": "PI_GENERAL",
+      "delivery": "email_kyle_interim",
+      "status": "ready",
+      "sofia": {
+        "enabled": false,
+        "hours": "firm"
+      }
+    }
+  ]
+}
