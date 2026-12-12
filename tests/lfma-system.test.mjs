@@ -44,6 +44,9 @@ test('public system copy stays inside the claim boundary', async () => {
   const words = home.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   assert.doesNotMatch(words, /\b(we|us|our|ours)\b/i);
   assert.doesNotMatch(home, /Book time with Kyle/);
+  // Sofia, the AI prequal bot, is step two of the four steps.
+  assert.match(home, /<h3>Sofia prequalifies<\/h3>/);
+  assert.match(home, /Sofia is my AI prequal bot/);
   assert.match(home, /href="\/campaign-offer-special\/perspective\/"/);
   assert.match(home, /<form[^>]*\bid="firmForm"/);
   assert.match(home, /id="fBrief"/);
