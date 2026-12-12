@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Best Tort Lawyers — Start With Sofia</title>
-<meta name="description" content="Tell Sofia what happened in your own words. Best Tort Lawyers helps identify whether you may potentially qualify for further claim review and the type of legal team that may fit.">
+<title>Best Tort Lawyers — Free Claim Checks, Matched to a Law Firm</title>
+<meta name="description" content="Answer a few questions about what happened. If your answers fit what a law firm is reviewing right now, you send your details and your request goes to that firm. Free. Not a law firm.">
 <link rel="canonical" href="https://besttortlawyers.com/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#111827">
-<meta property="og:title" content="Best Tort Lawyers — Start With Sofia">
-<meta property="og:description" content="A clearer first step for serious claims. Tell Sofia what happened and find out whether you may potentially qualify for further review.">
+<meta property="og:title" content="Best Tort Lawyers — Free Claim Checks, Matched to a Law Firm">
+<meta property="og:description" content="A clearer first step for serious claims. Answer a few questions and see whether a law firm is reviewing claims like yours right now.">
 <meta property="og:image" content="https://besttortlawyers.com/assets/og-btl.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://besttortlawyers.com/">
@@ -212,6 +212,29 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
 @media(max-width:800px){.footer-shell{grid-template-columns:1fr 1fr}.hero .sofia-card{animation:none}}
 @media(max-width:520px){.footer-shell{grid-template-columns:1fr}.brand-ribbon-track{animation-duration:20s}}
 @media(prefers-reduced-motion:reduce){.hero .sofia-card,.brand-ribbon-track{animation:none}}
+
+/* Homepage rebuild Dec 2026: quiz first, open reviews only. No chat, no call line, nothing sticky. */
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.12)}
+.hero-photo img{display:block;width:100%;height:100%;min-height:440px;object-fit:cover}
+.hero-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(246,241,231,.96);color:var(--ink);border-radius:20px;padding:18px 20px}
+.hero-photo figcaption strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.15;margin-bottom:6px}
+.hero-photo figcaption span{font-size:.84rem;line-height:1.5;color:var(--stone)}
+.open-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.open-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#fbf8f2;text-decoration:none;color:var(--ink);box-shadow:0 14px 44px rgba(17,24,39,.08)}
+.open-card img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;flex:none}
+.open-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.open-tag{align-self:flex-start;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:var(--green);background:#e3f0e7;border-radius:999px;padding:7px 11px}
+.open-card h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;margin:0}
+.open-card p{margin:0;color:var(--stone);line-height:1.6}
+.open-card .btn{align-self:flex-start;margin-top:auto;background:var(--ink);color:var(--paper)}
+.open-card small{color:var(--stone);font-size:.78rem;line-height:1.5}
+.closed-note{margin:56px 0 18px;max-width:760px}
+.closed-note h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 8px}
+.closed-note p{margin:0;color:var(--stone);line-height:1.6}
+.claim.closed{min-height:0;background:transparent;gap:10px}
+.claim.closed em{font-style:normal;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:#8b6b32}
+.footer-net{color:#e3cc9c;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin:0 0 12px}
+@media(max-width:800px){.open-grid{grid-template-columns:1fr}.hero-photo img{min-height:320px}}
 </style>
 <script src="/assets/ee-click.js?v=1" defer data-site="btl" data-ee-forms="off"></script>
 </head>
@@ -220,7 +243,7 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHC7459M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<noscript><p style="padding:20px">Best Tort Lawyers is a matching and intake service, not a law firm. Call Sofia at <a href="tel:+12138787408">(213) 878-7408</a>.</p></noscript>
+<noscript><p style="padding:20px">Best Tort Lawyers is a free matching service, not a law firm.</p></noscript>
 
 <header class="topbar">
   <div class="wrap nav">
@@ -229,10 +252,10 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
       <span class="brandcopy"><strong>Best Tort Lawyers</strong><span>Claim matching service</span></span>
     </a>
     <nav class="navlinks">
-      <a href="#claims">Claim types</a>
+      <a href="#open">Open reviews</a>
       <a href="#how">How it works</a>
       <a href="#faq">Questions</a>
-      <a class="navcta" href="tel:+12138787408">Call Sofia</a>
+      <a class="navcta" href="#open">Start a free check</a>
     </nav>
   </div>
 </header>
@@ -242,66 +265,64 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Serious claims. Clear first step.</div>
-      <h1>You do not need the legal words. <em>Start with what happened.</em></h1>
-      <p class="hero-copy">Sofia is Best Tort Lawyers' AI intake guide. Tell her what happened in your own words. She helps organize the basics, identify the type of claim or legal team that may fit, and move you toward the appropriate next step.</p>
+      <h1>Something serious happened. <em>See if a law firm will look at it.</em></h1>
+      <p class="hero-copy">Best Tort Lawyers is a free matching service. Answer a few questions about what happened. If your answers fit what a law firm is reviewing right now, you send your details and your request goes to that firm.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#sofia">Start with Sofia</a>
-        <a class="btn btn-secondary" href="tel:+12138787408">Call (213) 878-7408</a>
-        <button class="btn btn-secondary" type="button" id="openCallback">Request callback</button>
+        <a class="btn btn-primary" href="#open">See what's open now</a>
+        <a class="btn btn-secondary" href="#how">How it works</a>
       </div>
       <div class="hero-proof">
-        <span><i></i>Private guided intake</span>
-        <span><i></i>No legal jargon required</span>
+        <span><i></i>Free</span>
+        <span><i></i>About a minute</span>
         <span><i></i>BTL is not a law firm</span>
       </div>
     </div>
 
-    <div class="sofia-card" id="sofia">
-      <div class="sofia-head">
-        <div class="sofia-id">
-          <div class="orb"></div>
-          <div><strong>Sofia</strong><span>AI intake guide · Best Tort Lawyers</span></div>
-        </div>
-        <div class="online">Ready now</div>
-      </div>
-      <div class="chat" id="chat">
-        <div class="bubble bot"><div class="lead">Hi. I'm Sofia.</div>Tell me what happened in your own words. You can keep it general.</div>
-        <div class="bubble bot">If it helps, start with the closest category:</div>
-        <div class="chips" id="chips">
-          <button class="chip" data-lane="abuse">Abuse / institutional</button>
-          <button class="chip" data-lane="drug">Drug / medical device</button>
-          <button class="chip" data-lane="toxic">Toxic exposure</button>
-          <button class="chip" data-lane="mva">Auto / serious injury</button>
-          <button class="chip" data-lane="product">Product injury</button>
-          <button class="chip" data-lane="other">Something else</button>
-        </div>
-      </div>
-      <div class="composer">
-        <input id="chatInput" type="text" placeholder="Tell Sofia what happened…" aria-label="Tell Sofia what happened">
-        <button class="send" id="sendChat" aria-label="Send">↑</button>
-      </div>
-      <div class="card-foot">
-        <a class="mini" href="tel:+12138787408">Call Sofia</a>
-        <button class="mini" type="button" id="openCallback2">Request callback</button>
-      </div>
-    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img src="/assets/ssdi/hero-woman-phone-960.jpg" srcset="/assets/ssdi/hero-woman-phone-960.jpg 960w, /assets/ssdi/hero-woman-phone-1472.jpg 1472w" sizes="(max-width:800px) 92vw, 45vw" width="960" height="540" alt="A woman at her kitchen table at night, looking relieved" fetchpriority="high">
+      <figcaption><strong>You do not need the legal words.</strong><span>Tap your answers. You see your result before anyone asks for your phone number.</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section" id="claims">
+<section class="section" id="open">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Start with the situation</div>
-      <h2>What happened to you?</h2>
-      <p class="lead">You do not need to know the claim name. These are simply starting points so Sofia can ask the right next questions.</p>
+      <div class="kicker">Open right now</div>
+      <h2>Pick the one that sounds like you.</h2>
+      <p class="lead">Each check below has a law firm reviewing requests today.</p>
+    </div>
+    <div class="open-grid">
+      <a class="open-card" href="/glassman/ssdi/b/">
+        <img src="/assets/home/ssdi-banner.jpg" width="1080" height="360" loading="lazy" alt="">
+        <div class="open-body">
+          <span class="open-tag">Open</span>
+          <h3>Social Security Disability</h3>
+          <p>Out of work because of a health condition? Six quick questions show whether you may fit a free SSDI review.</p>
+          <span class="btn">Start the free SSDI check</span>
+          <small>The law firm doing the review is named on the page.</small>
+        </div>
+      </a>
+      <a class="open-card" href="/vanderhahn/multiplan/">
+        <img src="/assets/home/multiplan-banner.jpg" width="1080" height="360" loading="lazy" alt="">
+        <div class="open-body">
+          <span class="open-tag">Open · for healthcare providers</span>
+          <h3>MultiPlan or Zelis repricing</h3>
+          <p>Run a medical practice or facility? If your out-of-network payments were cut by repricing, two questions show whether your practice may fit a free review.</p>
+          <span class="btn">Start the provider check</span>
+          <small>The law firm doing the review is named on the page.</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="closed-note">
+      <h3>Not open right now</h3>
+      <p>No firm in our network is reviewing new requests for these today, so we are not collecting details for them. We only ask for your information when a firm is ready to look at it.</p>
     </div>
     <div class="claim-grid">
-      <div class="claim"><strong>Abuse & institutional harm</strong><span>Schools, youth programs, religious institutions, detention settings, and other organizations.</span></div>
-      <div class="claim"><strong>Drug & medical device injuries</strong><span>Potential harm linked to medication, implants, devices, or recalled products.</span></div>
-      <div class="claim"><strong>Toxic exposure</strong><span>Chemicals, pesticides, industrial exposure, contaminated products, and related harm.</span></div>
-      <div class="claim"><strong>Auto & serious injury</strong><span>Vehicle collisions, rideshare incidents, pedestrian injuries, and other serious injury matters.</span></div>
-      <div class="claim"><strong>Product liability</strong><span>Consumer products, equipment, defective components, or other potentially dangerous products.</span></div>
-      <div class="claim"><strong>Not sure what it is</strong><span>That's fine. Start with the story. Sofia can help classify the situation without requiring legal terminology.</span></div>
+      <div class="claim closed"><strong>Abuse & institutional harm</strong><span>Schools, youth programs, religious institutions and detention settings.</span><em>Not open</em></div>
+      <div class="claim closed"><strong>Drug & medical device injuries</strong><span>Harm linked to a medication, implant, device or recalled product.</span><em>Not open</em></div>
+      <div class="claim closed"><strong>Toxic exposure</strong><span>Chemicals, pesticides and contaminated products.</span><em>Not open</em></div>
     </div>
   </div>
 </section>
@@ -310,13 +331,13 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
   <div class="wrap">
     <div class="section-head">
       <div class="kicker" style="color:#e3cc9c">How it works</div>
-      <h2>A cleaner first step before you start calling firms.</h2>
-      <p class="lead" style="color:#b8c0cc">BTL is a matching and intake service. It does not give legal advice and does not decide whether a lawyer will accept a matter.</p>
+      <h2>Three steps. You stay in control.</h2>
+      <p class="lead" style="color:#b8c0cc">BTL is a matching service. It does not give legal advice and does not decide whether a lawyer will accept a matter.</p>
     </div>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Tell Sofia what happened.</h3><p>Use your own words. She gathers the basics and helps organize the situation.</p></div>
-      <div class="step"><b>2</b><h3>Identify the likely lane.</h3><p>The intake helps determine what type of claim or legal team may be relevant and whether the situation may potentially qualify for further review.</p></div>
-      <div class="step"><b>3</b><h3>Move to the next review step.</h3><p>If appropriate, the inquiry can be routed toward an independent law firm for its own evaluation. Representation is never guaranteed.</p></div>
+      <div class="step"><b>1</b><h3>Answer a few questions.</h3><p>Plain questions, tap to answer. If you don't fit, we tell you right away and never ask for your contact details.</p></div>
+      <div class="step"><b>2</b><h3>Send your details.</h3><p>If your answers fit, you add your name and number and choose how you can be contacted. Nothing goes to a law firm until you tap Submit.</p></div>
+      <div class="step"><b>3</b><h3>The firm reaches out.</h3><p>An independent law firm reviews your request and contacts you. The firm decides whether to take a case. Nothing is guaranteed.</p></div>
     </div>
   </div>
 </section>
@@ -324,16 +345,16 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
 <section class="section">
   <div class="wrap reassure">
     <div>
-      <div class="kicker">Built for uncertainty</div>
-      <h2>You can be unsure and still start.</h2>
-      <p class="lead">A lot of people arrive knowing something serious happened but not knowing whether it is legally relevant, what kind of lawyer handles it, or what to call it. That uncertainty is exactly what the intake is designed to reduce.</p>
+      <div class="kicker">Our promise</div>
+      <h2>We only send real requests to real firms.</h2>
+      <p class="lead">Your request goes to one named law firm, only after you submit it. We don't sell your details to a list, and we don't collect them for claim types no firm is reviewing.</p>
       <div class="hero-actions" style="margin-top:28px">
-        <a class="btn btn-primary" style="background:#111827;color:#f6f1e7" href="#sofia">Tell Sofia what happened</a>
+        <a class="btn btn-primary" style="background:#111827;color:#f6f1e7" href="#open">See what's open now</a>
       </div>
     </div>
     <div class="quote">
       <p>“You do not need to know the legal terminology. Start with what happened.”</p>
-      <small>BTL is a matching and intake service, not a law firm. Sofia is an automated assistant and does not provide legal advice.</small>
+      <small>BTL is a matching service, not a law firm, and does not provide legal advice.</small>
     </div>
   </div>
 </section>
@@ -345,28 +366,21 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
       <h2>Know what this is before you start.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Is Best Tort Lawyers a law firm?</summary><p>No. Best Tort Lawyers is a matching and intake service. It does not provide legal advice, does not form an attorney-client relationship, and does not guarantee that any lawyer will accept a matter.</p></details>
-      <details><summary>Is Sofia a lawyer?</summary><p>No. Sofia is an automated AI intake assistant. She helps gather information and organize the intake. She does not give legal advice.</p></details>
-      <details><summary>Do I need to know what kind of claim I have?</summary><p>No. You can start by describing what happened. The intake is designed to help identify the relevant category without requiring legal terminology.</p></details>
-      <details><summary>Does starting the intake mean I qualify?</summary><p>No. The intake may help identify whether you may potentially qualify for further review. Any independent law firm makes its own decision about whether to evaluate or accept a matter.</p></details>
-      <details><summary>Can I call instead of using chat?</summary><p>Yes. You can call Sofia at <a href="tel:+12138787408">(213) 878-7408</a> or request a callback.</p></details>
-      <details><summary>What happens to my information?</summary><p>Your information is used to operate the intake and, where appropriate and with applicable consent, support review and matching. See the Privacy Policy and Terms for more detail.</p></details>
+      <details open><summary>Is Best Tort Lawyers a law firm?</summary><p>No. Best Tort Lawyers is a matching service. It does not provide legal advice, does not form an attorney-client relationship, and does not guarantee that any lawyer will accept a matter.</p></details>
+      <details><summary>What does it cost me?</summary><p>Nothing. The checks are free. Law firms pay Best Tort Lawyers for marketing.</p></details>
+      <details><summary>Does finishing a check mean I qualify?</summary><p>No. A check shows whether your answers fit what a firm is reviewing. The law firm makes its own decision about whether to evaluate or accept a matter.</p></details>
+      <details><summary>Why are some claim types not open?</summary><p>We only open a claim type when a law firm is ready to review requests for it. If yours is not open, we would rather say so than take your details and leave you waiting.</p></details>
+      <details><summary>What happens to my information?</summary><p>Nothing is sent until you tap Submit. Your request then goes to the law firm named on the page. See the <a href="privacy-policy/">Privacy Policy</a> and <a href="terms-and-conditions/">Terms</a> for more detail.</p></details>
+      <details><summary>Can I call instead?</summary><p>Not right now. The short check is the way to start, and the firm contacts you after you submit.</p></details>
     </div>
   </div>
 </section>
 
-<div class="brand-ribbon" aria-hidden="true">
-  <div class="brand-ribbon-track">
-    <span>Serious claims · clearer first steps</span><span>Human-centered intake</span><span>National matching network</span><span>Start with what happened</span>
-    <span>Serious claims · clearer first steps</span><span>Human-centered intake</span><span>National matching network</span><span>Start with what happened</span>
-  </div>
-</div>
 <section class="final">
   <div class="wrap final-box">
-    <h2>Start with what happened. Sofia can help with the rest.</h2>
+    <h2>Start with what happened. One minute, no legal words.</h2>
     <div class="actions">
-      <a class="btn btn-primary" href="#sofia">Start with Sofia</a>
-      <a class="btn" style="border-color:#bcb3a5" href="tel:+12138787408">Call now</a>
+      <a class="btn btn-primary" href="#open">See what's open now</a>
     </div>
   </div>
 </section>
@@ -381,153 +395,29 @@ footer{background:#0d1422;color:#b8c0cc;padding:48px 0 34px}
           <strong>Best Tort Lawyers</strong>
         </div>
         <h3 class="footer-title">A clearer first step for serious claims.</h3>
-        <p class="footer-copy">Best Tort Lawyers helps people begin the intake process, understand the likely claim category, and move toward the appropriate next review step.</p>
+        <p class="footer-copy">Best Tort Lawyers helps people see whether a law firm is reviewing claims like theirs, and sends their requests to that firm.</p>
       </div>
       <div class="footer-col">
         <h4>Start here</h4>
-        <a href="#sofia">Talk to Sofia</a>
-        <a href="tel:+12138787408">Call Sofia</a>
-        <a href="#claims">Claim types</a>
+        <a href="#open">Open reviews</a>
         <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
       </div>
       <div class="footer-col">
         <h4>Information</h4>
-        <a href="#faq">FAQ</a>
+        <a href="network/">Disclosures</a>
         <a href="privacy-policy/">Privacy Policy</a>
         <a href="terms-and-conditions/">Terms</a>
         <a href="sms-terms/">SMS Terms</a>
       </div>
-      <div class="footer-contact">
-        <h4 style="margin:0 0 12px;color:#e3cc9c;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase">Contact</h4>
-        <strong>(213) 878-7408</strong>
-        <a href="mailto:Sofia@besttortlawyers.com" style="color:#bcc4cf;font-size:.8rem;text-decoration:none">Sofia@besttortlawyers.com</a>
-        <p style="font-size:.72rem;line-height:1.6;color:#7f8a9a;margin:16px 0 0">Sofia is an AI intake assistant, not a lawyer.</p>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <a href="https://www.facebook.com/besttortlawyers" target="_blank" rel="noopener me">Facebook</a>
+        <a href="https://www.instagram.com/besttortlawyers/" target="_blank" rel="noopener me">Instagram</a>
       </div>
     </div>
-    <div class="disclaimer">ATTORNEY ADVERTISING. Best Tort Lawyers is a matching and intake service, not a law firm, and does not provide legal advice. Using this website or speaking with Sofia does not create an attorney-client relationship. Any independent law firm evaluates potential matters under its own criteria. No outcome, acceptance, representation, compensation, or recovery is guaranteed. © 2026 Best Tort Lawyers.</div>
+    <div class="disclaimer"><p class="footer-net">Part of the Marketing Apes Network</p>ATTORNEY ADVERTISING. Best Tort Lawyers is a matching service, not a law firm, and does not provide legal advice. Using this website does not create an attorney-client relationship. Any independent law firm evaluates potential matters under its own criteria. No outcome, acceptance, representation, compensation, or recovery is guaranteed. © 2026 Best Tort Lawyers.</div>
   </div>
 </footer>
-
-<div class="callback-overlay" id="callbackOverlay" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Request a callback">
-    <div class="sheet-top">
-      <div><h3>Request a callback.</h3><p>Leave your name and number. This request does not create an attorney-client relationship.</p></div>
-      <button class="close" id="closeCallback" aria-label="Close">×</button>
-    </div>
-    <form id="callbackForm">
-      <label for="cbName">Name</label>
-      <input id="cbName" name="name" autocomplete="name" required>
-      <label for="cbPhone">Phone</label>
-      <input id="cbPhone" name="phone" type="tel" autocomplete="tel" required>
-      <p class="consent">By submitting, you agree to be contacted about this intake request, including by automated technology where permitted. Consent is not a condition of purchase. See our <a href="privacy-policy/">Privacy Policy</a>, <a href="terms-and-conditions/">Terms</a>, and <a href="sms-terms/">SMS Terms</a>.</p>
-      <button class="submit" type="submit">Request callback</button>
-    </form>
-  </div>
-</div>
-
-<script>
-(function(){
-  var chat=document.getElementById('chat');
-  var input=document.getElementById('chatInput');
-  var send=document.getElementById('sendChat');
-  var chips=document.querySelectorAll('.chip');
-  var answers={};
-  var pending='lane';
-
-  function add(text,cls){
-    var div=document.createElement('div');
-    div.className='bubble '+(cls||'bot');
-    div.textContent=text;
-    chat.appendChild(div);
-    chat.scrollTop=chat.scrollHeight;
-    return div;
-  }
-  function clearChips(){
-    var c=document.getElementById('chips');
-    if(c)c.remove();
-  }
-  function askWhen(){
-    add('About when did this happen? Roughly is fine.');
-    pending='when';
-  }
-  function askState(){
-    add('Which state did it happen in?');
-    pending='state';
-  }
-  function finish(){
-    add('Thank you. Based on what you shared, this may potentially fit a claim category that warrants further review. The next step is a short intake call. A law firm would make its own decision about whether to evaluate or accept the matter.');
-    var row=document.createElement('div');
-    row.className='chips';
-    row.innerHTML='<a class="chip" style="text-decoration:none" href="tel:+12138787408">Call Sofia now</a><button class="chip" id="cbInline">Request callback</button>';
-    chat.appendChild(row);
-    var b=document.getElementById('cbInline');
-    if(b)b.onclick=openCallback;
-    postSignal();
-    pending='done';
-  }
-  function submitText(v){
-    if(!v)return;
-    add(v,'user');
-    if(pending==='lane'){answers.lane=v;clearChips();askWhen();}
-    else if(pending==='when'){answers.when=v;askState();}
-    else if(pending==='state'){answers.state=v;finish();}
-    else add('I have the basics. Use the call or callback option above if you want to continue the intake.');
-  }
-  chips.forEach(function(b){
-    b.addEventListener('click',function(){
-      answers.lane=b.getAttribute('data-lane');
-      add(b.textContent,'user');
-      clearChips();
-      askWhen();
-    });
-  });
-  send.addEventListener('click',function(){var v=input.value.trim();input.value='';submitText(v);});
-  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send.click();}});
-
-  function resolveDest(cb){
-    fetch('./brand.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
-      .then(function(b){cb((b&&b.lead_destination)||(window.EE_CONFIG&&window.EE_CONFIG.lead_destination)||'');})
-      .catch(function(){cb((window.EE_CONFIG&&window.EE_CONFIG.lead_destination)||'');});
-  }
-  function emit(name,payload){
-    try{
-      window.dataLayer=window.dataLayer||[];
-      window.dataLayer.push({event:name,lead:payload});
-      if(window.fbq)fbq('track','Lead');
-      if(window.ttq)ttq.track('SubmitForm');
-    }catch(e){}
-  }
-  function postSignal(){
-    var payload={campaign_id:'btl-sofia-home',type:'chat_signal',lane:answers.lane||'',when:answers.when||'',state:answers.state||'',source:'btl-sofia-home',page_path:location.pathname,submitted_at:new Date().toISOString()};
-    emit('ee_lead_submit_chat',payload);
-    resolveDest(function(dest){
-      if(!dest)return;
-      try{
-        fetch(dest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,mode:'no-cors'}).catch(function(){});
-      }catch(e){}
-    });
-  }
-
-  var overlay=document.getElementById('callbackOverlay');
-  function openCallback(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');setTimeout(function(){document.getElementById('cbName').focus();},100);}
-  function closeCallback(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
-  document.getElementById('openCallback').onclick=openCallback;
-  document.getElementById('openCallback2').onclick=openCallback;
-  document.getElementById('closeCallback').onclick=closeCallback;
-  overlay.addEventListener('click',function(e){if(e.target===overlay)closeCallback();});
-  document.getElementById('callbackForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('cbName').value.trim();
-    var phone=document.getElementById('cbPhone').value.trim();
-    if(!name||phone.replace(/\\D/g,'').length<7)return;
-    var payload={campaign_id:'btl-sofia-home',type:'callback_request',name:name,phone:phone,lane:answers.lane||'',when:answers.when||'',state:answers.state||'',source:'btl-sofia-home',page_path:location.pathname,submitted_at:new Date().toISOString()};
-    emit('ee_callback_request',payload);
-    resolveDest(function(dest){
-      if(dest){try{fetch(dest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,mode:'no-cors'}).catch(function(){});}catch(x){}}
-    });
-    e.target.innerHTML='<div style="padding:28px 0;text-align:center"><h3 style="font-family:var(--serif);font-weight:400;font-size:2rem;margin:0 0 10px">Request received.</h3><p style="color:var(--stone)">Keep your phone nearby. Submission does not guarantee acceptance or representation.</p></div>';
-  });
-})();
-</script>
 </body>
 </html>
