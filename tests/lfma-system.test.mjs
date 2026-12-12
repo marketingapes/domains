@@ -49,6 +49,7 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(home, /href="\/firm-demo\/"[^>]*data-demo-run="band"/);
   assert.match(home, /What it costs a firm/);
   assert.match(home, /\$30,000/);
+  assert.match(home, /For any firm, in any practice area\./);
   assert.match(home, /I don't just fix your Google or your Facebook/);
   assert.match(home, /One system that replaces the whole thing: your website, your CRM, your social, your calls, texts and email, and your AI outreach\./);
   assert.deepEqual([...new Set(home.match(/\$[\d,]+/g))].sort(), ['$2,500', '$30,000']);
