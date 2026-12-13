@@ -2,37 +2,210 @@
   "template_id": "swipe-base-v1",
   "about": "The only things AI fills for a swipe-base page. Everything else (layout, motion, tracking, consent placement, no sticky bar) is fixed in template.html.",
   "slots": {
-    "page_id":        {"required": true,  "max": 60,  "pattern": "^[a-z0-9-]+$", "note": "unique, lower-case, also the folder name"},
-    "parent_page_id": {"required": false, "max": 60,  "note": "the design this one learned from (empty for the first)"},
-    "hypothesis":     {"required": false, "max": 240, "note": "one sentence: what this version changes and why, from the last page's numbers"},
-    "status":         {"required": true,  "enum": ["preview", "live"], "note": "live is refused by fill.mjs without --allow-live (Kyle's yes)"},
-    "domain":         {"required": true,  "max": 80},
-    "path":           {"required": true,  "max": 120, "pattern": "^/"},
-    "campaign_id":    {"required": true,  "max": 60},
-    "tenant_id":      {"required": false, "max": 40},
-    "claim_type":     {"required": true,  "max": 40, "note": "e.g. Car Accident, SSDI"},
-    "brand_name":     {"required": true,  "max": 40, "note": "firm pages: the firm's own name"},
-    "logo_url":       {"required": false, "max": 300, "pattern": "^(https://|/)"},
-    "color_bg":       {"required": true,  "pattern": "^#[0-9a-fA-F]{6}$"},
-    "color_accent":   {"required": true,  "pattern": "^#[0-9a-fA-F]{6}$"},
-    "color_ink":      {"required": false, "pattern": "^#[0-9a-fA-F]{6}$", "default": "#f4f7fb"},
-    "color_on_accent":{"required": false, "pattern": "^#[0-9a-fA-F]{6}$", "default": "#061018"},
-    "kicker":         {"required": true,  "max": 40},
-    "headline":       {"required": true,  "max": 70},
-    "subhead":        {"required": true,  "max": 150},
-    "focus_object":   {"required": true,  "enum": ["form", "phone_chat"]},
-    "form_fields":    {"required": false, "list_of": ["name", "phone", "email", "request"], "default": ["name", "phone", "email", "request"]},
-    "cta_label":      {"required": true,  "max": 28},
-    "cta_href":       {"required": false, "max": 300, "note": "phone_chat only: where the phone's button goes (tel: or https); disabled in preview"},
-    "chat_title":     {"required": false, "max": 30, "note": "phone_chat only: name at the top of the phone"},
-    "chat_lines":     {"required": false, "max_items": 4, "item": {"who": ["them", "you"], "text_max": 90}},
-    "firm_name":      {"required": false, "max": 60, "note": "named first in consent, Marketing Apes second"},
-    "consent_text":   {"required": false, "max": 900, "note": "required when focus_object is form; use approved wording; {firm} is replaced by firm_name"},
-    "consent_version":{"required": false, "max": 40},
-    "success_text":   {"required": false, "max": 160},
-    "webhook_url":    {"required": false, "pattern": "^https://", "note": "used only when status is live"},
-    "screens":        {"required": true,  "min_items": 1, "max_items": 4, "item": {"title_max": 60, "body_max": 220, "points_max_items": 4, "point_max": 70}},
-    "legal_text":     {"required": true,  "max": 600}
+    "page_id": {
+      "required": true,
+      "max": 60,
+      "pattern": "^[a-z0-9-]+$",
+      "note": "unique, lower-case, also the folder name"
+    },
+    "parent_page_id": {
+      "required": false,
+      "max": 60,
+      "note": "the design this one learned from (empty for the first)"
+    },
+    "hypothesis": {
+      "required": false,
+      "max": 240,
+      "note": "one sentence: what this version changes and why, from the last page's numbers"
+    },
+    "status": {
+      "required": true,
+      "enum": [
+        "preview",
+        "live"
+      ],
+      "note": "live is refused by fill.mjs without --allow-live (Kyle's yes)"
+    },
+    "domain": {
+      "required": true,
+      "max": 80
+    },
+    "path": {
+      "required": true,
+      "max": 120,
+      "pattern": "^/"
+    },
+    "campaign_id": {
+      "required": true,
+      "max": 60
+    },
+    "tenant_id": {
+      "required": false,
+      "max": 40
+    },
+    "claim_type": {
+      "required": true,
+      "max": 40,
+      "note": "e.g. Car Accident, SSDI"
+    },
+    "brand_name": {
+      "required": true,
+      "max": 40,
+      "note": "firm pages: the firm's own name"
+    },
+    "logo_url": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)"
+    },
+    "color_bg": {
+      "required": true,
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "color_accent": {
+      "required": true,
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "color_ink": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#f4f7fb"
+    },
+    "color_on_accent": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#061018"
+    },
+    "kicker": {
+      "required": true,
+      "max": 40
+    },
+    "headline": {
+      "required": true,
+      "max": 70
+    },
+    "subhead": {
+      "required": true,
+      "max": 150
+    },
+    "focus_object": {
+      "required": true,
+      "enum": [
+        "form",
+        "phone_chat",
+        "episode"
+      ]
+    },
+    "form_fields": {
+      "required": false,
+      "list_of": [
+        "name",
+        "phone",
+        "email",
+        "request"
+      ],
+      "default": [
+        "name",
+        "phone",
+        "email",
+        "request"
+      ]
+    },
+    "cta_label": {
+      "required": true,
+      "max": 28
+    },
+    "cta_href": {
+      "required": false,
+      "max": 300,
+      "note": "phone_chat: where the phone's button goes (disabled in preview). episode: the booking page (required)"
+    },
+    "chat_title": {
+      "required": false,
+      "max": 30,
+      "note": "phone_chat only: name at the top of the phone"
+    },
+    "chat_lines": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "who": [
+          "them",
+          "you"
+        ],
+        "text_max": 90
+      }
+    },
+    "episode_url": {
+      "required": false,
+      "max": 300,
+      "pattern": "^https://",
+      "note": "episode only: where the play button goes (the episode, or the show's channel until the episode link is known)"
+    },
+    "episode_youtube_id": {
+      "required": false,
+      "pattern": "^[A-Za-z0-9_-]{11}$",
+      "note": "episode only: when set, tapping play loads the video in the page (youtube-nocookie)"
+    },
+    "episode_show": {
+      "required": false,
+      "max": 50,
+      "note": "episode only: the show's name"
+    },
+    "episode_title": {
+      "required": false,
+      "max": 90,
+      "note": "episode only: the episode's name or a one-line hook"
+    },
+    "episode_image": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)",
+      "note": "episode only: poster image; without it the card uses the brand colors"
+    },
+    "offer_price": {
+      "required": false,
+      "max": 60,
+      "note": "shown as a badge under the CTA; keep in sync with the blast"
+    },
+    "firm_name": {
+      "required": false,
+      "max": 60,
+      "note": "named first in consent, Marketing Apes second"
+    },
+    "consent_text": {
+      "required": false,
+      "max": 900,
+      "note": "required when focus_object is form; use approved wording; {firm} is replaced by firm_name"
+    },
+    "consent_version": {
+      "required": false,
+      "max": 40
+    },
+    "success_text": {
+      "required": false,
+      "max": 160
+    },
+    "webhook_url": {
+      "required": false,
+      "pattern": "^https://",
+      "note": "used only when status is live"
+    },
+    "screens": {
+      "required": true,
+      "min_items": 1,
+      "max_items": 4,
+      "item": {
+        "title_max": 60,
+        "body_max": 220,
+        "points_max_items": 4,
+        "point_max": 70
+      }
+    },
+    "legal_text": {
+      "required": true,
+      "max": 600
+    }
   },
   "copy_rules": [
     "Do not call people leads in visible copy (fill.mjs refuses the word).",

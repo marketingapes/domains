@@ -61,3 +61,16 @@ test('a child page records the page it learned from', () => {
   assert.ok(rows.some((r) => r.page_id === child.parent_page_id));
   assert.ok(render(structuredClone(child), tpl, { live: false }).includes(`name="ee-parent-page" content="${child.parent_page_id}"`));
 });
+
+test('episode pages need an episode link and an https booking page, and keep one action', () => {
+  const ep = structuredClone(rows.find((r) => r.focus_object === 'episode'));
+  assert.deepEqual(validate(structuredClone(ep), spec), []);
+  const a = structuredClone(ep); a.episode_url = null;
+  assert.ok(validate(a, spec).some((e) => e.includes('episode_url')));
+  const b = structuredClone(ep); b.cta_href = 'tel:+15555550100';
+  assert.ok(validate(b, spec).some((e) => e.includes('cta_href')));
+  const html = render(ep, tpl, { live: false });
+  assert.ok(html.includes('data-book') && html.includes('data-ep'));
+  assert.ok(!html.includes('id="pageForm"'));
+  assert.ok(!/position:fixed;[^}]*bottom:\s*0/.test(html));
+});

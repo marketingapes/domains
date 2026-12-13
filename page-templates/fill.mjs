@@ -55,9 +55,13 @@ export function validate(row, spec) {
   } else errs.push('screens must be a list');
   if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
   if (row.focus_object === 'phone_chat' && !(row.chat_lines || []).length) errs.push('chat_lines are required when focus_object is phone_chat');
+  if (row.focus_object === 'episode') {
+    if (!row.episode_url) errs.push('episode_url is required when focus_object is episode');
+    if (!row.cta_href || !/^https:\/\//.test(row.cta_href)) errs.push('cta_href (an https booking page) is required when focus_object is episode');
+  }
   (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
   // Kyle, Dec 2: don't call people leads in copy
-  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, ...(sc || []).flatMap((s) => [s.title, s.body, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(sc || []).flatMap((s) => [s.title, s.body, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
   if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
   return errs;
 }
@@ -79,6 +83,15 @@ export function render(row, tpl, { live }) {
       <p class="consent">${consent}</p>
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}
       <p class="status" id="formStatus" role="status" aria-live="polite"></p></form>`;
+  } else if (row.focus_object === 'episode') {
+    const poster = row.episode_image ? `<img class="ep-img" src="${esc(row.episode_image)}" alt="" loading="eager">` : '';
+    const yt = row.episode_youtube_id ? ` data-yt="${esc(row.episode_youtube_id)}"` : '';
+    focus = `<div class="ep"${yt}>${poster}<a class="ep-play" href="${esc(row.episode_url)}" target="_blank" rel="noopener" data-ep>
+        <span class="ep-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        <span class="ep-txt"><b>${esc(row.episode_show || 'Watch the episode')}</b><span>${esc(row.episode_title || '')}</span></span></a></div>
+      <a class="btn wide" href="${esc(row.cta_href)}" target="_blank" rel="noopener" data-book>${esc(row.cta_label)}</a>
+      ${row.offer_price ? `<span class="price">${esc(row.offer_price)}</span>` : ''}
+      ${live ? '' : '<p class="preview-flag">Preview: buttons open the episode and the booking page. Nothing is tracked.</p>'}`;
   } else {
     const bubbles = (row.chat_lines || []).map((c, i) => `<div class="bub ${c.who}" style="animation-delay:${0.4 + i * 0.7}s">${esc(c.text)}</div>`).join('');
     const href = live && row.cta_href ? esc(row.cta_href) : '#s0';
@@ -107,7 +120,7 @@ export function render(row, tpl, { live }) {
     color_bg: row.color_bg, color_accent: row.color_accent, color_ink: row.color_ink, color_on_accent: row.color_on_accent,
     logo_html: row.logo_url ? `<img src="${esc(row.logo_url)}" alt="">` : '', brand_name: esc(row.brand_name),
     kicker: esc(row.kicker), headline: esc(row.headline), subhead: esc(row.subhead),
-    s0_class: row.focus_object === 'form' ? 'has-form' : '', focus_html: focus, screens_html: screens, page_json: pageJson,
+    s0_class: row.focus_object === 'form' ? 'has-form' : row.focus_object === 'episode' ? 'has-ep' : '', focus_html: focus, screens_html: screens, page_json: pageJson,
   };
   return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m));
 }

@@ -64,6 +64,19 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .bub.them{background:#1c2230;color:#fff;justify-self:start;border-bottom-left-radius:4px}
 .bub.you{background:var(--accent);color:var(--on-accent);justify-self:end;border-bottom-right-radius:4px}
 @keyframes pop{to{opacity:1;transform:none}}
+/* focused object: the episode (play card + booking button) */
+.ep{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 120% at 20% 0%,color-mix(in srgb,var(--accent) 45%,var(--bg)),var(--bg) 70%);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ep-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.ep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ep-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink);text-decoration:none;padding:16px}
+.ep-btn{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 22%,transparent);transition:transform .2s ease}
+.ep-play:hover .ep-btn,.ep-play:focus-visible .ep-btn{transform:scale(1.08)}
+.ep-txt{display:grid;gap:2px;text-align:center}.ep-txt b{font:800 15px Sora,Figtree,sans-serif}.ep-txt span{font-size:13px;color:var(--mute)}
+.price{font:600 13px Figtree,sans-serif;color:var(--ink);padding:7px 12px;border-radius:999px;border:1px dashed var(--line)}
+.screen.has-ep .in{gap:14px}.screen.has-ep h1{font-size:clamp(30px,7.8vw,46px)}
+@media(max-height:700px){.screen.has-ep .hint,.screen.has-ep>.in>p{display:none}}
 /* focused object: the form */
 .panel{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:8px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -135,6 +148,12 @@ window.__PAGE__={"page_id":"nil-car-accident-az-v2-sofia","template_id":"swipe-b
   /* full-screen button (hidden where the browser can't) */
   var fs=document.getElementById('fsBtn'),de=document.documentElement;
   if(de.requestFullscreen){fs.hidden=false;fs.onclick=function(){document.fullscreenElement?document.exitFullscreen():de.requestFullscreen().catch(function(){})}}
+  /* episode: play in the page when a video id is set, otherwise open the episode */
+  [].forEach.call(document.querySelectorAll('[data-ep]'),function(a){a.addEventListener('click',function(ev){push('ee_episode_play');
+    var box=a.closest('.ep'),id=box&&box.getAttribute('data-yt');if(!id)return;ev.preventDefault();
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Episode';
+    box.innerHTML='';box.appendChild(f)})});
+  [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(){push('ee_book_click')})});
   /* the form */
   var form=document.getElementById('pageForm');
   if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var st=document.getElementById('formStatus');
