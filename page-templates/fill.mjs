@@ -63,10 +63,10 @@ export function validate(row, spec) {
 }
 
 const FIELD = {
-  name: '<label>Name<input name="name" autocomplete="name" required maxlength="80"></label>',
-  phone: '<label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 ()+.-]{10,20}"></label>',
-  email: '<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>',
-  request: '<label>What happened?<textarea name="request" maxlength="600"></textarea></label>',
+  name: '<label><span>Name</span><input name="name" placeholder="Name" autocomplete="name" required maxlength="80"></label>',
+  phone: '<label><span>Phone</span><input name="phone" placeholder="Phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 ()+.-]{10,20}"></label>',
+  email: '<label><span>Email</span><input name="email" placeholder="Email (optional)" type="email" autocomplete="email" maxlength="120"></label>',
+  request: '<label><span>What happened?</span><textarea name="request" placeholder="What happened? (optional)" maxlength="600" rows="2"></textarea></label>',
 };
 
 export function render(row, tpl, { live }) {
@@ -107,7 +107,7 @@ export function render(row, tpl, { live }) {
     color_bg: row.color_bg, color_accent: row.color_accent, color_ink: row.color_ink, color_on_accent: row.color_on_accent,
     logo_html: row.logo_url ? `<img src="${esc(row.logo_url)}" alt="">` : '', brand_name: esc(row.brand_name),
     kicker: esc(row.kicker), headline: esc(row.headline), subhead: esc(row.subhead),
-    focus_html: focus, screens_html: screens, page_json: pageJson,
+    s0_class: row.focus_object === 'form' ? 'has-form' : '', focus_html: focus, screens_html: screens, page_json: pageJson,
   };
   return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m));
 }

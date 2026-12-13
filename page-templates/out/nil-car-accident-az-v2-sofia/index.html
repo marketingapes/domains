@@ -56,7 +56,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .points{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
 .points li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink)}
 /* focused object: the phone */
-.phone{width:min(290px,78vw);aspect-ratio:9/17;border-radius:38px;padding:12px;background:#05070d;border:2px solid var(--line);
+.phone{width:min(270px,72vw);height:min(400px,calc(100dvh - 380px));min-height:250px;border-radius:38px;padding:12px;background:#05070d;border:2px solid var(--line);
   box-shadow:0 30px 70px rgba(0,0,0,.5);display:grid;grid-template-rows:auto 1fr auto}
 .phone .bar{font:700 13px Figtree,sans-serif;color:#fff;padding:8px 6px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
 .phone .chat{display:grid;align-content:start;gap:8px;padding:12px 4px;overflow:hidden}
@@ -65,12 +65,14 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .bub.you{background:var(--accent);color:var(--on-accent);justify-self:end;border-bottom-right-radius:4px}
 @keyframes pop{to{opacity:1;transform:none}}
 /* focused object: the form */
-.panel{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:20px;display:grid;gap:10px;
+.panel{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:8px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.panel label{display:grid;gap:6px;font-size:14px;color:var(--mute);text-align:left}
-.panel input,.panel textarea{width:100%;font:17px Figtree,sans-serif;padding:14px 16px;min-height:54px;border-radius:14px;
+.panel label{display:block}.panel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.panel input,.panel textarea{width:100%;font:17px Figtree,sans-serif;padding:12px 16px;min-height:50px;border-radius:14px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,#000);color:var(--ink)}
-.panel textarea{min-height:90px;resize:vertical}
+.panel textarea{min-height:64px;resize:vertical}
+.panel ::placeholder{color:var(--mute)}
+.screen.has-form .in{gap:12px}.screen.has-form h1{font-size:clamp(30px,7.6vw,44px)}.screen.has-form .hint{display:none}
 .consent{font-size:12px;line-height:1.45;color:var(--mute);max-width:none;text-align:left}
 .consent a{color:var(--ink)}
 .status{font-size:14px;color:var(--ink);margin:0}
@@ -89,7 +91,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 </header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
 <main class="feed" id="feed">
-  <section class="screen" id="s0" aria-label="Arizona car accident">
+  <section class="screen " id="s0" aria-label="Arizona car accident">
     <div class="in">
       <span class="kicker"><i></i>Arizona car accident</span>
       <h1>Hurt in a car accident in Arizona?</h1>
