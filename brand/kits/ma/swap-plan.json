@@ -1,0 +1,38 @@
+{
+  "brand": "ma",
+  "name": "Marketing Apes",
+  "site": {
+    "slot": "ma/brand",
+    "pages_changed": 0
+  },
+  "channels": [
+    {
+      "channel": "site",
+      "how": "api",
+      "via": "this repo, branch + PR, deploys on merge",
+      "file": null
+    },
+    {
+      "channel": "facebook",
+      "how": "api",
+      "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+      "page_id": "137455619624058",
+      "page": "Marketing Apes",
+      "file": "ma-facebook-720.png"
+    },
+    {
+      "channel": "instagram",
+      "how": "manual",
+      "why": "manual upload (no API for this profile photo)",
+      "account": "@marketingapes",
+      "file": "ma-instagram-1080.png"
+    },
+    {
+      "channel": "linkedin",
+      "how": "manual",
+      "why": "manual upload (no API for this profile photo)",
+      "account": "Marketing Apes LinkedIn page",
+      "file": "ma-linkedin-400.png"
+    }
+  ]
+}
