@@ -26,7 +26,7 @@ export function loadRows(files) {
     else for (const line of txt.split('\n')) if (line.trim()) rows.push(JSON.parse(line));
   }
   // BigQuery JSON columns may arrive as strings
-  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
+  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields', 'plan_options']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
   return rows;
 }
 
@@ -57,13 +57,15 @@ export function validate(row, spec) {
   } else errs.push('screens must be a list');
   if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
   if (row.focus_object === 'phone_chat' && !(row.chat_lines || []).length) errs.push('chat_lines are required when focus_object is phone_chat');
+  if ((row.form_fields || []).includes('plan') && !(row.plan_options || []).length) errs.push('plan_options are required when form_fields has plan');
+  if ((row.plan_options || []).some((o) => String(o).length > 60)) errs.push('plan_options item over 60');
   if (row.focus_object === 'episode') {
     if (!row.episode_url) errs.push('episode_url is required when focus_object is episode');
     if (!row.cta_href || !/^https:\/\//.test(row.cta_href)) errs.push('cta_href (an https booking page) is required when focus_object is episode');
   }
   (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
   // Kyle, Dec 2: don't call people leads in copy
-  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(row.plan_options || []), ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
   if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
   return errs;
 }
@@ -84,7 +86,7 @@ export function render(row, tpl, { live }) {
   let focus;
   if (row.focus_object === 'form') {
     const firmForm = (row.form_fields || []).includes('firm');
-    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => (firmForm && f === 'email' ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
+    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (firmForm && f === 'email' ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
       <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
       <p class="consent">${consent}</p>
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}

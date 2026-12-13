@@ -82,7 +82,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .panel{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:8px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .panel label{display:block}.panel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.panel input,.panel textarea{width:100%;font:17px Figtree,sans-serif;padding:12px 16px;min-height:50px;border-radius:14px;
+.panel input,.panel textarea,.panel select{width:100%;font:17px Figtree,sans-serif;padding:12px 16px;min-height:50px;border-radius:14px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,#000);color:var(--ink)}
 .panel textarea{min-height:64px;resize:vertical}
 .panel ::placeholder{color:var(--mute)}
@@ -165,7 +165,7 @@ window.__PAGE__={"request_type":"web_inquiry","page_id":"nil-car-accident-az-v2-
     if(P.mode!=='live'){st.textContent='Preview only. Nothing was sent.';return}
     var sid=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now());
     var payload={schema:'btl.intake.web/v1',campaign_id:P.campaign_id,tenant_id:P.tenant_id,page_id:P.page_id,template_id:P.template_id,
-      request_type:P.request_type||'web_inquiry',door:'web_form',contact:{first_name:data.name||'',phone:data.phone||'',email:data.email||''},request:data.request||'',
+      request_type:P.request_type||'web_inquiry',door:'web_form',plan:data.plan||undefined,contact:{first_name:data.name||'',phone:data.phone||'',email:data.email||''},request:data.request||'',
       firm:data.firm?{name:data.firm,claim_types:data.claim_types||'',states:data.states||''}:undefined,
       consent:{version:P.consent_version,calls:{granted:true,text:P.consent_text},sms:{granted:true,text:P.consent_text}},
       attribution:Object.fromEntries(new URLSearchParams(location.search)),landing_path:location.pathname};

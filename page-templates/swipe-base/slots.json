@@ -105,7 +105,8 @@
         "email",
         "claim_types",
         "states",
-        "request"
+        "request",
+        "plan"
       ],
       "default": [
         "name",
@@ -218,6 +219,12 @@
       "pattern": "^[a-z0-9_]+$",
       "default": "web_inquiry",
       "note": "sent with the form, e.g. firm_network_optin"
+    },
+    "plan_options": {
+      "required": false,
+      "max_items": 3,
+      "item_max": 60,
+      "note": "choices for the plan field, first is preselected"
     }
   },
   "copy_rules": [
