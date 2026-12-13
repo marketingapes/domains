@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+// Fill a page template from rows. One row = one page.
+//   node page-templates/fill.mjs                      # every page-templates/rows/*.json -> page-templates/out/
+//   node page-templates/fill.mjs --rows a.json b.json # specific row files (object, array, or NDJSON)
+//   --out DIR       output folder (default page-templates/out)
+//   --allow-live    let rows with status "live" build as live (Kyle's yes only)
+// Rows come from BigQuery evolution_engine.page_fills (see README). No dependencies.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const flag = (n) => args.includes(n);
+const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export function loadRows(files) {
+  const rows = [];
+  for (const f of files) {
+    const txt = fs.readFileSync(f, 'utf8').trim();
+    if (!txt) continue;
+    if (txt.startsWith('[')) rows.push(...JSON.parse(txt));
+    else if (txt.startsWith('{') && !txt.includes('\n{')) rows.push(JSON.parse(txt));
+    else for (const line of txt.split('\n')) if (line.trim()) rows.push(JSON.parse(line));
+  }
+  // BigQuery JSON columns may arrive as strings
+  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
+  return rows;
+}
+
+export function validate(row, spec) {
+  const errs = [];
+  const S = spec.slots;
+  for (const [k, s] of Object.entries(S)) {
+    let v = row[k];
+    if ((v === undefined || v === null || v === '') && s.default !== undefined) v = row[k] = s.default;
+    if (v === undefined || v === null || v === '') { if (s.required) errs.push(`${k} is required`); continue; }
+    if (s.max && String(v).length > s.max) errs.push(`${k} is ${String(v).length} chars, max ${s.max}`);
+    if (s.pattern && !new RegExp(s.pattern).test(String(v))) errs.push(`${k} does not match ${s.pattern}`);
+    if (s.enum && !s.enum.includes(v)) errs.push(`${k} must be one of ${s.enum.join(', ')}`);
+    if (s.list_of && (!Array.isArray(v) || v.some((x) => !s.list_of.includes(x)))) errs.push(`${k} items must be from ${s.list_of.join(', ')}`);
+  }
+  const sc = row.screens;
+  if (Array.isArray(sc)) {
+    if (sc.length < S.screens.min_items || sc.length > S.screens.max_items) errs.push(`screens: ${sc.length}, want ${S.screens.min_items}-${S.screens.max_items}`);
+    sc.forEach((s, i) => {
+      const it = S.screens.item;
+      if (!s.title || s.title.length > it.title_max) errs.push(`screens[${i}].title missing or over ${it.title_max}`);
+      if (!s.body || s.body.length > it.body_max) errs.push(`screens[${i}].body missing or over ${it.body_max}`);
+      if ((s.points || []).length > it.points_max_items) errs.push(`screens[${i}].points over ${it.points_max_items}`);
+      (s.points || []).forEach((p, j) => { if (p.length > it.point_max) errs.push(`screens[${i}].points[${j}] over ${it.point_max}`); });
+    });
+  } else errs.push('screens must be a list');
+  if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
+  if (row.focus_object === 'phone_chat' && !(row.chat_lines || []).length) errs.push('chat_lines are required when focus_object is phone_chat');
+  (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
+  // Kyle, Dec 2: don't call people leads in copy
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, ...(sc || []).flatMap((s) => [s.title, s.body, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
+  if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
+  return errs;
+}
+
+const FIELD = {
+  name: '<label>Name<input name="name" autocomplete="name" required maxlength="80"></label>',
+  phone: '<label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 ()+.-]{10,20}"></label>',
+  email: '<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>',
+  request: '<label>What happened?<textarea name="request" maxlength="600"></textarea></label>',
+};
+
+export function render(row, tpl, { live }) {
+  const firm = row.firm_name || row.brand_name;
+  const consent = esc(row.consent_text || '').replaceAll('{firm}', esc(firm));
+  let focus;
+  if (row.focus_object === 'form') {
+    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => FIELD[f]).join('')}
+      <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
+      <p class="consent">${consent}</p>
+      ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p></form>`;
+  } else {
+    const bubbles = (row.chat_lines || []).map((c, i) => `<div class="bub ${c.who}" style="animation-delay:${0.4 + i * 0.7}s">${esc(c.text)}</div>`).join('');
+    const href = live && row.cta_href ? esc(row.cta_href) : '#s0';
+    focus = `<div class="phone" role="img" aria-label="${esc(row.chat_title || row.brand_name)} chat"><div class="bar">${esc(row.chat_title || row.brand_name)}</div>
+      <div class="chat">${bubbles}</div><a class="btn wide" href="${href}">${esc(row.cta_label)}</a></div>
+      ${live ? '' : '<p class="preview-flag">Preview: the phone button goes nowhere.</p>'}`;
+  }
+  const screens = row.screens.map((s, i) => {
+    const last = i === row.screens.length - 1;
+    const pts = (s.points || []).length ? `<ul class="points">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+    return `  <section class="screen" id="s${i + 1}" aria-label="${esc(s.title)}"><div class="in">
+      <h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${pts}
+      <button class="btn" type="button" data-top>${esc(row.cta_label)}</button>
+      ${last ? `<p class="legal">${esc(row.legal_text)}</p>` : ''}</div></section>`;
+  }).join('\n');
+  const pageJson = JSON.stringify({
+    page_id: row.page_id, template_id: row.template_id || 'swipe-base-v1', campaign_id: row.campaign_id, tenant_id: row.tenant_id || '',
+    mode: live ? 'live' : 'preview', webhook: live ? row.webhook_url || '' : '', consent_version: row.consent_version || '',
+    consent_text: (row.consent_text || '').replaceAll('{firm}', firm), success_text: row.success_text || 'Got it. Watch for a text from us.',
+  }).replace(/</g, '\\u003c');
+  const map = {
+    title: esc(`${row.headline} | ${row.brand_name}`), robots: live ? 'noindex,follow' : 'noindex,nofollow',
+    csp: live ? '' : `<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https: data:; connect-src 'none'">`,
+    gtm: '', // live tags come from the domain's own GTM when a page is promoted; previews load nothing
+    template_id: esc(row.template_id || 'swipe-base-v1'), page_id: esc(row.page_id), campaign_id: esc(row.campaign_id), parent_page_id: esc(row.parent_page_id || ''),
+    color_bg: row.color_bg, color_accent: row.color_accent, color_ink: row.color_ink, color_on_accent: row.color_on_accent,
+    logo_html: row.logo_url ? `<img src="${esc(row.logo_url)}" alt="">` : '', brand_name: esc(row.brand_name),
+    kicker: esc(row.kicker), headline: esc(row.headline), subhead: esc(row.subhead),
+    focus_html: focus, screens_html: screens, page_json: pageJson,
+  };
+  return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m));
+}
+
+function indexPage(built) {
+  const li = built.map((r) => `<li><a href="./${esc(r.page_id)}/">${esc(r.page_id)}</a> · ${esc(r.claim_type)} · ${esc(r.brand_name)}${r.parent_page_id ? ` · learned from ${esc(r.parent_page_id)}` : ''}</li>`).join('');
+  return `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page template previews</title>
+<body style="font:16px system-ui;margin:24px;max-width:640px"><h1>Page template previews</h1><p>Every page here is a preview: no tracking, nothing is sent. One row in BigQuery page_fills = one page.</p><ul>${li}</ul></body>`;
+}
+
+export function main() {
+  const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'swipe-base/slots.json'), 'utf8'));
+  const tpl = fs.readFileSync(path.join(HERE, 'swipe-base/template.html'), 'utf8');
+  const ri = args.indexOf('--rows');
+  let files = ri >= 0 ? args.slice(ri + 1).filter((a) => !a.startsWith('--')) : fs.readdirSync(path.join(HERE, 'rows')).filter((f) => f.endsWith('.json')).map((f) => path.join(HERE, 'rows', f));
+  const out = opt('--out', path.join(HERE, 'out'));
+  const rows = loadRows(files);
+  let bad = 0; const built = [];
+  for (const row of rows) {
+    const errs = validate(row, spec);
+    if (row.status === 'live' && !flag('--allow-live')) errs.push('status is live but --allow-live was not given (needs Kyle\'s yes)');
+    if (errs.length) { bad++; console.error(`✗ ${row.page_id || '(no page_id)'}\n  - ${errs.join('\n  - ')}`); continue; }
+    const live = row.status === 'live';
+    const dir = path.join(out, row.page_id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), render(row, tpl, { live }));
+    built.push(row);
+    console.log(`✓ ${row.page_id} (${live ? 'LIVE' : 'preview'}) -> ${path.relative(process.cwd(), dir)}/index.html`);
+  }
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'index.html'), indexPage(built));
+  if (bad) process.exitCode = 1;
+  return built;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

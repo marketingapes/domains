@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validate, render, loadRows } from '../fill.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const spec = JSON.parse(fs.readFileSync(path.join(HERE, '../swipe-base/slots.json'), 'utf8'));
+const tpl = fs.readFileSync(path.join(HERE, '../swipe-base/template.html'), 'utf8');
+const rows = loadRows(fs.readdirSync(path.join(HERE, '../rows')).map((f) => path.join(HERE, '../rows', f)));
+const base = () => structuredClone(rows.find((r) => r.focus_object === 'form'));
+
+test('shipped rows are valid', () => {
+  for (const r of rows) assert.deepEqual(validate(structuredClone(r), spec), [], r.page_id);
+});
+
+test('copy that calls people leads is refused', () => {
+  const r = base(); r.headline = 'Get more leads';
+  assert.ok(validate(r, spec).some((e) => e.includes('leads')));
+});
+
+test('slot text is escaped, so a slot cannot add markup or a sticky bar', () => {
+  const r = base(); r.subhead = '<div style="position:fixed;bottom:0">x</div>';
+  const html = render(r, tpl, { live: false });
+  assert.ok(!html.includes('<div style="position:fixed'));
+  assert.ok(html.includes('&lt;div style='));
+});
+
+test('no fixed or sticky element anchored to the bottom', () => {
+  for (const r of rows) {
+    const html = render(structuredClone(r), tpl, { live: false });
+    assert.ok(!/position:\s*sticky/.test(html));
+    assert.ok(!/position:fixed;[^}]*bottom:\s*0/.test(html));
+  }
+});
+
+test('preview pages block network calls and post nothing', () => {
+  const html = render(base(), tpl, { live: false });
+  assert.ok(html.includes("connect-src 'none'"));
+  assert.ok(html.includes('"mode":"preview"'));
+  assert.ok(html.includes('"webhook":""'));
+  assert.ok(html.includes('noindex,nofollow'));
+});
+
+test('firm is named first in consent, then Marketing Apes', () => {
+  const html = render(base(), tpl, { live: false });
+  const c = html.slice(html.indexOf('class="consent"'));
+  assert.ok(c.indexOf('Phillips Law Group') < c.indexOf('Marketing Apes'));
+});
+
+test('form pages need consent text; phone pages need chat lines', () => {
+  const r = base(); r.consent_text = null;
+  assert.ok(validate(r, spec).some((e) => e.includes('consent_text')));
+  const p = structuredClone(rows.find((x) => x.focus_object === 'phone_chat')); p.chat_lines = [];
+  assert.ok(validate(p, spec).some((e) => e.includes('chat_lines')));
+});
+
+test('a child page records the page it learned from', () => {
+  const child = rows.find((r) => r.parent_page_id);
+  assert.ok(rows.some((r) => r.page_id === child.parent_page_id));
+  assert.ok(render(structuredClone(child), tpl, { live: false }).includes(`name="ee-parent-page" content="${child.parent_page_id}"`));
+});
