@@ -77,10 +77,10 @@ test('episode pages need an episode link and an https booking page, and keep one
 });
 
 test('firm opt-in pages carry firm fields, screen links and the request type', () => {
-  const r = structuredClone(rows.find((x) => x.request_type === 'firm_network_optin'));
+  const r = structuredClone(rows.find((x) => x.request_type === 'firm_10spot_claim'));
   assert.deepEqual(validate(structuredClone(r), spec), []);
   const html = render(r, tpl, { live: false });
-  for (const f of ['name="firm"', 'name="claim_types"', 'name="states"', 'data-link', '"request_type":"firm_network_optin"']) assert.ok(html.includes(f), f);
+  for (const f of ['name="firm"', 'name="claim_types"', 'name="states"', 'data-link', '"request_type":"firm_10spot_claim"']) assert.ok(html.includes(f), f);
   const bad = structuredClone(r); bad.screens[0].link_href = 'http://x.com';
   assert.ok(validate(bad, spec).some((e) => e.includes('link_href')));
 });

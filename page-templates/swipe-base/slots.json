@@ -215,7 +215,7 @@
     "request_type": {
       "required": false,
       "max": 40,
-      "pattern": "^[a-z_]+$",
+      "pattern": "^[a-z0-9_]+$",
       "default": "web_inquiry",
       "note": "sent with the form, e.g. firm_network_optin"
     }
