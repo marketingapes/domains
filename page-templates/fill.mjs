@@ -83,7 +83,8 @@ export function render(row, tpl, { live }) {
   const consent = esc(row.consent_text || '').replaceAll('{firm}', esc(firm));
   let focus;
   if (row.focus_object === 'form') {
-    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => FIELD[f]).join('')}
+    const firmForm = (row.form_fields || []).includes('firm');
+    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => (firmForm && f === 'email' ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
       <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
       <p class="consent">${consent}</p>
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}
