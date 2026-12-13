@@ -51,6 +51,8 @@ export function validate(row, spec) {
       if (!s.body || s.body.length > it.body_max) errs.push(`screens[${i}].body missing or over ${it.body_max}`);
       if ((s.points || []).length > it.points_max_items) errs.push(`screens[${i}].points over ${it.points_max_items}`);
       (s.points || []).forEach((p, j) => { if (p.length > it.point_max) errs.push(`screens[${i}].points[${j}] over ${it.point_max}`); });
+      if (s.link_href && !new RegExp(it.link_href_pattern).test(s.link_href)) errs.push(`screens[${i}].link_href must be https`);
+      if (s.link_href && (!s.link_label || s.link_label.length > it.link_label_max)) errs.push(`screens[${i}].link_label missing or over ${it.link_label_max}`);
     });
   } else errs.push('screens must be a list');
   if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
@@ -61,12 +63,15 @@ export function validate(row, spec) {
   }
   (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
   // Kyle, Dec 2: don't call people leads in copy
-  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(sc || []).flatMap((s) => [s.title, s.body, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
   if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
   return errs;
 }
 
 const FIELD = {
+  firm: '<label><span>Firm</span><input name="firm" placeholder="Firm name" autocomplete="organization" required maxlength="120"></label>',
+  claim_types: '<label><span>Claim types you take</span><input name="claim_types" placeholder="Claim types you take (e.g. Car Accident, SSDI)" required maxlength="200"></label>',
+  states: '<label><span>States</span><input name="states" placeholder="States you take cases in" required maxlength="200"></label>',
   name: '<label><span>Name</span><input name="name" placeholder="Name" autocomplete="name" required maxlength="80"></label>',
   phone: '<label><span>Phone</span><input name="phone" placeholder="Phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 ()+.-]{10,20}"></label>',
   email: '<label><span>Email</span><input name="email" placeholder="Email (optional)" type="email" autocomplete="email" maxlength="120"></label>',
@@ -101,14 +106,15 @@ export function render(row, tpl, { live }) {
   }
   const screens = row.screens.map((s, i) => {
     const last = i === row.screens.length - 1;
+    const link = s.link_href ? `<a class="btn ghost" href="${esc(s.link_href)}" target="_blank" rel="noopener" data-link>${esc(s.link_label)}</a>` : '';
     const pts = (s.points || []).length ? `<ul class="points">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
     return `  <section class="screen" id="s${i + 1}" aria-label="${esc(s.title)}"><div class="in">
-      <h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${pts}
+      <h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${pts}${link}
       <button class="btn" type="button" data-top>${esc(row.cta_label)}</button>
       ${last ? `<p class="legal">${esc(row.legal_text)}</p>` : ''}</div></section>`;
   }).join('\n');
   const pageJson = JSON.stringify({
-    page_id: row.page_id, template_id: row.template_id || 'swipe-base-v1', campaign_id: row.campaign_id, tenant_id: row.tenant_id || '',
+    request_type: row.request_type || 'web_inquiry', page_id: row.page_id, template_id: row.template_id || 'swipe-base-v1', campaign_id: row.campaign_id, tenant_id: row.tenant_id || '',
     mode: live ? 'live' : 'preview', webhook: live ? row.webhook_url || '' : '', consent_version: row.consent_version || '',
     consent_text: (row.consent_text || '').replaceAll('{firm}', firm), success_text: row.success_text || 'Got it. Watch for a text from us.',
   }).replace(/</g, '\\u003c');

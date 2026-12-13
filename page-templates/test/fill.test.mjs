@@ -57,13 +57,14 @@ test('form pages need consent text; phone pages need chat lines', () => {
 });
 
 test('a child page records the page it learned from', () => {
-  const child = rows.find((r) => r.parent_page_id);
-  assert.ok(rows.some((r) => r.page_id === child.parent_page_id));
+  // parents can live only in BigQuery page_fills; check one whose parent row is shipped here
+  const child = rows.find((r) => r.parent_page_id && rows.some((p) => p.page_id === r.parent_page_id));
+  assert.ok(child);
   assert.ok(render(structuredClone(child), tpl, { live: false }).includes(`name="ee-parent-page" content="${child.parent_page_id}"`));
 });
 
 test('episode pages need an episode link and an https booking page, and keep one action', () => {
-  const ep = structuredClone(rows.find((r) => r.focus_object === 'episode'));
+  const ep = Object.assign(base(), { focus_object: 'episode', episode_url: 'https://www.youtube.com/@x', cta_href: 'https://example.com/book' });
   assert.deepEqual(validate(structuredClone(ep), spec), []);
   const a = structuredClone(ep); a.episode_url = null;
   assert.ok(validate(a, spec).some((e) => e.includes('episode_url')));
@@ -73,4 +74,13 @@ test('episode pages need an episode link and an https booking page, and keep one
   assert.ok(html.includes('data-book') && html.includes('data-ep'));
   assert.ok(!html.includes('id="pageForm"'));
   assert.ok(!/position:fixed;[^}]*bottom:\s*0/.test(html));
+});
+
+test('firm opt-in pages carry firm fields, screen links and the request type', () => {
+  const r = structuredClone(rows.find((x) => x.request_type === 'firm_network_optin'));
+  assert.deepEqual(validate(structuredClone(r), spec), []);
+  const html = render(r, tpl, { live: false });
+  for (const f of ['name="firm"', 'name="claim_types"', 'name="states"', 'data-link', '"request_type":"firm_network_optin"']) assert.ok(html.includes(f), f);
+  const bad = structuredClone(r); bad.screens[0].link_href = 'http://x.com';
+  assert.ok(validate(bad, spec).some((e) => e.includes('link_href')));
 });

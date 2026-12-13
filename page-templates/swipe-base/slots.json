@@ -99,9 +99,12 @@
     "form_fields": {
       "required": false,
       "list_of": [
+        "firm",
         "name",
         "phone",
         "email",
+        "claim_types",
+        "states",
         "request"
       ],
       "default": [
@@ -109,7 +112,8 @@
         "phone",
         "email",
         "request"
-      ]
+      ],
+      "note": "firm, claim_types and states are for firm opt-in pages"
     },
     "cta_label": {
       "required": true,
@@ -199,12 +203,21 @@
         "title_max": 60,
         "body_max": 220,
         "points_max_items": 4,
-        "point_max": 70
+        "point_max": 70,
+        "link_label_max": 30,
+        "link_href_pattern": "^https://"
       }
     },
     "legal_text": {
       "required": true,
       "max": 600
+    },
+    "request_type": {
+      "required": false,
+      "max": 40,
+      "pattern": "^[a-z_]+$",
+      "default": "web_inquiry",
+      "note": "sent with the form, e.g. firm_network_optin"
     }
   },
   "copy_rules": [

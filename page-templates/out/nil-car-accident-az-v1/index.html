@@ -51,6 +51,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .btn{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:800 17px Figtree,sans-serif;
   padding:16px 28px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 38%,transparent)}
 .btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.fs:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hint{font-size:13px;color:var(--mute)}
 .points{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
@@ -131,7 +132,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
       <p class="legal">ATTORNEY ADVERTISEMENT. Nearest Injury Lawyers is a lead-generation and matching service operated by Marketing Apes LLC. It is not a law firm and does not provide legal advice. Submitting information does not create an attorney-client relationship. A connection, case acceptance, or result is not guaranteed. © 2026 Marketing Apes LLC</p></div></section>
 </main>
 <script>
-window.__PAGE__={"page_id":"nil-car-accident-az-v1","template_id":"swipe-base-v1","campaign_id":"PLG-AZ-MVA-002","tenant_id":"nil","mode":"preview","webhook":"","consent_version":"nil-swipe-v1-preview","consent_text":"By tapping \"Check my claim,\" I agree that my information will be sent to Phillips Law Group to look at my claim. I agree that Phillips Law Group and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.","success_text":"Got it. Watch for a text from us with a link to confirm."};
+window.__PAGE__={"request_type":"web_inquiry","page_id":"nil-car-accident-az-v1","template_id":"swipe-base-v1","campaign_id":"PLG-AZ-MVA-002","tenant_id":"nil","mode":"preview","webhook":"","consent_version":"nil-swipe-v1-preview","consent_text":"By tapping \"Check my claim,\" I agree that my information will be sent to Phillips Law Group to look at my claim. I agree that Phillips Law Group and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.","success_text":"Got it. Watch for a text from us with a link to confirm."};
 (function(){
   var P=window.__PAGE__,feed=document.getElementById('feed'),rail=document.getElementById('rail');
   var screens=[].slice.call(document.querySelectorAll('.screen'));
@@ -155,6 +156,7 @@ window.__PAGE__={"page_id":"nil-car-accident-az-v1","template_id":"swipe-base-v1
     var box=a.closest('.ep'),id=box&&box.getAttribute('data-yt');if(!id)return;ev.preventDefault();
     var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Episode';
     box.innerHTML='';box.appendChild(f)})});
+  [].forEach.call(document.querySelectorAll('[data-link]'),function(a){a.addEventListener('click',function(){push('ee_link_click',{ee_link:a.textContent})})});
   [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(){push('ee_book_click')})});
   /* the form */
   var form=document.getElementById('pageForm');
@@ -165,7 +167,8 @@ window.__PAGE__={"page_id":"nil-car-accident-az-v1","template_id":"swipe-base-v1
     if(P.mode!=='live'){st.textContent='Preview only. Nothing was sent.';return}
     var sid=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now());
     var payload={schema:'btl.intake.web/v1',campaign_id:P.campaign_id,tenant_id:P.tenant_id,page_id:P.page_id,template_id:P.template_id,
-      request_type:'web_inquiry',door:'web_form',contact:{first_name:data.name||'',phone:data.phone||'',email:data.email||''},request:data.request||'',
+      request_type:P.request_type||'web_inquiry',door:'web_form',contact:{first_name:data.name||'',phone:data.phone||'',email:data.email||''},request:data.request||'',
+      firm:data.firm?{name:data.firm,claim_types:data.claim_types||'',states:data.states||''}:undefined,
       consent:{version:P.consent_version,calls:{granted:true,text:P.consent_text},sms:{granted:true,text:P.consent_text}},
       attribution:Object.fromEntries(new URLSearchParams(location.search)),landing_path:location.pathname};
     fetch(P.webhook,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload),submission_id:sid})})
