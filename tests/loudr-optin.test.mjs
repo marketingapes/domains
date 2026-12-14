@@ -51,3 +51,69 @@ for (const s of found) {
     assert.ok(!/glassman|vanderhahn|nadrich|torticity|\$322|\$54/i.test(html));
   });
 }
+
+import vm from 'node:vm';
+const GTM = { lfma:'GTM-NWVHNTVK', ma:'GTM-NMVJ33', leadapes:'GTM-M2CL2M7', btl:'GTM-PHC7459M', nil:'GTM-NKLD8KST', dihac:'GTM-WJCZF46W', dma:'GTM-WWD65KF', kg:'GTM-W3CTJQ' };
+const EE = new Set(['ma','btl','kg']);
+function inlineJs(html) { return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(x => x.includes('getElementById(\'optin\')')); }
+
+// Minimal DOM so the real page script can run with a stubbed fetch. No network.
+function runForm(html, fetchImpl) {
+  const els = {};
+  const mk = (id) => (els[id] ||= { id, value: '', checked: false, disabled: false, style: {}, textContent: '', className: '', attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(ev, fn) { this['on' + ev] = fn; } });
+  const fields = { firm: 'Test Firm', name: 'Test Person', email: 'sales@firm.com', phone: '', state: 'Arizona', case_type: 'Car accident', website_url: '', consent: '' };
+  const form = mk('optin');
+  form.elements = {};
+  for (const [k, v] of Object.entries(fields)) { form.elements[k] = mk(k); form.elements[k].value = v; }
+  form.elements.consent.checked = true;
+  const document = { getElementById: mk, referrer: '' };
+  const ctx = { document, window: {}, location: { search: '?sid=cw1214&subid=t1&utm_source=gmass&gclid=TESTGCLID&fbclid=TESTFBCLID', href: 'https://example.invalid/loudr/' }, URLSearchParams, fetch: fetchImpl, console };
+  ctx.window.dataLayer = [];
+  vm.createContext(ctx);
+  vm.runInContext('window.LOUDR_CONFIG = ' + JSON.stringify({ endpoint: 'https://example.invalid/hook', checkoutEnabled: false, checkoutUrl: null, pageId: 'p', tenant: 't', domain: 'd', campaignId: 'c' }) + ';', ctx);
+  vm.runInContext(inlineJs(html), ctx);
+  return { form, els, ctx };
+}
+const tick = () => new Promise(r => setTimeout(r, 10));
+
+for (const s of found) {
+  const html = readFileSync(s + '/loudr/index.html', 'utf8');
+  test(s + ': email check accepts sales@firm.com and rejects bad addresses', () => {
+    const m = html.match(/!(\/\^\[\^@[^/]+\/)\.test\(v\('email'\)\)/);
+    assert.ok(m, 'email regex found in page');
+    const re = vm.runInNewContext(m[1]);
+    assert.ok(re.test('sales@firm.com'), 'sales@firm.com should be accepted');
+    assert.ok(re.test('first.last@example.org'));
+    assert.ok(!re.test('not-an-email'));
+    assert.ok(!re.test('a@b'));
+  });
+  test(s + ': site GTM container present' + (EE.has(s) ? ' and ee-click.js loaded' : ''), () => {
+    assert.ok(html.includes('googletagmanager.com/gtm.js?id=\''+GTM[s]+'\'') || html.includes(GTM[s]), 'gtm ' + GTM[s]);
+    if (EE.has(s)) assert.match(html, /<script src="\/assets\/ee-click\.js\?v=1" defer data-site="/);
+  });
+  test(s + ': payload keeps sid/utm and adds click IDs, firm and name aliases', () => {
+    for (const k of ['\'sid\'', '\'gclid\'', '\'fbclid\'', '\'ttclid\'', '\'msclkid\'']) assert.ok(html.includes(k), k);
+    assert.match(html, /firm:v\('firm'\), name:v\('name'\)/);
+  });
+  test(s + ': failed post shows an error, successful post shows thanks', async () => {
+    const bad = runForm(html, async () => ({ ok: false, status: 500 }));
+    bad.form.onsubmit({ preventDefault() {} });
+    await tick();
+    assert.notEqual((bad.els.done || {}).className, 'done on', 'thanks must not show on failure');
+    assert.match(bad.els.msg.textContent, /did not send/);
+    const net = runForm(html, async () => { throw new Error('network'); });
+    net.form.onsubmit({ preventDefault() {} });
+    await tick();
+    assert.notEqual((net.els.done || {}).className, 'done on');
+    let sent = null;
+    const good = runForm(html, async (u, o) => { sent = JSON.parse(o.body); return { ok: true, status: 200 }; });
+    good.form.onsubmit({ preventDefault() {} });
+    await tick();
+    assert.equal(good.els.done.className, 'done on');
+    assert.equal(sent.email, 'sales@firm.com');
+    assert.equal(sent.sid, 'cw1214');
+    assert.equal(sent.gclid, 'TESTGCLID');
+    assert.equal(sent.fbclid, 'TESTFBCLID');
+    assert.equal(sent.firm, 'Test Firm');
+  });
+}
