@@ -1,9 +1,16 @@
-/* After-hours Sofia page settings. price: null hides the price block until Kyle sets one, e.g. "$750".
-   endpoint null = preview, nothing sent. */
+/* Page settings. endpoint null = preview, nothing sent. checkoutEnabled stays false until Kyle confirms price and terms.
+   price (after-hours only): null hides the price. bookingUrl: a calendar link replaces the form CTA target. */
 window.OFFER_CONFIG = Object.freeze({
-  "pageId": "lfma-after-hours-v1", "tenant": "lfma", "domain": "lawfirmmarketingapes.com",
-  "campaignId": "LFMA-AFTERHOURS-YE-2026", "offer": "after_hours_sofia", "source": "after_hours_offer",
+  "tenant": "lfma",
+  "domain": "lawfirmmarketingapes.com",
+  "endpoint": "https://hook.us2.make.com/2mvwbgxa755d9vvbkfhdcin9nrstepk4",
+  "bookingUrl": null,
+  "checkoutUrl": null,
+  "checkoutEnabled": false,
   "price": null,
-  "endpoint": "https://hook.us2.make.com/2mvwbgxa755d9vvbkfhdcin9nrstepk4", "bookingUrl": null, "demoUrl": "/live-demo/",
-  "checkoutUrl": null, "checkoutEnabled": false
+  "pageId": "lfma-after-hours-v3",
+  "campaignId": "LFMA-AFTERHOURS-YE-2026",
+  "offer": "after_hours_sofia",
+  "source": "lfma/after-hours",
+  "messageLabel": "AFTER-HOURS SOFIA CALL REQUEST | Dec 18 to Jan 4"
 });
