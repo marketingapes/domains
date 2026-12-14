@@ -25,7 +25,7 @@ test('checkout stays off and Sofia call screen is off by default and unwired', (
   assert.match(html, /id="sCall"[^>]*hidden/);
   assert.match(html, /type="submit" disabled aria-disabled="true">Call me now/);
 });
-test('no demo time invented', () => { assert.equal(C.demoTime, null); });
+test("demo time is the one Kyle picked: Wed Dec 16, 11 AM PT", () => { assert.equal(C.demoTime, "11:00 AM PT (2:00 PM ET)"); assert.equal(C.demoDate, "Wednesday, December 16"); });
 test('proof wording: under $100 per signed case, never an exact signed-case price', () => {
   assert.match(text, /&lt; \$100/);
   assert.doesNotMatch(text, /\$90|\$10\.37|\$70 per/);
