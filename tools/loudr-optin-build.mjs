@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export function buildPage({ brand, accent, tenant, domain, endpoint }) {
+export function buildPage({ brand, accent, tenant, domain, endpoint, gtm = null, eeClick = false, site = tenant }) {
   const pageId = 'loudr-optin-' + tenant + '-v1';
   const cfg = {
     pageId, tenant, domain, campaignId: 'LOUDR-PILOT-202612',
@@ -19,6 +19,10 @@ export function buildPage({ brand, accent, tenant, domain, endpoint }) {
   const html = `<!doctype html>
 <html lang="en">
 <head>
+${gtm ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>
+<!-- End Google Tag Manager -->` : ''}
+${eeClick ? `<script src="/assets/ee-click.js?v=1" defer data-site="${site}"></script>` : ''}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -73,6 +77,9 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 </style>
 </head>
 <body>
+${gtm ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->` : ''}
 <div class="wrap">
 <div class="top"><span><b>${brand}</b> &middot; for injury law firms</span><span>Year-end pilot round closes Friday, December 18</span></div>
 
@@ -180,6 +187,7 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
   var C = window.LOUDR_CONFIG, f = document.getElementById('optin');
   var q = new URLSearchParams(location.search);
   var keep = ['sid','subid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  var clicks = ['gclid','gbraid','wbraid','fbclid','ttclid','msclkid'];
   var pay = document.getElementById('pay'), note = document.getElementById('payNote');
   if (C.checkoutEnabled === true && C.checkoutUrl) { pay.href = C.checkoutUrl; pay.setAttribute('aria-disabled','false'); pay.rel='noopener'; note.textContent = 'Use your firm billing email at checkout.'; }
   else { pay.addEventListener('click', function(e){ e.preventDefault(); }); }
@@ -187,20 +195,32 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
     e.preventDefault();
     var msg = document.getElementById('msg'), v = function(id){ return (f.elements[id].value || '').trim(); };
     if (v('website_url')) return;
-    if (!v('firm') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('state') || !v('case_type') || !f.elements.consent.checked) {
+    if (!v('firm') || !v('name') || !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v('email')) || !v('state') || !v('case_type') || !f.elements.consent.checked) {
       msg.textContent = 'Please fill the required fields and tick the box.'; return;
     }
     var data = { source:'loudr_optin', page_id:C.pageId, tenant_id:C.tenant, domain:C.domain, campaign_id:C.campaignId,
       firm_name:v('firm'), contact_name:v('name'), email:v('email'), phone:v('phone'), state:v('state'), case_type:v('case_type'),
-      consent:true, consent_text:'email_followup_about_loudr_check_and_test_drive_v1', page:location.href, referrer:document.referrer, timestamp:new Date().toISOString() };
+      firm:v('firm'), name:v('name'), consent:true, consent_text:'email_followup_about_loudr_optin_v1', page:location.href, referrer:document.referrer, timestamp:new Date().toISOString() };
     keep.forEach(function(k){ if (q.get(k)) data[k] = q.get(k); });
-    document.getElementById('go').disabled = true;
-    if (C.endpoint) {
-      fetch(C.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), keepalive:true }).catch(function(){});
+    clicks.forEach(function(k){ if (q.get(k)) data[k] = q.get(k); });
+    try { if (window.eeClick && window.eeClick.fields) { var ef = window.eeClick.fields() || {}; Object.keys(ef).forEach(function(k){ if (ef[k] && !data[k]) data[k] = ef[k]; }); } } catch (x) {}
+    var go = document.getElementById('go');
+    function showDone(){
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('done').className = 'done on';
+      if (window.dataLayer) window.dataLayer.push({ event:'loudr_optin', page_id:C.pageId, tenant_id:C.tenant });
     }
-    document.getElementById('formArea').style.display = 'none';
-    document.getElementById('done').className = 'done on';
-    if (window.dataLayer) window.dataLayer.push({ event:'loudr_optin', page_id:C.pageId, tenant_id:C.tenant });
+    function showError(){
+      go.disabled = false;
+      msg.textContent = 'Sorry, that did not send. Please try again, or call (619) 736-0356.';
+      msg.setAttribute('role','alert');
+    }
+    if (!C.endpoint) { showError(); return; }
+    go.disabled = true;
+    msg.textContent = 'Sending...';
+    fetch(C.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), keepalive:true })
+      .then(function(res){ if (res && res.ok) { showDone(); } else { showError(); } })
+      .catch(function(){ showError(); });
   });
 })();
 <\/script>
@@ -214,7 +234,9 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 if (process.argv[1] && process.argv[1].endsWith('loudr-optin-build.mjs')) {
   const [site, brand, accent, tenant, domain] = process.argv.slice(2);
   const endpoint = process.env.LOUDR_ENDPOINT || null;
-  const { html, js } = buildPage({ brand, accent, tenant, domain, endpoint });
+  const GTM = { lfma:'GTM-NWVHNTVK', ma:'GTM-NMVJ33', leadapes:'GTM-M2CL2M7', btl:'GTM-PHC7459M', nil:'GTM-NKLD8KST', dihac:'GTM-WJCZF46W', dma:'GTM-WWD65KF', kg:'GTM-W3CTJQ' };
+  const EE = new Set(['ma','btl','kg']);
+  const { html, js } = buildPage({ brand, accent, tenant, domain, endpoint, gtm: GTM[tenant] || null, eeClick: EE.has(tenant), site: tenant });
   const out = join(site, 'loudr');
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'index.html'), html);
