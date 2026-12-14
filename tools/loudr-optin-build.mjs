@@ -10,7 +10,10 @@ export function buildPage({ brand, accent, tenant, domain, endpoint }) {
     // TODO(kyle yes): endpoint is the existing LFMA agency_contact_form Make hook. Not verified that its scenario handles source=loudr_optin. Set to null to keep the page in preview (nothing sent).
     endpoint,
     // TODO(kyle yes): paste the QuickBooks payment link for the $2,500 year-end pilot (the link in Gmail draft 1a2722ae79b5c3b9, verified $2,500.00). null keeps the pay button off.
-    checkoutUrl: null,
+    // The single QuickBooks checkout for the $2,500 Marketing Apes Pilot (same link as Gmail draft 1a2722ae79b5c3b9 and PR 591).
+    // Wired in, but the button stays OFF until Kyle's yes: set checkoutEnabled to true.
+    checkoutUrl: process.env.LOUDR_CHECKOUT_URL || null,
+    checkoutEnabled: false,
     closes: '2026-12-18'
   };
   const html = `<!doctype html>
@@ -59,6 +62,8 @@ ul.ck{list-style:none;padding:0;margin:14px 0}
 ul.ck li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
 ul.ck li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
 .fine{font-size:13px;color:var(--mute)}
+.kicker{font-size:clamp(20px,2.6vw,28px);font-weight:800;color:var(--acc);margin:0 0 18px;line-height:1.2}
+h2 em{font-style:normal;color:var(--acc)}
 .done{display:none}
 .done.on{display:block}
 .pill{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.06em}
@@ -123,17 +128,17 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 </section>
 
 <section id="proof" aria-labelledby="tp">
+<p class="kicker">These are our scrappy test campaigns. Imagine what we can do.</p>
 <div class="eyebrow">Real results</div>
-<h2 id="tp">We're hitting these numbers with scrappy test campaigns. Imagine what we can do with yours.</h2>
-<p class="sub">Figures below come only from numbers marked verified in the "Real Results Dec 13" doc. No firm names.</p>
-<!-- PROOF PLACEHOLDER START: waiting on Drive doc "Real Results Dec 13". Replace the three cards only with numbers marked verified there. Never invent figures. -->
+<h2 id="tp">AI takes the 4 hours of the day <em>that suck.</em></h2>
+<p class="sub">The missed calls, the follow-ups, the outreach you didn't want to do.</p>
+<p class="sub"><strong>The numbers you didn't want to look into.</strong></p>
 <div class="tl">
-<div><time>SSDI</time><p>[PLACEHOLDER: verified SSDI spend and outcomes pending]</p></div>
-<div><time>MultiPlan</time><p>[PLACEHOLDER: verified MultiPlan spend and outcomes pending]</p></div>
-<div><time>LA County</time><p>[PLACEHOLDER: verified LA County spend and outcomes pending]</p></div>
+<div><time>$19.91</time><p>per Meta lead. LA County abuse claims: 67 leads on $1,334.15 Meta spend.</p></div>
+<div><time>9 + 1</time><p>MultiPlan provider review requests, and 1 consult booked.</p></div>
+<div><time>60</time><p>SSDI status records returned by the firm.</p></div>
 </div>
-<p class="fine">[PROOF PLACEHOLDER: not for publishing until the verified numbers are filled in and Dot's team clears them.]</p>
-<!-- PROOF PLACEHOLDER END -->
+<p class="fine">Past campaigns for other firms. Firm names left off. Past results do not predict yours. <a href="https://lawfirmmarketingapes.com/real-results/">See the real results page</a> (draft, not live yet).</p>
 </section>
 
 <section id="pilot" aria-labelledby="t2">
@@ -160,6 +165,8 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 </div>
 </section>
 
+<section class="close" style="text-align:center"><h2>Let your staff take the holidays off.</h2></section>
+
 <footer>
 <p>Marketing Apes LLC &middot; 2020 Monte Vista Drive, Vista, CA 92084 &middot; <a href="tel:+16197360356">(619) 736-0356</a></p>
 <p>Advertisement for marketing services to law firms. No guaranteed case volume, signed cases, or results. Your firm's rules on case acceptance and advertising stay yours.</p>
@@ -174,7 +181,7 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
   var q = new URLSearchParams(location.search);
   var keep = ['sid','subid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   var pay = document.getElementById('pay'), note = document.getElementById('payNote');
-  if (C.checkoutUrl) { pay.href = C.checkoutUrl; pay.setAttribute('aria-disabled','false'); pay.rel='noopener'; note.textContent = 'Use your firm billing email at checkout.'; }
+  if (C.checkoutEnabled === true && C.checkoutUrl) { pay.href = C.checkoutUrl; pay.setAttribute('aria-disabled','false'); pay.rel='noopener'; note.textContent = 'Use your firm billing email at checkout.'; }
   else { pay.addEventListener('click', function(e){ e.preventDefault(); }); }
   f.addEventListener('submit', function(e){
     e.preventDefault();
