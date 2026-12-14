@@ -26,7 +26,16 @@ for (const s of found) {
   });
   test(s + ': never names the blocked parties', () => { assert.ok(!/phillips|law di gras|elesha/i.test(html + cfg)); });
   test(s + ': attribution fields carried (sid, subid, page_id)', () => { assert.match(html, /'sid'/); assert.match(html, /'subid'/); assert.match(cfg, /"pageId": "loudr-optin-/); });
-  test(s + ': offer terms match the draft ($2,500 once, ad spend separate, no auto renewal, closes Dec 18)', () => {
-    assert.match(html, /\$2,500 <small>once/); assert.match(html, /Ad spend is separate/); assert.match(html, /No automatic renewal/); assert.match(html, /Friday, December 18/);
+  test(s + ': offer matches the QuickBooks checkout language exactly', () => {
+    assert.match(html, /Marketing Apes Pilot/);
+    assert.match(html, /Campaign build, results page, 30 days management\. Ad budget separate\. No volume guarantee\./);
+    assert.match(html, /\$2,500 <small>once/); assert.match(html, /No automatic renewal/); assert.match(html, /Friday, December 18/);
+    assert.match(html, /Start the \$2,500 pilot/);
+  });
+  test(s + ': old Test Drive name is gone', () => { assert.ok(!/test drive/i.test(html)); });
+  test(s + ': proof block present, placeholder until verified, no firm names', () => {
+    assert.match(html, /We're hitting these numbers with scrappy test campaigns\. Imagine what we can do/);
+    assert.match(html, /PROOF PLACEHOLDER/);
+    assert.ok(!/glassman|vanderhahn|nadrich|torticity|\$322|\$54/i.test(html));
   });
 }
