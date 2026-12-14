@@ -71,7 +71,7 @@ html{scroll-snap-type:y mandatory}
 .hero{display:block;padding:72px 20px 36px}
 .hero .lede,.snap .sub,.snap p{margin-left:auto;margin-right:auto}
 .hero .card,.snap .card{text-align:left;margin-top:18px}
-.hero h1{font-size:clamp(32px,8vw,52px)}
+.hero h1{font-size:clamp(28px,7.4vw,52px)}
 .lede+.lede{display:none}
 .td{grid-template-columns:1fr;gap:12px}
 .tl{grid-template-columns:1fr 1fr;gap:10px;text-align:left}
@@ -81,12 +81,21 @@ html{scroll-snap-type:y mandatory}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .snap .btn{max-width:420px;margin-left:auto;margin-right:auto}
 .close footer{margin-top:28px;padding:20px 0 0;text-align:center}
+.hero .card{padding:16px}
+.hero .row{grid-template-columns:1fr 1fr;gap:10px}
+.hero label{margin:8px 0 3px;font-size:12px}
+.hero input,.hero select{padding:9px 10px}
+.hero .consent{margin-top:10px;font-size:12px;line-height:1.4}
+.hero button{margin-top:12px;padding:13px}
+.hero h1{margin:10px 0 12px}
+.hero .lede{font-size:16px}
+@media(max-height:760px){.hero .lede{display:none}}
 @media(min-width:900px){.snap>.in{max-width:760px}.tl{grid-template-columns:repeat(4,1fr)}}
 @media(max-height:700px){.hero h1{font-size:30px}.lede{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body><p style="position:fixed;top:56px;left:0;right:0;text-align:center;z-index:7;font:600 12px system-ui;color:#ffd166;margin:0">Preview of draft PR: the form sends nothing, no tags load.</p>
+<body><p style="position:fixed;bottom:auto;top:52px;right:60px;z-index:7;font:600 11px system-ui;color:#ffd166;margin:0">Preview: sends nothing</p>
 
 <div class="wrap">
 <div class="top"><span><b>Law Firm Marketing Apes</b> &middot; for injury law firms</span><span>Year-end pilot round closes Friday, December 18</span></div>
