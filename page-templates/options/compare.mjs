@@ -21,8 +21,8 @@ for (const d of idx) {
   const cols = d.options.map((o, i) => {
     const x = 24 + 620 * i;
     return `<div class="lab" style="left:${x}px;top:16px">${esc(o.page_id)}</div>
-<div class="m" style="left:${x}px;top:56px"><iframe src="../../${esc(o.page_id)}/" width="390" height="844" scrolling="no"></iframe></div>
-<div class="d" style="left:${x}px;top:586px"><iframe src="../../${esc(o.page_id)}/" width="1440" height="900" scrolling="no"></iframe></div>`;
+<div class="m" aria-hidden="true" style="left:${x}px;top:56px"><iframe src="../../${esc(o.page_id)}/" width="390" height="844" scrolling="no"></iframe></div>
+<div class="d" aria-hidden="true" style="left:${x}px;top:586px"><iframe src="../../${esc(o.page_id)}/" width="1440" height="900" scrolling="no"></iframe></div>`;
   }).join('\n');
   fs.writeFileSync(path.join(OUT, 'frames', `${d.code}.html`), `<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>${esc(d.domain)} capture</title>
 <style>body{margin:0;background:#2a2a2e;width:1920px;height:992px;overflow:hidden;font:600 14px system-ui;color:#ddd}.lab{position:absolute}
