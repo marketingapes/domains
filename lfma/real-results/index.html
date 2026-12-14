@@ -161,10 +161,10 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 <div class="td">
 <div>
 <div class="eyebrow">The year-end pilot</div>
-<h2 id="p1">One case type. One market. 30 days.</h2>
-<p class="sub">A small, clear pilot to see which inquiries reach your intake, which turn into consultations, and which your firm confirms as signed.</p>
+<h2 id="p1">Marketing Apes Pilot</h2>
+<p class="sub">Campaign build, results page, 30 days management. Ad budget separate. No volume guarantee.</p>
 <div class="price">$2,500 <small>once</small></div>
-<p class="fine">Ad spend is separate and funded by your firm. No automatic renewal. No guaranteed volume.</p>
+<p class="fine">One case type, one market. Your firm funds the ad budget separately. No automatic renewal.</p>
 </div>
 <div class="card">
 <ul class="ck">
@@ -174,8 +174,8 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 <li>30 days of management from launch</li>
 <li>Pay once through a QuickBooks checkout</li>
 </ul>
-<a class="btn" id="pay" href="#" aria-disabled="true" data-cta="pay">Start the $2,500 year-end pilot (ad spend separate)</a>
-<p class="fine" id="payNote">Checkout link placeholder. Not open yet.</p>
+<a class="btn" id="pay" href="#" aria-disabled="true" data-cta="pay">Start the $2,500 pilot</a>
+<p class="fine" id="payNote">Checkout is wired but switched off until Kyle says yes.</p>
 </div>
 </div>
 </section>
@@ -196,7 +196,7 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 <script>
 (function(){
   var C = window.RR_CONFIG, pay = document.getElementById('pay'), note = document.getElementById('payNote');
-  if (C.checkoutUrl) { pay.href = C.checkoutUrl; pay.setAttribute('aria-disabled','false'); pay.rel = 'noopener'; note.textContent = 'Use your firm billing email at checkout.'; }
+  if (C.checkoutEnabled === true && C.checkoutUrl) { pay.href = C.checkoutUrl; pay.setAttribute('aria-disabled','false'); pay.rel = 'noopener'; note.textContent = 'Use your firm billing email at checkout.'; }
   else { pay.addEventListener('click', function(e){ e.preventDefault(); }); }
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-cta]');

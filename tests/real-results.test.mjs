@@ -21,11 +21,17 @@ test('first-week schedule has all five steps in order', () => {
   const order = ['You pay', 'Your page + Sofia', 'Ads go live', 'Sofia books to your calendar', 'Day 7: Perspective review'].map(x => html.indexOf(x));
   assert.ok(order.every(i => i > 0) && order.every((v, i) => i === 0 || v > order[i - 1]));
 });
-test('offer terms: $2,500 once, ad spend separate, QuickBooks checkout, no guarantee', () => {
-  assert.match(html, /\$2,500 <small>once/); assert.match(html, /Ad spend is separate/); assert.match(html, /QuickBooks checkout/);
-  assert.match(html, /No guaranteed volume/); assert.match(html, /Start the \$2,500 year-end pilot \(ad spend separate\)/);
+test('offer matches the QuickBooks checkout language exactly', () => {
+  assert.match(html, /Marketing Apes Pilot/);
+  assert.match(html, /Campaign build, results page, 30 days management\. Ad budget separate\. No volume guarantee\./);
+  assert.match(html, /\$2,500 <small>once/); assert.match(html, /QuickBooks checkout/); assert.match(html, /Start the \$2,500 pilot/);
 });
-test('checkout placeholder stays off (checkoutUrl null)', () => { assert.match(cfg, /"checkoutUrl": null/); assert.match(html, /aria-disabled="true"/); });
+test('single QuickBooks checkout wired, button stays off (checkoutEnabled false)', () => {
+  assert.match(cfg, /"checkoutUrl": "https:\/\/connect\.intuit\.com\/portal\/app\/CommerceNetwork\/view\/scs-v1-/);
+  assert.match(cfg, /"checkoutEnabled": false/);
+  assert.match(html, /C\.checkoutEnabled === true && C\.checkoutUrl/);
+  assert.match(html, /aria-disabled="true"/);
+});
 test('verified numbers present, unverified numbers absent', () => {
   for (const v of ['$1,334.15', '$19.91', '>67<', '>18<', '>60<', '>9<']) assert.ok(html.includes(v), v);
   assert.ok(!html.includes('562.93'), 'MultiPlan spend has only one source');
