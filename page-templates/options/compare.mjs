@@ -30,6 +30,19 @@ for (const d of idx) {
 .m iframe{transform:scale(.6);transform-origin:0 0;border:0}.d iframe{transform:scale(.4);transform-origin:0 0;border:0}</style>${cols}`);
 }
 
+// one capture page that steps through every domain on a timer (?t=seconds&from=index), so pictures can be taken without reloading
+const codes = idx.map((d) => ({ code: d.code, ids: d.options.map((o) => o.page_id) }));
+fs.writeFileSync(path.join(OUT, 'frames', 'all.html'), `<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>capture</title>
+<style>body{margin:0;background:#2a2a2e;width:1920px;height:992px;overflow:hidden;font:700 15px system-ui;color:#ddd}.lab{position:absolute}#cur{position:absolute;right:40px;top:12px;font-size:22px;color:#7cf2a8}
+.m,.d{position:absolute;overflow:hidden;background:#000}.m{width:234px;height:506px}.d{width:576px;height:360px}
+.m iframe{transform:scale(.6);transform-origin:0 0;border:0}.d iframe{transform:scale(.4);transform-origin:0 0;border:0}</style><div id="cur"></div><div id="box"></div>
+<script>var C=${JSON.stringify(codes)},q=new URLSearchParams(location.search),t=+(q.get('t')||12),i=+(q.get('from')||0);
+function show(){var c=C[i%C.length];document.getElementById('cur').textContent='#'+(i%C.length)+' '+c.code;
+document.getElementById('box').innerHTML=c.ids.map(function(id,k){var x=24+620*k;return '<div class="lab" style="left:'+x+'px;top:16px">'+id+'</div>'+
+'<div class="m" style="left:'+x+'px;top:56px"><iframe src="../../'+id+'/" width="390" height="844" scrolling="no"></iframe></div>'+
+'<div class="d" style="left:'+x+'px;top:586px"><iframe src="../../'+id+'/" width="1440" height="900" scrolling="no"></iframe></div>'}).join('');i++}
+show();setInterval(show,t*1000)</script>`);
+
 const PREVIEW = 'https://page-templates-preview.onrender.com';
 const shot = (o, kind) => {
   const f = `${o.page_id}-${kind}.jpg`;
