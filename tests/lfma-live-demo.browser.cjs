@@ -46,9 +46,10 @@ if (shots) fs.mkdirSync(shots, {recursive:true});
         await page.waitForTimeout(150);
         if (shots) await page.screenshot({path:path.join(shots, `live-demo-${width}-${id}.png`)});
         assert.ok(await page.locator('#' + id + ' [data-top]').count() >= 1);
-        const h = await page.evaluate(i => document.getElementById(i).offsetHeight, id);
-        assert.ok(h <= height + 2, `${id} fits one window at ${width}px (height ${h})`);
       }
+      const tall = await page.evaluate(([ids, H]) => ids.map(i => [i, document.getElementById(i).offsetHeight]).filter(x => x[1] > H + 2), [['s0','s1','s2','s3','s4'], height]);
+      console.log(`heights over ${height} at ${width}px:`, JSON.stringify(tall));
+      assert.deepEqual(tall, [], `every screen fits one window at ${width}px`);
       // One conversion: sign up, payload tagged demo_signup, attribution carried, thank-you shown.
       await page.evaluate(() => document.getElementById('s0').scrollIntoView());
       await page.locator('#name').fill('Offline Test');
