@@ -102,6 +102,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .obj:empty{display:none}
 body.t-light{color-scheme:light;--glass:color-mix(in srgb,var(--ink) 5%,#ffffff 90%)}
 body.t-light .panel input,body.t-light .panel textarea,body.t-light .panel select{background:#fff}
+body.t-light .preview-flag{color:#8a5a00}body.t-light::before{opacity:.32}
 body.t-light .points li{box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 8%,transparent)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
 body.m-grid::before{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;
@@ -130,7 +131,7 @@ body.l-poster .kicker i{background:var(--on-accent)}
 /* tiles */
 .tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start}
-.tile b{font:800 15px/1.2 Sora,Figtree,sans-serif;color:var(--ink)}.tile span{font-size:13px;line-height:1.35;color:var(--mute)}
+.tile:last-child:nth-child(odd){grid-column:1/-1}.tile b{font:800 15px/1.2 Sora,Figtree,sans-serif;color:var(--ink)}.tile span{font-size:13px;line-height:1.35;color:var(--mute)}
 .tile em{font-style:normal;justify-self:start;font:700 11px Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:3px 8px;border-radius:999px}
 .screen.has-tiles .in{gap:12px}.screen.has-tiles h1{font-size:clamp(30px,7.8vw,46px)}
 @media(max-height:720px){.tile span{display:none}}
@@ -167,7 +168,7 @@ body.l-poster .kicker i{background:var(--on-accent)}
       <div class="copy"><span class="kicker"><i></i>Search + AI answers</span>
       <h1>When someone asks AI, does it name you?</h1>
       <p>Tap your answer. I send a free check of how you show up in Google and in AI answers.</p></div>
-      <div class="obj"><div class="quiz"><p class="q">Have you asked an AI who is best for what you do?</p><div class="opts"><button class="opt" type="button" data-opt data-r="Good. The check shows how to keep it and where you are still missing." aria-pressed="false">Yes, it named me</button><button class="opt" type="button" data-opt data-r="The check shows what those businesses have that you do not." aria-pressed="false">Yes, it named others</button><button class="opt" type="button" data-opt data-r="The check asks for you and sends you the answers with the gaps." aria-pressed="false">Never asked</button></div><div class="qres" hidden><p class="r"></p><form class="panel" id="pageForm" novalidate><input type="hidden" name="answer"><label><span>Firm</span><input name="firm" placeholder="Firm name" autocomplete="organization" required maxlength="120"></label><label><span>Email</span><input name="email" placeholder="Work email" type="email" autocomplete="email" required maxlength="120"></label>
+      <div class="obj"><div class="quiz"><p class="q">Have you asked an AI who is best for what you do?</p><div class="opts"><button class="opt" type="button" data-opt data-r="Good. The check shows how to keep it and where you are still missing." aria-pressed="false">Yes, it named me</button><button class="opt" type="button" data-opt data-r="The check shows what those businesses have that you do not." aria-pressed="false">Yes, it named others</button><button class="opt" type="button" data-opt data-r="The check asks for you and sends you the answers with the gaps." aria-pressed="false">Never asked</button></div><div class="qres" hidden><p class="r"></p><form class="panel" id="pageForm" novalidate><input type="hidden" name="answer"><label><span>Firm</span><input name="firm" placeholder="Business name" autocomplete="organization" required maxlength="120"></label><label><span>Email</span><input name="email" placeholder="Work email" type="email" autocomplete="email" required maxlength="120"></label>
       <button class="btn wide" type="submit">Send my free check</button>
       <p class="consent">By tapping Send my free check, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.</p>
       <p class="preview-flag">Preview: this form sends nothing.</p>

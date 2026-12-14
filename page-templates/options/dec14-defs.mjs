@@ -203,9 +203,9 @@ export const DOMAINS = [
     { slug: 'family-first', why: 'Emotional angle (your family will not pay) with the plain two-field form on screen one.', angle: 'Family angle (form)', layout: 'poster', motif: 'glow', color_alt: '#e51d2a',
       kicker: 'For ages 50-85', headline: 'Spare your family the bill.', subhead: 'Final expense coverage for funeral costs and final bills. A licensed agent shows you options.',
       focus_object: 'form', form_fields: ['name', 'phone'], cta_label: 'Get My Free Consultation',
-      screens: [ { title: 'Who this is for', body: 'People 50 to 85 who want funeral costs covered without a medical exam on most plans.', points: ['Ages 50-85', 'Small whole life plans'] },
+      screens: [ { title: 'Who this is for', body: 'People 50 to 85 who want funeral costs covered. A licensed agent explains what each plan needs.', points: ['Ages 50-85', 'Small whole life plans'] },
         { title: 'Free to ask', body: 'Asking costs nothing. You decide after you see options.', points: [] } ],
-      passes: { missing: '"Without a medical exam on most plans" needs the partner to confirm before live.', realistic: 'Yes: same form and consent as live.' } },
+      passes: { missing: 'No price range and no exam rules on the page until the partner confirms them (Ethos shows both).', realistic: 'Yes: same form and consent as live.' } },
   ] },
 {
   code: 'kg', domain: 'kylegosselin.com', group: 'Money · founder story',

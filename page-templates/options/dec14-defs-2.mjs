@@ -73,7 +73,7 @@ export const DOMAINS2 = [
     { slug: 'listing-audit', why: 'Free listing-ad audit request (the domain-hours opt-in idea).', angle: 'Free audit (form)', layout: 'stack', theme: 'light', motif: 'dots',
       color_bg: '#fbf7ee', color_ink: '#1d1609', color_accent: '#b7791f', color_on_accent: '#ffffff',
       kicker: 'Free listing-ad audit', headline: 'Is your listing ad bringing calls?', subhead: 'Send one listing. I reply with what I would change in the ad, the page and the follow-up.',
-      focus_object: 'form', form_fields: ['name', 'email', 'request'], cta_label: 'Audit my listing',
+      focus_object: 'form', form_fields: ['name', 'email', 'request'], request_placeholder: 'Listing link or address', cta_label: 'Audit my listing',
       screens: [ { title: 'What you get', body: 'Three changes, in order, for the ad, the page and the first call.', points: [] } ],
       passes: { missing: 'DoorLoop affiliate fits property managers; not on this option.', realistic: 'Yes by hand.' } },
   ] },
@@ -82,7 +82,7 @@ export const DOMAINS2 = [
   base: agencyBase('Digital Marketing Apes', '#120c1f', '#ff5fa2', '#f8f1fb', '#2a0418'),
   options: [
     { slug: 'one-gorilla', why: 'Owns the small-team angle: one operator plus AI, launched in days, results on one screen.', angle: 'Small team + AI (tiles)', layout: 'poster', motif: 'glow', color_alt: '#7c5cff',
-      kicker: 'One Gorilla + AI', headline: 'No 750-person agency. One operator and AI.', subhead: 'Pages, ads, AI follow-up and one results screen, launched in days, not months.',
+      kicker: 'One Gorilla + AI', headline: 'No big agency. One operator and AI.', subhead: 'Pages, ads, AI follow-up and one results screen, launched in days, not months.',
       focus_object: 'tiles', cta_label: 'Book a call', cta_href: CAL,
       tiles: [ { tag: 'Fast', title: 'Launch in days', text: 'Page, tracking and ads set up fast.' }, { tag: 'Open', title: 'One results screen', text: 'See every person and cost.' }, { tag: 'AI', title: 'AI follow-up', text: 'Every inquiry gets a call or text.' } ],
       screens: [ { title: 'AI-optimized, not AI takeover', body: 'I bring the strategy. AI does the repetitive work.', points: [] } ],

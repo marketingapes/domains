@@ -84,3 +84,30 @@ test('firm opt-in pages carry firm fields, screen links and the request type', (
   const bad = structuredClone(r); bad.screens[0].link_href = 'http://x.com';
   assert.ok(validate(bad, spec).some((e) => e.includes('link_href')));
 });
+
+test('quiz pages need a question and 2-4 answers; a quiz with a form needs consent', () => {
+  const q = structuredClone(rows.find((r) => r.focus_object === 'quiz' && (r.form_fields || []).length));
+  assert.deepEqual(validate(structuredClone(q), spec), []);
+  const html = render(structuredClone(q), tpl, { live: false });
+  assert.ok(html.includes('data-opt') && html.includes('name="answer"') && html.includes('id="pageForm"'));
+  const a = structuredClone(q); a.quiz_options = a.quiz_options.slice(0, 1);
+  assert.ok(validate(a, spec).some((e) => e.includes('quiz_options')));
+  const b = structuredClone(q); b.consent_text = null;
+  assert.ok(validate(b, spec).some((e) => e.includes('consent_text')));
+});
+
+test('tiles pages need 2-4 cards; layout, theme and motif land on the body', () => {
+  const t = structuredClone(rows.find((r) => r.focus_object === 'tiles'));
+  assert.deepEqual(validate(structuredClone(t), spec), []);
+  const html = render(structuredClone(t), tpl, { live: false });
+  assert.ok(html.includes(`class="l-${t.layout || 'stack'} t-${t.theme || 'dark'} m-${t.motif || 'none'}"`));
+  const bad = structuredClone(t); bad.tiles = [];
+  assert.ok(validate(bad, spec).some((e) => e.startsWith('tiles')));
+  const bl = structuredClone(t); bl.layout = 'sticky';
+  assert.ok(validate(bl, spec).some((e) => e.startsWith('layout')));
+});
+
+test('a desktop layout exists and no rule pins anything to the bottom', () => {
+  assert.ok(tpl.includes('@media(min-width:960px)'));
+  assert.ok(!/position:\s*(fixed|sticky)[^}]*bottom\s*:\s*0/.test(tpl));
+});

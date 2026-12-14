@@ -56,6 +56,7 @@
    ]
   }
  ],
+ "firm_placeholder": "Business name",
  "consent_text": "By tapping Send my free check, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
  "consent_version": "b2b-contact-v1-DRAFT"
 }

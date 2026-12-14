@@ -318,7 +318,7 @@
     "theme": "dark",
     "focus_object": "form",
     "passes": {
-     "missing": "\"Without a medical exam on most plans\" needs the partner to confirm before live.",
+     "missing": "No price range and no exam rules on the page until the partner confirms them (Ethos shows both).",
      "realistic": "Yes: same form and consent as live."
     },
     "consent_version": "sliq-live-copy-dec14"

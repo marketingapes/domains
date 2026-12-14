@@ -29,6 +29,8 @@ for (const d of ALL) {
     const row = { page_id, template_id: 'swipe-base-v1', parent_page_id: o.parent || null, hypothesis: o.why, status: 'preview', domain: d.domain, path: `/options/${letter}-${o.slug}/`,
       campaign_id: `${d.code.toUpperCase()}-OPTIONS-20261214`, tenant_id: d.code, layout: 'stack', theme: 'dark', motif: 'none', ...d.base };
     for (const [k, v] of Object.entries(o)) if (!META.includes(k)) row[k] = v;
+    const FP = { ma: 'Agency name', leadapes: 'Business name', seoapes: 'Business name', dma: 'Business name', dental: 'Practice name', tnd: 'Practice name', health: 'Clinic name' };
+    if (FP[d.code] && !row.firm_placeholder) row.firm_placeholder = FP[d.code];
     if (row.focus_object !== 'form' && !row.form_fields) row.form_fields = [];
     const hasForm = row.focus_object === 'form' || (row.focus_object === 'quiz' && (row.form_fields || []).length);
     if (hasForm && !row.consent_text) {

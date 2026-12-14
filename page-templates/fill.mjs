@@ -98,7 +98,8 @@ export function render(row, tpl, { live }) {
   let focus;
   const formHtml = (hidden) => {
     const firmForm = (row.form_fields || []).includes('firm');
-    return `<form class="panel" id="pageForm" novalidate>${hidden || ''}${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (f === 'email' && firmForm ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : f === 'email' && !(row.form_fields || []).includes('phone') ? FIELD.email.replace('Email (optional)', 'Email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
+    const F = { ...FIELD, firm: FIELD.firm.replace('Firm name', esc(row.firm_placeholder || 'Firm name')), request: FIELD.request.replace('What happened? (optional)', esc(row.request_placeholder || 'What happened? (optional)')) };
+    return `<form class="panel" id="pageForm" novalidate>${hidden || ''}${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (f === 'email' && firmForm ? F.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : f === 'email' && !(row.form_fields || []).includes('phone') ? F.email.replace('Email (optional)', 'Email').replace('maxlength', 'required maxlength') : F[f])).join('')}
       <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
       <p class="consent">${consent}</p>
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}

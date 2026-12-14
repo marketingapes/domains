@@ -288,6 +288,16 @@
         "tag_max": 18
       },
       "note": "tiles only: 2-4 cards above the CTA"
+    },
+    "firm_placeholder": {
+      "required": false,
+      "max": 40,
+      "note": "placeholder of the firm field, e.g. Agency name, Clinic name (default Firm name)"
+    },
+    "request_placeholder": {
+      "required": false,
+      "max": 60,
+      "note": "placeholder of the request field (default What happened? (optional))"
     }
   },
   "copy_rules": [

@@ -102,6 +102,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .obj:empty{display:none}
 body.t-light{color-scheme:light;--glass:color-mix(in srgb,var(--ink) 5%,#ffffff 90%)}
 body.t-light .panel input,body.t-light .panel textarea,body.t-light .panel select{background:#fff}
+body.t-light .preview-flag{color:#8a5a00}body.t-light::before{opacity:.32}
 body.t-light .points li{box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 8%,transparent)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
 body.m-grid::before{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;
@@ -130,7 +131,7 @@ body.l-poster .kicker i{background:var(--on-accent)}
 /* tiles */
 .tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start}
-.tile b{font:800 15px/1.2 Sora,Figtree,sans-serif;color:var(--ink)}.tile span{font-size:13px;line-height:1.35;color:var(--mute)}
+.tile:last-child:nth-child(odd){grid-column:1/-1}.tile b{font:800 15px/1.2 Sora,Figtree,sans-serif;color:var(--ink)}.tile span{font-size:13px;line-height:1.35;color:var(--mute)}
 .tile em{font-style:normal;justify-self:start;font:700 11px Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:3px 8px;border-radius:999px}
 .screen.has-tiles .in{gap:12px}.screen.has-tiles h1{font-size:clamp(30px,7.8vw,46px)}
 @media(max-height:720px){.tile span{display:none}}
@@ -176,7 +177,7 @@ body.l-poster .kicker i{background:var(--on-accent)}
     </div>
   </section>
   <section class="screen" id="s1" aria-label="Who this is for"><div class="in">
-      <div class="copy"><h2>Who this is for</h2><p>People 50 to 85 who want funeral costs covered without a medical exam on most plans.</p>
+      <div class="copy"><h2>Who this is for</h2><p>People 50 to 85 who want funeral costs covered. A licensed agent explains what each plan needs.</p>
       <button class="btn" type="button" data-top>Get My Free Consultation</button></div><div class="obj"><ul class="points"><li>Ages 50-85</li><li>Small whole life plans</li></ul></div>
       </div></section>
   <section class="screen" id="s2" aria-label="Free to ask"><div class="in">
