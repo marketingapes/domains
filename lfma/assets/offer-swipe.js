@@ -32,10 +32,20 @@
   if (fs) fs.addEventListener('click', function(){
     var d = document.documentElement;
     try {
-      if (!document.fullscreenElement && d.requestFullscreen) { d.requestFullscreen(); fs.textContent = 'Exit full screen'; }
-      else if (document.exitFullscreen) { document.exitFullscreen(); fs.textContent = 'Full screen'; }
+      if (!document.fullscreenElement && d.requestFullscreen) { d.requestFullscreen(); fs.setAttribute('aria-label','Exit full screen'); }
+      else if (document.exitFullscreen) { document.exitFullscreen(); fs.setAttribute('aria-label','Full screen'); }
     } catch(_) { fs.hidden = true; }
   });
+
+  // screen rail: one dot per screen, the current one lit
+  var rail = document.getElementById('rail'), scrs = [].slice.call(document.querySelectorAll('.scr'));
+  if (rail && scrs.length > 1) {
+    rail.innerHTML = scrs.map(function(s, i){ return '<button type="button" data-go="' + s.id + '" aria-label="Screen ' + (i+1) + '"></button>'; }).join('');
+    if ('IntersectionObserver' in window) {
+      var railObs = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { [].forEach.call(rail.children, function(b){ b.classList.toggle('on', b.getAttribute('data-go') === e.target.id); }); } }); }, {threshold:.55});
+      scrs.forEach(function(s){ railObs.observe(s); });
+    }
+  }
 
   // price + pay button from config (hidden until checkoutEnabled)
   document.querySelectorAll('[data-pay]').forEach(function(a){

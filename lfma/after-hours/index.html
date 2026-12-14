@@ -17,12 +17,17 @@
 <script src="config.js"></script>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Law Firm Marketing Apes home"><img src="../assets/mascot-tie.png" alt="">Law Firm Marketing Apes <small>&middot; One Gorilla + AI</small></a>
+  <div class="tright"><span class="when">10 firms &middot; through Dec 31</span><button class="fs" id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</header>
+<nav class="rail" id="rail" aria-label="Screens"></nav>
 
 <!-- 1 · the conversion -->
-<section class="scr" id="top">
-  <div class="brand"><span class="l"><img src="../assets/mascot-tie.png" alt="">Law Firm Marketing Apes · <b>One Gorilla + AI</b></span><button class="fs" id="fs" type="button">Full screen</button></div>
+<section class="scr" id="top" data-bg="9:04">
+  <div class="split">
   <div class="w">
-    <span class="tag">Holiday after-hours intake · Dec 18 to Jan 4</span>
+    <span class="eyebrow">Holiday after-hours intake &middot; <b>Dec 18 to Jan 4</b></span>
     <h1>Your office closes. <em>Sofia doesn't.</em></h1>
     <p class="lead">Over the holidays, Sofia answers, screens and books the people who call or fill out your forms after hours. No new ads. Your team comes back to booked consults.</p>
     <div class="price" data-price-wrap><b data-price></b><span>one price<br>through Jan 4</span></div>
@@ -54,24 +59,41 @@
     <div class="ok" id="ok" role="status"><b>Got it.</b> I'll text you to confirm the time. Bring one question: what happens to a call that comes in at 9 PM on Christmas Eve? <span class="small" data-preview hidden><br>(Preview page: nothing was sent.)</span></div>
     <p class="small">Works on the calls and forms you already get.</p>
   </div>
+  <div class="vis hero">
+    <div class="idc" role="img" aria-label="Sofia, the AI intake assistant, with a screening checklist and a booked consult">
+      <div class="ph"><img src="../assets/sofia/sofia-portrait-440x784.jpg" alt=""></div>
+      <div class="nm">SOFIA</div>
+      <div class="rl">AI INTAKE ASSISTANT</div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ticks"><span>Car accident</span><span>Treated</span><span>Under 2 years</span><span>No lawyer yet</span></div>
+      <div class="booked">CONSULT BOOKED &middot; THU 10:00 AM</div>
+    </div>
+  </div>
+  </div>
   <button class="next" data-go="s2" type="button">Swipe up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
 
 <!-- 3 · the picture: Sofia at 9 PM -->
 <section class="scr" id="s2">
+  <div class="split">
   <div class="w">
-    <h2>9:04 PM, Christmas Eve. <em>Someone answers.</em></h2>
+    <span class="eyebrow">9:04 PM &middot; <b>Your office closed at 6</b></span>
+    <h2>Christmas Eve. <em>Someone answers.</em></h2>
+    <p class="lead">Sofia texts back in minutes, asks your screening questions and books the consult on your calendar.</p>
+  </div>
+  <div class="vis">
     <div class="phonebox" role="img" aria-label="Example text thread: Sofia, the AI intake assistant, screens a car accident caller and books a consult">
-      <div class="bar"><img src="../assets/sofia/sofia-portrait-440x784.jpg" alt=""><div><b>Sofia · Your Firm</b><span>AI intake assistant</span></div></div>
-      <div class="msg in">Hi Maria, it's Sofia with Your Firm. You asked about your car accident. Is now a good time for 3 quick questions?</div>
+      <div class="bar"><img src="../assets/sofia/sofia-portrait-440x784.jpg" alt=""><div><b>Sofia &middot; Your Firm</b><span>AI INTAKE ASSISTANT</span></div></div>
+      <div class="stamp">DEC 24 &middot; 9:04 PM</div>
+      <div class="msg in">Hi Maria, it's Sofia, an AI assistant with Your Firm. You asked about your car accident. OK if I ask 3 quick questions?</div>
       <div class="msg out">yes. it was the 10 freeway, last week</div>
       <div class="msg in">I'm sorry. Did you get medical treatment after the crash?</div>
       <div class="msg out">urgent care the next day. my neck still hurts</div>
       <div class="msg in">Thank you. An attorney can review this with you. Thursday at 10 AM or 2 PM?</div>
       <div class="msg out">10 works</div>
-      <div class="msg sys">Consult booked · Thu 10:00 AM · on your calendar</div>
+      <div class="msg sys">CONSULT BOOKED &middot; THU 10:00 AM &middot; SOURCE: META AD</div>
     </div>
-    <p class="mocknote">Example conversation. Sofia says she's an AI assistant, and your team takes it from the booked consult.</p>
+  </div>
   </div>
   <button class="next" data-go="s3" type="button">What you get <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
@@ -80,6 +102,7 @@
 <!-- 3 · what's included -->
 <section class="scr" id="s3">
   <div class="w">
+    <span class="eyebrow">What's included</span>
     <h2>What Sofia covers <em>while you're out</em></h2>
     <ul class="list">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg><span>Answers after-hours calls<small>Nights, weekends, Christmas Eve and New Year</small></span></li>
@@ -97,11 +120,11 @@
 <!-- 2 · the story: one person built it -->
 <section class="scr" id="s4">
   <div class="w">
-    <div class="founder"><img src="../assets/kyle-headshot-480.jpg" alt="Kyle Gosselin" width="480" height="600"></div>
+    <span class="eyebrow">Why I built this</span>
     <h2>One person built this. <em>With AI.</em></h2>
+    <div class="founder"><img src="../assets/kyle-headshot-480.jpg" alt="Kyle Gosselin" width="480" height="600"><div><div class="nm">Kyle Gosselin</div><div class="rl">Founder &middot; One Gorilla + AI</div></div></div>
     <p class="quote">"The ads were always the easy part. What I never got back was the answer: <span class="hl">did that person sign or not?</span> Intake was the weak spot. So I built the system that closes the loop."</p>
-    <p class="lead" style="margin-top:-4px"><b>Kyle Gosselin</b>, founder</p>
-    <div class="creds"><span>20 years in digital</span><span>$200M+ ad spend managed</span><span>Google Premier Partner</span><span>Meta Business Partner</span></div>
+    <div class="creds"><span><b>20</b> years in digital</span><span><b>$200M+</b> ad spend managed</span><span>Google Premier Partner</span><span>Meta Business Partner</span></div>
   </div>
   <button class="next" data-go="s5" type="button">Real numbers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
@@ -109,12 +132,12 @@
 
 <!-- 5 · proof + close -->
 <section class="scr" id="s5">
-  <div class="w">
-    <span class="tag">Real test campaigns, 2026</span>
+  <div class="w c">
+    <span class="eyebrow">Real test campaigns &middot; <b>2026</b></span>
     <div class="stats">
-      <div class="stat"><b>$90</b><span>per signed case</span><i>sex abuse claims, one firm</i></div>
-      <div class="stat"><b>$10.37</b><span>per person</span><i>SSDI claim checks</i></div>
-      <div class="stat"><b>$70</b><span>per provider request</span><i>medical billing claims</i></div>
+      <div class="stat"><b>$90</b><span>per signed case</span><i>SEX ABUSE CLAIMS, ONE FIRM</i></div>
+      <div class="stat"><b>$10.37</b><span>per person</span><i>SSDI CLAIM CHECKS</i></div>
+      <div class="stat"><b>$70</b><span>per provider request</span><i>MEDICAL BILLING CLAIMS</i></div>
     </div>
     
     <h2>Let your staff take <em>the holidays off.</em></h2>
