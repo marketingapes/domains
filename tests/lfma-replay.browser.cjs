@@ -25,7 +25,7 @@ async function open(browser, width, height, live) {
   await ctx.route('**/*', async route => {
     const req = route.request(), url = new URL(req.url());
     assert.notEqual(req.method(), 'POST', 'the replay page posts nothing');
-    if (url.origin !== origin) { outside.push(url.hostname); return route.abort(); }
+    if (url.origin !== origin) { outside.push(url.href); return route.abort(); }
     if (live && url.pathname === '/replay/config.js') return route.fulfill({contentType:'application/javascript', body:testCfg});
     if (url.pathname.endsWith('.mp4')) return route.fulfill({status:204, body:''});
     const local = path.resolve(root, '.' + decodeURIComponent(url.pathname) + (url.pathname.endsWith('/') ? 'index.html' : ''));
@@ -71,7 +71,8 @@ const events = (page, name) => page.evaluate(n => (window.dataLayer || []).filte
       await ctx.close();
 
       // Pass 2: video and checkout switched on in a test copy of the config.
-      ({ctx, page, errors} = await open(browser, width, height, true));
+      let outside;
+      ({ctx, page, errors, outside} = await open(browser, width, height, true));
       await page.evaluate(() => {
         const v = document.getElementById('vid'); let t = 0;
         Object.defineProperty(v, 'duration', {get: () => 1000});
@@ -98,8 +99,11 @@ const events = (page, name) => page.evaluate(n => (window.dataLayer || []).filte
       assert.equal(ch.length, 1); assert.equal(ch[0].at, 300);
       assert.equal(await page.evaluate(() => document.getElementById('vid').currentTime), 300);
       await page.evaluate(() => document.getElementById('s3').scrollIntoView());
-      const [popup] = await Promise.all([page.waitForEvent('popup'), page.locator('#pay').click()]);
-      assert.match(popup.url(), /^https:\/\/connect\.intuit\.com\/portal\/app\/CommerceNetwork\/view\/scs-v1-/);
+      const QB = /^https:\/\/connect\.intuit\.com\/portal\/app\/CommerceNetwork\/view\/scs-v1-/;
+      assert.match(await page.locator('#pay').getAttribute('href'), QB);
+      await Promise.all([page.waitForEvent('popup'), page.locator('#pay').click()]);
+      await page.waitForTimeout(300);
+      assert.ok(outside.some(u => QB.test(u)), 'pay opens the QuickBooks page (request stopped offline)');
       const bc = await events(page, 'begin_checkout');
       assert.equal(bc.length, 1); assert.equal(bc[0].value, 2500); assert.equal(bc[0].currency, 'USD');
       assert.ok(bc[0].ee_id, 'checkout click carries the first-party visitor id');
