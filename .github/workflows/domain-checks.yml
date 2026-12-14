@@ -53,6 +53,7 @@ jobs:
           PLG_DISCLAIMER_UNDER_FORM=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_CLEAN_ROUTES=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           SHOTS=lfma-live-demo-shots node tests/lfma-live-demo.browser.cjs 2>&1 | tee -a perspective-browser.log
+          SHOTS=lfma-replay-shots node tests/lfma-replay.browser.cjs 2>&1 | tee -a perspective-browser.log
       - name: Preserve validation receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,5 +65,6 @@ jobs:
             glassman-quiz-evidence/
             campaign-kit-evidence/
             lfma-live-demo-shots/
+            lfma-replay-shots/
           if-no-files-found: warn
           retention-days: 7
