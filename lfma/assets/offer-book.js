@@ -22,6 +22,30 @@
     if (C.bookingUrl) { a.href = C.bookingUrl; a.target = '_blank'; a.rel = 'noopener'; }
     a.addEventListener('click', function () { track('ee_cta_click'); });
   });
+  // Time pickers that stay current: [data-roll="slots"] lists the next open weekday mornings and afternoons
+  // (Pacific); options with data-date="YYYY-MM-DD" drop off once that day has passed.
+  (function () {
+    var fmt = function (d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(d); };
+    var now = new Date(), todayKey = fmt(now, { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2');
+    var hourPT = +fmt(now, { hour: 'numeric', hour12: false }) % 24;
+    document.querySelectorAll('select[data-roll="slots"]').forEach(function (sel) {
+      var keep = sel.options[0], out = [], d = new Date(now.getTime()), guard = 0, days = 0;
+      while (days < 4 && guard++ < 14) {
+        var wd = fmt(d, { weekday: 'short' });
+        if (wd !== 'Sat' && wd !== 'Sun') {
+          var label = fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', ''), isToday = guard === 1;
+          if (!isToday || hourPT < 10) out.push((isToday ? 'Today, ' : '') + label + ', morning');
+          if (!isToday || hourPT < 15) out.push((isToday ? 'Today, ' : '') + label + ', afternoon');
+          days++;
+        }
+        d = new Date(d.getTime() + 864e5);
+      }
+      sel.innerHTML = ''; sel.appendChild(keep);
+      out.forEach(function (t) { var o = document.createElement('option'); o.textContent = t; sel.appendChild(o); });
+    });
+    document.querySelectorAll('option[data-date]').forEach(function (o) { if (o.getAttribute('data-date') < todayKey) o.remove(); });
+  })();
+  document.querySelectorAll('[data-call]').forEach(function (a) { a.addEventListener('click', function () { track('ee_call_click'); }); });
   var priceEl = document.querySelector('[data-price]');
   if (priceEl) { if (C.price) priceEl.textContent = C.price; else priceEl.closest('[data-price-wrap]').remove(); }
 

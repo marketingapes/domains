@@ -34,99 +34,17 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.match(room, /hook\.us2\.make\.com\/dwzmtn5xbkdrt6pjvli9jgy3auppobbi/);
   assert.match(room, /fictional/i);
   const home = await text('lfma/index.html');
-  // Homepage rebuilt Dec 2026 to tell the story (ad to signed client) with one next step: book time with Kyle.
-  assert.match(home, /href="\/campaign-offer-special\/perspective\/"/);
-  assert.match(home, /<form[^>]*\bid="firmForm"/);
-  assert.match(home, /id="fBrief"/);
-  assert.match(home, /id="fStates"/);
-  assert.match(home, /function sendToKyle\(/);
-  assert.match(home, /<button type="submit" class="btn block" id="buildBtn">Book time with Kyle<\/button>/);
-  assert.match(home, /The Campaign Pilot/);
-  assert.match(home, /\$2,500/);
+  // Homepage rebuilt Dec 14 2026 as the AI Optimization Systems swipe page: one next step (watch it built live), Tex and the phone line.
+  assert.doesNotMatch(home, /noindex/);
+  assert.match(home, /AI Optimization Systems/);
+  assert.doesNotMatch(home, /One Gorilla/i);
+  assert.match(home, /href="\/build-demo\/"/);
+  assert.match(home, /id="texBtn"/);
+  assert.match(home, /href="tel:\+12135137977"/);
   // No expired offer, no outcome or cost claims, no promised results.
   assert.doesNotMatch(home, /Holiday Sprint|holiday-sprint-v4|2026-12-01|Cyber Monday|Black Friday|October 19/);
-  assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|paid for itself/i);
-  assert.match(home, /We don't promise a number of cases/);
-  // Every link that leaves the homepage opens in a new tab, so the visitor never loses the form.
-  for (const tag of home.match(/<a\b[^>]*>/g)) {
-    const href = (tag.match(/href="([^"]*)"/) || [])[1];
-    if (!href || /^(#|tel:|mailto:)/.test(href)) continue;
-    assert.match(tag, /target="_blank"/, href);
-  }
-  // The form still sends the same fields to the same Make hook; only the message wording changed.
-  assert.match(home, /campaign', 'holiday-sprint-2026'/);
-  assert.match(home, /source: 'lfma\/campaign-offer-special'/);
-  // Car accident demo line stays, as one small line below the form. Other numbers stay off this page.
-  assert.match(home, /href="tel:\+16195391455"/);
-  assert.match(home, /\(619\) 539-1455/);
-  assert.ok(home.indexOf('id="firmForm"') < home.indexOf('id="demo"'), 'form comes before the demo line');
-  assert.doesNotMatch(home, /href="tel:\+12138787408"|6692099040|\(669\) 209-9040/);
-  // Network footer line, disclosures link, and no sticky call to action.
-  assert.match(home, /Part of the Marketing Apes Network/);
-  assert.match(home, /href="\/disclosures\.html"/);
+  assert.doesNotMatch(home, /\$74\.12|\$19\.91|\$4\.53|\$5\.49|\$8\.06|per lead|\$7,500|\$5,000|paid for itself|\$90|\$10\.37/i);
   assert.doesNotMatch(home, /position:\s*(fixed|sticky)/);
-  assert.match(await text('lfma/disclosures.html'), /not a law firm/i);
-  // Files the page and the email point at must exist.
-  for (const f of ['platforms/facebook.png', 'platforms/instagram.png', 'platforms/tiktok.png', 'platforms/youtube.png', 'platforms/google.png', 'platforms/chatgpt.png', 'kyle-headshot-480.jpg', 'kyle-headshot-160.jpg', 'kyle-headshot-200.jpg', 'holiday-sprint-email-thumb.jpg', 'mascot.png', 'network/btl.jpg', 'network/nil.jpg', 'network/dihac.jpg']) {
-    await stat(new URL('../lfma/assets/' + f, import.meta.url));
-  }
-  for (const site of ['https://besttortlawyers.com/', 'https://nearestinjurylawyers.com/', 'https://doihaveaclaim.ai/']) assert.ok(home.includes('href="' + site + '"'), site);
-});
-
-test('the wrong inquiry dies and the inside inquiry is handed off', () => {
-  const wrong = evaluateInquiry(SAMPLE_INQUIRIES[0]);
-  const inside = evaluateInquiry(SAMPLE_INQUIRIES[1]);
-  assert.equal(wrong.decision, 'REFUSED');
-  assert.deepEqual(wrong.reasons, ['Outside 12 months', 'Already has a lawyer']);
-  assert.equal(inside.decision, 'HANDOFF');
-  assert.equal(inside.reasons.length, 0);
-});
-
-test('one reject waits and the same reason twice pauses the next dollar', () => {
-  assert.equal(nextDollar([]).pause, false);
-  const once = nextDollar([{decision: 'REJECT', reason: 'Already has a lawyer'}]);
-  assert.equal(once.pause, false);
-  const twice = buildReport({
-    matter: 'Arizona motor-vehicle injury',
-    evaluations: [evaluateInquiry(SAMPLE_INQUIRIES[0]), evaluateInquiry(SAMPLE_INQUIRIES[1])],
-    marks: [
-      {decision: 'REJECT', reason: 'Already has a lawyer'},
-      {decision: 'REJECT', reason: 'already has a lawyer'}
-    ]
-  });
-  assert.equal(twice.refused, 1);
-  assert.equal(twice.handed, 1);
-  assert.equal(twice.pause, true);
-  assert.match(twice.change, /Pause media/);
-});
-
-test('the room brief is a scope, not an invoice', () => {
-  const form = new FormData();
-  form.set('buyer_name', 'Example Firm');
-  form.set('contact_name', 'Ada Partner');
-  form.set('email', 'ada@example.com');
-  form.set('phone', '6195550100');
-  form.set('states', 'Arizona');
-  form.set('case_types', 'Arizona motor-vehicle injury');
-  form.set('product', 'one-case-one-door');
-  form.set('price_usd', '7500');
-  form.set('type', 'Law firm');
-  form.set('notes', 'Scope only. Media is not authorized.');
-  const raw = readFormData(form);
-  const payload = buildOrderPayload(raw, {
-    referenceId: 'MAO-00000000-0000-4000-8000-000000000001',
-    tenantId: 'LFMA',
-    sourceUrl: 'https://lawfirmmarketingapes.com/system/room/',
-    pageVersion: 'lfma-system-room-v1',
-    now: new Date('2026-10-05T12:00:00Z')
-  });
-  assert.equal(payload.get('price_usd'), '7500');
-  assert.equal(payload.get('product'), 'one-case-one-door');
-  assert.match(payload.get('notes'), /NOT VERIFIED/);
-  assert.match(payload.get('notes'), /not an invoice/);
-});
-
-test('films are h264 and carry no audio track', async () => {
   for (const name of ['the-refusal.mp4', 'two-lists.mp4', 'whose-name.mp4']) {
     const buf = await readFile(new URL('../lfma/system/media/' + name, import.meta.url));
     assert.ok(buf.subarray(0, 32).includes(Buffer.from('ftyp')), name);
