@@ -39,9 +39,10 @@
     if (!g('firm')) probs.push('Add your firm name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) probs.push('Add a work email so I can reply.');
     if (form.elements.best_time && !g('best_time')) probs.push('Pick a time that works.');
+    if (form.elements.wants && !g('wants')) probs.push('Pick what you want after the build.');
     err.textContent = probs.join(' ');
     if (probs.length) return;
-    var msg = (C.messageLabel || 'OFFER CALL REQUEST') + ' | Best time: ' + (g('best_time') || 'not given') + ' | Case type: ' + (g('case_type') || 'not given') + (UTM ? ' | Came from: ' + UTM : '');
+    var msg = (C.messageLabel || 'OFFER CALL REQUEST') + ' | Best time: ' + (g('best_time') || 'not given') + ' | Case type: ' + (g('case_type') || 'not given') + (g('wants') ? ' | After the build: ' + g('wants') : '') + (g('calc') ? ' | Their numbers: ' + g('calc') : '') + (UTM ? ' | Came from: ' + UTM : '');
     var body = new URLSearchParams({ name: g('name'), firm: g('firm'), email: g('email'), phone: g('phone'), message: msg, source: C.source, submitted_at: new Date().toISOString() });
     body.set('campaign', C.campaignId || '');
     if (UTM) body.set('utm', UTM);
