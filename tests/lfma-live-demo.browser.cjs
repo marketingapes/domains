@@ -46,6 +46,8 @@ if (shots) fs.mkdirSync(shots, {recursive:true});
         await page.waitForTimeout(150);
         if (shots) await page.screenshot({path:path.join(shots, `live-demo-${width}-${id}.png`)});
         assert.ok(await page.locator('#' + id + ' [data-top]').count() >= 1);
+        const h = await page.evaluate(i => document.getElementById(i).offsetHeight, id);
+        assert.ok(h <= height + 2, `${id} fits one window at ${width}px (height ${h})`);
       }
       // One conversion: sign up, payload tagged demo_signup, attribution carried, thank-you shown.
       await page.evaluate(() => document.getElementById('s0').scrollIntoView());
