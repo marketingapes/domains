@@ -62,7 +62,8 @@ const events = (page, name) => page.evaluate(n => (window.dataLayer || []).filte
       const tall = await page.evaluate(([ids, H]) => ids.map(i => [i, document.getElementById(i).offsetHeight]).filter(x => x[1] > H + 2), [['s0','s1','s3'], height]);
       console.log(`heights over ${height} at ${width}px:`, JSON.stringify(tall));
       assert.deepEqual(tall, [], `every screen fits one window at ${width}px`);
-      await page.locator('#pay').click();
+      // aria-disabled reads as not enabled to Playwright, so force the click a visitor could still make.
+      await page.locator('#pay').click({force:true});
       assert.equal((await events(page, 'checkout_blocked')).length, 1);
       assert.equal((await events(page, 'begin_checkout')).length, 0);
       assert.equal(new URL(page.url()).pathname, '/replay/');
