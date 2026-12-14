@@ -113,7 +113,7 @@ body.m-stripes::before{background:repeating-linear-gradient(-35deg,transparent 0
 body.m-glow::before{opacity:1;background:radial-gradient(40% 30% at 85% 15%,color-mix(in srgb,var(--alt) 45%,transparent),transparent 70%),
   radial-gradient(45% 35% at 10% 80%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 70%);filter:blur(10px)}
 /* poster: big type */
-body.l-poster h1{font-size:clamp(42px,11.5vw,64px);line-height:.98;letter-spacing:-.04em}
+body.l-poster .screen#s0 h1{font-size:clamp(40px,11vw,62px);line-height:.98;letter-spacing:-.04em}
 body.l-poster .kicker{background:var(--accent);color:var(--on-accent);border-color:transparent}
 body.l-poster .kicker i{background:var(--on-accent)}
 /* quiz */
@@ -127,7 +127,6 @@ body.l-poster .kicker i{background:var(--on-accent)}
 .qres{display:grid;gap:10px;width:100%}.qres[hidden]{display:none}
 .qres .r{color:var(--ink);font-weight:600;max-width:none}
 .screen.has-quiz .in{gap:12px}.screen.has-quiz h1{font-size:clamp(30px,7.8vw,46px)}
-body.l-poster .screen.has-quiz h1{font-size:clamp(38px,10vw,60px)}
 /* tiles */
 .tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start}
@@ -145,8 +144,8 @@ body.l-poster .screen.has-quiz h1{font-size:clamp(38px,10vw,60px)}
   body.l-split .copy,body.l-poster .copy{justify-items:start}
   body.l-split .obj,body.l-poster .obj{justify-items:center}
   body.l-split .in>.hint,body.l-poster .in>.hint,body.l-split .in>.legal,body.l-poster .in>.legal{grid-column:1/-1}
-  body.l-split h1{font-size:clamp(44px,4.4vw,64px)}
-  body.l-poster h1,body.l-poster .screen.has-quiz h1{font-size:clamp(64px,7vw,108px)}
+  body.l-split .screen#s0 h1{font-size:clamp(44px,4.4vw,64px)}
+  body.l-poster .screen#s0 h1{font-size:clamp(64px,6.6vw,104px)}
   body.l-poster .in{grid-template-columns:1.25fr .75fr}
   body.l-split .screen:not(#s0) .in,body.l-poster .screen:not(#s0) .in{grid-template-columns:1fr 1fr}
   body.l-split .screen:not(#s0) .points,body.l-poster .screen:not(#s0) .points{grid-template-columns:1fr}
