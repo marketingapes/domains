@@ -1,0 +1,56 @@
+{
+ "page_id": "dma-opt-b-which-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Asks what the owner wants first (calls, sales, time) and points to the first fix.",
+ "status": "preview",
+ "domain": "digitalmarketingapes.com",
+ "path": "/options/b-which-first/",
+ "campaign_id": "DMA-OPTIONS-20261214",
+ "tenant_id": "dma",
+ "layout": "split",
+ "theme": "light",
+ "motif": "stripes",
+ "brand_name": "Digital Marketing Apes",
+ "color_bg": "#fdf6fa",
+ "color_accent": "#c2185b",
+ "color_ink": "#22101c",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Digital Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Digital Marketing Apes",
+ "headline": "What do you want more of this month?",
+ "subhead": "Tap one. I tell you the first thing I would fix, then you can ask for a plan.",
+ "focus_object": "quiz",
+ "quiz_question": "What do you want more of?",
+ "cta_label": "Send me a plan",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Calls",
+   "result": "Start with the page and the call button, then answer every missed call with AI."
+  },
+  {
+   "label": "Sales online",
+   "result": "Start with tracking: know which ad brought each sale."
+  },
+  {
+   "label": "My time back",
+   "result": "Start with AI follow-up and one weekly report."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Then the plan",
+   "body": "A one-page plan for your business, in plain words.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Send me a plan, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

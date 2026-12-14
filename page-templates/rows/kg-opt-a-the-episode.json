@@ -1,0 +1,53 @@
+{
+ "page_id": "kg-opt-a-the-episode",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Lead with the LOUDR episode where Kyle tells the story, then a call booking.",
+ "status": "preview",
+ "domain": "kylegosselin.com",
+ "path": "/options/a-the-episode/",
+ "campaign_id": "KG-OPTIONS-20261214",
+ "tenant_id": "kg",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "Kyle Gosselin",
+ "color_bg": "#050806",
+ "color_accent": "#ff8a3d",
+ "color_ink": "#f5efe8",
+ "color_on_accent": "#1f0d00",
+ "claim_type": "Founder",
+ "legal_text": "kylegosselin.com is run by Kyle Gosselin, Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. © 2026 Marketing Apes LLC",
+ "color_alt": "#7cf2a8",
+ "kicker": "Founder story",
+ "headline": "The marketing is the easy part. Intake is where cases get lost.",
+ "subhead": "I am Kyle Gosselin. 20 years in digital marketing, then I built the Evolution Engine with AI.",
+ "focus_object": "episode",
+ "episode_url": "https://www.youtube.com/@LoudrLawyerNetworkPodcast",
+ "episode_show": "LOUDR Lawyer Network",
+ "episode_title": "Kyle on why intake is where cases get lost",
+ "cta_label": "Book a call with Kyle",
+ "cta_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true",
+ "screens": [
+  {
+   "title": "Why I built it",
+   "body": "For years I never got the feedback I needed: did the person sign or not? So I built a system that brings that answer back to the marketing.",
+   "points": [
+    "Outcome data back to ads",
+    "AI intake",
+    "One Gorilla + AI"
+   ]
+  },
+  {
+   "title": "Two doors",
+   "body": "Law firms work with me through LFMA. Agencies resell the system through Marketing Apes.",
+   "points": [
+    "Law firms: LFMA",
+    "Agencies: Marketing Apes"
+   ],
+   "link_label": "Law firm side",
+   "link_href": "https://lawfirmmarketingapes.com/"
+  }
+ ],
+ "form_fields": []
+}

@@ -1,0 +1,51 @@
+{
+ "page_id": "fplb-opt-a-dog-match",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Starts Dog Match in the hero with one tap on age, then sends to the full quiz.",
+ "status": "preview",
+ "domain": "forpetslikeblue.com",
+ "path": "/options/a-dog-match/",
+ "campaign_id": "FPLB-OPTIONS-20261214",
+ "tenant_id": "fplb",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "dots",
+ "brand_name": "For Pets Like Blue",
+ "color_bg": "#0a2a5e",
+ "color_accent": "#ffd166",
+ "color_ink": "#f2f6ff",
+ "color_on_accent": "#1f1600",
+ "claim_type": "Pets",
+ "request_type": "optin",
+ "legal_text": "For Pets Like Blue is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Dog Match",
+ "headline": "What does your dog actually need?",
+ "subhead": "Start with one tap. Neutral picks across brands, not one product.",
+ "focus_object": "quiz",
+ "quiz_question": "How old is your dog?",
+ "cta_label": "Finish Dog Match",
+ "cta_href": "https://forpetslikeblue.com/",
+ "quiz_options": [
+  {
+   "label": "Puppy",
+   "result": "Growth, chewing and training come first. Dog Match picks toys and food for that."
+  },
+  {
+   "label": "Adult",
+   "result": "Activity and weight matter most. Dog Match asks two more questions."
+  },
+  {
+   "label": "Senior",
+   "result": "Joints, teeth and easier food. Dog Match has a senior care checklist."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Who is Blue?",
+   "body": "For Pets Like Blue is named after a real dog. Picks are made for dogs like Blue, and older dogs especially.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

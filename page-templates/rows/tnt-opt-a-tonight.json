@@ -1,0 +1,59 @@
+{
+ "page_id": "tnt-opt-a-tonight",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Asks what tonight needs (fast, protein, kids, new) and offers that dinner by email weekly.",
+ "status": "preview",
+ "domain": "tonedntasty.com",
+ "path": "/options/a-tonight/",
+ "campaign_id": "TNT-OPTIONS-20261214",
+ "tenant_id": "tnt",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "Toned N Tasty",
+ "color_bg": "#1a0f08",
+ "color_accent": "#ff9f43",
+ "color_ink": "#fff6ee",
+ "color_on_accent": "#2a1300",
+ "claim_type": "Recipes",
+ "request_type": "optin",
+ "legal_text": "Toned N Tasty is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "color_alt": "#ff5e7e",
+ "kicker": "Healthier dinners",
+ "headline": "Dinner that tastes good, without the work.",
+ "subhead": "Tap what tonight needs. Get one dinner like it every week.",
+ "focus_object": "quiz",
+ "quiz_question": "What does tonight need?",
+ "cta_label": "Send me dinners",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "15 minutes, tops",
+   "result": "Weeknight speed it is: one-pan dinners with short shopping lists."
+  },
+  {
+   "label": "More protein",
+   "result": "High-protein bowls and sheet-pan dinners, still full of flavor."
+  },
+  {
+   "label": "Kids will eat it",
+   "result": "Family dinners that are lighter but still win at the table."
+  },
+  {
+   "label": "Something new",
+   "result": "One new flavor a week, made simple."
+  }
+ ],
+ "screens": [
+  {
+   "title": "One email a week",
+   "body": "One dinner that fits what you picked. Unsubscribe anytime.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Send me dinners, you agree Toned N Tasty (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

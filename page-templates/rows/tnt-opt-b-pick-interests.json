@@ -1,0 +1,58 @@
+{
+ "page_id": "tnt-opt-b-pick-interests",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "The network opt-in: tick what you are into (recipes, pets, coffee, golf, deals, beauty).",
+ "status": "preview",
+ "domain": "tonedntasty.com",
+ "path": "/options/b-pick-interests/",
+ "campaign_id": "TNT-OPTIONS-20261214",
+ "tenant_id": "tnt",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Toned N Tasty",
+ "color_bg": "#fff7ef",
+ "color_accent": "#e8590c",
+ "color_ink": "#2b1608",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Recipes",
+ "request_type": "optin",
+ "legal_text": "Toned N Tasty is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Toned N Tasty",
+ "headline": "Good food first. Then whatever you are into.",
+ "subhead": "Pick what you want to hear about. One list, your picks only.",
+ "focus_object": "tiles",
+ "cta_label": "Pick my interests",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "Food",
+   "title": "Dinners",
+   "text": "Healthier, still tasty."
+  },
+  {
+   "tag": "Pets",
+   "title": "Dog picks",
+   "text": "From For Pets Like Blue."
+  },
+  {
+   "tag": "Deals",
+   "title": "Deals that fit",
+   "text": "From Discount Deal Me."
+  },
+  {
+   "tag": "Golf",
+   "title": "Golf games",
+   "text": "From Crazy Golf Game."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Why one list",
+   "body": "You pick topics; each pick is a tag. You only get what you picked.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

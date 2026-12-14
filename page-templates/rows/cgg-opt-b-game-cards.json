@@ -1,0 +1,58 @@
+{
+ "page_id": "cgg-opt-b-game-cards",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Four classic games as cards with one-line rules.",
+ "status": "preview",
+ "domain": "crazygolfgame.com",
+ "path": "/options/b-game-cards/",
+ "campaign_id": "CGG-OPTIONS-20261214",
+ "tenant_id": "cgg",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "Crazy Golf Game",
+ "color_bg": "#f6faef",
+ "color_accent": "#3f7d0b",
+ "color_ink": "#0f1d06",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Golf games",
+ "request_type": "optin",
+ "legal_text": "Crazy Golf Game is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Crazy Golf Game",
+ "headline": "Make every round a game.",
+ "subhead": "Four side games your group can start on the first tee.",
+ "focus_object": "tiles",
+ "cta_label": "Get printable cards",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "2 players",
+   "title": "Nassau",
+   "text": "Front, back and total."
+  },
+  {
+   "tag": "3 players",
+   "title": "Nines",
+   "text": "9 points a hole."
+  },
+  {
+   "tag": "4 players",
+   "title": "Wolf",
+   "text": "Pick a partner or go alone."
+  },
+  {
+   "tag": "Any size",
+   "title": "Skins",
+   "text": "Win the hole, win the skin."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Gear for the games",
+   "body": "Golf gear picks from partners we have joined, marked as affiliate links.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

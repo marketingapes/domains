@@ -1,0 +1,41 @@
+{
+ "page_id": "health-opt-b-free-audit",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Free clinic marketing audit with a short form.",
+ "status": "preview",
+ "domain": "healthcaremarketingapes.com",
+ "path": "/options/b-free-audit/",
+ "campaign_id": "HEALTH-OPTIONS-20261214",
+ "tenant_id": "health",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "none",
+ "brand_name": "Healthcare Marketing Apes",
+ "color_bg": "#f4f8ff",
+ "color_accent": "#1d4ed8",
+ "color_ink": "#0b1830",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Healthcare Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free audit",
+ "headline": "Three fixes for more booked patients.",
+ "subhead": "Send your clinic name. I reply with three changes, in order.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "cta_label": "Audit my clinic",
+ "screens": [
+  {
+   "title": "What I look at",
+   "body": "Your ads, your page and what happens when someone calls after hours.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Audit my clinic, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

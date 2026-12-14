@@ -1,0 +1,41 @@
+{
+ "page_id": "tnd-opt-b-claim-listing",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "B2B side: dentists claim a free listing, which feeds Dental Marketing Apes.",
+ "status": "preview",
+ "domain": "thenearestdentists.com",
+ "path": "/options/b-claim-listing/",
+ "campaign_id": "TND-OPTIONS-20261214",
+ "tenant_id": "tnd",
+ "layout": "split",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "The Nearest Dentists",
+ "color_bg": "#f1faf9",
+ "color_accent": "#0e7c75",
+ "color_ink": "#06282a",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Dental",
+ "request_type": "optin",
+ "legal_text": "The Nearest Dentists is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "For dentists",
+ "headline": "Claim your practice's free listing.",
+ "subhead": "Patients use this site to understand symptoms and find care. Make sure your practice shows up right.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "cta_label": "Claim my listing",
+ "screens": [
+  {
+   "title": "What you get",
+   "body": "A listing with your hours and services, and a free note on your ads from Dental Marketing Apes.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Claim my listing, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

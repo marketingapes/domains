@@ -1,0 +1,54 @@
+{
+ "page_id": "dma-opt-a-one-gorilla",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Owns the small-team angle: one operator plus AI, launched in days, results on one screen.",
+ "status": "preview",
+ "domain": "digitalmarketingapes.com",
+ "path": "/options/a-one-gorilla/",
+ "campaign_id": "DMA-OPTIONS-20261214",
+ "tenant_id": "dma",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "Digital Marketing Apes",
+ "color_bg": "#120c1f",
+ "color_accent": "#ff5fa2",
+ "color_ink": "#f8f1fb",
+ "color_on_accent": "#2a0418",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Digital Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "color_alt": "#7c5cff",
+ "kicker": "One Gorilla + AI",
+ "headline": "No 750-person agency. One operator and AI.",
+ "subhead": "Pages, ads, AI follow-up and one results screen, launched in days, not months.",
+ "focus_object": "tiles",
+ "cta_label": "Book a call",
+ "cta_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true",
+ "tiles": [
+  {
+   "tag": "Fast",
+   "title": "Launch in days",
+   "text": "Page, tracking and ads set up fast."
+  },
+  {
+   "tag": "Open",
+   "title": "One results screen",
+   "text": "See every person and cost."
+  },
+  {
+   "tag": "AI",
+   "title": "AI follow-up",
+   "text": "Every inquiry gets a call or text."
+  }
+ ],
+ "screens": [
+  {
+   "title": "AI-optimized, not AI takeover",
+   "body": "I bring the strategy. AI does the repetitive work.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

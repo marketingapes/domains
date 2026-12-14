@@ -1,0 +1,73 @@
+{
+ "page_id": "lfma-opt-a-hear-it",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Hear the AI intake answer a caller on screen one, before any pitch.",
+ "status": "preview",
+ "domain": "lawfirmmarketingapes.com",
+ "path": "/options/a-hear-it/",
+ "campaign_id": "LFMA-OPTIONS-20261214",
+ "tenant_id": "lfma",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "grid",
+ "brand_name": "Law Firm Marketing Apes",
+ "color_bg": "#050806",
+ "color_accent": "#7cf2a8",
+ "color_ink": "#e9f3ec",
+ "color_on_accent": "#04160c",
+ "claim_type": "Firm inquiry",
+ "request_type": "firm_inquiry",
+ "legal_text": "Law Firm Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Marketing Apes is a marketing company, not a law firm. Signed cases and results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "AI intake for law firms",
+ "headline": "Your next caller gets answered tonight. Hear how.",
+ "subhead": "AI answers, asks the right intake questions and hands the person to your team. AI-optimized, not AI takeover.",
+ "focus_object": "phone_chat",
+ "chat_title": "Intake line, 11:48 PM",
+ "cta_label": "Call the demo line",
+ "cta_href": null,
+ "chat_lines": [
+  {
+   "who": "them",
+   "text": "Thanks for calling. Were you or someone close to you hurt?"
+  },
+  {
+   "who": "you",
+   "text": "Yes, a car accident on Friday."
+  },
+  {
+   "who": "them",
+   "text": "I am sorry. Can I ask a few quick questions so the right attorney calls you back?"
+  }
+ ],
+ "screens": [
+  {
+   "title": "What the AI does",
+   "body": "It answers every call and form, asks your intake questions, and hands warm people to your team with a short summary.",
+   "points": [
+    "Answers nights and weekends",
+    "Asks your intake questions",
+    "Hands off with a summary"
+   ]
+  },
+  {
+   "title": "What you see",
+   "body": "Perspective shows each person, the call recording, the transcript and whether they signed. Your data exports to your own Google Drive.",
+   "points": [
+    "Every call and form in one place",
+    "Signed or not, per source",
+    "Your data stays yours"
+   ]
+  },
+  {
+   "title": "Who runs it",
+   "body": "I am Kyle Gosselin. I bring the strategy and direct the system; AI does the repetitive work.",
+   "points": [
+    "One Gorilla + AI"
+   ],
+   "link_label": "Book a call",
+   "link_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true"
+  }
+ ],
+ "form_fields": []
+}

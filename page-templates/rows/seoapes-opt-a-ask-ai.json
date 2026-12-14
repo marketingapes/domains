@@ -1,0 +1,61 @@
+{
+ "page_id": "seoapes-opt-a-ask-ai",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Opens with the question owners now care about: does AI recommend you?",
+ "status": "preview",
+ "domain": "seoapes.com",
+ "path": "/options/a-ask-ai/",
+ "campaign_id": "SEOAPES-OPTIONS-20261214",
+ "tenant_id": "seoapes",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "SEO Apes",
+ "color_bg": "#0b1020",
+ "color_accent": "#7aa2ff",
+ "color_ink": "#eef2ff",
+ "color_on_accent": "#050a1c",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "SEO Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "color_alt": "#c084fc",
+ "kicker": "Search + AI answers",
+ "headline": "When someone asks AI, does it name you?",
+ "subhead": "Tap your answer. I send a free check of how you show up in Google and in AI answers.",
+ "focus_object": "quiz",
+ "quiz_question": "Have you asked an AI who is best for what you do?",
+ "cta_label": "Send my free check",
+ "form_fields": [
+  "firm",
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Yes, it named me",
+   "result": "Good. The check shows how to keep it and where you are still missing."
+  },
+  {
+   "label": "Yes, it named others",
+   "result": "The check shows what those businesses have that you do not."
+  },
+  {
+   "label": "Never asked",
+   "result": "The check asks for you and sends you the answers with the gaps."
+  }
+ ],
+ "screens": [
+  {
+   "title": "What is in the check",
+   "body": "Google results, map listing, reviews and AI answers for your main service and town.",
+   "points": [
+    "Google",
+    "Maps",
+    "Reviews",
+    "AI answers"
+   ]
+  }
+ ],
+ "consent_text": "By tapping Send my free check, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

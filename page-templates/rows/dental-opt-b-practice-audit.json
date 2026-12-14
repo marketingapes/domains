@@ -1,0 +1,41 @@
+{
+ "page_id": "dental-opt-b-practice-audit",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Free practice ad audit, plain form.",
+ "status": "preview",
+ "domain": "dentalmarketingapes.com",
+ "path": "/options/b-practice-audit/",
+ "campaign_id": "DENTAL-OPTIONS-20261214",
+ "tenant_id": "dental",
+ "layout": "stack",
+ "theme": "light",
+ "motif": "none",
+ "brand_name": "Dental Marketing Apes",
+ "color_bg": "#f2fbfa",
+ "color_accent": "#0d7c74",
+ "color_ink": "#06232a",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Dental Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free practice ad audit",
+ "headline": "Where are new patients slipping away?",
+ "subhead": "Send your practice name. I check your ads, page and missed-call path and reply with three fixes.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "cta_label": "Audit my practice",
+ "screens": [
+  {
+   "title": "Three fixes, in order",
+   "body": "Ads, page, missed calls. Plain words.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Audit my practice, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

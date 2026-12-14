@@ -1,0 +1,68 @@
+{
+ "page_id": "nil-opt-c-hurt-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": "nil-car-accident-az-v1",
+ "hypothesis": "Adds one tap (was anyone hurt?) before the same form; beats the 6-field forms competitors lead with.",
+ "status": "preview",
+ "domain": "nearestinjurylawyers.com",
+ "path": "/options/c-hurt-first/",
+ "campaign_id": "PLG-AZ-MVA-002",
+ "tenant_id": "nil",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "rings",
+ "brand_name": "Nearest Injury Lawyers",
+ "firm_name": "Phillips Law Group",
+ "color_bg": "#08122b",
+ "color_accent": "#2fbfa3",
+ "color_ink": "#f5f8fc",
+ "color_on_accent": "#04201a",
+ "claim_type": "Car Accident",
+ "legal_text": "ATTORNEY ADVERTISEMENT. Nearest Injury Lawyers is a matching service operated by Marketing Apes LLC. It is not a law firm and does not provide legal advice. Submitting information does not create an attorney-client relationship. A connection, case acceptance, or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "consent_text": "By tapping \"Check my claim,\" I agree that my information will be sent to {firm} to look at my claim. I agree that {firm} and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+ "consent_version": "nil-swipe-v1-preview",
+ "kicker": "Arizona car accident",
+ "headline": "Car accident in Arizona? Start with one tap.",
+ "subhead": "Tell us who was hurt. If it fits, Phillips Law Group looks at your claim. Free to ask.",
+ "focus_object": "quiz",
+ "quiz_question": "Was anyone hurt?",
+ "cta_label": "Check my claim",
+ "form_fields": [
+  "name",
+  "phone"
+ ],
+ "quiz_options": [
+  {
+   "label": "Yes, me",
+   "result": "Add your name and phone. Phillips Law Group looks at your claim, and you can talk to Sofia first."
+  },
+  {
+   "label": "Yes, someone else",
+   "result": "You can ask for them. Add your name and phone and say who was hurt when Sofia calls."
+  },
+  {
+   "label": "Only the car",
+   "result": "Car-only damage is usually handled by insurance. If anyone later feels hurt, check again."
+  },
+  {
+   "label": "Not sure yet",
+   "result": "Some injuries show up days later. Add your name and phone and talk it through."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Who this is for",
+   "body": "People hurt in an Arizona car accident in the last year.",
+   "points": [
+    "You were not at fault",
+    "You do not have a lawyer yet",
+    "You were hurt, not just the car"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We text you a link. You check your details and tap Submit, and it goes to Phillips Law Group. Or talk to Sofia and she connects you.",
+   "points": []
+  }
+ ]
+}

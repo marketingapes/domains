@@ -1,6 +1,6 @@
 {
   "template_id": "swipe-base-v1",
-  "about": "The only things AI fills for a swipe-base page. Everything else (layout, motion, tracking, consent placement, no sticky bar) is fixed in template.html.",
+  "about": "The only things AI fills for a swipe-base page. Everything else (layout, motion, tracking, consent placement, no sticky bar) is fixed in template.html. v2 (Dec 14) adds layout, theme, motif, color_alt and the quiz and tiles focus objects; old rows render the same.",
   "slots": {
     "page_id": {
       "required": true,
@@ -76,6 +76,43 @@
       "pattern": "^#[0-9a-fA-F]{6}$",
       "default": "#061018"
     },
+    "color_alt": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "note": "second color for the glow motif (defaults to accent)"
+    },
+    "layout": {
+      "required": false,
+      "enum": [
+        "stack",
+        "split",
+        "poster"
+      ],
+      "default": "stack",
+      "note": "stack: one centered column everywhere. split: desktop puts the copy left and the focused object right. poster: oversized headline (desktop: headline left). Mobile is always one column."
+    },
+    "theme": {
+      "required": false,
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "default": "dark",
+      "note": "light: set a light color_bg and a dark color_ink"
+    },
+    "motif": {
+      "required": false,
+      "enum": [
+        "none",
+        "grid",
+        "rings",
+        "dots",
+        "stripes",
+        "glow"
+      ],
+      "default": "none",
+      "note": "background art drawn in CSS (no images)"
+    },
     "kicker": {
       "required": true,
       "max": 40
@@ -93,7 +130,9 @@
       "enum": [
         "form",
         "phone_chat",
-        "episode"
+        "episode",
+        "quiz",
+        "tiles"
       ]
     },
     "form_fields": {
@@ -225,6 +264,30 @@
       "max_items": 3,
       "item_max": 60,
       "note": "choices for the plan field, first is preselected"
+    },
+    "quiz_question": {
+      "required": false,
+      "max": 90,
+      "note": "quiz only: one question answered in one tap"
+    },
+    "quiz_options": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "label_max": 40,
+        "result_max": 140
+      },
+      "note": "quiz only: 2-4 answers; each shows its result line, then the form (if form_fields) or the CTA"
+    },
+    "tiles": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "title_max": 34,
+        "text_max": 90,
+        "tag_max": 18
+      },
+      "note": "tiles only: 2-4 cards above the CTA"
     }
   },
   "copy_rules": [

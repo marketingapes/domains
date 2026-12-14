@@ -1,0 +1,53 @@
+{
+ "page_id": "wiwc-opt-b-explained",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Explains working capital in three cards for people who searched the question.",
+ "status": "preview",
+ "domain": "whatisworkingcapital.com",
+ "path": "/options/b-explained/",
+ "campaign_id": "WIWC-OPTIONS-20261214",
+ "tenant_id": "wiwc",
+ "layout": "stack",
+ "theme": "light",
+ "motif": "none",
+ "brand_name": "What Is Working Capital",
+ "color_bg": "#f4f8f6",
+ "color_accent": "#047857",
+ "color_ink": "#10201a",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Working capital",
+ "request_type": "optin",
+ "legal_text": "What Is Working Capital is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "What is working capital?",
+ "headline": "Your business's short-term cushion, explained.",
+ "subhead": "Three parts, plain words, then a one-question check.",
+ "focus_object": "tiles",
+ "cta_label": "Take the 1-question check",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "+",
+   "title": "Money you can use soon",
+   "text": "Cash and what customers owe you."
+  },
+  {
+   "tag": "-",
+   "title": "Bills due soon",
+   "text": "Suppliers, payroll, rent."
+  },
+  {
+   "tag": "=",
+   "title": "Your cushion",
+   "text": "What is left to run on."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Not financial advice",
+   "body": "This explains a term. For decisions, talk to your accountant or bank.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

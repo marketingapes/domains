@@ -1,0 +1,54 @@
+{
+ "page_id": "wiwc-opt-a-one-question",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "One plain question gives a verdict (healthy, tight, short) without a calculator.",
+ "status": "preview",
+ "domain": "whatisworkingcapital.com",
+ "path": "/options/a-one-question/",
+ "campaign_id": "WIWC-OPTIONS-20261214",
+ "tenant_id": "wiwc",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "grid",
+ "brand_name": "What Is Working Capital",
+ "color_bg": "#16202e",
+ "color_accent": "#34d399",
+ "color_ink": "#eff6f3",
+ "color_on_accent": "#03241a",
+ "claim_type": "Working capital",
+ "request_type": "optin",
+ "legal_text": "What Is Working Capital is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Working capital, plainly",
+ "headline": "Can you pay next month's bills from next month's money?",
+ "subhead": "Tap your answer. Get a plain read and what to do next. Not financial advice.",
+ "focus_object": "quiz",
+ "quiz_question": "Next month, money in vs bills due?",
+ "cta_label": "Email me the guide",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "More coming in",
+   "result": "Healthy. Keep a cushion of about one month of costs if you can."
+  },
+  {
+   "label": "About even",
+   "result": "Tight. One late customer can hurt. Look at faster invoicing first."
+  },
+  {
+   "label": "Bills are bigger",
+   "result": "Short. Talk to your bank or a lender early; options shrink when you wait."
+  }
+ ],
+ "screens": [
+  {
+   "title": "What working capital is",
+   "body": "Money you can use soon (cash, what customers owe you) minus bills due soon. It is your short-term cushion.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Email me the guide, you agree What Is Working Capital (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

@@ -1,0 +1,53 @@
+{
+ "page_id": "health-opt-a-single-clinic",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Speaks to the single clinic the big healthcare agencies skip.",
+ "status": "preview",
+ "domain": "healthcaremarketingapes.com",
+ "path": "/options/a-single-clinic/",
+ "campaign_id": "HEALTH-OPTIONS-20261214",
+ "tenant_id": "health",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "grid",
+ "brand_name": "Healthcare Marketing Apes",
+ "color_bg": "#0c1424",
+ "color_accent": "#60a5fa",
+ "color_ink": "#eef4fd",
+ "color_on_accent": "#051327",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Healthcare Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "For single clinics",
+ "headline": "Built for one clinic, not a hospital group.",
+ "subhead": "Ads, an AI intake line and one number: cost per booked patient.",
+ "focus_object": "tiles",
+ "cta_label": "Book a call",
+ "cta_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true",
+ "tiles": [
+  {
+   "tag": "Ads",
+   "title": "Local ads",
+   "text": "For the visits you want."
+  },
+  {
+   "tag": "Calls",
+   "title": "AI intake line",
+   "text": "Answers and books after hours."
+  },
+  {
+   "tag": "Number",
+   "title": "Cost per patient",
+   "text": "One number, on one page."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Care first",
+   "body": "The AI books visits and answers basics. It does not give medical advice.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

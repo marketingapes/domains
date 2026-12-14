@@ -1,0 +1,53 @@
+{
+ "page_id": "h2m-opt-b-look-of-week",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Look of the week as cards with an email signup (domain-hours offer).",
+ "status": "preview",
+ "domain": "hair2makeup.com",
+ "path": "/options/b-look-of-week/",
+ "campaign_id": "H2M-OPTIONS-20261214",
+ "tenant_id": "h2m",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Hair 2 Makeup",
+ "color_bg": "#fdf6fb",
+ "color_accent": "#a21caf",
+ "color_ink": "#2b0f2c",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Event beauty",
+ "request_type": "optin",
+ "legal_text": "Hair 2 Makeup is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Look of the week",
+ "headline": "One look a week you can actually do.",
+ "subhead": "Hair and makeup for real events, step by step.",
+ "focus_object": "tiles",
+ "cta_label": "Get the weekly look",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "Hair",
+   "title": "Soft waves",
+   "text": "Wedding guest classic."
+  },
+  {
+   "tag": "Makeup",
+   "title": "Fresh glow",
+   "text": "Daytime events."
+  },
+  {
+   "tag": "Hair",
+   "title": "Low bun",
+   "text": "Holds all night."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Products, marked",
+   "body": "Hair partner links are marked as affiliate links.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

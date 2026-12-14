@@ -1,0 +1,67 @@
+{
+ "page_id": "dihac-opt-a-any-claim",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "One tap on what happened, across claim types; the result then asks for name and phone.",
+ "status": "preview",
+ "domain": "doihaveaclaim.ai",
+ "path": "/options/a-any-claim/",
+ "campaign_id": "DIHAC-CLAIM-001",
+ "tenant_id": "dihac",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "dots",
+ "brand_name": "DoIHaveAClaim.ai",
+ "color_bg": "#071412",
+ "color_accent": "#75f0bd",
+ "color_ink": "#f3f8f4",
+ "color_on_accent": "#04201a",
+ "claim_type": "Claim check",
+ "consent_text": "By tapping \"Find me a firm,\" you agree DoIHaveAClaim.ai (Marketing Apes) may call, text or email you about firms taking claims like yours, including by automated means. We don't share your details with a firm. Not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "dihac-claim-consent-v1-2026-12-02",
+ "legal_text": "DoIHaveAClaim.ai is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Not a law firm. Not legal advice. Not affiliated with the Social Security Administration. A match or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free claim check",
+ "headline": "Do I have a claim? Find out in one tap.",
+ "subhead": "It is for you, not for the firms. Tap what happened and get a plain answer.",
+ "focus_object": "quiz",
+ "quiz_question": "What happened?",
+ "cta_label": "Find me a firm",
+ "form_fields": [
+  "name",
+  "phone"
+ ],
+ "quiz_options": [
+  {
+   "label": "Car accident",
+   "result": "If you were hurt and it was not your fault, it may be a claim. Add your name and phone to check."
+  },
+  {
+   "label": "Health stopped my work",
+   "result": "If you worked and paid in, Social Security Disability may apply. Add your name and phone to check."
+  },
+  {
+   "label": "A drug or product hurt me",
+   "result": "Some drugs and products are part of open claims. Add your name and phone to check."
+  },
+  {
+   "label": "Something else",
+   "result": "Tell us a little more when we call. If no firm takes it, we tell you plainly."
+  }
+ ],
+ "screens": [
+  {
+   "title": "For the person, not the firm",
+   "body": "The check tells you where you stand. You decide if a firm hears about it.",
+   "points": [
+    "Free",
+    "Plain answer",
+    "You decide"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We call or text you to finish the check. If a firm takes claims like yours, we ask before anything is shared.",
+   "points": []
+  }
+ ]
+}

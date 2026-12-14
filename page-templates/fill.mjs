@@ -26,7 +26,7 @@ export function loadRows(files) {
     else for (const line of txt.split('\n')) if (line.trim()) rows.push(JSON.parse(line));
   }
   // BigQuery JSON columns may arrive as strings
-  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields', 'plan_options']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
+  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields', 'plan_options', 'quiz_options', 'tiles']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
   return rows;
 }
 
@@ -56,6 +56,18 @@ export function validate(row, spec) {
     });
   } else errs.push('screens must be a list');
   if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
+  if (row.focus_object === 'quiz') {
+    if (!row.quiz_question || row.quiz_question.length > 90) errs.push('quiz_question is required (max 90) when focus_object is quiz');
+    const qo = row.quiz_options || [];
+    if (qo.length < 2 || qo.length > 4) errs.push('quiz_options: want 2-4');
+    qo.forEach((o, i) => { if (!o.label || o.label.length > 40 || !o.result || o.result.length > 140) errs.push(`quiz_options[${i}] needs label (max 40) and result (max 140)`); });
+    if ((row.form_fields || []).length && !row.consent_text) errs.push('consent_text is required when a quiz has form_fields');
+  }
+  if (row.focus_object === 'tiles') {
+    const t = row.tiles || [];
+    if (t.length < 2 || t.length > 4) errs.push('tiles: want 2-4');
+    t.forEach((x, i) => { if (!x.title || x.title.length > 34 || (x.text || '').length > 90 || (x.tag || '').length > 18) errs.push(`tiles[${i}] needs title (max 34), text max 90, tag max 18`); });
+  }
   if (row.focus_object === 'phone_chat' && !(row.chat_lines || []).length) errs.push('chat_lines are required when focus_object is phone_chat');
   if ((row.form_fields || []).includes('plan') && !(row.plan_options || []).length) errs.push('plan_options are required when form_fields has plan');
   if ((row.plan_options || []).some((o) => String(o).length > 60)) errs.push('plan_options item over 60');
@@ -65,7 +77,7 @@ export function validate(row, spec) {
   }
   (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
   // Kyle, Dec 2: don't call people leads in copy
-  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(row.plan_options || []), ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text)].join(' ');
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(row.plan_options || []), ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text), row.quiz_question, ...(row.quiz_options || []).flatMap((o) => [o.label, o.result]), ...(row.tiles || []).flatMap((t) => [t.title, t.text, t.tag])].join(' ');
   if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
   return errs;
 }
@@ -84,13 +96,24 @@ export function render(row, tpl, { live }) {
   const firm = row.firm_name || row.brand_name;
   const consent = esc(row.consent_text || '').replaceAll('{firm}', esc(firm));
   let focus;
-  if (row.focus_object === 'form') {
+  const formHtml = (hidden) => {
     const firmForm = (row.form_fields || []).includes('firm');
-    focus = `<form class="panel" id="pageForm" novalidate>${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (firmForm && f === 'email' ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
+    return `<form class="panel" id="pageForm" novalidate>${hidden || ''}${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (f === 'email' && firmForm ? FIELD.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : f === 'email' && !(row.form_fields || []).includes('phone') ? FIELD.email.replace('Email (optional)', 'Email').replace('maxlength', 'required maxlength') : FIELD[f])).join('')}
       <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
       <p class="consent">${consent}</p>
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}
       <p class="status" id="formStatus" role="status" aria-live="polite"></p></form>`;
+  };
+  const ctaLink = (fallback) => `<a class="btn wide" href="${live && row.cta_href ? esc(row.cta_href) : fallback}"${live && /^https:/.test(row.cta_href || '') ? ' target="_blank" rel="noopener"' : ''} data-book>${esc(row.cta_label)}</a>`;
+  if (row.focus_object === 'form') {
+    focus = formHtml();
+  } else if (row.focus_object === 'quiz') {
+    const opts = (row.quiz_options || []).map((o) => `<button class="opt" type="button" data-opt data-r="${esc(o.result)}" aria-pressed="false">${esc(o.label)}</button>`).join('');
+    const next = (row.form_fields || []).length ? formHtml('<input type="hidden" name="answer">') : `${ctaLink('#s1')}${live ? '' : '<p class="preview-flag">Preview: the button goes nowhere.</p>'}`;
+    focus = `<div class="quiz"><p class="q">${esc(row.quiz_question)}</p><div class="opts">${opts}</div><div class="qres" hidden><p class="r"></p>${next}</div></div>`;
+  } else if (row.focus_object === 'tiles') {
+    const tiles = (row.tiles || []).map((t, i) => `<div class="tile" data-tile="${i}">${t.tag ? `<em>${esc(t.tag)}</em>` : ''}<b>${esc(t.title)}</b>${t.text ? `<span>${esc(t.text)}</span>` : ''}</div>`).join('');
+    focus = `<div class="tiles">${tiles}</div>${ctaLink('#s1')}${live ? '' : '<p class="preview-flag">Preview: the button goes nowhere.</p>'}`;
   } else if (row.focus_object === 'episode') {
     const poster = row.episode_image ? `<img class="ep-img" src="${esc(row.episode_image)}" alt="" loading="eager">` : '';
     const yt = row.episode_youtube_id ? ` data-yt="${esc(row.episode_youtube_id)}"` : '';
@@ -112,8 +135,8 @@ export function render(row, tpl, { live }) {
     const link = s.link_href ? `<a class="btn ghost" href="${esc(s.link_href)}" target="_blank" rel="noopener" data-link>${esc(s.link_label)}</a>` : '';
     const pts = (s.points || []).length ? `<ul class="points">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
     return `  <section class="screen" id="s${i + 1}" aria-label="${esc(s.title)}"><div class="in">
-      <h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${pts}${link}
-      <button class="btn" type="button" data-top>${esc(row.cta_label)}</button>
+      <div class="copy"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${link}
+      <button class="btn" type="button" data-top>${esc(row.cta_label)}</button></div><div class="obj">${pts}</div>
       ${last ? `<p class="legal">${esc(row.legal_text)}</p>` : ''}</div></section>`;
   }).join('\n');
   const pageJson = JSON.stringify({
@@ -129,7 +152,8 @@ export function render(row, tpl, { live }) {
     color_bg: row.color_bg, color_accent: row.color_accent, color_ink: row.color_ink, color_on_accent: row.color_on_accent,
     logo_html: row.logo_url ? `<img src="${esc(row.logo_url)}" alt="">` : '', brand_name: esc(row.brand_name),
     kicker: esc(row.kicker), headline: esc(row.headline), subhead: esc(row.subhead),
-    s0_class: row.focus_object === 'form' ? 'has-form' : row.focus_object === 'episode' ? 'has-ep' : '', focus_html: focus, screens_html: screens, page_json: pageJson,
+    s0_class: { form: 'has-form', episode: 'has-ep', quiz: 'has-quiz', tiles: 'has-tiles' }[row.focus_object] || '',
+    body_class: `l-${row.layout || 'stack'} t-${row.theme || 'dark'} m-${row.motif || 'none'}`, color_alt: row.color_alt || row.color_accent, focus_html: focus, screens_html: screens, page_json: pageJson,
   };
   return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m));
 }
@@ -137,7 +161,7 @@ export function render(row, tpl, { live }) {
 function indexPage(built) {
   const li = built.map((r) => `<li><a href="./${esc(r.page_id)}/">${esc(r.page_id)}</a> · ${esc(r.claim_type)} · ${esc(r.brand_name)}${r.parent_page_id ? ` · learned from ${esc(r.parent_page_id)}` : ''}</li>`).join('');
   return `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Page template previews</title>
-<body style="font:16px system-ui;margin:24px;max-width:640px"><h1>Page template previews</h1><p>Every page here is a preview: no tracking, nothing is sent. One row in BigQuery page_fills = one page.</p><ul>${li}</ul></body>`;
+<body style="font:16px system-ui;margin:24px;max-width:640px"><h1>Page template previews</h1><p>Every page here is a preview: no tracking, nothing is sent. One row in BigQuery page_fills = one page.</p><p><a href="./compare/">Compare the Dec 14 page options</a></p><ul>${li}</ul></body>`;
 }
 
 export function main() {

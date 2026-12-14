@@ -1,0 +1,58 @@
+{
+ "page_id": "ddm-opt-a-specs-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Asks what you are shopping for first, then shows only deals that fit.",
+ "status": "preview",
+ "domain": "discountdealme.com",
+ "path": "/options/a-specs-first/",
+ "campaign_id": "DDM-OPTIONS-20261214",
+ "tenant_id": "ddm",
+ "layout": "split",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "Discount Deal Me",
+ "color_bg": "#ffffff",
+ "color_accent": "#e11d48",
+ "color_ink": "#111827",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Deals",
+ "request_type": "optin",
+ "legal_text": "Discount Deal Me is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Deals that fit",
+ "headline": "Tell us what you need. Skip the deal feed.",
+ "subhead": "One tap on what you are shopping for. We send only deals that fit.",
+ "focus_object": "quiz",
+ "quiz_question": "What are you shopping for?",
+ "cta_label": "Send deals that fit",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Kitchen",
+   "result": "We check kitchen deals against the specs that matter, not just the price."
+  },
+  {
+   "label": "Home + tools",
+   "result": "Tool and home deals, checked the day we send them."
+  },
+  {
+   "label": "Gifts",
+   "result": "Gift deals by budget, checked before we send."
+  },
+  {
+   "label": "Tech",
+   "result": "Tech deals by the spec you care about."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Checked deals only",
+   "body": "We send codes and prices we checked that day. Some links earn us a commission at no cost to you.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Send deals that fit, you agree Discount Deal Me (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

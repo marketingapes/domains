@@ -1,0 +1,48 @@
+{
+ "page_id": "sliq-opt-c-family-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Emotional angle (your family will not pay) with the plain two-field form on screen one.",
+ "status": "preview",
+ "domain": "smartlifeinsurancequote.com",
+ "path": "/options/c-family-first/",
+ "campaign_id": "SLIQ-OPTIONS-20261214",
+ "tenant_id": "sliq",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "SmartLife Insurance Quote",
+ "color_bg": "#061b38",
+ "color_accent": "#ffcf4a",
+ "color_ink": "#f4f7fb",
+ "color_on_accent": "#1c1400",
+ "claim_type": "Final expense",
+ "consent_text": "By clicking \"Get My Free Consultation,\" you agree that Smart Life Insurance Quote, operated by Marketing Apes LLC, and a licensed insurance agent may contact you at the number above by text message and by phone call, including calls from an AI assistant and automated technology, about life insurance options. Consent is not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "sliq-live-copy-dec14",
+ "legal_text": "Smart Life Insurance Quote is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. We are not an insurance company. A licensed agent gives quotes. Coverage, prices and approval depend on the insurer. © 2026 Marketing Apes LLC",
+ "color_alt": "#e51d2a",
+ "kicker": "For ages 50-85",
+ "headline": "Spare your family the bill.",
+ "subhead": "Final expense coverage for funeral costs and final bills. A licensed agent shows you options.",
+ "focus_object": "form",
+ "form_fields": [
+  "name",
+  "phone"
+ ],
+ "cta_label": "Get My Free Consultation",
+ "screens": [
+  {
+   "title": "Who this is for",
+   "body": "People 50 to 85 who want funeral costs covered without a medical exam on most plans.",
+   "points": [
+    "Ages 50-85",
+    "Small whole life plans"
+   ]
+  },
+  {
+   "title": "Free to ask",
+   "body": "Asking costs nothing. You decide after you see options.",
+   "points": []
+  }
+ ]
+}

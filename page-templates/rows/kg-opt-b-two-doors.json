@@ -1,0 +1,54 @@
+{
+ "page_id": "kg-opt-b-two-doors",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Founder page that sends each visitor to the right door: firms to LFMA, agencies to MA.",
+ "status": "preview",
+ "domain": "kylegosselin.com",
+ "path": "/options/b-two-doors/",
+ "campaign_id": "KG-OPTIONS-20261214",
+ "tenant_id": "kg",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "none",
+ "brand_name": "Kyle Gosselin",
+ "color_bg": "#f7f3ec",
+ "color_accent": "#d9582b",
+ "color_ink": "#1d140c",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Founder",
+ "legal_text": "kylegosselin.com is run by Kyle Gosselin, Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. © 2026 Marketing Apes LLC",
+ "kicker": "One Gorilla + AI",
+ "headline": "I build AI optimization systems.",
+ "subhead": "AI-optimized, not AI takeover. I bring the strategy; AI does the repetitive work.",
+ "focus_object": "tiles",
+ "cta_label": "I run a law firm",
+ "cta_href": "https://lawfirmmarketingapes.com/",
+ "tiles": [
+  {
+   "tag": "Firms",
+   "title": "Law firms",
+   "text": "Marketing and AI intake tied to signed cases."
+  },
+  {
+   "tag": "Agencies",
+   "title": "Agencies",
+   "text": "Resell the system under your name."
+  },
+  {
+   "tag": "Notes",
+   "title": "Kylepractor",
+   "text": "How I align marketing with AI."
+  }
+ ],
+ "screens": [
+  {
+   "title": "For agencies",
+   "body": "Marketing Apes is the white-label side: the same system under your brand.",
+   "points": [],
+   "link_label": "Agency side",
+   "link_href": "https://marketingapes.com/"
+  }
+ ],
+ "form_fields": []
+}

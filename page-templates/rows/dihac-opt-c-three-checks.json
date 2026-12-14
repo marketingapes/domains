@@ -1,0 +1,54 @@
+{
+ "page_id": "dihac-opt-c-three-checks",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Light page with the three checks as cards, for people who want to pick their own check.",
+ "status": "preview",
+ "domain": "doihaveaclaim.ai",
+ "path": "/options/c-three-checks/",
+ "campaign_id": "DIHAC-CLAIM-001",
+ "tenant_id": "dihac",
+ "layout": "split",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "DoIHaveAClaim.ai",
+ "color_bg": "#f2f8f4",
+ "color_accent": "#0f7a55",
+ "color_ink": "#0b1f18",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Claim check",
+ "consent_text": "By tapping \"Find me a firm,\" you agree DoIHaveAClaim.ai (Marketing Apes) may call, text or email you about firms taking claims like yours, including by automated means. We don't share your details with a firm. Not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "dihac-claim-consent-v1-2026-12-02",
+ "legal_text": "DoIHaveAClaim.ai is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Not a law firm. Not legal advice. Not affiliated with the Social Security Administration. A match or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free AI claim checks",
+ "headline": "Three free checks. Plain answers.",
+ "subhead": "Pick the one that fits what happened. No sign-up to start.",
+ "focus_object": "tiles",
+ "cta_label": "Start a free check",
+ "cta_href": "https://doihaveaclaim.ai/",
+ "tiles": [
+  {
+   "tag": "Work",
+   "title": "Disability (SSDI)",
+   "text": "Health keeps you from working."
+  },
+  {
+   "tag": "Road",
+   "title": "Car accident",
+   "text": "Hurt in a crash that was not your fault."
+  },
+  {
+   "tag": "Product",
+   "title": "Drug or product",
+   "text": "Hurt by a medication, device or product."
+  }
+ ],
+ "screens": [
+  {
+   "title": "How a check works",
+   "body": "Answer a few questions. You get a plain answer. If a firm takes claims like yours, we ask before sharing anything.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

@@ -1,0 +1,58 @@
+{
+ "page_id": "tbrew-opt-b-style-cards",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Four beer families as cards for people learning styles.",
+ "status": "preview",
+ "domain": "tossedbrew.com",
+ "path": "/options/b-style-cards/",
+ "campaign_id": "TBREW-OPTIONS-20261214",
+ "tenant_id": "tbrew",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "stripes",
+ "brand_name": "Tossed Brew",
+ "color_bg": "#fdf6ea",
+ "color_accent": "#b45309",
+ "color_ink": "#2a1803",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Beer",
+ "request_type": "optin",
+ "legal_text": "Tossed Brew is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Tossed Brew",
+ "headline": "Four beer families, explained.",
+ "subhead": "Know what you like, order with confidence.",
+ "focus_object": "tiles",
+ "cta_label": "Get the style guide",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "Crisp",
+   "title": "Lagers",
+   "text": "Clean, light, easy."
+  },
+  {
+   "tag": "Bitter",
+   "title": "IPAs",
+   "text": "Hoppy, piney or citrus."
+  },
+  {
+   "tag": "Dark",
+   "title": "Stouts + porters",
+   "text": "Roasty, coffee, chocolate."
+  },
+  {
+   "tag": "Soft",
+   "title": "Wheat beers",
+   "text": "Hazy, fruity, smooth."
+  }
+ ],
+ "screens": [
+  {
+   "title": "21+ only",
+   "body": "Drink responsibly.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}
