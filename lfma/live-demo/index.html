@@ -31,7 +31,7 @@ a{color:var(--sig)}
 
 /* top bar (not a bottom bar, and not sticky at the bottom) */
 .top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(180deg,rgba(6,8,10,.96) 60%,rgba(6,8,10,0))}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:15px;color:var(--txt);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:15px;color:var(--txt);text-decoration:none;white-space:nowrap}
 .mark{width:26px;height:26px;border-radius:8px;background:var(--sig);display:grid;place-items:center}
 .mark i{display:block;width:12px;height:12px;border:3px solid var(--on);border-radius:50%;border-right-color:transparent;transform:rotate(-45deg)}
 .brand small{display:none;color:var(--mute);font-weight:500}
@@ -141,6 +141,8 @@ footer a{color:var(--mute)}
 /* small phones: keep screen 1 inside one window */
 @media (max-height:740px){.lede{display:none}h1{font-size:clamp(28px,7.6vw,40px)}.card{padding:12px}label{margin-top:7px}}
 @media (max-width:699px){#s0 .lede{display:none}#s0 h1{font-size:clamp(27px,7.4vw,40px);margin:10px 0}#s0{padding-top:68px;padding-bottom:20px}#s0 .proof{margin-bottom:12px;font-size:14px}}
+@media (max-width:479px){.when{display:none}}
+@media (min-width:700px) and (max-width:1079px){#s0 h1{font-size:clamp(40px,6.4vw,54px)}}
 @media (max-width:360px){.row{grid-template-columns:1fr}}
 
 /* tablet */
