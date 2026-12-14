@@ -141,6 +141,23 @@ footer a{color:var(--mute)}
 @media (min-width:700px) and (max-width:1079px){#s0 h1{font-size:clamp(40px,6.4vw,54px)}}
 @media (max-width:360px){.row{grid-template-columns:1fr}}
 
+/* phones: every later screen fits one window (checked in CI at 390x844) */
+@media (max-width:699px){
+  .scr:not(#s0){padding:62px 16px 18px}
+  .scr:not(#s0) h2{font-size:clamp(24px,6.8vw,34px);margin:8px 0}
+  .scr:not(#s0) .lede{font-size:15px;line-height:1.45;margin-bottom:10px}
+  .scr:not(#s0) .btn.ghost{min-height:46px;margin-top:10px;padding:10px 14px}
+  .console{margin-top:10px}.wave{display:none}
+  .lines{padding:8px 10px 10px;gap:6px}.lines li{font-size:13px;padding:7px 10px}
+  .lines li:nth-child(1),.lines li:nth-child(2){display:none}
+  .chips{display:none}
+  .phone{margin-top:10px;padding:8px;border-radius:26px}.phone .stamp:nth-child(2){display:none}.bub{font-size:13px;margin:4px 0}
+  .dash{margin-top:10px;padding:10px}.kpi{padding:9px}.kpi .v{font-size:22px}.kpi.hi .v{font-size:28px}.fine{font-size:11px;margin-top:8px}
+  .offer{gap:8px;margin-top:10px}.offer .card{padding:12px}.price{font-size:40px}
+  ul.ck li{font-size:13px;padding:5px 0 5px 24px}ul.ck li:before{top:10px}
+  footer{margin-top:12px;font-size:10.5px;line-height:1.45}footer p{margin:4px 0}
+  #s4 .btn{margin-top:10px}
+}
 /* tablet */
 @media (min-width:700px){
   .in{max-width:640px}
