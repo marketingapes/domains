@@ -136,6 +136,7 @@ footer a{color:var(--mute)}
 
 /* small phones: keep screen 1 inside one window */
 @media (max-height:740px){.lede{display:none}h1{font-size:clamp(28px,7.6vw,40px)}.card{padding:12px}label{margin-top:7px}}
+@media (max-width:699px){#s0 .lede{display:none}#s0 h1{font-size:clamp(27px,7.4vw,40px);margin:10px 0}#s0{padding-top:68px;padding-bottom:20px}#s0 .proof{margin-bottom:12px;font-size:14px}}
 @media (max-width:360px){.row{grid-template-columns:1fr}}
 
 /* tablet */
@@ -191,10 +192,9 @@ window.DEMO_CONFIG = Object.freeze({
 <a class="skip" href="#signup">Skip to sign-up</a>
 <header class="top">
   <a class="brand" href="/" aria-label="Law Firm Marketing Apes home"><span class="mark" aria-hidden="true"><i></i></span>Law Firm Marketing Apes <small>&middot; for injury and SSDI firms</small></a>
-  <div class="tright"><span class="when" id="whenTop">LIVE &middot; WED DEC 16</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="tright"><span class="when" id="whenTop" style="background:#ffc65c;color:#1a1200">PREVIEW &middot; SENDS NOTHING</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </header>
 <nav class="rail" id="rail" aria-label="Screens"></nav>
-<div style="position:relative;z-index:11;background:#ffc65c;color:#1a1200;font:700 12px ui-monospace,Menlo,monospace;text-align:center;padding:6px 10px;margin-top:0">PREVIEW: sends nothing, no tracking. The live version waits for Kyle.</div>
 <main>
 
 <!-- SCREEN 1: the one action -->
@@ -210,7 +210,7 @@ window.DEMO_CONFIG = Object.freeze({
     <form id="demoForm" novalidate>
       <div id="formArea">
         <strong>Save my seat for Wednesday</strong>
-        <div class="meta" id="seatMeta">Free &middot; Google Meet &middot; bring your intake lead</div>
+        <div class="meta" id="seatMeta">Free &middot; Google Meet &middot; bring your intake manager</div>
         <div class="row">
           <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
           <div><label for="firm">Firm</label><input id="firm" name="firm" autocomplete="organization" required></div>
@@ -363,7 +363,7 @@ window.DEMO_CONFIG = Object.freeze({
   var C = window.DEMO_CONFIG || {};
   var when = C.demoDate + (C.demoTime ? ' · ' + C.demoTime : '');
   document.getElementById('whenLine').textContent = when;
-  if (C.demoTime) document.getElementById('seatMeta').textContent = 'Free · Google Meet · ' + C.demoTime + ' · bring your intake lead';
+  if (C.demoTime) document.getElementById('seatMeta').textContent = 'Free · Google Meet · ' + C.demoTime + ' · bring your intake manager';
   if (C.sofiaCall) document.getElementById('sCall').hidden = false;
   var f = document.getElementById('demoForm'), msg = document.getElementById('msg'), go = document.getElementById('go');
   var q = new URLSearchParams(location.search);
