@@ -4,204 +4,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070d18">
 <title>Car Accident Lawyers · Copperline Injury Law (demo firm)</title>
 <meta name="description" content="Demo page for a made-up firm. Hurt in a car accident? Request a free case review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d1f36;--navy2:#16304f;--cu:#c4733d;--cu2:#e39a63;--cream:#faf6f1;--paper:#fff;--ink:#1d2633;--mute:#5d6878;--line:#e6ded4;--ok:#2f8f5b}
+:root{
+  --ink:#070d18;--ink2:#0e1a2e;--ink3:#16263f;--line:#e8e2da;--paper:#fff;--sand:#f6f2ec;
+  --cu:#e07a3f;--cu2:#f6a96b;--cu3:#ffd2a8;--glow:rgba(224,122,63,.45);
+  --text:#121a27;--mute:#5b6676;--ok:#22a06b;--r:20px;
+  --f:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
-.sans,nav,label,input,textarea,button,.btn,.demo,.eyebrow,.small,.trust,footer,.faq summary,.consent,.types{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-a{color:var(--cu)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.demo{background:#fff4e6;color:#7a4416;border-bottom:1px solid #f0d6b8;font-size:13px;text-align:center;padding:8px 14px}
-.demo b{letter-spacing:.08em;text-transform:uppercase;font-size:11px;border:1px solid #d79a64;border-radius:99px;padding:1px 8px;margin-right:6px}
-header{background:var(--navy);color:#fff}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.logo svg{width:36px;height:36px;flex:none}
-.logo b{font:700 19px/1.1 Georgia,serif;letter-spacing:.01em;display:block}
-.logo small{font:600 10px system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--cu2)}
-nav{display:flex;gap:18px;font-size:14px}
-nav a{color:#d9e1ec;text-decoration:none}
-nav a:hover{color:#fff}
-.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,#3a2a22 100%);color:#fff;padding:44px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cu2);font-weight:700}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0 14px;font-weight:700}
-h1 em{font-style:normal;color:var(--cu2)}
-.lede{font-size:19px;color:#dfe6ef;max-width:32em;margin:0 0 18px}
-.ticks{list-style:none;padding:0;margin:0;font:15px/1.5 system-ui}
-.ticks li{padding:5px 0 5px 28px;position:relative;color:#eef2f7}
-.ticks li:before{content:"";position:absolute;left:4px;top:11px;width:12px;height:7px;border-left:3px solid var(--cu2);border-bottom:3px solid var(--cu2);transform:rotate(-45deg)}
-form,.done{text-align:left;background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 24px 60px -24px #000a}
-form h2,.done h2{font:700 21px/1.2 Georgia,serif;margin:0 0 4px}
-form p.small{margin:0 0 14px;color:var(--mute);font-size:13px}
-label{display:block;margin:0 0 10px;font-size:13px;color:var(--mute)}
-input,textarea{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #d5cdc2;border-radius:8px;font-size:16px;color:var(--ink);background:#fff}
-textarea{min-height:78px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--cu);outline-offset:0;border-color:var(--cu)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.consent{font-size:11.5px;line-height:1.45;color:var(--mute);margin:6px 0 0}
-.btn{display:block;width:100%;margin-top:14px;padding:15px 18px;border:0;border-radius:10px;background:var(--cu);color:#fff;font-weight:700;font-size:17px;cursor:pointer;text-align:center;text-decoration:none}
-.btn:hover{background:#ad622f}
-.btn.line{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--text);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.demo{background:#fff2e4;color:#8a4615;font:500 12.5px/1.4 var(--f);text-align:center;padding:8px 14px;border-bottom:1px solid #f3d5b6}
+.demo b{font-weight:800;letter-spacing:.1em;font-size:10.5px;border:1px solid #e3a06b;border-radius:99px;padding:2px 8px;margin-right:6px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 0%,#1b2f50 0%,var(--ink2) 40%,var(--ink) 75%);color:#fff;overflow:hidden;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,var(--ink));z-index:-1}
+.road{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:.95}
+.trail{fill:none;stroke-linecap:round;stroke-width:3;stroke-dasharray:140 900;animation:drive 5.5s linear infinite}
+.trail.r{stroke:url(#gr)}.trail.w{stroke:url(#gw);animation-duration:4.2s}
+.trail.d2{animation-delay:-1.7s}.trail.d3{animation-delay:-3.1s}.trail.d4{animation-delay:-.8s}
+@keyframes drive{from{stroke-dashoffset:1040}to{stroke-dashoffset:0}}
+.lane{stroke:#ffffff22;stroke-width:2;stroke-dasharray:18 26;animation:lane 1.4s linear infinite}
+@keyframes lane{to{stroke-dashoffset:-44}}
+.orb{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);right:-120px;top:-140px;filter:blur(10px);z-index:-1;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.8}}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 6px 16px rgba(224,122,63,.35))}
+.logo b{display:block;font:800 19px/1 var(--f);letter-spacing:-.01em}
+.logo small{display:block;font:700 10px/1 var(--f);letter-spacing:.28em;color:var(--cu2);margin-top:5px}
+.links{display:flex;gap:26px;font:500 14px var(--f);color:#c9d3e2}
+.links a{text-decoration:none;transition:color .2s}.links a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--f);color:#fff;background:#ffffff12;border:1px solid #ffffff24;border-radius:99px;padding:8px 14px;text-decoration:none;backdrop-filter:blur(8px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 #3ddc97;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:42px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--cu3)}
+.eyebrow:before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--cu),var(--cu2));border-radius:2px}
+h1{font:900 clamp(38px,6vw,72px)/.98 var(--f);letter-spacing:-.035em;margin:18px 0 20px}
+h1 .g{background:linear-gradient(100deg,var(--cu2) 0%,var(--cu3) 45%,var(--cu) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font:400 clamp(17px,1.6vw,20px)/1.55 var(--f);color:#c8d2e1;max-width:30em;margin:0 0 26px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.ticks li{display:flex;align-items:center;gap:8px;font:600 14px var(--f);color:#e9eef6;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:12px;padding:9px 13px}
+.ticks svg{width:16px;height:16px;stroke:var(--cu2);fill:none;stroke-width:2.6}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:10px;background:#0b1526cc;border:1px solid #ffffff1f;border-radius:14px;padding:10px 14px;font:500 13px/1.3 var(--f);color:#dbe3ef;backdrop-filter:blur(10px)}
+.chip b{display:block;color:#fff;font-weight:700}
+.chip .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cu),#b9521e)}
+.chip .dot svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.chip img{width:34px;height:34px;border-radius:10px;object-fit:cover;object-position:center 22%}
+
+/* form card */
+.card{position:relative;background:var(--paper);color:var(--text);border-radius:26px;padding:28px;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff14;animation:rise .7s cubic-bezier(.2,.8,.2,1) both .15s}
+.card:before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:linear-gradient(160deg,var(--cu2),transparent 40%,transparent 70%,var(--cu));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.card h2{font:800 23px/1.15 var(--f);letter-spacing:-.02em;margin:0}
+.card .top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.badge{flex:none;font:700 11px var(--f);letter-spacing:.06em;color:#9a4b16;background:#fff1e4;border:1px solid #f6d3b2;border-radius:99px;padding:5px 10px}
+.field{position:relative;margin-bottom:12px}
+.field svg{position:absolute;left:14px;top:15px;width:18px;height:18px;stroke:#94a0b2;fill:none;stroke-width:2;pointer-events:none}
+.field.ta svg{top:15px}
+.field input,.field textarea{width:100%;padding:14px 14px 14px 44px;border:1.5px solid #e3e7ee;border-radius:14px;font:500 16px var(--f);color:var(--text);background:#f8fafc;transition:border-color .2s,box-shadow .2s,background .2s}
+.field textarea{min-height:86px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8b96a7;font-weight:400}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--cu);background:#fff;box-shadow:0 0 0 4px #e07a3f22}
+.field.err input{border-color:#d64545;box-shadow:0 0 0 4px #d6454518}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:17px 20px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--cu) 0%,#c65a22 100%);color:#fff;font:800 17px var(--f);letter-spacing:-.01em;cursor:pointer;text-decoration:none;box-shadow:0 14px 30px -10px #e07a3fb0;transition:transform .15s,box-shadow .2s;overflow:hidden}
+.btn:hover{transform:translateY(-1px);box-shadow:0 18px 36px -10px #e07a3fd0}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-100%);animation:sheen 3.8s ease-in-out infinite 1.2s}
+@keyframes sheen{40%,100%{transform:translateX(100%)}}
+.btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mute);font:500 12.5px var(--f);margin:12px 0 0}
+.secure svg{width:14px;height:14px;stroke:var(--ok);fill:none;stroke-width:2.4}
+.consent{font:400 11px/1.5 var(--f);color:#7a8494;margin:12px 0 0}
 .done{display:none}
-.done.on{display:block}
-.done .ok{color:var(--ok);font:700 14px system-ui;text-transform:uppercase;letter-spacing:.08em}
-.trust{background:var(--paper);border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:18px;padding-bottom:18px;text-align:center}
-.trust b{display:block;font-size:17px;color:var(--navy)}
+.done.on{display:block;animation:rise .5s both}
+.done .ok{display:inline-flex;align-items:center;gap:8px;font:800 12px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--ok);background:#e8f7ef;border-radius:99px;padding:6px 12px}
+.done h2{margin:14px 0 8px}
+.done ol{margin:0;padding:0;list-style:none;counter-reset:d}
+.done li{counter-increment:d;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid #eef1f5;font-size:15px}
+.done li:before{content:counter(d);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:8px;background:var(--ink2);color:#fff;font:800 13px/26px var(--f);text-align:center}
+.done .small{color:var(--mute);font-size:13px;margin:12px 0 0}
+.btn.line{background:#fff;color:var(--ink2);border:1.5px solid #d9dfe8;box-shadow:none;margin-top:14px}
+.btn.line:after{display:none}
+
+/* ---------- TRUST BAR ---------- */
+.trust{position:relative;margin-top:-46px;z-index:2}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-radius:22px;box-shadow:0 24px 60px -30px #0b1a3340;border:1px solid var(--line);overflow:hidden}
+.trust div{display:flex;align-items:center;gap:14px;padding:22px 22px}
+.trust div+div{border-left:1px solid var(--line)}
+.trust .ic{width:44px;height:44px;border-radius:12px;background:#fff3e8;display:grid;place-items:center;flex:none}
+.trust svg{width:22px;height:22px;stroke:var(--cu);fill:none;stroke-width:2}
+.trust b{display:block;font:800 16px/1.2 var(--f);letter-spacing:-.01em}
 .trust span{font-size:13px;color:var(--mute)}
-section{padding:60px 0}
-section.alt{background:var(--paper)}
-h2.t{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0 0 10px;color:var(--navy)}
-.intro{color:var(--mute);max-width:42em;margin:0 0 28px;font-size:17px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
-section.alt .card{background:var(--cream)}
-.card h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
-.card p{margin:0;color:#3d4757;font-size:15.5px}
-.ic{width:42px;height:42px;border-radius:10px;background:#f6e6d8;display:grid;place-items:center;margin-bottom:12px}
-.ic svg{width:22px;height:22px;stroke:var(--cu);fill:none;stroke-width:2}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.steps div{position:relative;padding:20px 18px 18px;border-top:3px solid var(--cu);background:var(--paper);border-radius:0 0 12px 12px}
-.steps div:before{counter-increment:s;content:"Step " counter(s);font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
-.steps h3{margin:6px 0 6px;font-size:18px;color:var(--navy)}
-.steps p{margin:0;font-size:15px;color:#3d4757}
-.types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.types div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:600 15px system-ui;color:var(--navy)}
-.types small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.check{list-style:none;padding:0;margin:0}
-.check li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line)}
-.check li:before{content:counter(c);counter-increment:c;position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:700 12px/24px system-ui;text-align:center}
-.check{counter-reset:c}
-.intake{display:flex;gap:18px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:22px}
-.intake img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;border:3px solid var(--cu2)}
-.intake p{margin:4px 0 0;color:#dbe3ee;font-size:15px}
-.intake b{font-size:18px}
-.faq details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:0 0 10px}
-.faq summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--navy);list-style:none}
+
+/* ---------- SECTIONS ---------- */
+section{padding:96px 0}
+.kicker{font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--cu)}
+h2.t{font:850 clamp(30px,4.2vw,48px)/1.05 var(--f);font-weight:800;letter-spacing:-.03em;margin:12px 0 14px;color:var(--ink)}
+.intro{color:var(--mute);font-size:18px;max-width:38em;margin:0 0 40px}
+.center{text-align:center}.center .intro{margin-left:auto;margin-right:auto}
+
+.bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.b{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .25s,box-shadow .25s}
+.b:hover{transform:translateY(-3px);box-shadow:0 22px 50px -28px #0b1a3360}
+.b.big{grid-row:span 2;background:linear-gradient(160deg,var(--ink2),var(--ink));color:#fff;border:0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.b.big:before{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%)}
+.b.big q{font:800 clamp(24px,2.6vw,32px)/1.15 var(--f);letter-spacing:-.02em;quotes:none;position:relative}
+.b.big p{color:#b9c5d6;margin:14px 0 0;position:relative}
+.b .ic{width:46px;height:46px;border-radius:13px;background:#fff3e8;display:grid;place-items:center;margin-bottom:16px}
+.b .ic svg{width:23px;height:23px;stroke:var(--cu);fill:none;stroke-width:2}
+.b h3{font:800 19px/1.25 var(--f);letter-spacing:-.01em;margin:0 0 6px;color:var(--ink)}
+.b p{margin:0;color:var(--mute);font-size:15.5px}
+
+.how{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.how h2.t{color:#fff}.how .intro{color:#aebbd0}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;counter-reset:s}
+.tl:before{content:"";position:absolute;left:6%;right:6%;top:27px;height:2px;background:linear-gradient(90deg,var(--cu),#ffffff22)}
+.tl div{position:relative;counter-increment:s}
+.tl div:before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--cu),#b9521e);font:900 22px var(--f);box-shadow:0 12px 30px -10px var(--glow);margin-bottom:18px;position:relative}
+.tl h3{font:800 19px/1.25 var(--f);margin:0 0 6px}
+.tl p{margin:0;color:#aebbd0;font-size:15px}
+
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.case{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .2s,transform .2s}
+.case:hover{border-color:var(--cu2);transform:translateY(-2px)}
+.case .ic{width:44px;height:44px;border-radius:12px;background:var(--ink2);display:grid;place-items:center;flex:none}
+.case svg{width:22px;height:22px;stroke:var(--cu2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.case b{display:block;font:700 15px/1.25 var(--f);color:var(--ink)}
+.case span{font-size:13px;color:var(--mute)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.check{list-style:none;margin:0;padding:0;counter-reset:c}
+.check li{counter-increment:c;display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.check li:before{content:counter(c,decimal-leading-zero);font:800 13px var(--f);color:var(--cu);background:#fff3e8;border-radius:9px;padding:5px 8px;flex:none;margin-top:1px}
+.sofia{position:relative;background:linear-gradient(160deg,var(--ink2),var(--ink));color:#fff;border-radius:26px;padding:28px;overflow:hidden}
+.sofia:before{content:"";position:absolute;width:300px;height:300px;left:-100px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%)}
+.sofia .head{display:flex;align-items:center;gap:16px;position:relative}
+.sofia img{width:76px;height:76px;border-radius:22px;object-fit:cover;object-position:center 22%;border:2px solid var(--cu2)}
+.sofia b{font:800 20px var(--f);display:block}
+.sofia small{display:flex;align-items:center;gap:7px;color:#9fe3c2;font:600 13px var(--f)}
+.sofia small i{width:8px;height:8px;border-radius:50%;background:#3ddc97;animation:ping 2s infinite}
+.sofia p{color:#c3cede;position:relative;margin:18px 0 0}
+.wave{display:flex;gap:4px;align-items:flex-end;height:28px;margin-top:18px;position:relative}
+.wave i{width:4px;border-radius:3px;background:linear-gradient(var(--cu3),var(--cu));animation:wv 1.1s ease-in-out infinite}
+.wave i:nth-child(1){height:30%}.wave i:nth-child(2){height:70%;animation-delay:-.2s}.wave i:nth-child(3){height:45%;animation-delay:-.4s}.wave i:nth-child(4){height:90%;animation-delay:-.6s}.wave i:nth-child(5){height:55%;animation-delay:-.8s}.wave i:nth-child(6){height:75%;animation-delay:-.3s}.wave i:nth-child(7){height:40%;animation-delay:-.5s}.wave i:nth-child(8){height:65%;animation-delay:-.7s}
+@keyframes wv{50%{transform:scaleY(.4)}}
+.wave i{transform-origin:bottom}
+
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 18px 40px -28px #0b1a3360}
+.faq summary{cursor:pointer;list-style:none;padding:20px 22px;font:700 17px/1.35 var(--f);color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";float:right;color:var(--cu);font-size:20px;line-height:1}
-.faq details[open] summary:after{content:"\2013"}
-.faq p{margin:0 0 16px;color:#3d4757}
-.cta{background:linear-gradient(160deg,var(--navy),#2a2421);color:#fff;text-align:center}
-.cta h2{color:#fff}
-.cta p{color:#dbe3ee;max-width:34em;margin:0 auto 18px}
-.cta .btn{max-width:320px;margin:0 auto}
-footer{background:#0a1626;color:#9fb0c4;font-size:13px;padding:30px 0 40px}
-footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;margin-bottom:18px}
-footer b{color:#fff;display:block;margin-bottom:6px}
-footer a{color:#c9d4e2;text-decoration:none;display:block;margin:3px 0}
-footer .legal{border-top:1px solid #1e3150;padding-top:14px;line-height:1.55}
-@media(max-width:860px){
-  nav{display:none}
-  .hero{padding:26px 0 36px}
-  .hero .wrap,.split{grid-template-columns:1fr;gap:22px}
-  .hero .wrap{text-align:center}
-  .hero .lede{margin-left:auto;margin-right:auto}
-  .ticks{display:inline-block;text-align:left}
+.faq summary:after{content:"";flex:none;width:30px;height:30px;border-radius:10px;background:#fff3e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a3f' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin:0;padding:0 22px 20px;color:var(--mute)}
+
+.cta{padding:0 0 96px}
+.cta .box{position:relative;overflow:hidden;border-radius:30px;padding:64px 32px;text-align:center;color:#fff;background:linear-gradient(135deg,#c65a22 0%,var(--cu) 45%,#f0a060 100%)}
+.cta .box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 0%,#ffffff33,transparent 60%),radial-gradient(50% 70% at 100% 100%,#0000002a,transparent 60%)}
+.cta h2{position:relative;font:900 clamp(30px,4.4vw,52px)/1.03 var(--f);letter-spacing:-.035em;margin:0 0 12px}
+.cta p{position:relative;font-size:18px;color:#fff6ee;margin:0 auto 26px;max-width:30em}
+.cta .btn{position:relative;max-width:320px;margin:0 auto;background:var(--ink);box-shadow:0 18px 40px -14px #0009}
+
+footer{background:var(--ink);color:#8e9bb0;font:400 13px/1.6 var(--f);padding:56px 0 40px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:32px}
+footer b{display:block;color:#fff;font-weight:700;margin-bottom:10px}
+footer a{display:block;color:#c5cfdd;text-decoration:none;margin:4px 0}
+footer a:hover{color:#fff}
+footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:940px){
+  .links{display:none}
+  .hgrid{grid-template-columns:1fr;gap:30px;padding:18px 0 80px;text-align:center}
+  .eyebrow{justify-content:center}
+  .lede{margin-left:auto;margin-right:auto}
+  .ticks,.chips{justify-content:center}
+  .card{text-align:left;padding:22px}
   .trust .wrap{grid-template-columns:1fr 1fr}
-  .grid3,.steps{grid-template-columns:1fr}
-  .types{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+  .trust div{padding:16px;gap:10px}
+  .bento{grid-template-columns:1fr}
+  .b.big{grid-row:auto;min-height:260px}
+  .tl{grid-template-columns:1fr;gap:26px}
+  .tl:before{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--cu),#ffffff22)}
+  .tl div{padding-left:78px;min-height:56px}
+  .tl div:before{position:absolute;left:0;top:0;margin:0}
+  .cases{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:30px}
   footer .cols{grid-template-columns:1fr}
-  section{padding:44px 0}
+  section{padding:68px 0}
+  .center,.mc{text-align:center}
+  .mc .intro{margin-left:auto;margin-right:auto}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .two{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .chip:nth-child(2){display:none}
+  .trust span{font-size:12px}
+  .trust b{font-size:15px}
+  .trust .ic{width:38px;height:38px}
 }
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo</b>Copperline Injury Law is a made-up firm built to show a campaign page. The form sends nothing.</div>
-<header><div class="wrap">
-  <a class="logo" href="#top" aria-label="Copperline Injury Law">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c4733d"/><path d="M27 13.5a9 9 0 1 0 0 13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M10 31h20" stroke="#0d1f36" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <span><b>Copperline</b><small>Injury Law</small></span>
-  </a>
-  <nav><a href="#how">How it works</a><a href="#cases">Cases we handle</a><a href="#after">After a crash</a><a href="#faq">FAQ</a></nav>
-</div></header>
+<div class="demo"><b>DEMO</b>Copperline Injury Law is a made-up firm built to show a campaign page. The form sends nothing.</div>
 
-<div class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="eyebrow">Car Accident Lawyers</div>
-    <h1>Hurt in a car accident? <em>Get a free case review today.</em></h1>
-    <p class="lede">Tell us what happened. Our intake team reviews every request and reaches out quickly, day or night.</p>
-    <ul class="ticks">
-      <li>Free, no-obligation review</li>
-      <li>No fee unless we recover money for you</li>
-      <li>Help in English and Spanish</li>
-    </ul>
-  </div>
-  <div>
-    <form id="f" novalidate>
-      <h2>Free case review</h2>
-      <p class="small">Takes about a minute.</p>
-      <div class="row">
-        <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="20"></label>
+<header class="hero" id="top">
+  <svg class="road" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ff5a3c" stop-opacity="0"/><stop offset="1" stop-color="#ff7a45"/></linearGradient>
+      <linearGradient id="gw" x1="1" x2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity="0"/><stop offset="1" stop-color="#ffe7bd"/></linearGradient>
+      <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2e" stop-opacity="0"/><stop offset="1" stop-color="#1a2a45"/></linearGradient>
+    </defs>
+    <g opacity=".55">
+      <rect x="0" y="560" width="1440" height="260" fill="url(#rd)"/>
+      <path d="M720 430 L-200 820 M720 430 L1640 820" stroke="#ffffff14" stroke-width="2"/>
+      <path class="lane" d="M720 430 L470 820"/><path class="lane" d="M720 430 L970 820"/>
+    </g>
+    <g opacity=".9">
+      <path class="trail r" d="M-60 700 C 300 640, 560 520, 760 470"/>
+      <path class="trail r d2" d="M-60 760 C 320 690, 600 560, 780 480"/>
+      <path class="trail w" d="M1500 690 C 1150 630, 900 520, 700 470"/>
+      <path class="trail w d3" d="M1500 760 C 1120 700, 880 560, 690 480"/>
+      <path class="trail r d4" d="M-60 640 C 280 590, 560 500, 740 462"/>
+    </g>
+    <g fill="#ffffff" opacity=".06">
+      <rect x="1040" y="250" width="26" height="190"/><rect x="1080" y="200" width="40" height="240"/><rect x="1130" y="290" width="22" height="150"/><rect x="1165" y="230" width="34" height="210"/><rect x="1210" y="310" width="28" height="130"/>
+      <rect x="230" y="280" width="30" height="160"/><rect x="270" y="230" width="38" height="210"/><rect x="320" y="300" width="24" height="140"/>
+    </g>
+  </svg>
+  <div class="orb" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="Copperline Injury Law home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a96b"/><stop offset="1" stop-color="#c65a22"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M32.5 16.5a11 11 0 1 0 0 15" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M14 37h20" stroke="#0e1a2e" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+        <span><b>Copperline</b><small>INJURY LAW</small></span>
+      </a>
+      <nav class="links" aria-label="Page sections"><a href="#why">Why us</a><a href="#how">How it works</a><a href="#cases">Cases</a><a href="#faq">FAQ</a></nav>
+      <a class="pill" href="#review"><i></i>Reviews open 24/7</a>
+    </div>
+
+    <div class="hgrid">
+      <div>
+        <div class="eyebrow">Car Accident Lawyers</div>
+        <h1>Hurt in a car accident? <span class="g">Get a free case review today.</span></h1>
+        <p class="lede">Tell us what happened in a minute. Our intake team reviews every request and reaches out fast, day or night.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Free, no-obligation review</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>No fee unless we win</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>English and Spanish</li>
+        </ul>
+        <div class="chips">
+          <div class="chip"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>About 60 seconds</b>to hear back after you send it</span></div>
+          <div class="chip"><img src="sofia.jpg" alt=""><span><b>Sofia, our intake assistant</b>calls you to go over the details</span></div>
+        </div>
       </div>
-      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
-      <label>What happened?<textarea name="request" maxlength="600" placeholder="For example: rear-ended on the freeway, went to the ER"></textarea></label>
-      <p class="consent">By tapping Get my free review, you agree that Copperline Injury Law, and Law Firm Marketing Apes on its behalf, may call and text you at the number above, including by automated means and an AI assistant, about your request. Consent is not a condition of service. Message and data rates may apply. Reply STOP to opt out. Sending this form does not create an attorney-client relationship.</p>
-      <button class="btn" type="submit">Get my free review</button>
-    </form>
-    <div class="done" id="done">
-      <div class="ok">Demo: request received</div>
-      <h2>Thanks. Here's what would happen next.</h2>
-      <p>On a live campaign, the person gets a text from the firm right away, and Sofia, the firm's AI intake assistant, calls within about a minute to hear what happened. If it fits, she connects them to the intake team, or they confirm by text and it goes to the firm.</p>
-      <p class="small" style="color:var(--mute)">This is a demo, so nothing was sent or saved.</p>
-      <a class="btn line" href="campaign/">See the sample campaign</a>
+
+      <div id="review">
+        <form class="card" id="f" novalidate>
+          <div class="top"><div><h2>Free case review</h2><p>Takes about a minute.</p></div><span class="badge">100% FREE</span></div>
+          <div class="two">
+            <div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input name="name" autocomplete="name" placeholder="Full name" aria-label="Full name" required maxlength="80"></div>
+            <div class="field"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><input name="phone" type="tel" autocomplete="tel" placeholder="Phone" aria-label="Phone" required maxlength="20"></div>
+          </div>
+          <div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input name="email" type="email" autocomplete="email" placeholder="Email (optional)" aria-label="Email" maxlength="120"></div>
+          <div class="field ta"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><textarea name="request" maxlength="600" placeholder="What happened? For example: rear-ended on the freeway, went to the ER" aria-label="What happened"></textarea></div>
+          <button class="btn" type="submit">Get my free review<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="secure"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Private and secure. No cost to ask.</p>
+          <p class="consent">By tapping Get my free review, you agree that Copperline Injury Law, and Law Firm Marketing Apes on its behalf, may call and text you at the number above, including by automated means and an AI assistant, about your request. Consent is not a condition of service. Message and data rates may apply. Reply STOP to opt out. Sending this form does not create an attorney-client relationship.</p>
+        </form>
+        <div class="card done" id="done" role="status" aria-live="polite">
+          <span class="ok">Demo · Request received</span>
+          <h2>Here's what would happen next</h2>
+          <ol>
+            <li>A text from the firm arrives right away.</li>
+            <li>Sofia, the firm's AI intake assistant, calls within about a minute to hear what happened.</li>
+            <li>If it fits, she connects the person to the intake team, or they confirm by text and it goes to the firm.</li>
+          </ol>
+          <p class="small">This is a demo, so nothing was sent or saved.</p>
+          <a class="btn line" href="campaign/">See the sample campaign</a>
+        </div>
+      </div>
     </div>
   </div>
-</div></div>
+</header>
 
 <div class="trust"><div class="wrap">
-  <div><b>Free</b><span>case review</span></div>
-  <div><b>24/7</b><span>request a review any time</span></div>
-  <div><b>No fee</b><span>unless we win</span></div>
-  <div><b>Fast</b><span>follow-up from our team</span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Free review</b><span>No obligation</span></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Open 24/7</b><span>Send it any time</span></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><b>No fee</b><span>Unless we win</span></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></span><span><b>Two languages</b><span>English and Spanish</span></span></div>
 </div></div>
 
-<section class="alt" id="why"><div class="wrap">
-  <h2 class="t">Why people call Copperline after a crash</h2>
-  <p class="intro">After an accident you're dealing with pain, repairs, missed work and calls from insurance. We take the legal side off your plate so you can focus on getting better.</p>
-  <div class="grid3">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/></svg></div><h3>We deal with the insurance company</h3><p>Once you hire us, the adjusters talk to us, not you. You don't have to argue over your claim alone.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Fast answers</h3><p>Send the form any time of day. Our intake team reaches out quickly to hear what happened and explain your options.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Clear next steps</h3><p>We explain what we need, what happens next, and what it costs you, which is nothing up front.</p></div>
+<section id="why"><div class="wrap">
+  <div class="mc rv"><div class="kicker">Why Copperline</div>
+  <h2 class="t">After a crash, you shouldn't have to fight alone.</h2>
+  <p class="intro">Pain, repairs, missed work and calls from insurance pile up fast. We take the legal side off your plate.</p></div>
+  <div class="bento">
+    <div class="b big rv"><q>You focus on getting better. We'll handle the insurance company.</q><p>Once you hire us, the adjusters talk to us, not you.</p></div>
+    <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Fast answers</h3><p>Send the form any time. Our intake team reaches out quickly to hear what happened.</p></div>
+    <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Clear next steps</h3><p>We explain what we need, what happens next, and what it costs you: nothing up front.</p></div>
+    <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>A real person on your case</h3><p>If you hire us, you get a team that keeps you updated from start to finish.</p></div>
+    <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Deadlines handled</h3><p>Claims have time limits. We track yours so nothing slips.</p></div>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <h2 class="t">How it works</h2>
-  <p class="intro">Four steps from your first message to someone working on your case.</p>
-  <div class="steps">
-    <div><h3>Send the form</h3><p>Your name, number and a few words about the accident.</p></div>
-    <div><h3>Get a text and a call</h3><p>You hear from us right away, and our intake assistant calls to go over what happened.</p></div>
-    <div><h3>Talk to the intake team</h3><p>If it looks like something we can help with, you're connected to our team.</p></div>
-    <div><h3>We get to work</h3><p>If you decide to hire us, we start on your claim and keep you updated.</p></div>
+<section class="how" id="how"><div class="wrap">
+  <div class="mc rv"><div class="kicker" style="color:var(--cu2)">How it works</div>
+  <h2 class="t">From first message to someone on your case.</h2>
+  <p class="intro">Four simple steps. Most people are talking to our team the same day.</p></div>
+  <div class="tl">
+    <div class="rv"><h3>Send the form</h3><p>Your name, number and a few words about the accident.</p></div>
+    <div class="rv"><h3>Get a text and a call</h3><p>You hear from us right away, and Sofia calls to go over what happened.</p></div>
+    <div class="rv"><h3>Talk to the intake team</h3><p>If it looks like something we can help with, you're connected to our team.</p></div>
+    <div class="rv"><h3>We get to work</h3><p>If you decide to hire us, we start on your claim and keep you updated.</p></div>
   </div>
 </div></section>
 
-<section class="alt" id="cases"><div class="wrap">
-  <h2 class="t">Car accident cases we review</h2>
-  <p class="intro">If you were hurt in a crash involving a motor vehicle, we want to hear about it.</p>
-  <div class="types">
-    <div>Rear-end collisions<small>Stopped traffic, freeways</small></div>
-    <div>Intersection crashes<small>Red lights, left turns</small></div>
-    <div>Rideshare accidents<small>As a passenger or driver</small></div>
-    <div>Truck accidents<small>Delivery and commercial</small></div>
-    <div>Motorcycle crashes<small>Riders and passengers</small></div>
-    <div>Pedestrian injuries<small>Hit while walking</small></div>
-    <div>Bicycle accidents<small>Hit by a vehicle</small></div>
-    <div>Hit and run<small>Uninsured drivers</small></div>
+<section id="cases"><div class="wrap">
+  <div class="center rv"><div class="kicker">Cases we review</div>
+  <h2 class="t">Hurt in a crash involving a vehicle?</h2>
+  <p class="intro">If a car, truck or motorcycle was involved, we want to hear about it.</p></div>
+  <div class="cases">
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span><span><b>Rear-end collisions</b><span>Stopped traffic, freeways</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Intersection crashes</b><span>Red lights, left turns</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 18h4"/></svg></span><span><b>Rideshare accidents</b><span>Passenger or driver</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 16V6h12v10M14 9h4l4 4v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span><b>Truck accidents</b><span>Delivery and commercial</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="3"/><circle cx="19" cy="16" r="3"/><path d="M5 16l4-6h5l3 6M12 10l-1-3h3"/></svg></span><span><b>Motorcycle crashes</b><span>Riders and passengers</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 21l2-6-3-3 2-5 3 3 3 1M9 12l-3 2"/></svg></span><span><b>Pedestrian injuries</b><span>Hit while walking</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17L9 9h6l3.5 8M9 9L8 6H6M15 9l-3 8"/></svg></span><span><b>Bicycle accidents</b><span>Hit by a vehicle</span></span></div>
+    <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><b>Hit and run</b><span>Uninsured drivers</span></span></div>
   </div>
 </div></section>
 
-<section id="after"><div class="wrap split">
-  <div>
-    <h2 class="t">What to do after a car accident</h2>
-    <p class="intro" style="margin-bottom:14px">A few steps that help protect your health and your claim.</p>
+<section id="after" style="padding-top:0"><div class="wrap split">
+  <div class="rv">
+    <div class="kicker">After a crash</div>
+    <h2 class="t">Five steps that protect you.</h2>
     <ol class="check">
       <li>Get medical care, even if you feel okay at first.</li>
       <li>Take photos of the vehicles, the scene and your injuries.</li>
@@ -210,34 +370,37 @@ footer .legal{border-top:1px solid #1e3150;padding-top:14px;line-height:1.55}
       <li>Talk to a lawyer before you give a recorded statement.</li>
     </ol>
   </div>
-  <div>
-    <div class="intake">
-      <img src="sofia.jpg" alt="" loading="lazy">
-      <div><b>Meet Sofia, our intake assistant</b><p>When you send the form, Sofia, an AI assistant, calls you back in about a minute to hear what happened, in English or Spanish. She's not a lawyer; she makes sure the right person on our team sees your request.</p></div>
+  <div class="rv">
+    <div class="sofia">
+      <div class="head"><img src="sofia.jpg" alt="Sofia, Copperline's AI intake assistant" loading="lazy"><div><b>Meet Sofia</b><small><i></i>Calls back in about a minute</small></div></div>
+      <p>When you send the form, Sofia, our AI intake assistant, calls you back to hear what happened, in English or Spanish. She isn't a lawyer. She makes sure the right person on our team sees your request.</p>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <a class="btn" href="#top" style="margin-top:16px">Get my free review</a>
+    <a class="btn" href="#review" style="margin-top:18px">Get my free review<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </div></section>
 
-<section class="alt faq" id="faq"><div class="wrap">
-  <h2 class="t">Questions people ask</h2>
-  <details><summary>How much does it cost to talk to you?</summary><p>Nothing. The case review is free, and we work on contingency, which means we're only paid if we recover money for you.</p></details>
-  <details><summary>Do I have a case?</summary><p>It depends on what happened, your injuries and when the accident was. Send the form and our team will look at your situation.</p></details>
-  <details><summary>How long do I have to file a claim?</summary><p>Every state sets its own deadline, and some are short. It's best to reach out as soon as you can after an accident.</p></details>
-  <details><summary>The insurance company already called me. What should I do?</summary><p>You can politely decline to give a recorded statement until you've spoken with a lawyer.</p></details>
-  <details><summary>Who is Sofia?</summary><p>Sofia is our AI intake assistant. She calls you back after you send the form, listens to what happened and passes it to our team. She doesn't give legal advice.</p></details>
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><div class="kicker">FAQ</div><h2 class="t">Questions people ask</h2></div>
+  <div class="faq">
+    <details class="rv"><summary>How much does it cost to talk to you?</summary><p>Nothing. The case review is free, and we work on contingency, which means we're only paid if we recover money for you.</p></details>
+    <details class="rv"><summary>Do I have a case?</summary><p>It depends on what happened, your injuries and when the accident was. Send the form and our team will look at your situation.</p></details>
+    <details class="rv"><summary>How long do I have to file a claim?</summary><p>Every state sets its own deadline, and some are short. It's best to reach out as soon as you can after an accident.</p></details>
+    <details class="rv"><summary>The insurance company already called me. What should I do?</summary><p>You can politely decline to give a recorded statement until you've spoken with a lawyer.</p></details>
+    <details class="rv"><summary>Who is Sofia?</summary><p>Sofia is our AI intake assistant. She calls you back after you send the form, listens to what happened and passes it to our team. She doesn't give legal advice.</p></details>
+  </div>
 </div></section>
 
-<section class="cta"><div class="wrap">
-  <h2 class="t">Hurt in a car accident? Start with a free review.</h2>
-  <p>It takes about a minute, and our team reaches out quickly.</p>
-  <a class="btn" href="#top">Get my free review</a>
-</div></section>
+<section class="cta"><div class="wrap"><div class="box rv">
+  <h2>Hurt in a car accident? Start with a free review.</h2>
+  <p>It takes about a minute, and our team reaches out fast.</p>
+  <a class="btn" href="#review">Get my free review<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></section>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><b>Copperline Injury Law</b>A made-up firm for demonstration only. No office, attorneys or phone line exist.</div>
-    <div><b>On this page</b><a href="#how">How it works</a><a href="#cases">Cases we review</a><a href="#faq">FAQ</a></div>
+    <div><a class="logo" href="#top" style="margin-bottom:12px"><svg viewBox="0 0 48 48" aria-hidden="true" style="width:34px;height:34px"><rect width="48" height="48" rx="13" fill="#e07a3f"/><path d="M32.5 16.5a11 11 0 1 0 0 15" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg><span><b style="margin:0">Copperline</b><small>INJURY LAW</small></span></a>A made-up firm for demonstration only. No office, attorneys or phone line exist.</div>
+    <div><b>On this page</b><a href="#why">Why us</a><a href="#how">How it works</a><a href="#cases">Cases we review</a><a href="#faq">FAQ</a></div>
     <div><b>Built by Law Firm Marketing Apes</b><a href="campaign/">See the sample campaign</a><a href="https://lawfirmmarketingapes.com/contact.html">Want this for your firm?</a></div>
   </div>
   <div class="legal">This page is a demo by Law Firm Marketing Apes, a marketing company, not a law firm. Copperline Injury Law is fictional; any resemblance to a real firm is a coincidence. Nothing here is legal advice or creates an attorney-client relationship. Past results do not guarantee future outcomes. © 2026 Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084.</div>
@@ -245,10 +408,13 @@ footer .legal{border-top:1px solid #1e3150;padding-top:14px;line-height:1.55}
 
 <script>
 (function(){
+  // reveal on scroll
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.add('in')},(i%4)*70);io.unobserve(el)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
   // demo form: checks name and phone, then shows the demo message. Sends nothing anywhere.
   var f=document.getElementById('f');
-  f.onsubmit=function(e){e.preventDefault();var ok=true;['name','phone'].forEach(function(n){var el=f.elements[n];if(!el.value.trim()){el.style.borderColor='#c0392b';ok=false}else el.style.borderColor=''});
-    if(!ok)return;f.style.display='none';document.getElementById('done').classList.add('on');document.getElementById('done').scrollIntoView({block:'center'})};
+  f.onsubmit=function(e){e.preventDefault();var ok=true;['name','phone'].forEach(function(n){var el=f.elements[n];var w=el.parentNode;if(!el.value.trim()){w.classList.add('err');ok=false}else w.classList.remove('err')});
+    if(!ok)return;f.style.display='none';var d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'center',behavior:'smooth'})};
 })();
 </script>
 </body>
