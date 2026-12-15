@@ -187,11 +187,35 @@ footer a{display:block;color:#c5cfdd;text-decoration:none;margin:4px 0}
 footer a:hover{color:#fff}
 footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
 
+.b.big{background-size:cover;background-position:center}
+.b.big.photo{background:linear-gradient(180deg,#070d1826 0%,#070d18d9 62%,#070d18 100%),url(img/care.webp) center/cover}
+.b.big.photo:before{opacity:.6}
+.pic{display:block;width:100%;height:auto;border-radius:22px;object-fit:cover;box-shadow:0 24px 60px -30px #0b1a3370}
+.banner{position:relative;border-radius:26px;overflow:hidden;margin:0 0 26px;aspect-ratio:16/6;background:#0e1a2e}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070d18cc,#070d1800 60%)}
+.banner span{position:absolute;left:28px;bottom:24px;z-index:1;color:#fff;font:800 clamp(20px,2.6vw,30px)/1.15 var(--f);letter-spacing:-.02em;max-width:16em}
+.strip{position:relative;min-height:340px;display:flex;align-items:center;overflow:hidden;color:#fff;background:#0e1a2e}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#070d18f0 0%,#070d18b0 45%,#070d1830 100%)}
+.strip .wrap{position:relative;z-index:2;padding:60px 0}
+.strip h2{font:900 clamp(28px,4vw,46px)/1.05 var(--f);letter-spacing:-.03em;margin:10px 0 12px;max-width:14em}
+.strip p{color:#d3dceb;max-width:30em;margin:0 0 22px;font-size:18px}
+.strip .btn{max-width:300px;margin:0}
+.callline{position:relative;display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff1f;color:#c3cede;font:500 14px var(--f)}
+.callline a{color:#fff;font-weight:800;text-decoration:none;border-bottom:1px dashed var(--cu2)}
+.callline svg{width:18px;height:18px;stroke:var(--cu2);fill:none;stroke-width:2;flex:none}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 @media(max-width:940px){
+  .banner{aspect-ratio:4/3}
+  .strip{min-height:420px}
+  .strip .wrap{text-align:center}
+  .strip h2,.strip p{margin-left:auto;margin-right:auto}
+  .strip .btn{margin:0 auto}
+
   .links{display:none}
   .hgrid{grid-template-columns:1fr;gap:30px;padding:18px 0 80px;text-align:center}
   .eyebrow{justify-content:center}
@@ -273,7 +297,7 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
       <div>
         <div class="eyebrow">Car Accident Lawyers</div>
         <h1>Hurt in a car accident? <span class="g">Get a free case review today.</span></h1>
-        <p class="lede">Tell us what happened in a minute. Our intake team reviews every request and reaches out fast, day or night.</p>
+        <p class="lede">Send a short form and Sofia, our AI intake assistant, calls you back in about a minute, day or night, to hear what happened.</p>
         <ul class="ticks">
           <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Free, no-obligation review</li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>No fee unless we win</li>
@@ -326,7 +350,7 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
   <h2 class="t">After a crash, you shouldn't have to fight alone.</h2>
   <p class="intro">Pain, repairs, missed work and calls from insurance pile up fast. We take the legal side off your plate.</p></div>
   <div class="bento">
-    <div class="b big rv"><q>You focus on getting better. We'll handle the insurance company.</q><p>Once you hire us, the adjusters talk to us, not you.</p></div>
+    <div class="b big photo rv" role="img" aria-label="A physical therapist helping a patient with arm exercises"><q>You focus on getting better. We'll handle the insurance company.</q><p>Once you hire us, the adjusters talk to us, not you.</p></div>
     <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Fast answers</h3><p>Send the form any time. Our intake team reaches out quickly to hear what happened.</p></div>
     <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Clear next steps</h3><p>We explain what we need, what happens next, and what it costs you: nothing up front.</p></div>
     <div class="b rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>A real person on your case</h3><p>If you hire us, you get a team that keeps you updated from start to finish.</p></div>
@@ -346,10 +370,18 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
   </div>
 </div></section>
 
+<div class="strip"><img src="img/road.webp" alt="An open two-lane highway through green hills" loading="lazy"><div class="wrap rv">
+  <div class="kicker" style="color:var(--cu2)">Talk to Sofia</div>
+  <h2>The first call is on us, any hour.</h2>
+  <p>Sofia, our AI intake assistant, calls you back within about a minute of your request, listens to your story in English or Spanish, and gets the right person on our team involved.</p>
+  <a class="btn" href="#review">Have Sofia call me<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div>
+
 <section id="cases"><div class="wrap">
   <div class="center rv"><div class="kicker">Cases we review</div>
   <h2 class="t">Hurt in a crash involving a vehicle?</h2>
   <p class="intro">If a car, truck or motorcycle was involved, we want to hear about it.</p></div>
+  <div class="banner rv"><picture><source srcset="img/intersection.webp" type="image/webp"><img src="img/intersection.jpg" alt="A wide city intersection with crosswalks and traffic lights" loading="lazy"></picture><span>Intersections, freeways, parking lots. If a vehicle was involved, tell us.</span></div>
   <div class="cases">
     <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span><span><b>Rear-end collisions</b><span>Stopped traffic, freeways</span></span></div>
     <div class="case rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Intersection crashes</b><span>Red lights, left turns</span></span></div>
@@ -364,6 +396,7 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
 
 <section id="after" style="padding-top:0"><div class="wrap split">
   <div class="rv">
+    <picture><source srcset="img/roadside.webp" type="image/webp"><img class="pic" src="img/roadside.jpg" alt="A man on the phone standing next to his car on a tree-lined street" loading="lazy" style="aspect-ratio:4/3;margin-bottom:26px"></picture>
     <div class="kicker">After a crash</div>
     <h2 class="t">Five steps that protect you.</h2>
     <ol class="check">
@@ -376,9 +409,10 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
   </div>
   <div class="rv">
     <div class="sofia">
-      <div class="head"><img src="sofia.jpg" alt="Sofia, Copperline's AI intake assistant" loading="lazy"><div><b>Meet Sofia</b><small><i></i>Calls back in about a minute</small></div></div>
+      <div class="head"><img src="sofia.jpg" alt="Sofia, Copperline's AI intake assistant" loading="lazy"><div><b>Meet Sofia, our AI intake</b><small><i></i>Calls back in about a minute</small></div></div>
       <p>When you send the form, Sofia, our AI intake assistant, calls you back to hear what happened, in English or Spanish. She isn't a lawyer. She makes sure the right person on our team sees your request.</p>
       <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="callline"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Want to hear her now? Sofia's demo line: <a href="tel:+16195391455">(619) 539-1455</a></span></p>
     </div>
     <a class="btn" href="#review" style="margin-top:18px">Get my free review<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
