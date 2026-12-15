@@ -12,5 +12,5 @@ window.OFFER_CONFIG = Object.freeze({
   "campaignId": "LFMA-HOME-2026-12",
   "offer": "lfma_home",
   "source": "lfma/home",
-  "messageLabel": "LIVE BUILD REQUEST (from homepage) | campaign built in under 30 minutes"
+  "messageLabel": "LFMA SIGN-UP (homepage)"
 });

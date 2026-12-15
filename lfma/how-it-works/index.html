@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#050806">
 <title>How it works: from the first call to the signed case | Law Firm Marketing Apes</title>
-<meta name="claude:search" content="A swipe-through walkthrough for law firms: how Law Firm Marketing Apes closes the gap between marketing and intake, one step per screen, with a short form on the first screen to save a live build day.">
+<meta name="claude:search" content="A swipe-through walkthrough for law firms: how Law Firm Marketing Apes closes the gap between marketing and intake, one step per screen, with a four-box sign-up on the first screen.">
 <meta name="description" content="Walk through how a person goes from your ad to Sofia, to your intake team, to a signed case, and how that answer goes back to the marketing. Watch it live this week.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://lawfirmmarketingapes.com/how-it-works/">
@@ -279,7 +279,7 @@ html { scroll-snap-type: y proximity; }
       <img src="/assets/mascot-tie.png" alt="" width="34" height="51">
       <span>Law Firm Marketing Apes<small>AI Optimization <b>Systems</b></small></span>
     </a>
-    <a class="btn small" href="#top">Save my day</a>
+    <a class="btn small" href="#top">Sign me up</a>
   </div>
 </div>
 <main id="top">
@@ -287,27 +287,21 @@ html { scroll-snap-type: y proximity; }
     <div class="wrap"><div class="inner">
       <span class="eyebrow">20 years in marketing &middot; Law Firm Marketing Apes</span>
       <h1>A 20-year marketer and AI cracked the code to <em>closing the gap between marketing and intake.</em></h1>
-      <p class="lede">Don&#8217;t believe it? Pick a day and I&#8217;ll build your firm&#8217;s campaign live. Free, 30 minutes, and you keep it.</p>
+      <p class="lede">Don&#8217;t believe it? Sign up and I&#8217;ll text you the link to watch it built live. Or swipe through the process first.</p>
       <form class="askcard" id="book" novalidate style="width:100%;max-width:460px;text-align:left">
           <div class="ask-top">
             <span class="ask-av"><img src="/assets/kyle-headshot-160.jpg" alt="Kyle Gosselin" width="52" height="52"></span>
-            <div class="ask-head"><b>Save your live build day</b><span>Free. Under 30 minutes. Nothing is charged.</span></div>
+            <div class="ask-head"><b>Sign up if you&#8217;re interested</b><span>I&#8217;ll text you the link to the live build. Nothing is charged.</span></div>
           </div>
           <div class="fields">
             <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="First and last name"></div>
-            <div class="field"><label for="fFirm">Firm name</label><input id="fFirm" name="firm" autocomplete="organization" placeholder="Firm name"></div>
-            <div class="field"><label for="fEmail">Work email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@firm.com"></div>
             <div class="field"><label for="fPhone">Mobile</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0100"></div>
-            <div class="field wide"><label for="fTime">Pick your day (11 AM PT / 2 PM ET)</label><select id="fTime" name="best_time">
-              <option value="">Pick a day</option>
-              <option data-date="2026-12-15">Tue Dec 15, 11 AM PT</option><option data-date="2026-12-16">Wed Dec 16, 11 AM PT</option>
-              <option data-date="2026-12-17">Thu Dec 17, 11 AM PT</option><option data-date="2026-12-18">Fri Dec 18, 11 AM PT</option>
-              <option>None of these work, send me other times</option>
-            </select></div>
+            <div class="field wide"><label for="fEmail">Work email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@firm.com"></div>
+            <div class="field wide"><label for="fReq">What do you want help with?</label><input id="fReq" name="request" placeholder="More Car Accident cases, after-hours calls, a live build..."></div>
           </div>
-          <p class="consent">By sending this, you agree that Kyle Gosselin of Law Firm Marketing Apes may call, text and email you about this demo. Reply STOP to opt out of texts.</p>
+          <p class="consent">By sending this, you agree that Kyle Gosselin of Law Firm Marketing Apes may call, text and email you about your request. Reply STOP to opt out of texts.</p>
           <p class="err" id="formErr" role="alert"></p>
-          <button type="submit" class="btn block">Save my day</button>
+          <button type="submit" class="btn block">Sign me up</button>
           <div class="result" id="result" hidden tabindex="-1"><b id="resultTitle"></b><p class="fine" id="saveNote"></p></div>
         </form>
       <a class="next" href="#s1">Not yet? Swipe to see how &darr;</a>
@@ -411,7 +405,7 @@ html { scroll-snap-type: y proximity; }
       <span class="eyebrow">Your move</span>
       <h2>Pick what you <em>want.</em></h2>
       <div class="choices">
-        <a class="choice primary" href="#top"><b>Save my live build day &uarr;</b><small>Free &middot; 30 minutes &middot; Tue to Fri, 11 AM PT &middot; you keep it</small></a>
+        <a class="choice primary" href="#top"><b>Sign me up &uarr;</b><small>Four boxes &middot; I text you the link</small></a>
         <a class="choice" href="#tex-s"><b>Ask Tex first &darr;</b><small>The AI gorilla on this page &middot; out loud</small></a>
         <a class="choice" href="/sprint/"><b>Get more signed cases &rarr;</b><small>Your ad up in 24 hours &middot; $2,500 holiday sprint &middot; 10 firms</small></a>
         <a class="choice" href="/after-hours/"><b>Never miss an after-hours call &rarr;</b><small>AI intake &middot; Dec 18 to Jan 4</small></a>
@@ -428,7 +422,7 @@ html { scroll-snap-type: y proximity; }
       <div class="tex" id="tex" data-live="0">
         <button type="button" class="tex-btn" id="texBtn" aria-label="Talk to Tex, the AI on this page"><span><b>Tex</b><small id="texLabel">Tap to talk</small></span></button>
         <div class="tex-status" id="texStatus" role="status">Voice &middot; about 2 minutes &middot; uses your mic</div>
-        <a class="tex-call" href="tel:+12135137977" data-call>Rather use your phone? Call Tex at (213) 513-7977</a>
+        <a class="tex-call" href="tel:+12135137977" data-call>Rather use your phone? Call (213) 513-7977 and Sofia answers</a>
         <div class="tex-cap" id="texCap" aria-live="polite"></div>
         <p class="tex-fine">Tex is an AI voice assistant, not a person and not a lawyer. Calls are recorded and processed by our AI voice provider. Law Firm Marketing Apes is a marketing company, not a law firm.</p>
       </div>
@@ -440,7 +434,7 @@ html { scroll-snap-type: y proximity; }
 <div class="wrap">
   <footer>
     <p class="net">Part of the Marketing Apes Network</p>
-    <p class="callus">Call Tex: <a href="tel:+12135137977" data-call>(213) 513-7977</a> &middot; Tex, our AI gorilla, answers, says he’s an AI, and can put you through to Kyle.</p>
+    <p class="callus">Hear the AI intake live: <a href="tel:+12135137977" data-call>(213) 513-7977</a> &middot; Sofia answers, says she’s AI, runs a Car Accident demo, and can put you through to Kyle.</p>
     <p>Law Firm Marketing Apes is a marketing company run by Kyle Gosselin with AI supporting the work. It is not a law firm and gives no legal advice. Sofia is an AI intake assistant, not an attorney. Each firm's counsel approves all advertising and screening criteria. Past results don't guarantee future results.</p>
     <p>What you send in the form goes to Kyle by email. Nothing is charged here.</p>
     <nav aria-label="Social"><a href="https://www.facebook.com/lawfirmmarketingapes" target="_blank" rel="noopener">Facebook</a></nav>

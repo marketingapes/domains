@@ -60,13 +60,15 @@
     var err = document.getElementById('formErr'), res = document.getElementById('result'), title = document.getElementById('resultTitle'), note = document.getElementById('saveNote'), btn = form.querySelector('button[type=submit]');
     var probs = [];
     if (!g('name')) probs.push('Add your name.');
-    if (!g('firm')) probs.push('Add your firm name.');
+    if (form.elements.firm && !g('firm')) probs.push('Add your firm name.');
+    if (form.elements.request && !g('phone')) probs.push('Add a mobile number so I can text you.');
+    if (form.elements.request && !g('request')) probs.push('Tell me what you want help with.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) probs.push('Add a work email so I can reply.');
     if (form.elements.best_time && !g('best_time')) probs.push('Pick a time that works.');
     if (form.elements.wants && !g('wants')) probs.push('Pick what you want after the build.');
     err.textContent = probs.join(' ');
     if (probs.length) return;
-    var msg = (C.messageLabel || 'OFFER CALL REQUEST') + ' | Best time: ' + (g('best_time') || 'not given') + ' | Case type: ' + (g('case_type') || 'not given') + (g('wants') ? ' | After the build: ' + g('wants') : '') + (g('calc') ? ' | Their numbers: ' + g('calc') : '') + (UTM ? ' | Came from: ' + UTM : '');
+    var msg = (C.messageLabel || 'OFFER CALL REQUEST') + (g('request') ? ' | Wants help with: ' + g('request') : '') + ' | Best time: ' + (g('best_time') || 'not given') + ' | Case type: ' + (g('case_type') || 'not given') + (g('wants') ? ' | After the build: ' + g('wants') : '') + (g('calc') ? ' | Their numbers: ' + g('calc') : '') + (UTM ? ' | Came from: ' + UTM : '');
     var body = new URLSearchParams({ name: g('name'), firm: g('firm'), email: g('email'), phone: g('phone'), message: msg, source: C.source, submitted_at: new Date().toISOString() });
     body.set('campaign', C.campaignId || '');
     if (UTM) body.set('utm', UTM);
@@ -75,7 +77,7 @@
     sending = true; btn.disabled = true;
     var send = C.endpoint ? fetch(C.endpoint, { method: 'POST', body: body }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); }) : Promise.resolve('preview');
     send.then(function (v) {
-      title.textContent = 'Got it, ' + first + '. I\'ll text you to confirm a time.';
+      title.textContent = form.elements.request ? 'Got it, ' + first + '. I\'ll text you the link.' : 'Got it, ' + first + '. I\'ll text you to confirm a time.';
       note.textContent = v === 'preview' ? 'Preview page: nothing was sent.' : 'Your answers went to Kyle by email. Nothing is charged.';
       if (v !== 'preview') track('generate_lead', { form_id: 'lfma_offer_book', offer: C.offer });
     }).catch(function () {
