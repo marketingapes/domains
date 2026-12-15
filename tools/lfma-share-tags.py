@@ -11,14 +11,8 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'lfma'
 SITE = 'https://lawfirmmarketingapes.com'
 DEFAULT = dict(image='/assets/share/default.jpg',
-               alt='Law Firm Marketing Apes. One Gorilla + AI. Marketing and intake, with the loop closed.')
-PAGES = {
-    'index.html': dict(
-        title='Who answers your intake line at 9 PM this Black Friday?',
-        description='Call Sofia, our AI intake assistant, at (619) 539-1455 and play a client. The Holiday Sprint: one tort, three landing pages, $2,500 flat, through December 1.',
-        image='/assets/share/holiday-sprint.jpg',
-        alt='Who answers at 9 PM? Call Sofia, an AI intake assistant, at (619) 539-1455.'),
-}
+               alt='Law Firm Marketing Apes. AI Optimization Systems. More signed cases, lower cost per case.')
+PAGES = {}
 
 def attr(s): return s.replace('"', '&quot;').strip()
 def has(html, key): return re.search(r'<meta[^>]+(?:property|name)="%s"' % re.escape(key), html) is not None
