@@ -72,3 +72,9 @@ footer p{font-size:13px;line-height:1.55;color:var(--muted);max-width:90ch}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
 @media (min-width:720px){.fields{grid-template-columns:1fr 1fr}.field.wide{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Call button in the header: top right on desktop, centered at the top on phones. Not fixed. */
+.call-top{gap:8px;white-space:nowrap}
+.call-top svg{flex:none}
+.call-top b{font-weight:700}
+@media (max-width:640px){.top{flex-direction:column;justify-content:center;gap:12px;padding-block:14px 4px}.call-top{align-self:center}}
