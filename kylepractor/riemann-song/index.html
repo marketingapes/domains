@@ -16,7 +16,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:title" content="The Riemann song">
 <meta property="og:description" content="Primes are the drums, the zeta zeros are the melody. A playable song made from the Riemann hypothesis. Slow it down, it's music. Speed it up, it's an alarm.">
 <meta property="og:url" content="https://kylepractor.com/riemann-song/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://kylepractor.com/riemann-song/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kylepractor.com/riemann-song/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -68,7 +69,6 @@ input[type=range]{flex:1;width:100%;accent-color:var(--coral);height:28px}
 </style>
 <style>
 footer{text-align:center;color:#6f9696;font-size:13px;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 28px)}
-footer a{color:#a9c4c2}
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@ footer a{color:#a9c4c2}
 
 <section class="band"><div class="wrap">
   <h1>The Riemann song</h1>
-  <p class="lede">Drums hit on the prime numbers, the melody sings the zeta zeros, and the chord stacks them into a pad. Every wave below is built from 80 zeros, and its spikes land on the primes. Give each layer its own speed, or push them all with the master dial.</p>
+  <p class="lede">Drums hit on the prime numbers, the melody sings the zeta zeros, and the chord stacks them into a pad. Every wave below is built from 500 zeros, and its spikes land on the primes. Give each layer its own speed, or push them all with the master dial.</p>
 
   <div class="stage">
     <canvas id="cv" aria-label="Wave made from the zeta zeros, spiking at prime numbers"></canvas>
@@ -109,7 +109,7 @@ footer a{color:#a9c4c2}
 </footer>
 <script>
 {
-const Z=[14.135,21.022,25.011,30.425,32.935,37.586,40.919,43.327,48.005,49.774,52.97,56.446,59.347,60.832,65.113,67.08,69.546,72.067,75.705,77.145,79.337,82.91,84.735,87.425,88.809,92.492,94.651,95.871,98.831,101.318,103.726,105.447,107.169,111.03,111.875,114.32,116.227,118.791,121.37,122.947,124.257,127.517,129.579,131.088,133.498,134.757,138.116,139.736,141.124,143.112,146.001,147.423,150.054,150.925,153.025,156.113,157.598,158.85,161.189,163.031,165.537,167.184,169.095,169.912,173.412,174.754,176.441,178.377,179.916,182.207,184.874,185.599,187.229,189.416,192.027,193.08,195.265,196.876,198.015,201.265];
+const Z=[14.135,21.022,25.011,30.425,32.935,37.586,40.919,43.327,48.005,49.774,52.97,56.446,59.347,60.832,65.113,67.08,69.546,72.067,75.705,77.145,79.337,82.91,84.735,87.425,88.809,92.492,94.651,95.871,98.831,101.318,103.726,105.447,107.169,111.03,111.875,114.32,116.227,118.791,121.37,122.947,124.257,127.517,129.579,131.088,133.498,134.757,138.116,139.736,141.124,143.112,146.001,147.423,150.054,150.925,153.025,156.113,157.598,158.85,161.189,163.031,165.537,167.184,169.095,169.912,173.412,174.754,176.441,178.377,179.916,182.207,184.874,185.599,187.229,189.416,192.027,193.08,195.265,196.876,198.015,201.265,202.494,204.19,205.395,207.906,209.577,211.691,213.348,214.547,216.17,219.068,220.715,221.431,224.007,224.983,227.421,229.337,231.25,231.987,233.693,236.524,237.77,239.555,241.049,242.823,244.071,247.137,248.102,249.574,251.015,253.07,255.306,256.381,258.61,259.874,260.805,263.574,265.558,266.615,267.922,269.97,271.494,273.46,275.587,276.452,278.251,279.229,282.465,283.211,284.836,286.667,287.912,289.58,291.846,293.558,294.965,295.573,297.979,299.84,301.649,302.697,304.864,305.729,307.219,310.109,311.165,312.428,313.985,315.476,317.735,318.853,321.16,322.145,323.467,324.863,327.444,329.033,329.953,331.474,333.645,334.211,336.842,338.34,339.858,341.042,342.055,344.662,346.348,347.273,349.316,350.408,351.879,353.489,356.018,357.151,357.953,359.744,361.289,363.331,364.736,366.213,367.994,368.968,370.051,373.062,373.865,375.826,376.324,378.437,379.873,381.484,383.444,384.956,385.861,387.223,388.846,391.456,392.245,393.428,395.583,396.382,397.919,399.985,401.839,402.862,404.236,405.134,407.581,408.947,410.514,411.972,413.263,415.019,415.455,418.388,419.861,420.644,422.077,423.717,425.07,427.209,428.128,430.329,431.301,432.139,433.889,436.161,437.582,438.622,439.918,441.683,442.905,444.319,446.861,447.442,449.149,450.127,451.403,453.987,454.975,456.328,457.904,459.513,460.088,462.065,464.057,465.672,466.57,467.439,469.536,470.774,472.799,473.835,475.6,476.769,478.075,478.942,481.83,482.835,483.851,485.539,486.529,488.381,489.662,491.399,493.314,493.958,495.359,496.43,498.581,500.309,501.604,502.276,504.5,505.415,506.464,508.801,510.264,511.562,512.623,513.669,515.435,517.59,518.234,520.106,521.525,522.457,523.961,525.077,527.904,528.406,529.806,530.867,532.688,533.78,535.664,537.07,538.429,540.213,540.631,541.847,544.324,545.637,547.011,547.932,549.498,550.97,552.05,553.765,555.792,556.899,557.565,559.316,560.241,562.559,564.161,564.506,566.699,567.732,568.924,570.051,572.42,573.615,575.094,575.807,577.039,579.099,580.137,581.947,583.236,584.562,585.985,586.743,588.14,590.66,591.726,592.571,593.975,595.728,596.363,598.493,599.546,601.602,602.579,603.626,604.616,606.383,608.413,609.39,610.839,611.774,613.6,614.646,615.539,618.113,619.184,620.273,621.709,622.375,624.27,626.019,627.268,628.326,630.474,630.806,632.225,633.547,635.524,637.397,637.926,638.928,640.695,641.945,643.279,644.991,646.348,647.762,648.786,650.198,650.669,653.65,654.302,655.709,656.964,658.176,659.664,660.717,662.297,664.245,665.343,666.515,667.148,668.976,670.324,672.458,673.044,674.356,676.14,677.23,677.8,679.742,681.895,682.603,684.014,684.973,686.163,687.962,689.369,690.475,692.452,693.177,694.534,695.726,696.626,699.132,700.297,701.302,702.227,704.034,705.126,706.185,708.269,709.23,711.13,711.9,712.749,714.083,716.112,717.483,718.743,719.697,721.351,722.278,723.846,724.563,727.056,728.405,728.759,730.416,731.417,732.818,734.79,735.765,737.053,738.58,739.91,740.574,741.757,743.895,745.345,746.499,747.675,748.243,750.656,750.966,752.888,754.322,755.839,756.768,758.102,758.9,760.282,762.7,763.593,764.308,766.088,767.218,768.281,769.693,771.071,772.962,774.118,775.048,776,777.3,779.157,780.349,782.138,782.598,784.289,785.739,786.461,787.468,790.059,790.832,792.428,792.889,794.484,795.607,797.263,798.708,799.654,801.604,802.542,803.243,804.762,805.862,808.152,809.198,810.082,811.184];
 const N=60;
 const G=Z.slice(1).map((z,i)=>z-Z[i]);const gmin=Math.min(...G),gmax=Math.max(...G),gmean=G.reduce((a,b)=>a+b)/G.length;
 const KEYS=[0,2,4,7,9,12,14,16,19,21];
@@ -119,7 +119,7 @@ const isPP=n=>{for(let p=2;p<=n;p++)if(isP(p)){let q=p*p;while(q<=n){if(q===n)re
 
 const L={
   drums:{name:'Drums',color:'var(--coral)',desc:'Kick on every prime beat, a clap on prime powers like 4, 8 and 9, a soft tick on the rest.',on:true,speed:150,min:40,max:900,unit:'bpm',vol:.8},
-  melody:{name:'Melody',color:'var(--aqua)',desc:'Walks through the zeros one note at a time. In Gaps mode each note is the distance from one zero to the next: small gap, low note; big gap, high note.',on:true,speed:150,min:15,max:900,unit:'notes/min',vol:.5,tuned:false,src:'heights'},
+  melody:{name:'Melody',color:'var(--aqua)',desc:'Climbs through 500 zeros one note at a time, higher and higher. In Gaps mode each note is the distance from one zero to the next: small gap, low note; big gap, high note.',on:true,speed:150,min:15,max:900,unit:'notes/min',vol:.5,tuned:false,src:'heights'},
   chord:{name:'Chord',color:'var(--gold)',desc:'Holds four zeros at once as a pad, then shifts to the next four.',on:true,speed:10,min:2,max:240,unit:'changes/min',vol:.45}
 };
 const PRE=[
@@ -212,7 +212,7 @@ function tick(){
     if(L.melody.on)note(tM,pitch(mi),L.melody.vol*.35,Math.min(.9,Math.max(.06,dt*.9)));
     mi=(mi+1)%Z.length;tM+=dt;
   }
-  while(tC<ahead){chordTo(tC,ci);ci=(ci+1)%40;tC+=60/(L.chord.speed*master)}
+  while(tC<ahead){chordTo(tC,ci);ci=(ci+1)%250;tC+=60/(L.chord.speed*master)}
 }
 function toggle(){
   if(!ac)initAudio();
@@ -230,7 +230,7 @@ function show(k){
   cur=k;
   $('c'+prev)?.classList.remove('on');$('c'+k).classList.add('on');prev=k;
   const el=$('now');el.className='now'+(isP(k)?' prime':'');
-  el.innerHTML=k+'<small>'+(isP(k)?'prime: kick':isPP(k)?'prime power: clap':'not prime')+(waveVol?' · volume '+Math.round(volAt(k)*100)+'%':'')+'</small>';
+  el.innerHTML=k+'<small>'+(isP(k)?'prime: kick':isPP(k)?'prime power: clap':'not prime')+' · zero #'+(mi+1)+(waveVol?' · volume '+Math.round(volAt(k)*100)+'%':'')+'</small>';
   draw();
 }
 const W=[];for(let i=0;i<=1200;i++){const x=1.5+(N+.5-1.5)*i/1200,lx=Math.log(x);let s=0;for(const g of Z)s-=Math.cos(g*lx);W.push([x,s/Math.sqrt(x)])}
@@ -245,7 +245,7 @@ function draw(){
   c.strokeStyle='#1d4a54';c.lineWidth=1;c.beginPath();c.moveTo(14,base);c.lineTo(w-14,base);c.stroke();
   if(cur){c.strokeStyle='#ffd27a';c.lineWidth=2;c.beginPath();c.moveTo(X(cur),6);c.lineTo(X(cur),h-6);c.stroke();
     c.fillStyle=isP(cur)?'#ff6b4a':'#ffd27a';c.beginPath();c.arc(X(cur),base,6,0,7);c.fill()}
-  c.fillStyle='#5f8a8a';c.font='12px DM Sans, sans-serif';c.textAlign='right';c.fillText('wave = sum of 80 zeros · spikes on primes',w-16,h-10);
+  c.fillStyle='#5f8a8a';c.font='12px DM Sans, sans-serif';c.textAlign='right';c.fillText('wave = sum of 500 zeros · spikes on primes',w-16,h-10);
 }
 const ro=new ResizeObserver(draw);ro.observe(cv);
 sync();draw();
