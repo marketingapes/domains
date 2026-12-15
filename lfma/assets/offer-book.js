@@ -10,6 +10,40 @@
     try { var o = { event: ev, page_id: C.pageId, campaign_id: C.campaignId, offer: C.offer }; for (var k in (extra || {})) o[k] = extra[k]; (window.dataLayer = window.dataLayer || []).push(o); } catch (x) {}
   }
   track('ee_page_view');
+
+  // Lead counting. GA4 (LFMA stream), Google Ads (LFMA lead conversion) and the LFMA Meta pixel get one
+  // lead each, only after a real send. The Google tag loads now so the ad click is remembered; it sends no page view.
+  var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
+            ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : ''),
+            meta: C.metaPixel || (C.tenant === 'lfma' ? '1516912290006997' : '') };
+  if (C.endpoint && (L.ga || L.ads)) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      var gs = document.createElement('script'); gs.async = true;
+      gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.ga || L.ads.split('/')[0]);
+      document.head.appendChild(gs);
+      window.gtag('js', new Date());
+      if (L.ga) window.gtag('config', L.ga, { send_page_view: false });
+      if (L.ads) window.gtag('config', L.ads.split('/')[0]);
+    } catch (x) {}
+  }
+  function countLead(eventId) {
+    try {
+      if (L.ga) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
+      if (L.ads) window.gtag('event', 'conversion', { send_to: L.ads, transaction_id: eventId });
+    } catch (x) {}
+    try {
+      if (!L.meta) return;
+      if (!window.fbq) {
+        var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!window._fbq) window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        var fs = document.createElement('script'); fs.async = true; fs.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(fs);
+      }
+      if (!window.__eeFbInit) { window.__eeFbInit = true; window.fbq('init', L.meta); }
+      window.fbq('trackSingle', L.meta, 'Lead', { content_name: C.offer || 'lfma' }, { eventID: eventId });
+    } catch (x) {}
+  }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
     return out.join(', '); } catch (x) { return ''; } })();
@@ -70,6 +104,8 @@
     if (probs.length) return;
     var msg = (C.messageLabel || 'OFFER CALL REQUEST') + (g('request') ? ' | Wants help with: ' + g('request') : '') + ' | Best time: ' + (g('best_time') || 'not given') + ' | Case type: ' + (g('case_type') || 'not given') + (g('wants') ? ' | After the build: ' + g('wants') : '') + (g('calc') ? ' | Their numbers: ' + g('calc') : '') + (UTM ? ' | Came from: ' + UTM : '');
     var body = new URLSearchParams({ name: g('name'), firm: g('firm'), email: g('email'), phone: g('phone'), message: msg, source: C.source, submitted_at: new Date().toISOString() });
+    var eventId = 'lfma-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    body.set('event_id', eventId);
     body.set('campaign', C.campaignId || '');
     if (UTM) body.set('utm', UTM);
     var first = g('name').split(/\s+/)[0];
@@ -79,7 +115,7 @@
     send.then(function (v) {
       title.textContent = form.elements.request ? 'Got it, ' + first + '. I\'ll text you the link.' : 'Got it, ' + first + '. I\'ll text you to confirm a time.';
       note.textContent = v === 'preview' ? 'Preview page: nothing was sent.' : 'Your answers went to Kyle by email. Nothing is charged.';
-      if (v !== 'preview') track('generate_lead', { form_id: 'lfma_offer_book', offer: C.offer });
+      if (v !== 'preview') { track('generate_lead', { form_id: 'lfma_offer_book', offer: C.offer, event_id: eventId }); countLead(eventId); }
     }).catch(function () {
       title.textContent = 'Not sent yet';
       note.textContent = 'Something went wrong. Please press the button again.';
