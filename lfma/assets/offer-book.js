@@ -11,11 +11,10 @@
   }
   track('ee_page_view');
 
-  // Lead counting. GA4 (LFMA stream), Google Ads (LFMA lead conversion) and the LFMA Meta pixel get one
-  // lead each, only after a real send. The Google tag loads now so the ad click is remembered; it sends no page view.
+  // Lead counting. GA4 (LFMA stream) and Google Ads (LFMA lead conversion) get one lead each, only after a
+  // real send. The Google tag loads now so the ad click is remembered; it sends no page view.
   var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
-            ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : ''),
-            meta: C.metaPixel || (C.tenant === 'lfma' ? '1516912290006997' : '') };
+            ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : '') };
   if (C.endpoint && (L.ga || L.ads)) {
     try {
       window.dataLayer = window.dataLayer || [];
@@ -33,16 +32,7 @@
       if (L.ga) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
       if (L.ads) window.gtag('event', 'conversion', { send_to: L.ads, transaction_id: eventId });
     } catch (x) {}
-    try {
-      if (!L.meta) return;
-      if (!window.fbq) {
-        var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-        if (!window._fbq) window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-        var fs = document.createElement('script'); fs.async = true; fs.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(fs);
-      }
-      if (!window.__eeFbInit) { window.__eeFbInit = true; window.fbq('init', L.meta); }
-      window.fbq('trackSingle', L.meta, 'Lead', { content_name: C.offer || 'lfma' }, { eventID: eventId });
-    } catch (x) {}
+    // Meta Lead already fires through the site's tag manager on form submit, so it is not sent again here.
   }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
