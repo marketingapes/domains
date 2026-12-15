@@ -86,7 +86,7 @@
     if (!g('name')) probs.push('Add your name.');
     if (form.elements.firm && !g('firm')) probs.push('Add your firm name.');
     if (form.elements.request && !g('phone')) probs.push('Add a mobile number so I can text you.');
-    if (form.elements.request && !g('request')) probs.push('Tell me what you want help with.');
+    if (form.elements.request && !g('request')) probs.push(form.elements.request.tagName === 'SELECT' ? 'Pick a plan.' : 'Tell me what you want help with.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) probs.push('Add a work email so I can reply.');
     if (form.elements.best_time && !g('best_time')) probs.push('Pick a time that works.');
     if (form.elements.wants && !g('wants')) probs.push('Pick what you want after the build.');
@@ -98,6 +98,10 @@
     body.set('event_id', eventId);
     body.set('campaign', C.campaignId || '');
     if (UTM) body.set('utm', UTM);
+    // Extra fields a page marks with data-extra (for example website, state) go to the hook by name, and so does case type.
+    form.querySelectorAll('[data-extra]').forEach(function (el) { if (el.name) body.set(el.name, String(el.value || '').trim().slice(0, 200)); });
+    if (g('case_type')) body.set('case_type', g('case_type'));
+    if (g('request')) body.set('request', g('request'));
     var first = g('name').split(/\s+/)[0];
     res.hidden = false; title.textContent = 'Sending…'; note.textContent = 'Sending your answers to Kyle.';
     sending = true; btn.disabled = true;
