@@ -38,6 +38,40 @@
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
     return out.join(', '); } catch (x) { return ''; } })();
 
+  // Real-person signal. Email security scanners (Gmail, Outlook, Mimecast) open every link in a headless browser,
+  // so GA4 shows them as visits with ~0s and no engagement. They never scroll, tap, type or move a mouse.
+  // 'human_verified' fires once per page view, only after a trusted input AND 2+ seconds on a visible page,
+  // or when someone presses play on a video. In GA4, count people as sessions with human_verified.
+  var human = (function () {
+    var t0 = Date.now(), done = false, pending = false;
+    function fire(how) {
+      if (done) return; done = true;
+      track('ee_human', { human_signal: how });
+      try { if (L.ga && window.gtag) window.gtag('event', 'human_verified', { send_to: L.ga, page_id: C.pageId, campaign_id: C.campaignId, human_signal: how, came_from: UTM || '(none)' }); } catch (x) {}
+    }
+    function onInput(e) {
+      if (done || pending || !e.isTrusted) return;
+      pending = true;
+      setTimeout(function () { pending = false; if (document.visibilityState === 'visible') fire(e.type); }, Math.max(0, 2000 - (Date.now() - t0)));
+    }
+    ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousemove'].forEach(function (t) {
+      window.addEventListener(t, onInput, { passive: true, capture: true });
+    });
+    return fire;
+  })();
+  document.querySelectorAll('video[data-track]').forEach(function (v) {
+    var name = v.getAttribute('data-track');
+    v.addEventListener('play', function () {
+      human('video_play');
+      track('ee_video_play', { video: name });
+      try { if (L.ga && window.gtag) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); } catch (x) {}
+    });
+    v.addEventListener('ended', function () {
+      track('ee_video_complete', { video: name });
+      try { if (L.ga && window.gtag) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); } catch (x) {}
+    });
+  });
+
   document.querySelectorAll('[data-pay]').forEach(function (a) {
     if (C.checkoutEnabled && C.checkoutUrl) { a.href = C.checkoutUrl; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', function () { track('ee_checkout_click'); }); }
     else a.remove();
