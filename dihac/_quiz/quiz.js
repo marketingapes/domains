@@ -153,6 +153,9 @@
       var row0 = el('p', 'backrow'), bk0 = el('button', 'back', '← Change an answer'); bk0.type = 'button';
       bk0.addEventListener('click', function () { idx = Q.length - 1; render(true); }); row0.appendChild(bk0); body.appendChild(row0);
       if (bar) bar.style.width = '100%'; q.focus({ preventScroll: true });
+      /* auto_handoff_ms (page config, Kyle 2026-12-15): qualified people go straight to the firm's request page after a short
+         'Match found' beat. Pixel data Dec 3-14: 142 qualified, only 16 clicked through. The button stays as a fallback. */
+      if (C.auto_handoff_ms) setTimeout(function () { if (!handedOff && idx >= Q.length && result === 'QUALIFIED') { handedOff = true; push('firm_page_click', { result: result, lane: L ? L.id : 'default', auto: true }); handoff(dest, mapped); } }, C.auto_handoff_ms);
       return;
     }
     if (result === 'NOT_A_FIT' && C.nf_redirect) { push('quiz_not_qualified', { result: result, handoff: 'check' }); return handoff(C.nf_redirect); }
