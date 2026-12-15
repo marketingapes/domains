@@ -38,7 +38,8 @@ test('public system copy stays inside the claim boundary', async () => {
   assert.doesNotMatch(home, /noindex/);
   assert.match(home, /AI Optimization Systems/);
   assert.doesNotMatch(home, /One Gorilla/i);
-  assert.match(home, /href="\/build-demo\/"/);
+  assert.match(home, /id="book"/);
+  assert.doesNotMatch(home, /meet\.google\.com/);
   assert.match(home, /id="texBtn"/);
   assert.match(home, /href="tel:\+12135137977"/);
   // No expired offer, no outcome or cost claims, no promised results.

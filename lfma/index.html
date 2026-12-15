@@ -303,22 +303,38 @@ html { scroll-snap-type: y proximity; }
       <img src="/assets/mascot-tie.png" alt="" width="34" height="51">
       <span>Law Firm Marketing Apes<small>AI Optimization <b>Systems</b></small></span>
     </a>
-    <a class="btn small" href="/build-demo/">Watch it built live</a>
+    <a class="btn small" href="#top">Save my day</a>
   </div>
 </div>
 <main id="top">
   <section class="sw" id="s0" style="border-top:0">
     <div class="wrap"><div class="inner">
-      <img src="/assets/mascot-tie.png" alt="" width="72" height="108" style="width:72px;height:auto">
       <span class="eyebrow">Law Firm Marketing Apes &middot; AI Optimization Systems</span>
       <h1>More signed cases. <em>Lower cost per case.</em></h1>
-      <p class="lede">A 20-year marketer and AI cracked the code to closing the gap between marketing and intake. AI helps. It doesn&#8217;t take over.</p>
-      <div class="choices">
-        <a class="choice primary" href="/build-demo/"><b>Watch me build your campaign live &rarr;</b><small>Free &middot; 30 minutes &middot; Tue to Fri, 11 AM PT</small></a>
-        <a class="choice" href="#tex-s"><b>Ask Tex, out loud &darr;</b><small>The AI on this page &middot; about 2 minutes</small></a>
-        <a class="choice" href="tel:+12135137977" data-call><b>Call (213) 513-7977 &rarr;</b><small>Tex, our AI gorilla, answers and can put you through to Kyle</small></a>
-      </div>
-      <a class="next" href="#tex-s">Swipe &darr;</a>
+      <p class="lede">Pick a day and I&#8217;ll build your firm&#8217;s campaign live with AI. Free, 30 minutes, and you keep it.</p>
+      <form class="askcard" id="book" novalidate style="width:100%;max-width:460px;text-align:left">
+          <div class="ask-top">
+            <span class="ask-av"><img src="/assets/kyle-headshot-160.jpg" alt="Kyle Gosselin" width="52" height="52"></span>
+            <div class="ask-head"><b>Save your live build day</b><span>Free. Under 30 minutes. Nothing is charged.</span></div>
+          </div>
+          <div class="fields">
+            <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="First and last name"></div>
+            <div class="field"><label for="fFirm">Firm name</label><input id="fFirm" name="firm" autocomplete="organization" placeholder="Firm name"></div>
+            <div class="field"><label for="fEmail">Work email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@firm.com"></div>
+            <div class="field"><label for="fPhone">Mobile</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0100"></div>
+            <div class="field wide"><label for="fTime">Pick your day (11 AM PT / 2 PM ET)</label><select id="fTime" name="best_time">
+              <option value="">Pick a day</option>
+              <option data-date="2026-12-15">Tue Dec 15, 11 AM PT</option><option data-date="2026-12-16">Wed Dec 16, 11 AM PT</option>
+              <option data-date="2026-12-17">Thu Dec 17, 11 AM PT</option><option data-date="2026-12-18">Fri Dec 18, 11 AM PT</option>
+              <option>None of these work, send me other times</option>
+            </select></div>
+          </div>
+          <p class="consent">By sending this, you agree that Kyle Gosselin of Law Firm Marketing Apes may call, text and email you about this demo. Reply STOP to opt out of texts.</p>
+          <p class="err" id="formErr" role="alert"></p>
+          <button type="submit" class="btn block">Save my day</button>
+          <div class="result" id="result" hidden tabindex="-1"><b id="resultTitle"></b><p class="fine" id="saveNote"></p></div>
+        </form>
+      <p class="fine" style="margin-top:12px">Rather talk first? <a href="#tex-s">Ask Tex</a> or call <a href="tel:+12135137977" data-call>(213) 513-7977</a>.</p>
     </div></div>
   </section>
   <section class="sw" id="tex-s">
@@ -361,7 +377,7 @@ html { scroll-snap-type: y proximity; }
       <div><b id="r_hol">$0</b><span>At stake Dec 18 to Jan 4</span></div>
     </div>
     <p class="math">Your numbers only: inquiries &times; after-hours share &times; not reached &times; your sign rate &times; your fee. Some of them call back. Many call the next firm.</p>
-    <a class="btn block" href="/build-demo/">Get them back. Watch it built live &rarr;</a>
+    <a class="btn block" href="#top">Get them back. Save my live build day &uarr;</a>
   </div>
 </form>
       <a class="next" href="#s4">Next &darr;</a>
@@ -390,7 +406,7 @@ html { scroll-snap-type: y proximity; }
       <span class="step">Your move</span>
       <h2>Pick what you <em>want.</em></h2>
       <div class="choices">
-        <a class="choice primary" href="/build-demo/"><b>Watch me build it live &rarr;</b><small>Free &middot; 30 minutes &middot; Tue to Fri, 11 AM PT</small></a>
+        <a class="choice primary" href="#top"><b>Save my live build day &uarr;</b><small>Free &middot; 30 minutes &middot; Tue to Fri, 11 AM PT &middot; you keep it</small></a>
         <a class="choice" href="/sprint/"><b>Get more signed cases &rarr;</b><small>Your ad up in 24 hours &middot; $2,500 holiday sprint &middot; 10 firms</small></a>
         <a class="choice" href="/after-hours/"><b>Never miss an after-hours call &rarr;</b><small>AI intake &middot; Dec 18 to Jan 4</small></a>
         <a class="choice" href="/how-it-works/"><b>See how it works &rarr;</b><small>One step at a time</small></a>
