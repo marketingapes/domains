@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSDI Calculator: Estimate Your Disability Benefit and Back Pay | DoIHaveAClaim.ai</title>
+<link rel="canonical" href="https://doihaveaclaim.ai/ssdi/calculator/">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#071412">
+<meta name="ee-campaign" content="DIHAC-CLAIM-001">
+<meta name="ee-page-id" content="dihac-ssdi-calculator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DoIHaveAClaim.ai">
+<meta property="og:title" content="What could SSDI pay you? Two taps to a rough estimate.">
+<meta property="og:description" content="A rough monthly estimate and possible back pay, then a free check to see if a firm will take your claim.">
+<meta property="og:url" content="https://doihaveaclaim.ai/ssdi/calculator/">
+<meta name="description" content="Rough SSDI estimate from the 2026 Social Security benefit formula: pick what you earned, see a monthly range and possible back pay, then take the free 6-question check.">
+<script>/* Tag Manager on the production host only; previews load nothing. */
+if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain, sure. Like a friend who knows the system, not a law firm ad.
+   IDEA: a TikTok-style story. Every DIHAC page is a stack of full-screen cards you swipe up; the last card is the check.
+   PICTURE: one big drawn object per card (ID card, checklist, path) in electric blue on deep navy.
+   COLOUR and TYPE: navy #0a1730 ground, electric blue #1f6bff, mint #3ee6b0 for "fit". Figtree 800/400.
+   LAYOUT: snap-scrolling full-height cards, centered, progress rail on the right, button inside every card (no sticky bars). */
+:root{color-scheme:dark;--bg:#0a1730;--bg2:#0f2147;--ink:#f3f6ff;--mute:#a9b6d6;--blue:#1f6bff;--blue2:#5b93ff;--mint:#3ee6b0;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.card{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:72px 30px 40px 22px;overflow:hidden}
+.card:nth-child(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.in{width:min(460px,100%);text-align:center;display:grid;gap:18px;justify-items:center}
+.top{position:fixed;inset:0 0 auto 0;height:68px;display:flex;align-items:center;justify-content:center;padding:0 18px;z-index:5;background:linear-gradient(180deg,rgba(10,23,48,.95),rgba(10,23,48,0))}
+.logo{font-weight:800;font-size:16px;letter-spacing:-.01em}.logo b{color:var(--blue2)}
+.tag{display:none}
+.rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
+.rail button{width:6px;height:18px;border-radius:6px;border:0;background:rgba(255,255,255,.22);padding:0;cursor:pointer}
+.rail button.on{background:var(--blue);height:28px}
+h1,h2{margin:0;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,9vw,52px)}h2{font-size:clamp(30px,7.5vw,42px)}
+p{margin:0;color:var(--mute);max-width:36ch}
+.big{font-size:19px;color:var(--ink)}
+.lead{font-size:clamp(30px,7.5vw,44px)}
+#check{height:auto;min-height:100dvh}#check .in{gap:12px}#check .big{font-size:17px}
+.nextb{padding:10px 20px;min-height:44px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.art{width:min(300px,78vw);height:auto}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--blue);color:#fff;font:800 17px Figtree,sans-serif;padding:16px 28px;min-height:52px;cursor:pointer;box-shadow:0 10px 30px rgba(31,107,255,.45);text-decoration:none;display:inline-block}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.ghost{background:transparent;box-shadow:none;border:1.5px solid var(--line);color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px}
+.hint i{width:2px;height:26px;background:linear-gradient(var(--blue2),transparent);animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-6px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px;width:100%;text-align:center}
+.list li{display:flex;gap:12px;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink)}
+.list li span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:#062a20;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps{display:grid;gap:18px;width:100%;text-align:center}
+.steps div{display:grid;justify-items:center;gap:8px}
+.steps b{width:44px;height:44px;border-radius:14px;background:var(--blue);display:grid;place-items:center;font-size:18px}
+.steps strong{display:block;color:var(--ink)}.steps small{color:var(--mute);font-size:15px}
+.fine{font-size:12px;color:#7f8db0;width:100%;max-width:none;line-height:1.45}
+.fine a{color:var(--mute)}
+
+/* the check */
+.panel{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center;display:grid;gap:14px}
+.meta{display:flex;justify-content:center;gap:10px;font-size:13px;color:var(--mute)}
+.prog{height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q{font-size:21px;font-weight:800;line-height:1.2;color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;width:100%;text-align:left;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:52px;font:600 17px Figtree,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--blue2)}
+select,input{width:100%;font:16px Figtree,sans-serif;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#0c1b3a;color:var(--ink);min-height:52px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{font-size:22px;font-weight:800;line-height:1.2}.res.ok{color:var(--mint)}
+.back{background:none;border:0;color:var(--mute);font:14px Figtree,sans-serif;cursor:pointer;padding:6px 0;justify-self:center}
+.note{font-size:13px;color:var(--mint)}
+.sofia{font-size:15px;color:var(--mute)}.sofia a{color:var(--ink);font-weight:800}
+.qh{font-size:21px;font-weight:800;line-height:1.2;color:var(--ink);margin:0}.qh:focus{outline:none}
+.qs{font-size:14px;margin:0}
+#qBody select{margin-top:12px}
+#qBody .opts{display:grid;gap:10px;margin-top:12px}
+#qBody .opts button{appearance:none;width:100%;text-align:center;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:52px;font:600 17px Figtree,sans-serif;cursor:pointer}
+#qBody .opts button:hover{border-color:var(--blue2)}
+.result .btn{display:block;width:100%;margin:14px 0 4px;text-align:center}.result .qs{margin-top:10px}
+.backrow{margin:8px 0 0}.result b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}.result.good b{color:var(--mint)}.result p{margin-top:8px;max-width:none}
+.field{display:grid;gap:6px;margin-bottom:10px;text-align:center}.field label{font-size:14px;color:var(--mute)}
+input,select{text-align:center;text-align-last:center}
+.ferr{font-size:13px;color:#ff8f8f}.status.err{color:#ff8f8f}.status{font-size:14px;margin:8px 0 0}
+.preview-flag{font-size:13px;color:#ffd166;margin:0}
+#contactWrap{margin-top:14px}#submitBtn{width:100%}#submitBtn:disabled{opacity:.6}
+.disclosure{font-size:12px;color:#8f9cbd;line-height:1.45;margin:10px 0 0;max-width:none}.disclosure a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.hint i{animation:none}}
+@media(max-height:640px){.card{padding-top:64px}.art{width:200px}h1{font-size:34px}h2{font-size:28px}}
+.result.kind{border:1px solid rgba(245,197,66,.35);background:rgba(245,197,66,.06);border-radius:20px;padding:18px}.result.kind .match{color:#f5c542;background:rgba(245,197,66,.12);border-color:rgba(245,197,66,.35)}.btn.ghost.wide{margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#leadForm .field{margin-bottom:8px}#leadForm input{min-height:52px;text-align:left;text-align-last:left;padding:0 16px;width:100%}
+.sent{list-style:none;margin:12px auto 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:440px}.sent li{font-size:13px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:var(--ink)}.sent li::before{content:"\2713  ";color:var(--mint);font-weight:700}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="v2">
+.top{padding-top:env(safe-area-inset-top)}.card{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.fs{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));width:36px;height:36px;border-radius:12px;border:1px solid rgba(117,240,189,.22);background:rgba(7,20,18,.5);color:#b8ffdc;display:grid;place-items:center;cursor:pointer}
+.fs[hidden]{display:none}
+.fs:focus-visible{outline:3px solid #64ddeb;outline-offset:2px}
+/* v2 look, DIHAC brand: deep green-black night, mint primary, aqua accent. Glass check card, live "matching" canvas. */
+:root{--bg:#071412;--bg2:#0b201c;--glass:rgba(14,40,34,.58);--edge:rgba(117,240,189,.22);--blue:#75f0bd;--blue2:#b8ffdc;--mint:#75f0bd;--aqua:#64ddeb;--ink:#f3f8f4;--mute:#a8bbb4;--line:rgba(117,240,189,.18)}
+body{background:var(--bg);color:var(--ink)}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.feed{position:relative;z-index:1}
+.card{background:transparent!important;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 70% at 50% -10%,rgba(117,240,189,.18),transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,rgba(100,221,235,.10),transparent 60%)}
+#check::before{background:
+  linear-gradient(180deg,rgba(7,20,18,.30) 0%,rgba(7,20,18,.80) 36%,var(--bg) 76%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-960.jpg) center 18%/cover no-repeat}
+@media(min-width:900px){#check::before{background:
+  linear-gradient(90deg,var(--bg) 0%,rgba(7,20,18,.86) 45%,rgba(7,20,18,.30) 100%),
+  url(https://besttortlawyers.com/assets/ssdi/hero-woman-phone-1472.jpg) right center/cover no-repeat}}
+h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
+h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
+.logo{font-size:21px;color:#fff}.logo b{color:var(--mint)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;color:var(--blue2);background:rgba(117,240,189,.10);border:1px solid var(--edge);padding:8px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(117,240,189,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(117,240,189,0)}100%{box-shadow:0 0 0 0 rgba(117,240,189,0)}}
+.panel{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);border-radius:28px;padding:22px}
+.meta{font-size:12px;color:var(--mute)}
+.prog{height:8px;background:rgba(255,255,255,.08)}.prog i{background:linear-gradient(90deg,var(--mint),var(--aqua))}
+.qh{font-size:22px}
+#qBody .opts{gap:12px}
+#qBody .opts button{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;min-height:58px;font-size:18px;transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:hover,#qBody .opts button:focus-visible{border-color:var(--mint);background:rgba(117,240,189,.14);transform:translateY(-1px)}
+select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-radius:14px;color:var(--ink);min-height:56px;font-size:17px}
+.btn{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;box-shadow:0 14px 40px rgba(117,240,189,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.05)}
+.ghost{background:rgba(255,255,255,.04)!important;box-shadow:none!important;border:1px solid var(--edge);color:var(--ink)!important}
+.result.good b{color:var(--mint)}
+.result:focus,.result:focus-visible{outline:none}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,#qBody .opts button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.list li{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.list li span{background:var(--mint);color:#062a20}
+.steps b{background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20}
+.art{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)) hue-rotate(-70deg) saturate(.9)}
+.rail button.on{background:linear-gradient(180deg,var(--mint),var(--aqua))}
+.big{font-size:19px;line-height:1.5}.list li{font-size:18px}.steps small{font-size:16px}
+.sofia{font-size:15px}.sofia a{color:var(--mint)}
+.fine,.disclosure{color:#87a49a}.fine a,.disclosure a{color:var(--mute)}
+/* screen entrance */
+.card .in>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.card.seen .in>*{opacity:1;transform:none}
+.card.seen .in>*:nth-child(2){transition-delay:.06s}.card.seen .in>*:nth-child(3){transition-delay:.12s}
+.card.seen .in>*:nth-child(4){transition-delay:.18s}.card.seen .in>*:nth-child(5){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.card .in>*{opacity:1;transform:none;transition:none}.kicker i{animation:none}#net{display:none}}
+.result .match{display:inline-block;font:700 12px/1 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#062a20;background:var(--mint);padding:7px 11px;border-radius:999px;margin-bottom:10px}
+.result.good b{font-size:21px}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .mk{height:44px;width:auto;display:block}
+/* motion: the match moment plays the traffic light (red, yellow, green check) above the result */
+.result.good::before{content:"";display:block;width:44px;height:72px;margin:0 auto 12px;background:url(/assets/brand/mark-animated.svg) center/contain no-repeat;animation:matchpop .55s cubic-bezier(.2,1.4,.4,1) both}
+.result.good{animation:matchin .45s ease-out both}
+@keyframes matchpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes matchin{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+#qBody .opts button{transition:transform .15s,border-color .15s,background .15s}
+#qBody .opts button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.result.good,.result.good::before{animation:none}}
+</style>
+<style>
+.calc .q{font-weight:800;font-size:17px;margin:4px 0 8px;text-align:left}
+.calc .opts{grid-template-columns:1fr 1fr;margin-top:0}
+.calc .opts button{appearance:none;width:100%;text-align:center;border:1.5px solid var(--edge);background:rgba(255,255,255,.05);color:var(--ink);border-radius:14px;padding:12px 8px;min-height:50px;font:600 16px Figtree,sans-serif;cursor:pointer}
+.calc .opts button[aria-pressed="true"]{border-color:var(--mint);background:rgba(117,240,189,.14)}
+.calc .res{display:grid;gap:6px;margin-top:14px;text-align:center}
+.calc .num{font-size:clamp(34px,9vw,46px);font-weight:800;line-height:1.05;color:var(--mint)}
+.calc .sub{font-size:14px;color:var(--mute)}
+.calc .bp{font-size:17px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">SSDI estimate</span></header>
+<script>
+{
+  /* Audience mirror (production only): every screen viewed and every check step goes to Meta + TikTok as custom
+     events with claim_type, so people who only scroll still build the SSDI audience. No answers, no PII. */
+  const AUD={ee_screen_view:'DIHAC_Screen',ee_cta_click:'DIHAC_CTA',calc_estimate:'DIHAC_Calc',quiz_start:'DIHAC_CheckStart',quiz_step:'DIHAC_CheckStep',
+    /* no result events (qualified / not a fit) go to ad platforms: screening outcomes stay first-party */firm_page_click:'DIHAC_FirmClick',search_fallback_click:'DIHAC_Search'};
+  /* TikTok can only optimize on standard events: check start = Contact (CONSULT), once per page load. */
+  const TT_STD={quiz_start:'Contact'},sent={};
+  if(location.hostname==='doihaveaclaim.ai'){
+    window.dataLayer=window.dataLayer||[];const dl=window.dataLayer,orig=dl.push.bind(dl);
+    const send=e=>{const n=e&&AUD[e.event];if(!n)return;const p={claim_type:'ssdi',page_id:e.page_id||'',screen:e.screen||'',step:e.step||'',lane:e.lane||'',result:e.result||''};
+      let k=0;const t=setInterval(()=>{k++;const ok=typeof window.fbq==='function'||(window.ttq&&window.ttq.track);
+        if(ok||k>40){clearInterval(t);try{if(typeof window.fbq==='function'){window.fbq('trackCustom',n,p);/* Meta core setup drops custom events on this domain; check start also goes as standard ViewContent, once per load, so SSDI ads can optimize on it */if(e.event==='quiz_start'&&!window.__eeVC){window.__eeVC=1;window.fbq('track','ViewContent',{content_name:'ssdi_check'});}}}catch(_){}try{if(window.ttq&&window.ttq.track){window.ttq.track(n,p);const sd=TT_STD[e.event];if(sd&&!sent[sd]){sent[sd]=1;window.ttq.track(sd,{content_name:'ssdi_check',content_type:'product'});}}}catch(_){}}},250);};
+    dl.forEach(send);dl.push=function(){for(const e of arguments)send(e);return orig.apply(null,arguments);};
+  }
+}
+</script>
+<main class="feed" id="feed">
+<section class="card" data-screen="calc" id="calc" aria-label="SSDI estimate">
+  <div class="in">
+    <span class="kicker"><i></i>Free · 2 taps · No sign up</span>
+    <h1 class="lead">What could SSDI pay you?</h1>
+    <div class="panel calc">
+      <p class="q" id="q1">About what did you earn a year when you were working full time?</p>
+      <div class="opts" role="group" aria-labelledby="q1" id="pay">
+        <button type="button" data-v="20000">Under $25k</button><button type="button" data-v="32000">$25k–$40k</button>
+        <button type="button" data-v="47000">$40k–$55k</button><button type="button" data-v="62000">$55k–$70k</button>
+        <button type="button" data-v="80000">$70k–$90k</button><button type="button" data-v="110000">$90k or more</button>
+      </div>
+      <p class="q" id="q2" style="margin-top:14px">When did you stop working?</p>
+      <div class="opts" role="group" aria-labelledby="q2" id="stop">
+        <button type="button" data-v="6">Under a year ago</button><button type="button" data-v="12">A year or more ago</button>
+      </div>
+      <div class="res" id="res" aria-live="polite" hidden>
+        <span class="sub">Rough monthly estimate</span>
+        <span class="num" id="mo"></span>
+        <span class="bp" id="bp"></span>
+        <a class="btn" id="go" href="/ssdi/">See if a firm will take my claim <span aria-hidden="true">→</span></a>
+        <span class="sub">Free 6-question check. You see your answer before anyone asks for your number.</span>
+      </div>
+    </div>
+    <p class="fine">Rough estimate only, from the 2026 Social Security benefit formula. Your real number is in your Social Security statement at <a href="https://www.ssa.gov/myaccount/">ssa.gov/myaccount</a>. Not a law firm. Not legal advice. Not affiliated with SSA. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
+  </div>
+</section>
+<section class="card" data-screen="how" aria-label="How the estimate works">
+  <div class="in">
+    <h2 class="lead">How this estimate works</h2>
+    <p class="big">SSDI pays a share of your average past earnings: 90% of the first $1,286 a month, 32% up to $7,749, and 15% above that (2026 formula). Real benefits use your indexed earnings record, so yours may be higher or lower.</p>
+    <p class="big">Back pay can cover up to 12 months before you apply, after a 5-month waiting period. Waiting to apply can cost you months.</p>
+    <a class="btn" href="#calc">Back to my estimate <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  const B1=1286,B2=7749,MAX=184500;
+  const pia=a=>Math.floor((.9*Math.min(a,B1)+.32*Math.max(0,Math.min(a,B2)-B1)+.15*Math.max(0,a-B2))*10)/10;
+  const fmt=n=>'$'+(Math.round(n/10)*10).toLocaleString('en-US');
+  let pay=0,stop=0,sent=false;
+  const dl=window.dataLayer=window.dataLayer||[];
+  function pick(group,btn){group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));}
+  function draw(){
+    if(!pay||!stop)return;
+    const p=pia(Math.min(pay,MAX)/12),lo=p*.8,hi=p*1.05;
+    document.getElementById('mo').textContent=fmt(lo)+' – '+fmt(hi);
+    document.getElementById('bp').textContent=stop>=12?'Back pay could reach about $'+(Math.round(p*12/1000)*1000).toLocaleString('en-US')+' if you apply now.':'Back pay builds each month you wait to apply.';
+    document.getElementById('res').hidden=false;
+    const go=document.getElementById('go'),q=new URLSearchParams(location.search);q.set('from','calc');go.href='/ssdi/?'+q.toString();
+    if(!sent){sent=true;dl.push({event:'calc_estimate',page_id:'dihac-ssdi-calculator'});}
+  }
+  document.getElementById('pay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pay=+b.dataset.v;pick(e.currentTarget,b);draw();});
+  document.getElementById('stop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop=+b.dataset.v;pick(e.currentTarget,b);draw();});
+  document.getElementById('go').addEventListener('click',()=>dl.push({event:'ee_cta_click',page_id:'dihac-ssdi-calculator'}));
+  dl.push({event:'ee_screen_view',page_id:'dihac-ssdi-calculator',screen:'calc'});
+  const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.2});
+  document.querySelectorAll('.card').forEach(el=>seenIO.observe(el));
+
+})();
+</script>
+</body>
+</html>
