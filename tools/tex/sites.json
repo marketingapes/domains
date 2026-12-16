@@ -1,0 +1,18 @@
+{
+  "assistant_id": "bd12f6db-c788-4504-9e40-104d878a3aa3",
+  "vapi_public_key": "28268245-4ca4-4fc2-8d3d-4d77a0d4c55b",
+  "human_line": "+12135137977",
+  "human_line_label": "(213) 513-7977",
+  "sites": [
+    {"dir":"ma","domain":"marketingapes.com","name":"Marketing Apes","gtm":"GTM-NMVJ33","home":false,"accent":"#ff6b35","context":"This is the main Marketing Apes site. Visitors are business owners and agencies sizing up an AI-run marketing partner.","line":"Replace your agency with a Marketing Ape."},
+    {"dir":"lfma","domain":"lawfirmmarketingapes.com","name":"Law Firm Marketing Apes","gtm":"GTM-NWVHNTVK","home":false,"accent":"#3dff8a","context":"This is the law firm site. Visitors are law firm owners, managing partners and intake leads.","line":"Replace your legal agency with a Marketing Ape, and own your own."},
+    {"dir":"kg","domain":"kylegosselin.com","name":"Kyle Gosselin","gtm":"GTM-W3CTJQ","home":false,"accent":"#ff6b35","context":"This is Kyle's own founder site. Visitors want to know who Kyle is and what he builds.","line":"Kyle's voice. Tex's manners."},
+    {"dir":"kylepractor","domain":"kylepractor.com","name":"Kylepractor","gtm":"GTM-T64ZXGX","home":false,"accent":"#ff6b35","context":"This is Kylepractor, Kyle's voice brand for A.I. optimizations. Visitors came for the fun side of Kyle.","line":"Digital marketing alignments, now in Kyle's voice."},
+    {"dir":"leadapes","domain":"leadapes.com","name":"Lead Apes","gtm":"GTM-M2CL2M7","home":false,"accent":"#ff6b35","context":"This is Lead Apes, the lead generation side of Marketing Apes. Visitors are businesses that want more people calling them.","line":"Every person who calls gets answered."},
+    {"dir":"dma","domain":"digitalmarketingapes.com","name":"Digital Marketing Apes","gtm":"GTM-WWD65KF","home":true,"accent":"#ff6b35","context":"This is Digital Marketing Apes. Visitors are businesses looking for digital marketing help.","line":"Replace your agency with a Marketing Ape."},
+    {"dir":"seoapes","domain":"seoapes.com","name":"SEO Apes","gtm":"GTM-WG545JLN","home":true,"accent":"#ff6b35","context":"This is SEO Apes. Visitors are businesses that want to be found on Google and in A.I. answers.","line":"Get found. Then get answered."},
+    {"dir":"reapes","domain":"realestateapes.com","name":"Real Estate Apes","gtm":"GTM-PQNL6XLC","home":true,"accent":"#ff6b35","context":"This is Real Estate Apes. Visitors are agents, brokers and teams. They miss calls while they are showing homes.","line":"Answer every buyer, even mid-showing."},
+    {"dir":"dental","domain":"dentalmarketingapes.com","name":"Dental Marketing Apes","gtm":"GTM-MDHGKQV","home":true,"accent":"#ff6b35","context":"This is Dental Marketing Apes. Visitors are dental practice owners and office managers. If a patient reaches you, use the wrong-person rule.","line":"Your front desk, answered after hours."},
+    {"dir":"health","domain":"healthcaremarketingapes.com","name":"Healthcare Marketing Apes","gtm":"GTM-MFHZTNVV","home":true,"accent":"#ff6b35","context":"This is Healthcare Marketing Apes. Visitors are practice and clinic owners. If a patient reaches you, use the wrong-person rule. Never discuss anyone's health.","line":"Every call answered. No hold music."}
+  ]
+}
