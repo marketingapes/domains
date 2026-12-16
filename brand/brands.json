@@ -1,0 +1,377 @@
+{
+  "about": "One row per brand: where its logo lives and how each channel gets the new one. Read by tools/brand_swap.py. Facebook Page ids read from Meta via Ryze on 2026-12-13.",
+  "brands": {
+    "btl": {
+      "name": "Best Tort Lawyers",
+      "site_folder": "btl",
+      "tile_bg": "#0b1f3a",
+      "old_logo_refs": [
+        "/assets/btl-seal.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "222081604317115",
+          "page": "Best Tort Lawyers"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@besttortlawyers"
+        },
+        "google_ads_logo": {
+          "how": "api",
+          "via": "Google Ads business logo asset (Ryze), on yes",
+          "customer": "945-563-5555"
+        }
+      }
+    },
+    "nil": {
+      "name": "Nearest Injury Lawyers",
+      "site_folder": "nil",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "1275847145612714",
+          "page": "Nearest Injury Lawyers"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@nearestinjurylawyers"
+        },
+        "youtube": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "NIL YouTube"
+        }
+      }
+    },
+    "dihac": {
+      "name": "DoIHaveAClaim.ai",
+      "site_folder": "dihac",
+      "tile_bg": "#0b0b0b",
+      "old_logo_refs": [
+        "/assets/brand/mark-animated.svg",
+        "/assets/brand/mark.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "1145894278606476",
+          "page": "Doihaveaclaim.ai"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@doihaveaclaim"
+        }
+      }
+    },
+    "lfma": {
+      "name": "Law Firm Marketing Apes",
+      "site_folder": "lfma",
+      "tile_bg": "#0b0b0b",
+      "old_logo_refs": [
+        "/assets/mascot-tie.png",
+        "/assets/portal/ape-logo.jpg",
+        "../assets/portal/ape-logo.jpg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "272050765993898",
+          "page": "Law Firm Marketing Apes"
+        },
+        "tiktok": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "LFMA TikTok (if one exists)"
+        }
+      }
+    },
+    "ma": {
+      "name": "Marketing Apes",
+      "site_folder": "ma",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/assets/network/ape-logo.jpg",
+        "https://marketingapes.com/assets/network/ape-logo.jpg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "137455619624058",
+          "page": "Marketing Apes"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@marketingapes"
+        },
+        "linkedin": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "Marketing Apes LinkedIn page"
+        }
+      },
+      "skip_paths": [
+        "campaign-sprint/demo"
+      ]
+    },
+    "kg": {
+      "name": "Kyle Gosselin",
+      "site_folder": "kg",
+      "tile_bg": "#0b0b0b",
+      "old_logo_refs": [],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "257753357643105",
+          "page": "Kyle Gosselin (kylepractor)"
+        },
+        "youtube": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@KyleGosselin"
+        },
+        "linkedin": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "linkedin.com/in/kylegosselin"
+        },
+        "x": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@kylepractor"
+        }
+      }
+    },
+    "sliq": {
+      "name": "Smart Life Insurance Quote",
+      "site_folder": "sliq",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "1278677531985470",
+          "page": "Smart Life Insurance Quote"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@smartlifeinsurancequote"
+        }
+      }
+    },
+    "tnt": {
+      "name": "Toned N Tasty",
+      "site_folder": "tnt",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [],
+      "note": "Live site is its own app (marketingapes/tonedntasty-site); this folder is a stub",
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "359202500830491",
+          "page": "Toned 'N Tasty"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@tonedntasty"
+        },
+        "youtube": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@Tonedntasty"
+        }
+      }
+    },
+    "fplb": {
+      "name": "For Pets Like Blue",
+      "site_folder": "fplb",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/images/logo.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "102827688131548",
+          "page": "For Pets Like Blue"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "For Pets Like Blue Instagram"
+        },
+        "youtube": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@ForPetsLikeBlue"
+        }
+      }
+    },
+    "cgg": {
+      "name": "Crazy Golf Game",
+      "site_folder": "cgg",
+      "tile_bg": "#0b0b0b",
+      "old_logo_refs": [
+        "/images/brand/logo-v4-light.svg",
+        "/images/brand/logo-v4-stacked-light.svg",
+        "/images/brand/mark-v4.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "518877748158905",
+          "page": "Crazy Golf Game"
+        },
+        "x": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@crazygolfgame"
+        }
+      }
+    },
+    "ddm": {
+      "name": "Discount Deal Me",
+      "site_folder": "ddm",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/images/logo.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "171195879714869",
+          "page": "Discount Deal Me"
+        },
+        "instagram": {
+          "how": "manual",
+          "why": "manual upload (no API for this profile photo)",
+          "account": "@discountdealme"
+        }
+      }
+    },
+    "px": {
+      "name": "Pillow Exchange",
+      "site_folder": "px",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/images/logo.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "326146494261183",
+          "page": "Pillow Exchange"
+        }
+      }
+    },
+    "ri": {
+      "name": "Research Investigation",
+      "site_folder": "ri",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/images/logo.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "270238569496019",
+          "page": "Research Investigation"
+        }
+      }
+    },
+    "toss": {
+      "name": "Toss Sports",
+      "site_folder": "toss",
+      "tile_bg": "#ffffff",
+      "old_logo_refs": [
+        "/images/logo.svg"
+      ],
+      "channels": {
+        "site": {
+          "how": "api",
+          "via": "this repo, branch + PR, deploys on merge"
+        },
+        "facebook": {
+          "how": "api",
+          "via": "Meta Graph POST /{page}/picture (Ryze now, Render app later)",
+          "page_id": "673539725994736",
+          "page": "Toss Sports"
+        }
+      }
+    }
+  }
+}
