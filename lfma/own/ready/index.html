@@ -47,7 +47,7 @@
       <p class="body" style="margin-top:10px">Sofia picks up. Play someone who was just in a car accident and hear how she handles it.</p>
       <div class="actions">
         <a class="btn ghost" href="#start">Start my $499 Sofia test</a>
-        <a class="btn ghost" href="#live">Join the live build at 1 PM PT</a>
+        <a class="btn ghost" href="#start" data-pick="demo">Sign up for the 1 PM live demo</a>
       </div>
       <a class="next" href="#how">How it works &darr;</a>
     </div></div>
@@ -116,9 +116,9 @@
     <div class="wrap"><div class="inner">
       <span class="step">Live today &middot; 1 PM Pacific</span>
       <h2>Watch me build a campaign <em>live with AI.</em></h2>
-      <p class="body">An entire lead generation campaign, page to Sofia to tracking, built in front of you in 45 minutes. Pick &#8220;Just the 1 PM demo&#8221; below and I&#8217;ll text you the link.</p>
+      <p class="body">An entire lead generation campaign, page to Sofia to tracking, built in front of you in 45 minutes. It&#8217;s sign-up only. Sign up below and I&#8217;ll send you the link.</p>
       <div class="actions">
-        <a class="btn" href="#start">Save my spot at 1 PM</a>
+        <a class="btn" href="#start" data-pick="demo">Sign up for the 1 PM live demo</a>
         <a class="btn ghost" href="tel:+12029329700" data-call>Call the demo first</a>
       </div>
       <a class="next" href="#start">Start &darr;</a>
@@ -151,6 +151,8 @@
     </div></div>
   </section>
 </main>
+<script>(function(){var s=document.getElementById('fTime');if(!s)return;var D='Just the 1 PM PT demo today';function pick(){s.value=D;}if(/[?&]pick=demo/.test(location.search)||location.hash==='#demo'){pick();var st=document.getElementById('start');if(st)st.scrollIntoView();}document.addEventListener('click',function(e){var a=e.target.closest('[data-pick="demo"]');if(a)pick();});})();</script>
+
 <div class="wrap">
   <footer>
     <p>Law Firm Marketing Apes is a marketing company run by Kyle Gosselin with AI supporting the work. It is not a law firm and gives no legal advice. Sofia is an AI intake assistant, not an attorney. The demo line uses a made-up caller and a made-up firm. Each firm&#8217;s counsel approves all advertising and screening criteria.</p>
