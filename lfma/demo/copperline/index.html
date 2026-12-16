@@ -335,13 +335,13 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
         </form>
         <div class="card done" id="done" role="status" aria-live="polite">
           <span class="ok">Demo · Request received</span>
-          <h2>Here's what would happen next</h2>
+          <h2>Sofia is calling you in about a minute</h2>
           <ol>
-            <li>A text from the firm arrives right away.</li>
-            <li>Sofia, the firm's AI intake assistant, calls within about a minute to hear what happened.</li>
-            <li>If it fits, she connects the person to the intake team, or they confirm by text and it goes to the firm.</li>
+            <li>A text from Copperline is on its way to your phone now.</li>
+            <li>Sofia, the firm's AI intake assistant, calls you from (619) 539-1455 to hear what happened.</li>
+            <li>If it fits, she connects you live to the intake team.</li>
           </ol>
-          <p class="small">This is a demo, so nothing was sent or saved.</p>
+          <p class="small" id="donenote">This is a demo. Copperline is a made-up firm, the call is recorded, and nothing goes to a real law firm.</p>
           <a class="btn line" href="firm-view/">See what the firm sees</a>
           <a class="btn line" href="campaign/" style="margin-top:10px">See the sample campaign</a>
         </div>
@@ -463,10 +463,15 @@ footer .legal{border-top:1px solid #1a2840;padding-top:22px;font-size:12px}
   // reveal on scroll
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.add('in')},(i%4)*70);io.unobserve(el)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
-  // demo form: checks name and phone, then shows the demo message. Sends nothing anywhere.
+  // demo form: checks the fields, then posts to the Copperline demo scenario (text, then Sofia calls from the 619 demo line).
+  var HOOK='https://hook.us2.make.com/4ch2yiygza56zuxlt4qdzhpomnh5kxsk';
   var f=document.getElementById('f');
   f.onsubmit=function(e){e.preventDefault();var ok=true;['name','phone','injured','lawyer'].forEach(function(n){var el=f.elements[n];var w=el.parentNode;if(!el.value.trim()){w.classList.add('err');ok=false}else w.classList.remove('err')});
-    if(!ok)return;f.style.display='none';var d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'center',behavior:'smooth'})};
+    if(!ok)return;
+    var p=new URLSearchParams();['name','phone','injured','lawyer'].forEach(function(n){p.append(n,f.elements[n].value.trim())});
+    p.append('consent','yes');p.append('demo','copperline');p.append('is_test','true');p.append('page',location.href.split('?')[0]);p.append('submitted_at',new Date().toISOString());
+    try{fetch(HOOK,{method:'POST',body:p}).catch(function(){document.getElementById('donenote').textContent='Something went wrong sending this. You can call Sofia right now at (619) 539-1455.'})}catch(_){}
+    f.style.display='none';var d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'center',behavior:'smooth'})};
 })();
 </script>
 </body>
