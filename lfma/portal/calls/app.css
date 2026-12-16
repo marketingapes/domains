@@ -1,0 +1,8 @@
+/* Transfer proof page: the Perspective CRM look (../ssdi/app.css) plus a few call-card pieces. */
+@import url("../ssdi/app.css?v=20261209g");
+.hero{max-width:720px;margin:0 auto 1rem;text-align:center}.hero h1{margin:.2rem 0 .4rem}
+.lead .row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.talk{text-align:right;min-width:6.5rem}.talk b{display:block;font-size:1.25rem}
+.summary{margin:.6rem 0;line-height:1.45}
+audio{width:100%;max-width:420px}
+#main{max-width:760px;margin:0 auto}
