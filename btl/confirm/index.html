@@ -31,6 +31,7 @@ h1{font-size:1.5rem;line-height:1.25;margin:0 0 8px;color:#0f2338}
 .row b{text-align:right;word-break:break-word;font-weight:600}
 .btn{display:block;width:100%;min-height:60px;border:0;border-radius:999px;background:#1f6bff;color:#fff;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer}
 .btn:disabled{opacity:.65;cursor:wait}
+.btn.talk{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0 0}
 .fine{font-size:.8rem;line-height:1.45;color:#5b6b7e;margin:14px 0 0;text-align:left}
 .fine a{color:#1f4fbf}
 .status{min-height:1.2em;margin:12px 0 0;font-size:.95rem;color:#b3261e}
@@ -65,6 +66,10 @@ footer nav a{margin:0 7px;white-space:nowrap}
     <p class="ok" aria-hidden="true">✓</p>
     <h1>You’re confirmed.</h1>
     <p class="lede" id="doneText">Your information was sent to the firm to get your claim started. They’ll reach out within 24 business hours. Keep your phone nearby.</p>
+    <div id="talk" hidden>
+      <a class="btn talk" id="talkLink" href="#">Talk to the firm now</a>
+      <p class="fine" style="text-align:center" id="talkNote"></p>
+    </div>
     <p class="fine" style="text-align:center">This is not a legal determination, and nothing is guaranteed. The firm decides whether it can take your case.</p>
   </section>
 
@@ -87,6 +92,24 @@ footer nav a{margin:0 7px;white-space:nowrap}
   var t = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
   var prod = location.hostname === 'besttortlawyers.com';
   var lead = null, busy = false;
+  /* Talk now: after Submit, a confirmed lead can tap to call the firm's intake line. Shown only for a campaign
+     with a number the firm has confirmed is answered. tel is E.164, shown is what the person reads, hours is optional.
+     An empty tel keeps the button hidden. We never place the call: the person dials. */
+  var TALK = {
+    'GLASSMAN-SSDI-002': { tel: '', shown: '', who: 'Jeffrey Glassman Injury Lawyers', hours: '' },
+    'BTL-SSDI-001': { tel: '', shown: '', who: 'a disability advocate', hours: '' }
+  };
+  function talk(j) {
+    var c = TALK[(j && j.campaign_id) || (lead && lead.campaign_id) || ''];
+    if (!c || !/^\+1\d{10}$/.test(c.tel)) return;
+    var a = $('talkLink'); a.href = 'tel:' + c.tel; a.textContent = 'Talk now: ' + c.shown;
+    $('talkNote').textContent = 'Tap to call ' + c.who + (c.hours ? ' (' + c.hours + ')' : '') + '. Or wait, and they’ll reach out.';
+    a.addEventListener('click', function () {
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: 'talk_now_click', page_id: 'btl-confirm', campaign_id: (j && j.campaign_id) || (lead && lead.campaign_id) || '', lead_id: (j && j.lead_id) || '' });
+    });
+    $('talk').hidden = false;
+  }
   function show(id) { ['loading', 'confirm', 'done', 'bad'].forEach(function (k) { $(k).hidden = k !== id; }); w.scrollTo(0, 0); }
   function row(label, value) { if (!value) return; var r = d.createElement('div'); r.className = 'row'; var s = d.createElement('span'); s.textContent = label; var b = d.createElement('b'); b.textContent = value; r.appendChild(s); r.appendChild(b); $('rows').appendChild(r); }
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(t)) { show('bad'); return; }
@@ -97,7 +120,7 @@ footer nav a{margin:0 7px;white-space:nowrap}
   d.head.appendChild(tf);
 
   function finished(j, first) {
-    show('done');
+    show('done'); talk(j);
     if (lead && lead.brand === 'none') $('doneText').textContent = 'Your information was sent to a participating law firm to get your claim started. They’ll reach out within 24 business hours. Keep your phone nearby.';
     /* The conversion: once per lead per browser, real leads only. No personal data. */
     if (!first || !j || j.test || !/^BTLK-[0-9A-F]{10}$/.test(j.lead_id || '')) return;
