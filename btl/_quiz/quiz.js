@@ -21,7 +21,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   /* ---- attribution: UTMs, click ids, platform ad ids (90 days), first-party cookies. IDs only. ---- */
-  var AK = 'btl_attr_v1', CLICK = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','gbraid','wbraid','ttclid'],
+  var AK = 'btl_attr_v1', CLICK = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','gbraid','wbraid','ttclid','msclkid'],
       ADIDS = ['campaign_id','adset_id','adgroup_id','ad_id'];
   function okId(v) { return typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(v) && !/^__|__$|^\{/.test(v); }
   (function remember() {
@@ -40,6 +40,10 @@
     if (!fbc && o.fbclid && s) fbc = 'fb.1.' + s.at + '.' + o.fbclid;
     if (fbp) o.fbp = fbp; if (fbc) o.fbc = fbc; if (ttp) o.ttp = ttp; if (gcl) o.gcl_aw = gcl;
     if (ga.length >= 4) o.ga_client_id = ga.slice(-2).join('.');
+    /* ee-click.js visitor id (cookie shared across besttortlawyers.com, or window.eeClick when the page loads it). Additive: only fills what is missing. */
+    var ee = {}; try { ee = window.eeClick && typeof window.eeClick.fields === 'function' ? window.eeClick.fields() : {}; } catch (e) {}
+    var eid = ee.ee_id || cookie('ee_id'); if (eid && /^[a-z0-9]{10,16}$/.test(eid)) o.ee_id = eid;
+    ['gbraid', 'wbraid', 'msclkid', 'fbp', 'fbc'].forEach(function (k) { if (ee[k] && !o[k]) o[k] = String(ee[k]).slice(0, 250); });
     o.source_site = location.hostname;
     return o;
   }

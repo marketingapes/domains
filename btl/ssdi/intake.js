@@ -84,6 +84,12 @@
   function tracking() {
     var q = new URLSearchParams(location.search), o = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid'].forEach(function (k) { var v = q.get(k); if (v) o[k] = v.slice(0, 250); });
+    /* Also the click IDs and browser IDs /assets/ee-click.js already keeps in its first-party cookie and localStorage
+       (gbraid, wbraid, msclkid, _fbp as fbp, _fbc as fbc, the visitor id ee_id). Additive only: the URL values above win. */
+    try {
+      var ee = window.eeClick && typeof window.eeClick.fields === 'function' ? window.eeClick.fields() : {};
+      ['gbraid', 'wbraid', 'msclkid', 'fbp', 'fbc', 'ee_id'].forEach(function (k) { if (ee[k] && !o[k]) o[k] = String(ee[k]).slice(0, 250); });
+    } catch (e) {}
     return o;
   }
   function fieldErr(id, msg) { var e = document.getElementById(id + '-e'); if (e) e.textContent = msg || ''; }
