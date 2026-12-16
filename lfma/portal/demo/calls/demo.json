@@ -1,0 +1,136 @@
+{
+ "schema": "perspective-transfers/v1",
+ "client": "copperline",
+ "firm": "Copperline Injury Law",
+ "generated_at": "",
+ "cache_seconds": 60,
+ "read_only": true,
+ "real_conversation_seconds": 180,
+ "data_notes": {
+  "calls": "Every call we transferred to your intake line, recorded by CallRail. New calls appear within about 15 minutes.",
+  "talk": "Talk time is how long the call lasted once your line rang.",
+  "demo": "Demo: Copperline Injury Law, Jordan and every caller here are made up. Jordan's call plays a short sample; in a firm's live view every recorded call plays."
+ },
+ "viewer": {
+  "email": "",
+  "role": "demo",
+  "contact": true
+ },
+ "counts": {
+  "transfers": 7,
+  "answered": 6,
+  "real_conversations": 5,
+  "talk_minutes": 65.2,
+  "recordings": 7,
+  "test_calls": 1,
+  "last_call_at": "2026-12-15T22:41:00Z"
+ },
+ "calls": [
+  {
+   "at": "2026-12-15T22:41:00Z",
+   "seconds": 842,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": true,
+   "has_recording": true,
+   "summary": "Jordan was T-boned by a driver who ran a red light in Phoenix last night. Back injury, taken to the ER by ambulance, police report made, no lawyer yet. Sofia screened the call and transferred Jordan live to Maya at intake.",
+   "audio": "audio/jordan-transfer.mp3",
+   "prequal_audio": "audio/jordan-prequal.mp3"
+  },
+  {
+   "at": "2026-12-15T17:12:00Z",
+   "seconds": 611,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": true,
+   "has_recording": true,
+   "summary": "Rear-ended at a stoplight in Mesa two days ago. Neck and shoulder pain, saw urgent care, the other driver's insurer has already called. Wants to know what to say to the adjuster."
+  },
+  {
+   "at": "2026-12-14T03:05:00Z",
+   "seconds": 1127,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": true,
+   "has_recording": true,
+   "summary": "Passenger in a rideshare that was hit on the I-10 late on a Saturday night. Broken wrist, surgery scheduled. Called after hours; Sofia answered and transferred to the on-call intake line."
+  },
+  {
+   "at": "2026-12-12T19:48:00Z",
+   "seconds": 96,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": false,
+   "has_recording": true,
+   "summary": "Fender bender in a parking lot, no injuries. Intake explained the firm handles injury cases and offered a referral for property damage."
+  },
+  {
+   "at": "2026-12-11T15:30:00Z",
+   "seconds": 734,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": true,
+   "has_recording": true,
+   "summary": "Hit by a delivery van while crossing in a crosswalk in Tempe. Leg injury, still in physical therapy, has photos and two witnesses."
+  },
+  {
+   "at": "2026-12-09T23:58:00Z",
+   "seconds": 38,
+   "answered": false,
+   "voicemail": true,
+   "line": "Copperline intake",
+   "answered_by": "",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": false,
+   "has_recording": true,
+   "summary": "Intake line went to voicemail at 4:58 PM local time. Sofia left the caller's name and claim type on the message and texted the caller that the firm will call back."
+  },
+  {
+   "at": "2026-12-08T16:20:00Z",
+   "seconds": 503,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": false,
+   "linked_to_lead": true,
+   "real_conversation": true,
+   "has_recording": true,
+   "summary": "Motorcycle crash on a highway on-ramp after a driver merged into the lane. Hospitalized for three days. Wife made the first call; the rider joined on the transfer."
+  },
+  {
+   "at": "2026-12-02T18:00:00Z",
+   "seconds": 74,
+   "answered": true,
+   "voicemail": false,
+   "line": "Copperline intake",
+   "answered_by": "Copperline intake",
+   "is_test": true,
+   "linked_to_lead": false,
+   "real_conversation": false,
+   "has_recording": true,
+   "summary": "Marketing Apes test call to confirm the transfer line and the announcement before going live."
+  }
+ ]
+}
