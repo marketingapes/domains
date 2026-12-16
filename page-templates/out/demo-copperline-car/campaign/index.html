@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo campaign · Copperline Injury Law · Car Accident</title>
+<style>
+:root{--bg:#0b1726;--bg2:#10213a;--line:#24385a;--ink:#f4efe9;--mute:#a9b4c4;--cu:#d0814a;--cu2:#f0a56d;--on:#1b0e05;--ok:#5fd39a}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cu2)}
+.ribbon{position:fixed;inset:0 0 auto 0;z-index:6;background:linear-gradient(180deg,var(--bg) 60%,transparent);padding:10px 60px 14px;text-align:center;font-size:12px;color:var(--mute)}
+.ribbon b{color:var(--cu2);letter-spacing:.08em;text-transform:uppercase;font-size:11px;border:1px solid var(--cu);border-radius:99px;padding:2px 8px;margin-right:6px}
+.fs{position:fixed;top:8px;right:10px;z-index:7;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
+.rail button{width:6px;height:18px;border-radius:6px;border:0;padding:0;background:var(--line);cursor:pointer}
+.rail button.on{height:28px;background:var(--cu)}
+.snap{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 18px 28px;text-align:center}
+.in{width:100%;max-width:540px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-align:left}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--cu2),var(--cu));display:grid;place-items:center;font-style:normal;color:var(--on);font-size:16px}
+.logo small{display:block;font-weight:500;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(24px,6.4vw,38px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,5.6vw,32px);line-height:1.1;margin:0 0 8px}
+h1 em,h2 em{font-style:normal;color:var(--cu2)}
+.sub{color:#d6dce6;margin:0 auto 12px;max-width:32em}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line);border-radius:99px;padding:2px 10px;margin:4px 0 10px}
+.hero{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;margin:8px 0}
+.hero small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.hero b{display:block;font-size:clamp(40px,12vw,64px);line-height:1;color:var(--cu2);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.grid div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.grid b{display:block;font-size:20px}
+.grid small{color:var(--mute);font-size:11px;line-height:1.2;display:block}
+.funnel{list-style:none;padding:0;margin:10px auto;max-width:440px;text-align:left}
+.funnel li{display:flex;align-items:center;gap:10px;margin:6px 0}
+.funnel .bar{height:30px;border-radius:8px;background:linear-gradient(90deg,var(--cu),var(--cu2));min-width:34px;display:flex;align-items:center;padding:0 8px;color:var(--on);font-weight:800;font-size:14px}
+.funnel span{font-size:14px;color:#d6dce6}
+.ads{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:4px 2px 10px;text-align:left}
+.ad{flex:0 0 78%;max-width:300px;scroll-snap-align:center;background:#fff;color:#1c1e21;border-radius:12px;overflow:hidden;font-size:13px}
+.ad .hd{display:flex;gap:8px;align-items:center;padding:8px 10px}
+.ad .hd i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cu2),var(--cu));display:grid;place-items:center;color:var(--on);font-style:normal;font-weight:800}
+.ad .hd small{display:block;color:#65676b;font-size:11px}
+.ad p{margin:0 10px 8px}
+.ad .img{height:150px;background:linear-gradient(160deg,#0b1726,#203a5f 60%,#d0814a);display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:19px;line-height:1.15}
+.ad .img.v2{background:linear-gradient(160deg,#10213a,#0b1726 40%,#8a4d26)}
+.ad .img.v3{background:url(../sofia.jpg) center 30%/cover}
+.ad .img.v3 span{background:#0b1726cc;padding:6px 8px;border-radius:8px;font-size:16px}
+.ad .ft{display:flex;justify-content:space-between;align-items:center;background:#f0f2f5;padding:8px 10px}
+.ad .ft small{color:#65676b;display:block;font-size:11px}
+.ad .ft b{font-size:13px}
+.ad .ft em{font-style:normal;background:#e4e6eb;border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px}
+.ad .res{padding:6px 10px;font-size:11px;color:#65676b;border-top:1px solid #e4e6eb}
+.rules{text-align:left;max-width:440px;margin:10px auto;padding:0;list-style:none}
+.rules li{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 12px;margin:7px 0;font-size:14px}
+.rules b{color:var(--cu2)}
+.person{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:440px;margin:10px auto}
+.person .t{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:6px}
+.person ol{margin:6px 0 0;padding-left:18px;font-size:14px}
+.person ol li{margin:4px 0}
+.ok{color:var(--ok);font-weight:700}
+.btn{display:block;width:100%;max-width:340px;margin:8px auto 0;padding:14px 18px;border-radius:14px;border:0;background:var(--cu);color:var(--on);font:700 16px system-ui;cursor:pointer;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.note{font-size:12px;color:var(--mute);margin:10px auto 0;max-width:32em}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>Demo</b>Sample campaign for a made-up firm. Every number on this page is invented.</div>
+<button class="fs" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<nav class="rail" id="rail" aria-label="Screens"></nav>
+
+<section class="snap" id="s1">
+  <div class="in">
+    <div class="logo"><i>C</i><span>Copperline Injury Law<small>Car Accident campaign · last 30 days</small></span></div>
+    <span class="tag">Sample numbers</span>
+    <div class="hero"><small>Cost per signed client</small><b>$273</b><span style="color:var(--mute);font-size:14px">22 signed clients from $6,000 in ad spend</span></div>
+    <div class="grid">
+      <div><b>2,410</b><small>clicked an ad</small></div>
+      <div><b>318</b><small>spoke with Sofia</small></div>
+      <div><b>96</b><small>qualified and said yes</small></div>
+    </div>
+    <p class="sub">One Car Accident campaign. Sofia prequalifies every person, and the firm's signed cases flow back so the ads keep getting cheaper.</p>
+    <a class="btn" href="../">See the firm's page</a>
+  </div>
+</section>
+
+<section class="snap" id="s2">
+  <div class="in">
+    <h2>The <em>ads</em></h2>
+    <span class="tag">Sample creative · swipe sideways</span>
+    <div class="ads">
+      <div class="ad"><div class="hd"><i>C</i><div><b>Copperline Injury Law</b><small>Sponsored</small></div></div>
+        <p>Hurt in a car accident? Tell us what happened. Our intake team follows up fast, day or night.</p>
+        <div class="img">Hurt in a car accident?<br>Talk it through in 2 minutes.</div>
+        <div class="ft"><div><small>copperline demo</small><b>Free case check, 24/7</b></div><em>Learn more</em></div>
+        <div class="res">Sample: 1,120 clicks · $2.40 per click</div></div>
+      <div class="ad"><div class="hd"><i>C</i><div><b>Copperline Injury Law</b><small>Sponsored</small></div></div>
+        <p>Rear-ended? Hit by a rideshare? Most people don't know who to call first. Start here.</p>
+        <div class="img v2">Not sure who<br>to call first?</div>
+        <div class="ft"><div><small>copperline demo</small><b>Free case review</b></div><em>Learn more</em></div>
+        <div class="res">Sample: 760 clicks · $2.60 per click</div></div>
+      <div class="ad"><div class="hd"><i>C</i><div><b>Copperline Injury Law</b><small>Sponsored</small></div></div>
+        <p>Send a short form and Sofia, our AI intake assistant, calls you back in about a minute, in English or Spanish.</p>
+        <div class="img v3"><span>A call back in a minute, even at 2 AM.</span></div>
+        <div class="ft"><div><small>copperline demo</small><b>Start your free review</b></div><em>Learn more</em></div>
+        <div class="res">Sample: 530 clicks · $2.52 per click</div></div>
+    </div>
+    <p class="note">One campaign budget for the claim type. The best ad and placement get the spend.</p>
+    <a class="btn" href="#s1">Back to the top</a>
+  </div>
+</section>
+
+<section class="snap" id="s3">
+  <div class="in">
+    <h2>Where the people <em>go</em></h2>
+    <span class="tag">Sample numbers</span>
+    <ul class="funnel">
+      <li><div class="bar" style="width:58%">2,410</div><span>clicked an ad to the firm's page</span></li>
+      <li><div class="bar" style="width:46%">318</div><span>spoke with Sofia</span></li>
+      <li><div class="bar" style="width:32%">131</div><span>fit: injured, got care, no lawyer</span></li>
+      <li><div class="bar" style="width:26%">96</div><span>said yes to share with the firm</span></li>
+      <li><div class="bar" style="width:18%">61</div><span>live transfer · 35 confirm text</span></li>
+      <li><div class="bar" style="width:12%">22</div><span>signed by the firm</span></li>
+    </ul>
+    <p class="note">Signed and turned-down outcomes go back to the ad platform as conversions, so it learns who signs.</p>
+    <a class="btn" href="#s1">Back to the top</a>
+  </div>
+</section>
+
+<section class="snap" id="s4">
+  <div class="in">
+    <h2>One person, <em>start to signed</em></h2>
+    <span class="tag">Made-up person</span>
+    <div class="person">
+      <div class="t"><b style="color:var(--ink)">Jordan T. · Phoenix, AZ</b><span>Tue 9:41 PM</span></div>
+      <ol>
+        <li>Tapped the "Not sure who to call first?" ad on Instagram.</li>
+        <li>Sent the short form; Sofia called a minute later.</li>
+        <li>Told Sofia: rear-ended on the 10, neck pain, ambulance to the ER.</li>
+        <li>Sofia confirmed it, asked who was at fault, and checked for a lawyer.</li>
+        <li>Jordan said yes to share with the firm.</li>
+        <li>After hours, so Jordan got the confirm text and confirmed at 9:47 PM.</li>
+        <li>The firm called the next morning. <span class="ok">Signed Thursday.</span></li>
+      </ol>
+    </div>
+    <p class="note">The firm sees the recording, the transcript and the summary for every person.</p>
+    <a class="btn" href="#s1">Back to the top</a>
+  </div>
+</section>
+
+<section class="snap" id="s5">
+  <div class="in">
+    <h2>How it's <em>set up</em></h2>
+    <ul class="rules">
+      <li><b>One campaign per claim type.</b> Car Accident gets one campaign budget, run at full strength.</li>
+      <li><b>Optimized for conversions only.</b> Counted on the last click, with no view-through credit.</li>
+      <li><b>Placements earn their spend.</b> Budget moves to the placements that bring qualified people.</li>
+      <li><b>No paying twice.</b> People already sent to the firm are left out of the ads.</li>
+      <li><b>Two ways to close.</b> A live transfer to intake, or a text they confirm before anything goes to the firm.</li>
+    </ul>
+    <a class="btn" href="#s1">Back to the top</a>
+  </div>
+</section>
+
+<section class="snap" id="s6">
+  <div class="in">
+    <h2>See the <em>firm's page</em></h2>
+    <p class="sub">The page every ad sends people to: the firm's name, one short form, and fast follow-up.</p>
+    <a class="btn" href="../">Open Copperline's page</a>
+    <a class="btn ghost" href="https://lawfirmmarketingapes.com/contact.html">Want this for your firm?</a>
+    <p class="note">This is a demo by Law Firm Marketing Apes, a marketing company, not a law firm. Copperline Injury Law and every person and number here are made up. No ads are running for it. © 2026 Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('.snap')), rail=document.getElementById('rail');
+  secs.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Screen '+(i+1));b.onclick=function(){s.scrollIntoView({behavior:'smooth'})};rail.appendChild(b)});
+  var dots=[].slice.call(rail.children);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}})},{threshold:.55});
+  secs.forEach(function(s){io.observe(s)});
+  var fs=document.getElementById('fs');
+  if(!document.documentElement.requestFullscreen)fs.hidden=true;
+  fs.onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen()};
+})();
+</script>
+</body>
+</html>

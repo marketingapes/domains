@@ -1,0 +1,59 @@
+{
+ "page_id": "btl-opt-b-talk-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Call-first: Sofia's conversation is the whole page, for people who would rather talk than type.",
+ "status": "preview",
+ "domain": "besttortlawyers.com",
+ "path": "/options/b-talk-first/",
+ "campaign_id": "btl-sofia-home",
+ "tenant_id": "btl",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "rings",
+ "brand_name": "Best Tort Lawyers",
+ "color_bg": "#111827",
+ "color_accent": "#c6a15b",
+ "color_ink": "#f6f1e7",
+ "color_on_accent": "#1b1404",
+ "claim_type": "Mass tort and abuse",
+ "legal_text": "ATTORNEY ADVERTISEMENT. Best Tort Lawyers is a matching service operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. It is not a law firm and does not give legal advice. Using this site does not create an attorney-client relationship. A match or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Hurt by a drug, product or abuse?",
+ "headline": "Tell Sofia what happened. She listens first.",
+ "subhead": "A few minutes, free. If it fits a claim a firm takes, she asks if you want to be connected.",
+ "focus_object": "phone_chat",
+ "chat_title": "Sofia · Best Tort Lawyers",
+ "cta_label": "Talk to Sofia",
+ "cta_href": null,
+ "chat_lines": [
+  {
+   "who": "them",
+   "text": "Hi, I am Sofia. Take your time. What happened?"
+  },
+  {
+   "who": "you",
+   "text": "I think a medication hurt me."
+  },
+  {
+   "who": "them",
+   "text": "I am sorry. Which medication was it, and about when did you take it?"
+  }
+ ],
+ "screens": [
+  {
+   "title": "Why talk first",
+   "body": "Your story is the screen. No long form before anyone listens.",
+   "points": [
+    "Free",
+    "Private",
+    "You decide"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "If it fits, Sofia asks if you want to be connected to a firm that takes claims like yours. If not, she tells you plainly.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

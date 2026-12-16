@@ -1,0 +1,62 @@
+{
+ "page_id": "dihac-opt-b-ssdi-one-tap",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Meets Atticus head-on for SSDI: one tap on \"are you working right now?\" in the hero.",
+ "status": "preview",
+ "domain": "doihaveaclaim.ai",
+ "path": "/options/b-ssdi-one-tap/",
+ "campaign_id": "DIHAC-CLAIM-001",
+ "tenant_id": "dihac",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "none",
+ "brand_name": "DoIHaveAClaim.ai",
+ "color_bg": "#071412",
+ "color_accent": "#75f0bd",
+ "color_ink": "#f3f8f4",
+ "color_on_accent": "#04201a",
+ "claim_type": "Claim check",
+ "consent_text": "By tapping \"Find me a firm,\" you agree DoIHaveAClaim.ai (Marketing Apes) may call, text or email you about firms taking claims like yours, including by automated means. We don't share your details with a firm. Not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "dihac-claim-consent-v1-2026-12-02",
+ "legal_text": "DoIHaveAClaim.ai is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Not a law firm. Not legal advice. Not affiliated with the Social Security Administration. A match or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Social Security Disability",
+ "headline": "You paid in. See if it is yours to claim.",
+ "subhead": "Two minutes, free. Not affiliated with SSA.",
+ "focus_object": "quiz",
+ "quiz_question": "Are you working right now?",
+ "cta_label": "Find me a firm",
+ "form_fields": [
+  "name",
+  "phone"
+ ],
+ "quiz_options": [
+  {
+   "label": "No",
+   "result": "If a health problem keeps you from working for a year or more, you may qualify. Add your name and phone."
+  },
+  {
+   "label": "Part time",
+   "result": "Low part-time earnings can still qualify. Add your name and phone and we check the details."
+  },
+  {
+   "label": "Yes, full time",
+   "result": "Full-time work usually rules out SSDI for now. If that changes, check again."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Who this is for",
+   "body": "People who worked, paid Social Security taxes and can no longer work because of their health.",
+   "points": [
+    "Often ages 48-64",
+    "Out of work a year or more"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We finish the check by phone. If a firm takes your claim, we ask before sharing anything.",
+   "points": []
+  }
+ ]
+}

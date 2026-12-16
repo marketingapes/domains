@@ -1,0 +1,58 @@
+{
+ "page_id": "toss-opt-b-what-sport",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Pick your sport, get its rule card and the name pack.",
+ "status": "preview",
+ "domain": "tosssports.com",
+ "path": "/options/b-what-sport/",
+ "campaign_id": "TOSS-OPTIONS-20261214",
+ "tenant_id": "toss",
+ "layout": "split",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "Toss Sports",
+ "color_bg": "#f4f8fb",
+ "color_accent": "#1d4ed8",
+ "color_ink": "#0f2133",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Rec sports",
+ "request_type": "optin",
+ "legal_text": "Toss Sports is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Toss Sports",
+ "headline": "Adult rec sports, made easy.",
+ "subhead": "Pick your sport. Get the one-screen rules and team names.",
+ "focus_object": "quiz",
+ "quiz_question": "What are you playing?",
+ "cta_label": "Send my pack",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Kickball",
+   "result": "Rules card: bases, outs, and the bunting question settled."
+  },
+  {
+   "label": "Softball",
+   "result": "Rules card: slow-pitch arc, walks and courtesy runners."
+  },
+  {
+   "label": "Volleyball",
+   "result": "Rules card: rally scoring, rotations and net calls."
+  },
+  {
+   "label": "Pickleball",
+   "result": "Rules card: the kitchen, serves and scoring."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Then find a league",
+   "body": "Ticket and gear partners come later, marked as affiliate links.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Send my pack, you agree Toss Sports (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

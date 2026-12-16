@@ -1,0 +1,43 @@
+{
+ "page_id": "kg-opt-c-weekly-notes",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Builds the list: one short weekly note from One Gorilla + AI, email only.",
+ "status": "preview",
+ "domain": "kylegosselin.com",
+ "path": "/options/c-weekly-notes/",
+ "campaign_id": "KG-OPTIONS-20261214",
+ "tenant_id": "kg",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "dots",
+ "brand_name": "Kyle Gosselin",
+ "color_bg": "#050806",
+ "color_accent": "#ff8a3d",
+ "color_ink": "#f5efe8",
+ "color_on_accent": "#1f0d00",
+ "claim_type": "Founder",
+ "legal_text": "kylegosselin.com is run by Kyle Gosselin, Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. © 2026 Marketing Apes LLC",
+ "kicker": "Weekly notes",
+ "headline": "One note a week on what AI is changing in marketing.",
+ "subhead": "What I tested, what worked, what did not. Short, in my own words.",
+ "focus_object": "form",
+ "form_fields": [
+  "name",
+  "email"
+ ],
+ "cta_label": "Send me the notes",
+ "screens": [
+  {
+   "title": "What is in a note",
+   "body": "One test, the numbers I can stand behind, and what I would do next.",
+   "points": [
+    "One test",
+    "Real numbers only",
+    "Next step"
+   ]
+  }
+ ],
+ "consent_text": "By tapping Send me the notes, you agree Kyle Gosselin (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

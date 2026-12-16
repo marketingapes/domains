@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How much heat can you handle? | Butthole Sause</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Tap your level. We tell you what is coming and when.">
+<meta name="theme-color" content="#1a0703">
+<meta name="ee-template" content="swipe-base-v1">
+<meta name="ee-page-id" content="bhs-opt-a-heat-check">
+<meta name="ee-campaign" content="BHS-OPTIONS-20261214">
+<meta name="ee-parent-page" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https: data:; connect-src 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* SWIPE BASE v1 (page-templates/swipe-base). Kyle's rules, built in:
+   mobile-first, centered, one focused object per screen; every screen fits the window and snaps;
+   screen 1 is the conversion; every other screen explains one thing and its button scrolls back to screen 1;
+   full-screen button in the header; NO sticky or fixed bottom bar, ever. Only the slots change per page. */
+:root{color-scheme:dark;--alt:#ff5a1f;--bg:#1a0703;--accent:#ff5a1f;--ink:#fff4ec;
+  --mute:color-mix(in srgb,var(--ink) 66%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);
+  --glass:color-mix(in srgb,var(--bg) 70%,#ffffff 6%);--on-accent:#2a0900}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}html{background:var(--bg)}
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}.feed::-webkit-scrollbar{display:none}
+.screen{position:relative;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;
+  padding:calc(76px + env(safe-area-inset-top)) 26px max(36px,env(safe-area-inset-bottom));isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 70% at 50% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%)}
+.screen:nth-child(even)::before{background:radial-gradient(90% 60% at 50% 110%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.in{width:min(440px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
+.top{position:fixed;inset:0 0 auto 0;z-index:5;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--bg),transparent)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 19px Sora,Figtree,sans-serif;letter-spacing:-.02em}
+.logo img{height:34px;width:auto}
+.fs{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:36px;height:36px;border-radius:12px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.fs[hidden]{display:none}
+.rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
+.rail button{width:6px;height:18px;border-radius:6px;border:0;padding:0;background:var(--line);cursor:pointer}
+.rail button.on{height:28px;background:var(--accent)}
+h1,h2{margin:0;font-family:Sora,Figtree,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,8.6vw,50px)}h2{font-size:clamp(28px,7vw,40px)}
+p{margin:0;color:var(--mute);max-width:36ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Figtree,sans-serif;padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:800 17px Figtree,sans-serif;
+  padding:16px 28px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 38%,transparent)}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.fs:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hint{font-size:13px;color:var(--mute)}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
+.points li{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink)}
+/* focused object: the phone */
+.phone{width:min(270px,72vw);height:min(400px,calc(100dvh - 380px));min-height:250px;border-radius:38px;padding:12px;background:#05070d;border:2px solid var(--line);
+  box-shadow:0 30px 70px rgba(0,0,0,.5);display:grid;grid-template-rows:auto 1fr auto}
+.phone .bar{font:700 13px Figtree,sans-serif;color:#fff;padding:8px 6px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.phone .chat{display:grid;align-content:start;gap:8px;padding:12px 4px;overflow:hidden}
+.bub{max-width:86%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.35;text-align:left;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
+.bub.them{background:#1c2230;color:#fff;justify-self:start;border-bottom-left-radius:4px}
+.bub.you{background:var(--accent);color:var(--on-accent);justify-self:end;border-bottom-right-radius:4px}
+@keyframes pop{to{opacity:1;transform:none}}
+/* focused object: the episode (play card + booking button) */
+.ep{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 120% at 20% 0%,color-mix(in srgb,var(--accent) 45%,var(--bg)),var(--bg) 70%);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ep-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.ep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ep-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink);text-decoration:none;padding:16px}
+.ep-btn{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 22%,transparent);transition:transform .2s ease}
+.ep-play:hover .ep-btn,.ep-play:focus-visible .ep-btn{transform:scale(1.08)}
+.ep-txt{display:grid;gap:2px;text-align:center}.ep-txt b{font:800 15px Sora,Figtree,sans-serif}.ep-txt span{font-size:13px;color:var(--mute)}
+.price{font:600 13px Figtree,sans-serif;color:var(--ink);padding:7px 12px;border-radius:999px;border:1px dashed var(--line)}
+.screen.has-ep .in{gap:14px}.screen.has-ep h1{font-size:clamp(30px,7.8vw,46px)}
+@media(max-height:700px){.screen.has-ep .hint,.screen.has-ep>.in>p{display:none}}
+/* focused object: the form */
+.panel{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:8px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel label{display:block}.panel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.panel input,.panel textarea,.panel select{width:100%;font:17px Figtree,sans-serif;padding:12px 16px;min-height:50px;border-radius:14px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,#000);color:var(--ink)}
+.panel textarea{min-height:64px;resize:vertical}
+.panel ::placeholder{color:var(--mute)}
+.screen.has-form .in{gap:12px}.screen.has-form h1{font-size:clamp(30px,7.6vw,44px)}.screen.has-form .hint{display:none}
+.consent{font-size:12px;line-height:1.45;color:var(--mute);max-width:none;text-align:left}
+.consent a{color:var(--ink)}
+.status{font-size:14px;color:var(--ink);margin:0}
+.preview-flag{font:600 12px Figtree,sans-serif;color:#ffd166;margin:0}
+.legal{font-size:12px;line-height:1.45;color:var(--mute);max-width:none}
+.screen .in>*{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.screen.seen .in>*,#s0 .in>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.screen .in>*{opacity:1;transform:none;transition:none}.bub{animation:none;opacity:1;transform:none}}
+@media(max-height:660px){h1{font-size:32px}h2{font-size:26px}.phone{width:220px}}
+
+/* v2 (Dec 14): layout, theme and motif slots + a real desktop layout. Mobile stays the same column. */
+.copy,.obj{display:grid;gap:inherit;justify-items:inherit;width:100%}
+.obj:empty{display:none}
+body.t-light{color-scheme:light;--glass:color-mix(in srgb,var(--ink) 5%,#ffffff 90%)}
+body.t-light .panel input,body.t-light .panel textarea,body.t-light .panel select{background:#fff}
+body.t-light .preview-flag{color:#8a5a00}body.t-light::before{opacity:.32}
+body.t-light .points li{box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 8%,transparent)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+body.m-grid::before{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask:radial-gradient(80% 60% at 50% 30%,#000,transparent);mask:radial-gradient(80% 60% at 50% 30%,#000,transparent)}
+body.m-rings::before{background:repeating-radial-gradient(circle at 100% 0%,transparent 0 38px,color-mix(in srgb,var(--accent) 22%,transparent) 38px 39px)}
+body.m-dots::before{background:radial-gradient(color-mix(in srgb,var(--accent) 40%,transparent) 1.4px,transparent 1.6px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+body.m-stripes::before{background:repeating-linear-gradient(-35deg,transparent 0 26px,color-mix(in srgb,var(--accent) 9%,transparent) 26px 52px)}
+body.m-glow::before{opacity:1;background:radial-gradient(40% 30% at 85% 15%,color-mix(in srgb,var(--alt) 45%,transparent),transparent 70%),
+  radial-gradient(45% 35% at 10% 80%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 70%);filter:blur(10px)}
+/* poster: big type */
+body.l-poster .screen#s0 h1{font-size:clamp(40px,11vw,62px);line-height:.98;letter-spacing:-.04em}
+body.l-poster .kicker{background:var(--accent);color:var(--on-accent);border-color:transparent}
+body.l-poster .kicker i{background:var(--on-accent)}
+/* quiz */
+.quiz{width:100%;display:grid;gap:10px}
+.quiz .q{font:800 18px Sora,Figtree,sans-serif;color:var(--ink);margin:0;max-width:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{appearance:none;font:700 16px Figtree,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:16px;
+  padding:14px 12px;min-height:56px;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.opt:hover{transform:translateY(-2px);border-color:var(--accent)}
+.opt.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.qres{display:grid;gap:10px;width:100%}.qres[hidden]{display:none}
+.qres .r{color:var(--ink);font-weight:600;max-width:none}
+.screen.has-quiz .in{gap:12px}.screen.has-quiz h1{font-size:clamp(30px,7.8vw,46px)}
+/* tiles */
+.tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;align-content:start}
+.tile:last-child:nth-child(odd){grid-column:1/-1}.tile b{font:800 15px/1.2 Sora,Figtree,sans-serif;color:var(--ink)}.tile span{font-size:13px;line-height:1.35;color:var(--mute)}
+.tile em{font-style:normal;justify-self:start;font:700 11px Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:3px 8px;border-radius:999px}
+.screen.has-tiles .in{gap:12px}.screen.has-tiles h1{font-size:clamp(30px,7.8vw,46px)}
+@media(max-height:720px){.tile span{display:none}}
+/* desktop: a real second layout, not a stretched phone */
+@media(min-width:960px){
+  .screen{padding:96px 56px 56px}
+  .in{width:min(620px,100%)}
+  .points{grid-template-columns:1fr 1fr}
+  .rail{right:22px}
+  body.l-split .in,body.l-poster .in{width:min(1120px,100%);grid-template-columns:1.05fr .95fr;column-gap:72px;align-items:center;text-align:left;justify-items:start}
+  body.l-split .copy,body.l-poster .copy{justify-items:start}
+  body.l-split .obj,body.l-poster .obj{justify-items:center}
+  body.l-split .in>.hint,body.l-poster .in>.hint,body.l-split .in>.legal,body.l-poster .in>.legal{grid-column:1/-1}
+  body.l-split .screen#s0 h1{font-size:clamp(44px,4.4vw,64px)}
+  body.l-poster .screen#s0 h1{font-size:clamp(64px,6.6vw,104px)}
+  body.l-poster .in{grid-template-columns:1.25fr .75fr}
+  body.l-split .screen:not(#s0) .in,body.l-poster .screen:not(#s0) .in{grid-template-columns:1fr 1fr}
+  body.l-split .screen:not(#s0) .points,body.l-poster .screen:not(#s0) .points{grid-template-columns:1fr}
+  .phone{height:min(460px,calc(100dvh - 200px))}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile{padding:18px}.tile span{display:block}
+}
+</style>
+</head>
+<body class="l-poster t-dark m-stripes">
+<header class="top">
+  <span class="logo"><span>Butthole Sause</span></span>
+  <button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</header>
+<nav class="rail" id="rail" aria-label="Screens"></nav>
+<main class="feed" id="feed">
+  <section class="screen has-quiz" id="s0" aria-label="Hot sauce. You were warned.">
+    <div class="in">
+      <div class="copy"><span class="kicker"><i></i>Hot sauce. You were warned.</span>
+      <h1>How much heat can you handle?</h1>
+      <p>Tap your level. We tell you what is coming and when.</p></div>
+      <div class="obj"><div class="quiz"><p class="q">Your heat level?</p><div class="opts"><button class="opt" type="button" data-opt data-r="Flavor first, burn second. You will like the first batch." aria-pressed="false">Mild, please</button><button class="opt" type="button" data-opt data-r="Good. Tomorrow-you may disagree." aria-pressed="false">Bring it</button><button class="opt" type="button" data-opt data-r="We respect you. We are worried about you." aria-pressed="false">No mercy</button></div><div class="qres" hidden><p class="r"></p><form class="panel" id="pageForm" novalidate><input type="hidden" name="answer"><label><span>Email</span><input name="email" placeholder="Email" type="email" autocomplete="email" required maxlength="120"></label>
+      <button class="btn wide" type="submit">Get on the drop list</button>
+      <p class="consent">By tapping Get on the drop list, you agree Butthole Sause (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don&#39;t sell your email.</p>
+      <p class="preview-flag">Preview: this form sends nothing.</p>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p></form></div></div></div>
+      <span class="hint">Swipe up to learn more</span>
+    </div>
+  </section>
+  <section class="screen" id="s1" aria-label="Coming soon"><div class="in">
+      <div class="copy"><h2>Coming soon</h2><p>Kyle decides what this site becomes. This is one idea.</p>
+      <button class="btn" type="button" data-top>Get on the drop list</button></div><div class="obj"></div>
+      <p class="legal">Butthole Sause is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC</p></div></section>
+</main>
+<script>
+window.__PAGE__={"request_type":"optin","page_id":"bhs-opt-a-heat-check","template_id":"swipe-base-v1","campaign_id":"BHS-OPTIONS-20261214","tenant_id":"bhs","mode":"preview","webhook":"","consent_version":"email-optin-v1-DRAFT","consent_text":"By tapping Get on the drop list, you agree Butthole Sause (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.","success_text":"Got it. Watch for a text from us."};
+(function(){
+  var P=window.__PAGE__,feed=document.getElementById('feed'),rail=document.getElementById('rail');
+  var screens=[].slice.call(document.querySelectorAll('.screen'));
+  function push(e,extra){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e,ee_page_id:P.page_id,ee_template:P.template_id,ee_campaign:P.campaign_id},extra||{}))}catch(_){}}
+  /* rail + screen views */
+  screens.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Screen '+(i+1));
+    b.onclick=function(){s.scrollIntoView({behavior:'smooth'})};rail.appendChild(b)});
+  var dots=[].slice.call(rail.children),seen={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var i=screens.indexOf(en.target);
+    en.target.classList.add('seen');dots.forEach(function(d,j){d.classList.toggle('on',j===i)});
+    if(!seen[i]){seen[i]=1;push('ee_screen_view',{ee_screen:i})}})},{threshold:.55});
+  screens.forEach(function(s){io.observe(s)});
+  /* every later-screen button goes back to screen 1, where the conversion is */
+  [].forEach.call(document.querySelectorAll('[data-top]'),function(b){b.addEventListener('click',function(){push('ee_cta_click',{ee_screen:screens.indexOf(b.closest('.screen'))});
+    document.getElementById('s0').scrollIntoView({behavior:'smooth'});var f=document.querySelector('#s0 input');if(f)setTimeout(function(){f.focus({preventScroll:true})},500)})});
+  /* full-screen button (hidden where the browser can't) */
+  var fs=document.getElementById('fsBtn'),de=document.documentElement;
+  if(de.requestFullscreen){fs.hidden=false;fs.onclick=function(){document.fullscreenElement?document.exitFullscreen():de.requestFullscreen().catch(function(){})}}
+  /* episode: play in the page when a video id is set, otherwise open the episode */
+  [].forEach.call(document.querySelectorAll('[data-ep]'),function(a){a.addEventListener('click',function(ev){push('ee_episode_play');
+    var box=a.closest('.ep'),id=box&&box.getAttribute('data-yt');if(!id)return;ev.preventDefault();
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title='Episode';
+    box.innerHTML='';box.appendChild(f)})});
+  [].forEach.call(document.querySelectorAll('[data-link]'),function(a){a.addEventListener('click',function(){push('ee_link_click',{ee_link:a.textContent})})});
+  [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(){push('ee_book_click')})});
+  /* quiz: one tap shows the answer, then the next step */
+  [].forEach.call(document.querySelectorAll('[data-opt]'),function(b){b.addEventListener('click',function(){var q=b.closest('.quiz');
+    [].forEach.call(q.querySelectorAll('.opt'),function(o){o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
+    var r=q.querySelector('.qres');r.hidden=false;r.querySelector('.r').textContent=b.getAttribute('data-r');
+    var a=document.querySelector('#pageForm [name=answer]');if(a)a.value=b.textContent;push('ee_quiz_answer',{ee_answer:b.textContent})})});
+  [].forEach.call(document.querySelectorAll('[data-tile]'),function(t){t.addEventListener('click',function(){push('ee_tile_click',{ee_tile:t.getAttribute('data-tile')})})});
+  /* the form */
+  var form=document.getElementById('pageForm');
+  if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var st=document.getElementById('formStatus');
+    if(!form.reportValidity())return;
+    var data={};[].forEach.call(form.elements,function(el){if(el.name)data[el.name]=el.value.trim()});
+    push('ee_lead_submit_attempt');
+    if(P.mode!=='live'){st.textContent='Preview only. Nothing was sent.';return}
+    var sid=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now());
+    var payload={schema:'btl.intake.web/v1',campaign_id:P.campaign_id,tenant_id:P.tenant_id,page_id:P.page_id,template_id:P.template_id,
+      request_type:P.request_type||'web_inquiry',door:'web_form',plan:data.plan||undefined,contact:{first_name:data.name||'',phone:data.phone||'',email:data.email||''},request:data.request||'',answer:data.answer||undefined,
+      firm:data.firm?{name:data.firm,claim_types:data.claim_types||'',states:data.states||''}:undefined,
+      consent:{version:P.consent_version,calls:{granted:true,text:P.consent_text},sms:{granted:true,text:P.consent_text}},
+      attribution:Object.fromEntries(new URLSearchParams(location.search)),landing_path:location.pathname};
+    fetch(P.webhook,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload),submission_id:sid})})
+      .then(function(r){if(!r.ok)throw 0;st.textContent=P.success_text;push('ee_lead_submit_success');form.querySelector('button').disabled=true})
+      .catch(function(){st.textContent='That did not go through. Please try again.';push('ee_lead_submit_error')});
+  })}
+})();
+</script>
+</body>
+</html>

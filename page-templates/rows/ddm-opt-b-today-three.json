@@ -1,0 +1,53 @@
+{
+ "page_id": "ddm-opt-b-today-three",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Three checked deals today, as cards, with the alert signup below.",
+ "status": "preview",
+ "domain": "discountdealme.com",
+ "path": "/options/b-today-three/",
+ "campaign_id": "DDM-OPTIONS-20261214",
+ "tenant_id": "ddm",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "stripes",
+ "brand_name": "Discount Deal Me",
+ "color_bg": "#18080d",
+ "color_accent": "#fb7185",
+ "color_ink": "#fff1f3",
+ "color_on_accent": "#2a0610",
+ "claim_type": "Deals",
+ "request_type": "optin",
+ "legal_text": "Discount Deal Me is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Checked today",
+ "headline": "Three deals worth it. That is all.",
+ "subhead": "We check each one before it goes up. Category cards update daily.",
+ "focus_object": "tiles",
+ "cta_label": "Get the daily three",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "Kitchen",
+   "title": "Kitchen deal",
+   "text": "Today's checked kitchen pick."
+  },
+  {
+   "tag": "Home",
+   "title": "Home deal",
+   "text": "Today's checked home pick."
+  },
+  {
+   "tag": "Gift",
+   "title": "Gift deal",
+   "text": "Today's checked gift pick."
+  }
+ ],
+ "screens": [
+  {
+   "title": "How we pick",
+   "body": "Real price, real spec, checked that day. Affiliate links are marked.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

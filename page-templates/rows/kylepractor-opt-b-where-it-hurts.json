@@ -1,0 +1,60 @@
+{
+ "page_id": "kylepractor-opt-b-where-it-hurts",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Asks where it hurts (ads, follow-up, reporting, intake), gives the fix, then the email.",
+ "status": "preview",
+ "domain": "kylepractor.com",
+ "path": "/options/b-where-it-hurts/",
+ "campaign_id": "KYLEPRACTOR-OPTIONS-20261214",
+ "tenant_id": "kylepractor",
+ "layout": "split",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Kylepractor",
+ "color_bg": "#f2faf8",
+ "color_accent": "#0f766e",
+ "color_ink": "#1b2a3a",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Notes",
+ "request_type": "optin",
+ "legal_text": "Kylepractor is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Kylepractor",
+ "headline": "Where does your marketing hurt?",
+ "subhead": "Tap one. I tell you the first adjustment I would make.",
+ "focus_object": "quiz",
+ "quiz_question": "What hurts most?",
+ "cta_label": "Send me the fix",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Ads cost too much",
+   "result": "Feed the outcome back: optimize to the people who bought or signed, not to clicks."
+  },
+  {
+   "label": "Slow follow-up",
+   "result": "Call or text every inquiry right away. Speed beats a better script."
+  },
+  {
+   "label": "Reports nobody reads",
+   "result": "One screen, one number: cost per outcome. Cut the rest."
+  },
+  {
+   "label": "Missed calls",
+   "result": "Put an AI line on nights and weekends and hand warm people to your team."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Who this is from",
+   "body": "Kyle Gosselin. 20 years in digital marketing, the last 3 with AI.",
+   "points": [
+    "One Gorilla + AI"
+   ]
+  }
+ ],
+ "consent_text": "By tapping Send me the fix, you agree Kylepractor (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

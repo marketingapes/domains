@@ -1,0 +1,63 @@
+{
+ "page_id": "ma-opt-b-answer-as-you",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Shows the AI answering a client's caller in the agency's name: the most concrete resell moment.",
+ "status": "preview",
+ "domain": "marketingapes.com",
+ "path": "/options/b-answer-as-you/",
+ "campaign_id": "MA-OPTIONS-20261214",
+ "tenant_id": "ma",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "stripes",
+ "brand_name": "Marketing Apes",
+ "color_bg": "#0a0a0c",
+ "color_accent": "#ffd23f",
+ "color_ink": "#f6f4ee",
+ "color_on_accent": "#1a1400",
+ "claim_type": "Agency partner",
+ "request_type": "agency_inquiry",
+ "legal_text": "Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. White-label AI Optimization and AI System builds. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "For agencies",
+ "headline": "Your clients' calls, answered in your name.",
+ "subhead": "An AI intake line you resell as your own. It answers, asks the right questions and books the next step.",
+ "focus_object": "phone_chat",
+ "chat_title": "Your Agency · AI line",
+ "cta_label": "See it live",
+ "cta_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true",
+ "chat_lines": [
+  {
+   "who": "them",
+   "text": "Hi, this is the after-hours line for Bright Smile Dental. How can I help?"
+  },
+  {
+   "who": "you",
+   "text": "I need a cleaning, maybe this week?"
+  },
+  {
+   "who": "them",
+   "text": "Happy to help. Can I get your name and a good number for the office?"
+  }
+ ],
+ "screens": [
+  {
+   "title": "Why agencies add it",
+   "body": "Clients judge you on calls and booked jobs. An AI line that answers every inquiry is something they feel on day one.",
+   "points": [
+    "Every inquiry answered",
+    "Booked next step"
+   ]
+  },
+  {
+   "title": "How it works",
+   "body": "I set up the line, the script and the handoff for each client. You see results on Perspective and report them as your own.",
+   "points": [
+    "Set up per client",
+    "Your report, your brand"
+   ]
+  }
+ ],
+ "firm_placeholder": "Agency name",
+ "form_fields": []
+}

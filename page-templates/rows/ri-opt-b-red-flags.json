@@ -1,0 +1,58 @@
+{
+ "page_id": "ri-opt-b-red-flags",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Six-second scan: the four biggest red flags as cards.",
+ "status": "preview",
+ "domain": "researchinvestigation.com",
+ "path": "/options/b-red-flags/",
+ "campaign_id": "RI-OPTIONS-20261214",
+ "tenant_id": "ri",
+ "layout": "poster",
+ "theme": "light",
+ "motif": "stripes",
+ "brand_name": "Research Investigation",
+ "color_bg": "#fbf7f5",
+ "color_accent": "#c2410c",
+ "color_ink": "#1c1a24",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Red flags",
+ "request_type": "optin",
+ "legal_text": "Research Investigation is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Red flags",
+ "headline": "Four red flags in six seconds.",
+ "subhead": "If you see two of these, slow down.",
+ "focus_object": "tiles",
+ "cta_label": "Get the full checklist",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "Rush",
+   "title": "Pay now pressure",
+   "text": "Real deals wait a day."
+  },
+  {
+   "tag": "Odd pay",
+   "title": "Gift cards or crypto",
+   "text": "Hard to get back."
+  },
+  {
+   "tag": "Hidden",
+   "title": "No address",
+   "text": "Or one that does not exist."
+  },
+  {
+   "tag": "Copied",
+   "title": "Too-perfect reviews",
+   "text": "All five stars, all the same week."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Public sources only",
+   "body": "Not a background check and not legal advice.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

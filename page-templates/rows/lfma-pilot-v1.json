@@ -1,0 +1,17 @@
+{"page_id":"lfma-pilot-v1","template_id":"swipe-base-v1","parent_page_id":"ma-home-testdrive-v1",
+"hypothesis":"Kyle (Dec 13): Marketing Apes is white-label only, LFMA sells direct to firms. Same pilot offer on LFMA, led by Kyle's own lines (4 hours that suck, staff off for the holidays), ad spend separate to match the checkout.",
+"status":"preview","domain":"lawfirmmarketingapes.com","path":"/loudr/","campaign_id":"LFMA-PILOT-202612","tenant_id":"lfma","claim_type":"Firm pilot",
+"brand_name":"Law Firm Marketing Apes","logo_url":null,"firm_name":null,"color_bg":"#050806","color_accent":"#3dff8a","color_ink":"#e9f3ec","color_on_accent":"#03140a",
+"kicker":"Law firms · 10 pilot spots to Dec 31","headline":"AI takes the 4 hours of the day that suck.",
+"subhead":"The missed calls, the follow-ups, the outreach you didn't want to do. Let your staff take the holidays off.",
+"focus_object":"form","form_fields":["plan","firm","name","email","phone","claim_types","states"],
+"plan_options":["$2,500 pilot (ad spend separate)","$500 Starter demo (credits toward it)"],
+"cta_label":"Claim my pilot spot","request_type":"firm_pilot_order",
+"consent_text":"By tapping Claim my pilot spot, you agree that Marketing Apes LLC may contact you by email, phone and text about your order. Message and data rates may apply. Reply STOP to stop texts. Nothing is charged until you pay the invoice I send.",
+"consent_version":"lfma-pilot-v1","success_text":"Your spot is held. Your invoice and next steps are on the way to your inbox.","webhook_url":null,
+"screens":[
+ {"title":"Your first week","body":"Here's the pilot, day by day. Your staff can be off the whole time.","points":["Day 1: pick a case type and market","Days 2-3: your page goes up, Sofia learns your intake","Day 4: ads go live on your own ad budget","Day 7: every person and dollar in Perspective"]},
+ {"title":"The numbers you didn't want to look into","body":"Perspective shows every person, every call and every dollar, so you know what your marketing costs per case. No more guessing.","points":[],"link_label":"Try the claim check","link_href":"https://doihaveaclaim.ai/"},
+ {"title":"Use AI to help, not take over","body":"Your people stay in charge. AI answers every person, screens every claim and covers the hours your team is off. Your data exports to your Google Drive.","points":["You give: DNS and your logins, once","I build and run it","After the pilot: $2,500 a month per lane"],"link_label":"Book a call","link_href":"https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true"},
+ {"title":"Hear it on LOUDR","body":"I'm Kyle Gosselin. 20 years and $200M+ in ad spend taught me the marketing is the easy part. Intake is where cases get lost. I told the whole story on the LOUDR Lawyer Network.","points":["One Gorilla + AI"],"link_label":"Watch on LOUDR","link_href":"https://www.youtube.com/@LoudrLawyerNetworkPodcast"}],
+"legal_text":"Law Firm Marketing Apes is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Marketing Apes is a marketing company, not a law firm, and does not give legal advice. The $2,500 pilot does not include ad spend, which your firm pays separately. Signed cases and results are not guaranteed. © 2026 Marketing Apes LLC"}

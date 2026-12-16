@@ -1,0 +1,73 @@
+{
+ "page_id": "lfma-opt-b-pick-pain",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "One tap on what hurts most (cost, missed calls, follow-up, no feedback), then a short firm form.",
+ "status": "preview",
+ "domain": "lawfirmmarketingapes.com",
+ "path": "/options/b-pick-pain/",
+ "campaign_id": "LFMA-OPTIONS-20261214",
+ "tenant_id": "lfma",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "none",
+ "brand_name": "Law Firm Marketing Apes",
+ "color_bg": "#050806",
+ "color_accent": "#7cf2a8",
+ "color_ink": "#e9f3ec",
+ "color_on_accent": "#04160c",
+ "claim_type": "Firm inquiry",
+ "request_type": "firm_inquiry",
+ "legal_text": "Law Firm Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Marketing Apes is a marketing company, not a law firm. Signed cases and results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "For law firms",
+ "headline": "Where are your cases getting lost?",
+ "subhead": "Tap one. I show you what the Evolution Engine changes there, then you can ask for a walkthrough.",
+ "focus_object": "quiz",
+ "quiz_question": "What costs your firm the most cases?",
+ "cta_label": "Get my walkthrough",
+ "form_fields": [
+  "firm",
+  "name",
+  "email",
+  "phone"
+ ],
+ "quiz_options": [
+  {
+   "label": "Calls after hours",
+   "result": "AI answers every call and form, asks your intake questions, and hands warm people to your team."
+  },
+  {
+   "label": "Slow follow-up",
+   "result": "The system texts and calls people back right away and keeps trying until they answer or say stop."
+  },
+  {
+   "label": "Ads that cost too much",
+   "result": "Campaigns optimize to signed cases, not clicks, because outcomes flow back from your intake."
+  },
+  {
+   "label": "No idea what signed",
+   "result": "Perspective ties every inquiry to its source and whether it signed, so spend follows signed cases."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Two ways in",
+   "body": "Test the network (DoIHaveAClaim.ai, Best Tort Lawyers, Nearest Injury Lawyers), or have me build and run the Evolution Engine for your own marketing.",
+   "points": [
+    "Test the network",
+    "Or run your own engine"
+   ]
+  },
+  {
+   "title": "What you get",
+   "body": "Pages, tracking, AI intake and Perspective, built on your own domain and data.",
+   "points": [
+    "Your brand, your domain",
+    "AI intake on every channel",
+    "Perspective: one screen for results"
+   ]
+  }
+ ],
+ "consent_text": "By tapping Get my walkthrough, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

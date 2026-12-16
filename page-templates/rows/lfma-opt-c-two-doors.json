@@ -1,0 +1,60 @@
+{
+ "page_id": "lfma-opt-c-two-doors",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Light, calm page that lets the firm pick: test the network, or have LFMA run its engine.",
+ "status": "preview",
+ "domain": "lawfirmmarketingapes.com",
+ "path": "/options/c-two-doors/",
+ "campaign_id": "LFMA-OPTIONS-20261214",
+ "tenant_id": "lfma",
+ "layout": "split",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Law Firm Marketing Apes",
+ "color_bg": "#f4f7f2",
+ "color_accent": "#14804a",
+ "color_ink": "#0c1a12",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Firm inquiry",
+ "request_type": "firm_inquiry",
+ "legal_text": "Law Firm Marketing Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Marketing Apes is a marketing company, not a law firm. Signed cases and results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "AI Legal Marketing Operating System",
+ "headline": "Test our network, or let us run yours.",
+ "subhead": "Two ways to work with LFMA. Pick one and I reply with the plan for your claim types and states.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email",
+  "plan",
+  "claim_types",
+  "states"
+ ],
+ "plan_options": [
+  "Test the LFMA network",
+  "Run the Evolution Engine for my firm"
+ ],
+ "cta_label": "Send my plan",
+ "screens": [
+  {
+   "title": "Test the network",
+   "body": "People find out if they have a claim on DoIHaveAClaim.ai, Best Tort Lawyers and Nearest Injury Lawyers. Those who fit and agree are sent to your intake.",
+   "points": [
+    "You pick claim types and states",
+    "People agree before they are sent"
+   ]
+  },
+  {
+   "title": "Or run your own engine",
+   "body": "I build pages, tracking, AI intake and Perspective on your domain, then optimize to signed cases with AI in daily batches.",
+   "points": [
+    "Built on your domain",
+    "Optimized to signed cases",
+    "Exports to your Google Drive"
+   ]
+  }
+ ],
+ "consent_text": "By tapping Send my plan, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

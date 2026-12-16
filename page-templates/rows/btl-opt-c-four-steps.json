@@ -1,0 +1,62 @@
+{
+ "page_id": "btl-opt-c-four-steps",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Explains the path in four cards (check, talk, match, decide) for people who want to know before they call.",
+ "status": "preview",
+ "domain": "besttortlawyers.com",
+ "path": "/options/c-four-steps/",
+ "campaign_id": "btl-sofia-home",
+ "tenant_id": "btl",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "stripes",
+ "brand_name": "Best Tort Lawyers",
+ "color_bg": "#111827",
+ "color_accent": "#c6a15b",
+ "color_ink": "#f6f1e7",
+ "color_on_accent": "#1b1404",
+ "claim_type": "Mass tort and abuse",
+ "legal_text": "ATTORNEY ADVERTISEMENT. Best Tort Lawyers is a matching service operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. It is not a law firm and does not give legal advice. Using this site does not create an attorney-client relationship. A match or result is not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Best Tort Lawyers",
+ "headline": "Free check. Real people. You decide.",
+ "subhead": "How a claim check works here, in four steps, before you say a word.",
+ "focus_object": "tiles",
+ "cta_label": "Start with Sofia",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "1",
+   "title": "Check",
+   "text": "Say what happened."
+  },
+  {
+   "tag": "2",
+   "title": "Talk",
+   "text": "Sofia asks a few questions."
+  },
+  {
+   "tag": "3",
+   "title": "Match",
+   "text": "If it fits, a firm that takes it."
+  },
+  {
+   "tag": "4",
+   "title": "Decide",
+   "text": "You choose to be connected."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Free to ask",
+   "body": "Asking costs nothing and does not hire a lawyer.",
+   "points": []
+  },
+  {
+   "title": "Private",
+   "body": "Your details go to a firm only if you agree.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

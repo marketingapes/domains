@@ -1,0 +1,56 @@
+{
+ "page_id": "sliq-opt-b-rather-talk",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "For seniors who would rather talk than type: the phone is the page.",
+ "status": "preview",
+ "domain": "smartlifeinsurancequote.com",
+ "path": "/options/b-rather-talk/",
+ "campaign_id": "SLIQ-OPTIONS-20261214",
+ "tenant_id": "sliq",
+ "layout": "split",
+ "theme": "light",
+ "motif": "rings",
+ "brand_name": "SmartLife Insurance Quote",
+ "color_bg": "#f5f8fd",
+ "color_accent": "#1f6fe5",
+ "color_ink": "#07152e",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Final expense",
+ "consent_text": "By clicking \"Get My Free Consultation,\" you agree that Smart Life Insurance Quote, operated by Marketing Apes LLC, and a licensed insurance agent may contact you at the number above by text message and by phone call, including calls from an AI assistant and automated technology, about life insurance options. Consent is not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "sliq-live-copy-dec14",
+ "legal_text": "Smart Life Insurance Quote is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. We are not an insurance company. A licensed agent gives quotes. Coverage, prices and approval depend on the insurer. © 2026 Marketing Apes LLC",
+ "kicker": "Rather talk than type?",
+ "headline": "Talk to someone about final expense coverage.",
+ "subhead": "A short, friendly call. No forms, no pressure.",
+ "focus_object": "phone_chat",
+ "chat_title": "SmartLife",
+ "cta_label": "Call me",
+ "cta_href": null,
+ "chat_lines": [
+  {
+   "who": "them",
+   "text": "Hi, this is SmartLife. Are you looking at coverage for final expenses?"
+  },
+  {
+   "who": "you",
+   "text": "Yes, I do not want my kids to pay."
+  },
+  {
+   "who": "them",
+   "text": "That makes sense. Can I ask your age so I show the right options?"
+  }
+ ],
+ "screens": [
+  {
+   "title": "Why a call",
+   "body": "Many people would rather talk it through. A call takes a few minutes and you can ask anything.",
+   "points": [
+    "A few minutes",
+    "Ask anything",
+    "No obligation"
+   ]
+  }
+ ],
+ "form_fields": []
+}
