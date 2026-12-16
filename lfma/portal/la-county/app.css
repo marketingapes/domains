@@ -1,4 +1,4 @@
-/* LA County Perspective: small additions on top of /perspective-demo/style.css and /portal/paraquat/app.css */
+/* LA County Perspective: small additions on top of /perspective-demo/style.css and /portal/la-county/perspective-base.css */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
