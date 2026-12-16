@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Perspective · LFMA blast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="blast.css">
+</head>
+<body data-hub="https://perspective-s3b8.onrender.com">
+<main>
+  <section id="gate" class="screen center">
+    <p class="eyebrow">Perspective · LFMA blast</p>
+    <h1>Who really showed up</h1>
+    <p class="lede">Sign in with your Marketing Apes email. A 6-digit code comes by email.</p>
+    <div id="step-email"><input id="email" type="email" autocomplete="email" placeholder="you@marketingapes.com"><button id="send">Email me a code</button></div>
+    <div id="step-code" hidden><input id="code" inputmode="numeric" maxlength="7" placeholder="6-digit code"><button id="go">Sign in</button></div>
+    <p id="msg" class="msg" aria-live="polite"></p>
+  </section>
+  <div id="app" hidden>
+    <section class="screen">
+      <header class="top"><p class="eyebrow">Perspective · LFMA blast · since Dec 14</p><button id="lock" class="ghost">Lock</button></header>
+      <h1>Who really showed up</h1>
+      <div id="hero" class="tiles"></div>
+      <p id="fresh" class="fresh"></p>
+    </section>
+    <section class="screen"><h2>From inbox to sign-up</h2><p class="lede">Grey rows are mostly email security scanners that open every link. They are shown, not counted as people.</p><ol id="funnel" class="funnel"></ol></section>
+    <section class="screen"><h2>List health</h2><div id="health" class="health"></div></section>
+    <section class="screen"><h2>Real people by day</h2><div id="chart" class="chart" role="img" aria-label="Real people from the email links by day. The table below has the numbers."></div><p id="tip" class="tip" aria-live="polite"></p><div class="scroll"><table id="days"></table></div></section>
+    <section class="screen"><h2>Each send</h2><div class="scroll"><table id="sends"></table></div><p class="small">* mostly scanners</p></section>
+    <section class="screen"><h2>Each email link</h2><div class="scroll"><table id="emails"></table></div><ul id="notes" class="notes"></ul></section>
+  </div>
+</main>
+<script src="blast.js"></script>
+</body>
+</html>
