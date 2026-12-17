@@ -12,63 +12,38 @@
   track('ee_page_view');
 
   // Lead counting. GA4 (LFMA stream) and Google Ads (LFMA lead conversion) get one lead each, only after a
-  // real send. The Google tag loads now so the ad click is remembered; it sends no page view.
+  // real send. Tags load through /assets/human-gate.js once a person shows up (email scanners never do), so the
+  // ad click is remembered for people and GA4 counts no scanner visits. This file loads no tag itself.
   var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
             ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : '') };
-  if (C.endpoint && (L.ga || L.ads)) {
-    try {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-      var gs = document.createElement('script'); gs.async = true;
-      gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.ga || L.ads.split('/')[0]);
-      document.head.appendChild(gs);
-      window.gtag('js', new Date());
-      if (L.ga) window.gtag('config', L.ga, { send_page_view: false });
-      if (L.ads) window.gtag('config', L.ads.split('/')[0]);
-    } catch (x) {}
+  var GATE = window.EE_HUMAN || null;
+  function withTags(fn) {
+    if (GATE) GATE.onOpen(function () { try { fn(); } catch (x) {} });
   }
+  if (C.endpoint && L.ads) withTags(function () { window.gtag('config', L.ads.split('/')[0]); });
   function countLead(eventId) {
-    try {
+    if (GATE) GATE.open('form_submit');
+    withTags(function () {
       if (L.ga) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
       if (L.ads) window.gtag('event', 'conversion', { send_to: L.ads, transaction_id: eventId });
-    } catch (x) {}
+    });
     // Meta Lead already fires through the site's tag manager on form submit, so it is not sent again here.
   }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
     return out.join(', '); } catch (x) { return ''; } })();
 
-  // Real-person signal. Email security scanners (Gmail, Outlook, Mimecast) open every link in a headless browser,
-  // so GA4 shows them as visits with ~0s and no engagement. They never scroll, tap, type or move a mouse.
-  // 'human_verified' fires once per page view, only after a trusted input AND 2+ seconds on a visible page,
-  // or when someone presses play on a video. In GA4, count people as sessions with human_verified.
-  var human = (function () {
-    var t0 = Date.now(), done = false, pending = false;
-    function fire(how) {
-      if (done) return; done = true;
-      track('ee_human', { human_signal: how });
-      try { if (L.ga && window.gtag) window.gtag('event', 'human_verified', { send_to: L.ga, page_id: C.pageId, campaign_id: C.campaignId, human_signal: how, came_from: UTM || '(none)' }); } catch (x) {}
-    }
-    function onInput(e) {
-      if (done || pending || !e.isTrusted) return;
-      pending = true;
-      setTimeout(function () { pending = false; if (document.visibilityState === 'visible') fire(e.type); }, Math.max(0, 2000 - (Date.now() - t0)));
-    }
-    ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousemove'].forEach(function (t) {
-      window.addEventListener(t, onInput, { passive: true, capture: true });
-    });
-    return fire;
-  })();
+  // Real-person signal (GA4 human_verified + page_view, dataLayer ee_human) lives in /assets/human-gate.js.
+
   document.querySelectorAll('video[data-track]').forEach(function (v) {
     var name = v.getAttribute('data-track');
     v.addEventListener('play', function () {
-      human('video_play');
       track('ee_video_play', { video: name });
-      try { if (L.ga && window.gtag) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); } catch (x) {}
+      withTags(function () { if (L.ga) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
     v.addEventListener('ended', function () {
       track('ee_video_complete', { video: name });
-      try { if (L.ga && window.gtag) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); } catch (x) {}
+      withTags(function () { if (L.ga) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
   });
 
