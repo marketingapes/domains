@@ -43,8 +43,10 @@ async function run(browser, base, { w, h, billed, tier, test }) {
       posted.push(p);
       return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'received', receipt_id: 'TEST-' + p.submission_id.replace(/-/g, '').slice(0, 10).toUpperCase() }) });
     }
-    if (!/googletagmanager|facebook|fonts\.g|vanderhahn\.com|google-analytics/.test(u.hostname)) leaked.push(u.href);
-    return r.fulfill({ status: 204, body: '' });   // Tag Manager, Meta, fonts and the firm's page are stubbed, never fetched
+    // The firm's booking page is stubbed with a blank page (a 204 would cancel the new tab), never fetched.
+    if (u.hostname === 'www.vanderhahn.com') return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>stub</title>' });
+    if (!/googletagmanager|facebook|fonts\.g|google-analytics/.test(u.hostname)) leaked.push(u.href);
+    return r.fulfill({ status: 204, body: '' });   // Tag Manager, Meta and fonts are stubbed, never fetched
   });
   page.on('pageerror', (e) => errors.push(String(e)));
 
@@ -83,7 +85,7 @@ async function run(browser, base, { w, h, billed, tier, test }) {
     assert.equal(await btn.getAttribute('target'), '_blank');
     assert.equal(await btn.getAttribute('rel'), 'noopener');
     assert.match(await page.locator('#tyH').textContent(), /Pick a time with Devin/);
-    assert.match(await page.locator('#tyMsg').textContent(), /VanderHahn.s calendar in a new tab/);
+    assert.match(await page.locator('#tyMsg').textContent(), /VanderHahn.s calendar in a new tab.*emailing you this link/);
     // Not fixed or sticky: the button sits in the card's flow.
     assert.equal(await btn.evaluate((el) => getComputedStyle(el).position), 'static');
     const leadsBefore = await page.evaluate(() => (window.dataLayer || []).filter((e) => e.event === 'generate_lead').length);
@@ -92,7 +94,8 @@ async function run(browser, base, { w, h, billed, tier, test }) {
     const [pop] = await Promise.all([ctx.waitForEvent('page'), btn.click()]);
     assert.equal(pop.url(), BOOK);
     await pop.close();
-    await btn.click({ modifiers: [] }).catch(() => {});
+    const [pop2] = await Promise.all([ctx.waitForEvent('page'), btn.click()]);   // a second click opens the page again, tracked once
+    await pop2.close();
     const dl = await page.evaluate(() => window.dataLayer || []);
     const clicks = dl.filter((e) => e.event === 'ee_booking_click');
     assert.equal(clicks.length, 1, 'booking click tracked once');
