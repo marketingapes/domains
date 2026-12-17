@@ -140,6 +140,12 @@
     if (cp.ok_kicker) q.appendChild(el('span', 'match', cp.ok_kicker));
     q.appendChild(el('b', '', LI.title || cp.ok_title));
     if (LI.text) q.appendChild(el('p', '', LI.text));
+    /* Kyle 2026-12-16: someone who passes can call Sofia right away instead of typing (C.call_now: {tel, label}). */
+    if (C.call_now && /^\+1[2-9]\d{9}$/.test(C.call_now.tel || '')) {
+      var cl = el('a', 'btn ghost wide', C.call_now.label || 'Or call now'); cl.href = 'tel:' + C.call_now.tel; cl.id = 'callNowInline';
+      cl.addEventListener('click', function () { push('call_click', { lane: L.id, from: 'check_result' }); });
+      q.appendChild(cl);
+    }
     body.appendChild(q);
     var dz = $('laneDobZip'); if (dz) dz.hidden = !LI.dob_zip;
     var d = $('disclosure'); if (!discHtml) discHtml = d.innerHTML; d.innerHTML = LI.consent_html;

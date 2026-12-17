@@ -357,6 +357,8 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
   accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  /* Kyle 2026-12-16 number map: the 339 line is the DIHAC / SSDI line. Shown under the matched firm's form on the result screen. */
+  call_now: { tel: '+13393296165', label: 'Or call Sofia now: (339) 329-6165' },
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
@@ -456,6 +458,6 @@ window.BTL_CAMPAIGN = {
 </script>
 <script>/* Routing switch: read once on load; the check needs it only at the end. */
 (function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
-<script src="/_quiz/quiz.js?v=20261215i" defer></script>
+<script src="/_quiz/quiz.js?v=20261217c" defer></script>
 </body>
 </html>
