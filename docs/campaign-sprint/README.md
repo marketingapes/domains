@@ -19,7 +19,7 @@ The two-week media window starts after scope, firm approvals and technical readi
 No guaranteed volume, cost per case, legal eligibility or signed-case outcome.
 No payment collected, provider activated or email sent from the website.
 CTA prepares an email to kyleg@marketingapes.com for the visitor to send. This address
-is verified against existing ma/index.html and ma/README.md, not a new inbox assumption.
+is verified against existing ma/index.html and docs/domains/ma-operator-notes.md, not a new inbox assumption.
 The requested business information is firm name, tort, target states and intake contact.
 No phone CTA; neither unresolved 669 number is used.
 
@@ -80,7 +80,7 @@ screenshots document the tested interaction states. No real claimant data was us
 1. Independently inspect exact local commit and source.patch. Approve only this isolated
    ma/campaign-sprint/ addition and its source/tests/evidence. Preserve other local work.
 2. Confirm the current existing ma-site service maps marketingapes.com to domains/main,
-   staticPublishPath ma. ma/README.md documents that binding; live Render metadata was
+   staticPublishPath ma. docs/domains/ma-operator-notes.md documents that binding; live Render metadata was
    not read in this task. The root render.yaml does not declare ma-site, so do not apply
    it as a substitute or create a new service/domain.
 3. After approval, parent can publish the reviewed commit via the normal PR/release

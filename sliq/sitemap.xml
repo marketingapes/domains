@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://smartlifeinsurancequote.com/</loc></url>
-  <url><loc>https://smartlifeinsurancequote.com/fe-call.html</loc></url>
-  <url><loc>https://smartlifeinsurancequote.com/fe-options.html</loc></url>
+  <url><loc>https://smartlifeinsurancequote.com/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/ccpa.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/contact.html</loc><lastmod>2026-09-23</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/fe-call.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/fe-options.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/privacy.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://smartlifeinsurancequote.com/terms.html</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

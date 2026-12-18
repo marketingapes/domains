@@ -1,0 +1,17 @@
+# Kylepractor
+
+> Kylepractor is Kyle Gosselin's voice site. Right now it holds The Riemann song, a playable song built from the Riemann hypothesis: the drums hit on the prime numbers and the melody sings the zeta zeros.
+
+## Key facts
+
+- More of the site is on the way.
+
+## Pages
+
+- [Kylepractor · The Riemann song](https://kylepractor.com/): Primes are the drums, the zeta zeros are the melody. A playable song made from the Riemann hypothesis. Slow it down, it
+- [The Riemann song · Kylepractor](https://kylepractor.com/riemann-song/): Primes are the drums, the zeta zeros are the melody. A playable song made from the Riemann hypothesis. Slow it down, it
+
+## More
+
+- [About Kylepractor (readme)](https://kylepractor.com/readme.md)
+- [Sitemap](https://kylepractor.com/sitemap.xml)

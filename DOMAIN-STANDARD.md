@@ -1,0 +1,53 @@
+# Domain standard: easy for search and AI to read
+
+Kyle's rule, Dec 17 2026: "Lets make this a rule for every domain." Index and follow every page, submit the
+sitemap in Google Search Console, and give every site an `llms.txt` and a `readme.md`.
+
+Every domain in `ai-readable/standard.json` gets all of this, and every new domain or page gets it too.
+
+## What every domain has
+
+| File | What it is |
+|---|---|
+| `<folder>/robots.txt` | All crawlers welcome. GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended sit in the `*` group, so they get exactly its rules. Points to the sitemap. Existing rules and groups (AdSense `Mediapartners-Google`, `Disallow` lines) are kept. |
+| `<folder>/sitemap.xml` | Every indexable page, `lastmod` = the page's last commit date. Submit it in Search Console once per domain. |
+| `<folder>/llms.txt` | Short plain summary for AI: who it is for, key facts, every public page with its description. |
+| `<folder>/readme.md` | The fuller plain-text story of the site, plus the page list. |
+| `<folder>/<key>.txt` | IndexNow key file (public by design). |
+
+The words in `llms.txt` and `readme.md` come from `ai-readable/about/<folder>.md`, written only from what the
+site's own pages say. The page lists are built from the pages themselves, so they stay true.
+
+## Index, follow
+
+Every page is `index,follow` unless one of these applies. Each has a reason:
+
+1. **End of a form** (thank-you, not-a-fit, confirm, 404): nobody should land there from search, and a visit
+   would count as a conversion. Gets `noindex,follow`.
+2. **Private or one-client pages** (Perspective, portals, proposals, results, account screens). Gets `noindex,follow`.
+3. **Copies** (preview, review, test, B versions, ad boards, demos, drafts, templates, archive). Gets `noindex,follow`.
+4. **Generated campaign pages** under `/campaigns/`: the same pages sit on every domain and would compete with each other.
+5. **Season over** (Black Friday, Cyber Monday, Thanksgiving): an existing noindex is kept.
+6. **Held for Kyle** (`held` in `standard.json`): firm-branded pages (the firm owns them), survivor pages, pages a
+   test pins as noindex, and pages a site's `robots.txt` already blocks. Left exactly as they are until Kyle says.
+
+On sites that use the click-capture script (`/assets/ee-click.js`), a page joins the sitemap once it loads the
+script, so every page search sends people to is measured. It stays indexable meanwhile.
+
+## How to keep it true
+
+```sh
+python3 tools/ai-readable.py           # after adding or changing pages, then commit the result
+python3 tools/ai-readable.py --report  # per-domain counts
+python3 tools/ai-readable.py --check   # CI runs this and warns when something is out of date
+```
+
+- **New page:** run the tool. It flips a stray `noindex`, adds the page to the sitemap, `llms.txt` and `readme.md`.
+- **New domain:** add it to `domains` in `ai-readable/standard.json`, write `ai-readable/about/<folder>.md`
+  (Summary, Who it is for, What it offers, How it works, Key facts; only what the pages say, and people are
+  people, never "leads"), run the tool, then verify the domain in Search Console and submit its sitemap.
+- **IndexNow:** `.github/workflows/indexnow.yml` pings Bing and the other IndexNow engines with the changed pages
+  about seven minutes after each push to `main`, once Render has deployed. Run it by hand with "all" to ping every page.
+- **Google:** there is no ping. Google reads the sitemap submitted in Search Console, and the `lastmod` dates.
+
+Operator notes that used to sit in `<folder>/README.md` (and were served publicly) moved to `docs/domains/`.
