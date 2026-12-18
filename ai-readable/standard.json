@@ -16,7 +16,7 @@
     },
     {
       "reason": "private or one-client page (Perspective, portals, proposals, results, account screens)",
-      "pattern": "(^|/)(perspective[^/]*|portal|proposals?|results|firm-view|request|account|my-swaps|post|listing|verify|lead-verification)(/|\\.html|$)|-proposal(/|$)",
+      "pattern": "(^|/)(perspective[^/]*|portal|proposals?|results|firm-view|request|account|my-swaps|verify|lead-verification)(/|\\.html|$)|-proposal(/|$)",
       "insert_noindex": true
     },
     {
@@ -62,7 +62,9 @@
       "phillips",
       "holiday/",
       "sprint",
-      "campaign-offer-special"
+      "campaign-offer-special",
+      "paraquat-pilot",
+      "printer"
     ],
     "ma": [
       "glassman",
@@ -84,7 +86,8 @@
     ],
     "px": [
       "420",
-      "credits"
+      "credits",
+      "listing"
     ]
   },
   "domains": [
