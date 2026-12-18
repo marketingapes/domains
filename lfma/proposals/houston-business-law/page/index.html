@@ -82,16 +82,16 @@ textarea{min-height:76px;resize:vertical}
 
 <!-- SCREEN 1: the conversion -->
 <section class="screen hero" id="s1">
-  <span class="eyebrow" id="eb">For Houston businesses</span>
+  <span class="eyebrow" id="eb">It all starts with a conversation</span>
   <h1>The Fractional General Counsel</h1>
   <p class="sub" id="hook" style="font-size:20px;font-weight:400;margin-bottom:8px">Your company's own general counsel, for a fraction of a full-time hire.</p>
   <p class="sub" id="lede">Devin van der Hahn becomes your outside general counsel on a flat monthly plan: contracts, hiring, partners and disputes, handled before they turn into lawsuits.</p>
 
   <div class="card" id="q1">
-    <h3>Is your business in the Houston area?</h3>
+    <h3>Does your business need fractional help?</h3>
     <div class="choices">
-      <button class="choice" data-tx="yes">Yes, Houston area</button>
-      <button class="choice" data-tx="no">No, somewhere else</button>
+      <button class="choice" data-tx="yes">Yes, let's talk</button>
+      <button class="choice" data-tx="unsure">Not sure yet</button>
     </div>
   </div>
 
@@ -107,7 +107,7 @@ textarea{min-height:76px;resize:vertical}
     <input type="hidden" name="needs"><input type="hidden" name="topic"><input type="hidden" name="industry">
     <input type="hidden" name="campaign_id" value="HBL-FGC-001">
     <input type="hidden" name="destination" value="hbl/fractional-general-counsel">
-    <input type="hidden" name="event_id"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="li_fat_id"><input type="hidden" name="houston_business" value="yes">
+    <input type="hidden" name="event_id"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="li_fat_id"><input type="hidden" name="fractional_help" value="">
     <input type="hidden" name="tcpa_consent" value="clicked_submit"><input type="hidden" name="consent_version" value="hbl-fgc-2026-12-18">
     <p class="consent" id="consentText">By clicking Request my counsel review, I agree that The Houston Business Law Firm, and Marketing Apes LLC on its behalf, may contact me at the number and email above by call, text (including automated technology and AI voice) and email about my request. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out.</p>
     <p id="err" class="ma" style="color:#b3261e"></p>
@@ -182,9 +182,7 @@ document.querySelectorAll("[data-top]").forEach(b=>b.onclick=()=>{ ev("ee_cta_cl
 document.querySelectorAll("[data-ev]").forEach(a=>a.addEventListener("click",()=>ev("ee_"+a.dataset.ev)));
 
 document.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{
-  ev("ee_prequal_answer",{texas:b.dataset.tx});
-  if(b.dataset.tx==="no"){ ev("ee_prequal_fail"); location.href = THANKS_NOT_QUALIFIED; return; }
-  ev("ee_prequal_pass");
+  ev("ee_fractional_help",{answer:b.dataset.tx}); form.elements.fractional_help.value=b.dataset.tx;
   document.getElementById("q1").classList.add("hide"); form.classList.remove("hide"); form.elements.name.focus();
 });
 
