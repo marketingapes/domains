@@ -82,22 +82,29 @@ textarea{min-height:76px;resize:vertical}
 
 <!-- SCREEN 1: the conversion -->
 <section class="screen hero" id="s1">
-  <span class="eyebrow" id="eb">For Houston businesses</span>
+  <span class="eyebrow" id="eb">It all starts with a conversation</span>
   <h1>The Fractional General Counsel</h1>
   <p class="sub" id="hook" style="font-size:20px;font-weight:400;margin-bottom:8px">Your company's own general counsel, for a fraction of a full-time hire.</p>
   <p class="sub" id="lede">Devin van der Hahn becomes your outside general counsel on a flat monthly plan: contracts, hiring, partners and disputes, handled before they turn into lawsuits.</p>
 
   <div class="card" id="q1">
-    <h3>Is your business in the Houston area?</h3>
-    <div class="choices">
-      <button class="choice" data-tx="yes">Yes, Houston area</button>
-      <button class="choice" data-tx="no">No, somewhere else</button>
+    <h3>Does your business need fractional help?</h3>
+    <p class="ma" style="margin:-6px 0 12px;font-size:14px">Start here: what type of business do you run?</p>
+    <div class="choices" style="grid-template-columns:1fr 1fr">
+      <button class="choice" data-tx="construction">Construction and trades</button>
+      <button class="choice" data-tx="healthcare">Healthcare practice</button>
+      <button class="choice" data-tx="energy">Energy services</button>
+      <button class="choice" data-tx="logistics">Logistics</button>
+      <button class="choice" data-tx="professional">Professional services</button>
+      <button class="choice" data-tx="other">Something else</button>
     </div>
   </div>
 
   <form class="card hide" id="form" novalidate>
-    <h3>Request a free counsel review</h3>
+    <h3>Tell us about your business</h3>
     <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+    <label for="business">Business name</label><input id="business" name="business_name" autocomplete="organization">
+    <label for="size">How many people work there?</label><select id="size" name="team_size" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:3px;font:400 16px Jost;background:#fbfbfa"><option value="">Choose one</option><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
     <label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required>
     <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
     <label>What do you need help with?</label>
@@ -107,7 +114,7 @@ textarea{min-height:76px;resize:vertical}
     <input type="hidden" name="needs"><input type="hidden" name="topic"><input type="hidden" name="industry">
     <input type="hidden" name="campaign_id" value="HBL-FGC-001">
     <input type="hidden" name="destination" value="hbl/fractional-general-counsel">
-    <input type="hidden" name="event_id"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="li_fat_id"><input type="hidden" name="houston_business" value="yes">
+    <input type="hidden" name="event_id"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="li_fat_id"><input type="hidden" name="business_type" value="">
     <input type="hidden" name="tcpa_consent" value="clicked_submit"><input type="hidden" name="consent_version" value="hbl-fgc-2026-12-18">
     <p class="consent" id="consentText">By clicking Request my counsel review, I agree that The Houston Business Law Firm, and Marketing Apes LLC on its behalf, may contact me at the number and email above by call, text (including automated technology and AI voice) and email about my request. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out.</p>
     <p id="err" class="ma" style="color:#b3261e"></p>
@@ -138,9 +145,9 @@ textarea{min-height:76px;resize:vertical}
   <span class="eyebrow">How it works</span>
   <h2>Three steps, then you have counsel.</h2>
   <div class="steps">
-    <div class="step"><div class="num">1</div><p><b>Sofia books your free review.</b> Within a minute, the firm's AI scheduling assistant texts and calls to set a short call with Devin at a time that suits you.</p></div>
+    <div class="step"><div class="num">1</div><p><b>We set up your free review.</b> The firm calls or texts you to find a short call with Devin at a time that suits you.</p></div>
     <div class="step"><div class="num">2</div><p><b>A flat monthly plan.</b> Sized to how much legal work you actually have. No hourly surprises.</p></div>
-    <div class="step"><div class="num">3</div><p><b>Counsel on call.</b> Send the contract, the question or the problem, and it gets handled. Sofia keeps the calendar: reminders, reschedules and check-ins.</p></div>
+    <div class="step"><div class="num">3</div><p><b>Counsel on call.</b> Send the contract, the question or the problem, and it gets handled.</p></div>
   </div>
   <button class="btn ghost" data-top>Start with the free review</button>
   <button class="next" data-go="s4">SWIPE UP ⌃</button>
@@ -161,8 +168,8 @@ textarea{min-height:76px;resize:vertical}
 
 <script>
 /* ===== LAUNCH CONFIG ===== */
-const PREVIEW = true;              // false at launch
-const WEBHOOK_URL = "";            // Render/Make intake endpoint (ma_network) goes here
+const PREVIEW = false;             // true stops the form from sending anything
+const WEBHOOK_URL = "https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va";   // btl.intake.web/v1 (Make 6777650: BigQuery first, then a receipt)
 const THANKS_QUALIFIED = "thank-you.html";
 const THANKS_NOT_QUALIFIED = "not-qualified.html";
 /* ========================= */
@@ -182,30 +189,54 @@ document.querySelectorAll("[data-top]").forEach(b=>b.onclick=()=>{ ev("ee_cta_cl
 document.querySelectorAll("[data-ev]").forEach(a=>a.addEventListener("click",()=>ev("ee_"+a.dataset.ev)));
 
 document.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{
-  ev("ee_prequal_answer",{texas:b.dataset.tx});
-  if(b.dataset.tx==="no"){ ev("ee_prequal_fail"); location.href = THANKS_NOT_QUALIFIED; return; }
-  ev("ee_prequal_pass");
+  ev("ee_business_type",{type:b.dataset.tx}); form.elements.business_type.value=b.dataset.tx;
+  if(INDUSTRIES[b.dataset.tx]) applyDyn(form.elements.topic.value||"", b.dataset.tx);
   document.getElementById("q1").classList.add("hide"); form.classList.remove("hide"); form.elements.name.focus();
 });
 
+/* Each request goes to the same intake as Devin's MultiPlan page (btl.intake.web/v1): it is stored in BigQuery first,
+   answered with a receipt, emailed to Kyle, and shows up in Devin's Perspective (Fractional General Counsel view).
+   ?test=1 marks it as a test, so it is kept out of follow-up and reporting. */
+const BIZ={construction:"Construction",healthcare:"Healthcare",energy:"Energy services",logistics:"Logistics",professional:"Professional services",other:"Something else"};
+const sid=()=>{let v=""; try{v=sessionStorage.getItem("hbl_submission_id")||"";}catch(e){} if(!v){v=uuid(); try{sessionStorage.setItem("hbl_submission_id",v);}catch(e){}} return v;};
+const ck=n=>{const m=document.cookie.match("(?:^|; )"+n+"=([^;]*)"); return m?decodeURIComponent(m[1]):"";};
 form.addEventListener("submit", async e=>{
   e.preventDefault();
-  const f = form.elements;
-  if(!f.name.value.trim() || !f.phone.value.trim() || !/\S+@\S+\.\S+/.test(f.email.value)){
-    document.getElementById("err").textContent="Please add your name, phone and email."; return;
+  const f = form.elements, err=document.getElementById("err"), btn=form.querySelector('button[type=submit]');
+  err.textContent="";
+  let digits=(f.phone.value.match(/\d/g)||[]).join(""); if(digits.length===11&&digits[0]==="1") digits=digits.slice(1);
+  if(!f.name.value.trim() || digits.length!==10 || !/^\S+@\S+\.\S+$/.test(f.email.value.trim())){
+    err.textContent="Please add your name, a 10-digit phone number and your email."; return;
   }
-  const data = Object.fromEntries(new FormData(form).entries());
-  data.page_url = location.href; data.consent_text = document.getElementById("consentText").textContent.trim(); data.submitted_at = new Date().toISOString();
+  const name=f.name.value.trim().replace(/\s+/g," "), parts=name.split(" "), now=new Date().toISOString();
+  const consentText=document.getElementById("consentText").textContent.trim().replace(/\s+/g," ");
+  const isTest=params.get("test")==="1", type=f.business_type.value;
+  const needs=(f.needs.value||"").split(",").filter(Boolean).map(k=>TOPICS[k]?TOPICS[k].chip:k);
+  const extra=f.request.value.trim().slice(0,500);
+  const p={schema:"btl.intake.web/v1",submission_id:sid(),tenant_id:"vanderhahn",domain_id:"lfma",campaign_id:"HBL-FGC-001",
+    page_id:"hbl-fgc-houston-v1",door:"fgc_page",request_type:"consult_request",vertical:"business_law",session_id:f.event_id.value,
+    contact:{full_name:name,first_name:parts[0],last_name:parts.slice(1).join(" "),phone_e164:"+1"+digits,email:f.email.value.trim(),state:"TX",
+      organization:f.business_name.value.trim(),org_type:[BIZ[type]||"",f.team_size.value?f.team_size.value+" people":""].filter(Boolean).join(" · ")},
+    screening:{answers:{role:[needs.join(", "),extra?"“"+extra+"”":""].filter(Boolean).join(" · "),business_type:type,team_size:f.team_size.value,
+      needs:needs,topic:f.topic.value,industry:f.industry.value,request:extra}},
+    consent:{version:f.consent_version.value,captured_at:now,page_url:location.href,method:"clickwrap_submit_button",calls:{granted:true,text:consentText},sms:{granted:true,text:consentText}},
+    attribution:{utm_source:f.utm_source.value,utm_medium:f.utm_medium.value,utm_campaign:f.utm_campaign.value,utm_content:f.utm_content.value,utm_term:f.utm_term.value,
+      gclid:f.gclid.value,fbclid:f.fbclid.value,li_fat_id:f.li_fat_id.value,referrer:document.referrer,landing_url:location.href,fbp:ck("_fbp"),fbc:ck("_fbc"),user_agent:navigator.userAgent||""},
+    callback:{window:"office_callback"},test:{synthetic:isTest}};
   ev("ee_lead_submit_attempt");
+  btn.disabled=true; const label=btn.textContent; btn.textContent="Sending…";
+  const ctl=window.AbortController?new AbortController():null, to=ctl?setTimeout(()=>ctl.abort(),20000):null;
   try{
-    if(!PREVIEW && WEBHOOK_URL){
-      const r = await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-      if(!r.ok) throw new Error(r.status);
-    }
-    ev("ee_lead_submit_success",{event_id:data.event_id});
-    sessionStorage.setItem("hbl_event_id", data.event_id);
-    location.href = THANKS_QUALIFIED + "?eid=" + encodeURIComponent(data.event_id);
-  }catch(err){ ev("ee_lead_submit_error"); document.getElementById("err").textContent="Something went wrong. Please call or text 281-688-5000."; }
+    if(PREVIEW || !WEBHOOK_URL) throw new Error("intake off");
+    const r=await fetch(WEBHOOK_URL,{method:"POST",body:new URLSearchParams({payload:JSON.stringify(p),submission_id:p.submission_id}),signal:ctl?ctl.signal:undefined});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok || !(j.status==="received"||j.status==="duplicate")) throw new Error("status "+r.status);
+    if(to) clearTimeout(to);
+    try{ sessionStorage.removeItem("hbl_submission_id"); sessionStorage.setItem("hbl_event_id", j.receipt_id||p.submission_id); }catch(x){}
+    ev("ee_lead_submit_success",{event_id:p.submission_id,receipt_id:j.receipt_id||"",lead_test:isTest});
+    location.href = THANKS_QUALIFIED + "?eid=" + encodeURIComponent(j.receipt_id||p.submission_id) + (isTest?"&test=1":"");
+  }catch(x){ if(to) clearTimeout(to); ev("ee_lead_submit_error",{error:String(x)}); btn.disabled=false; btn.textContent=label;
+    err.textContent="Something went wrong sending your request. Please call or text 281-688-5000."; }
 });
 
 
