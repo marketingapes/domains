@@ -785,7 +785,14 @@ def main():
 </body>
 </html>
 ''')
-    write("robots.txt", f"""User-agent: *
+    # AI crawlers share the * rules (DOMAIN-STANDARD.md); keep in step with tools/ai-readable.py.
+    write("robots.txt", f"""# Search engines and AI assistants are welcome. Rules: DOMAIN-STANDARD.md
+User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 Allow: /ads.txt
 Allow: /deals/

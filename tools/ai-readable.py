@@ -191,7 +191,8 @@ def apply(check=False, report=False):
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         sm += [f'  <url><loc>{html.escape(site + u)}</loc><lastmod>{lm}</lastmod></url>' for u, lm, _, _ in idx]
         sm.append('</urlset>')
-        write(os.path.join(base, 'sitemap.xml'), '\n'.join(sm) + '\n', changes, check)
+        if 'sitemap.xml' not in d.get('builder_owns', []):
+            write(os.path.join(base, 'sitemap.xml'), '\n'.join(sm) + '\n', changes, check)
         write(os.path.join(base, 'robots.txt'), robots_txt(base, site), changes, check)
         if key:
             write(os.path.join(base, key + '.txt'), key + '\n', changes, check)

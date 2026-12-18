@@ -126,7 +126,11 @@
     },
     {
       "folder": "ddm",
-      "domain": "discountdealme.com"
+      "domain": "discountdealme.com",
+      "builder_owns": [
+        "sitemap.xml"
+      ],
+      "_note": "tools/adsense-builders/ddm/build.py writes the sitemap (curated with its own dates) and robots.txt; the tests rebuild it"
     },
     {
       "folder": "px",
