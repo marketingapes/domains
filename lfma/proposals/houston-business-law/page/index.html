@@ -19,7 +19,16 @@ body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--pap
 .mark b{font-size:20px;font-weight:700}.mark small{display:block;font-family:Jost;font-size:9px;letter-spacing:.28em;margin-top:3px}
 .top a{color:#fff;text-decoration:none;font-size:14px;border:1px solid var(--green);padding:7px 12px;border-radius:2px}
 .fs{position:fixed;top:64px;right:12px;z-index:5;background:rgba(26,23,22,.7);color:#fff;border:0;border-radius:2px;font:500 12px Jost;padding:6px 9px;cursor:pointer}
-.hero{background:linear-gradient(rgba(26,23,22,.72),rgba(27,70,57,.88));color:#fff}
+.hero{background:linear-gradient(rgba(20,18,17,.62),rgba(27,70,57,.86)),url(../img/skyline.jpg) center/cover no-repeat;color:#fff}
+.photo{width:100%;max-width:420px;aspect-ratio:16/9;border-radius:6px;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.18);margin:4px 0 14px}
+.room{background:linear-gradient(rgba(27,70,57,.88),rgba(20,18,17,.9)),url(../img/room.jpg) center/cover no-repeat;color:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}.in .rv:nth-child(6){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:5}
+.dots button{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--green);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--green)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#cfe9da}
 .eyebrow:before{content:"";width:28px;height:2px;background:var(--green)}
 h1{font-weight:400;font-size:clamp(30px,8vw,52px);line-height:1.08;margin:14px 0 12px;max-width:14em}
@@ -110,6 +119,7 @@ textarea{min-height:76px;resize:vertical}
 
 <!-- SCREEN 2: what's covered -->
 <section class="screen light" id="s2">
+  <img class="photo rv" src="../img/contract.jpg" alt="A contract and pen on a desk in a downtown Houston office" loading="lazy">
   <span class="eyebrow" style="color:var(--forest)">What you get</span>
   <h2>One lawyer who knows your business, on call.</h2>
   <ul class="list">
@@ -124,7 +134,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 
 <!-- SCREEN 3: how it works -->
-<section class="screen dark" id="s3">
+<section class="screen room" id="s3">
   <span class="eyebrow">How it works</span>
   <h2>Three steps, then you have counsel.</h2>
   <div class="steps">
@@ -147,6 +157,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 
 </main>
+<nav class="dots" id="dots" aria-label="Screens"></nav>
 
 <script>
 /* ===== LAUNCH CONFIG ===== */
@@ -232,6 +243,12 @@ chipBox.addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) r
 syncNeeds();
 applyDyn(topic,industry);
 form.addEventListener("submit",()=>{try{sessionStorage.setItem("hbl_first",(form.elements.name.value.trim().split(/\s+/)[0]||"").slice(0,30)); sessionStorage.setItem("hbl_need",form.elements.needs.value);}catch(e){}} ,true);
+
+/* flow: reveal each screen's content as it comes in, and side dots */
+(function(){const deck=document.getElementById("deck");const scr=[...deck.querySelectorAll(".screen")];const dots=document.getElementById("dots");
+scr.forEach((sc,i)=>{[...sc.children].forEach(c=>{if(!c.classList.contains("next"))c.classList.add("rv")});const b=document.createElement("button");b.setAttribute("aria-label","Screen "+(i+1));b.onclick=()=>sc.scrollIntoView();dots.appendChild(b);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const i=scr.indexOf(e.target);[...dots.children].forEach((d,j)=>d.setAttribute("aria-current",j===i));}}),{root:deck,threshold:.45});
+scr.forEach(sc=>io.observe(sc));scr[0].classList.add("in");})();
 /* =========================== */
 document.getElementById("fs").onclick=()=>{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
 </script>
