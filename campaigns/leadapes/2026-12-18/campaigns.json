@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-18.1",
+  "mode": "offline_preview_only",
+  "domain_id": "leadapes.com",
+  "sender": "kyleg@leadapes.com",
+  "currency": "USD",
+  "offers": [
+    {"campaign_id":"LA-CLINIC-SOFIA-01","offer_id":"CLINIC-499","title":"Sofia missed-call pilot","price_cents":49900,"fee_cents":49900,"media_reserve_cents":0,"payment_asset":"existing_verified_link; correlate by order-specific invoice before automatic fulfillment","duration":"7 calendar days after activation","required_fields":["business_name","business_email","website","location","timezone","hours","booking_url","front_desk_phone","approved_faq","handoff_contact","call_forwarding_authorization"]},
+    {"campaign_id":"LA-CLINIC-SOFIA-01","offer_id":"CLINIC-1999","title":"Sofia + marketing pilot","price_cents":199900,"fee_cents":99900,"media_reserve_cents":100000,"payment_asset":"existing_verified_link; correlate by order-specific invoice before automatic fulfillment","duration":"7-day Sofia pilot after activation; marketing plan and media window must be approved separately","required_fields":["business_name","business_email","website","location","timezone","hours","booking_url","front_desk_phone","approved_faq","handoff_contact","call_forwarding_authorization","offer_details","target_geo","ad_account_owner","media_approval"]},
+    {"campaign_id":"LA-AGENCY-PARTNER-01","offer_id":"AGENCY-999","title":"Sofia agency partner proof-of-concept","price_cents":99900,"fee_cents":99900,"media_reserve_cents":0,"payment_asset":"proposed; order-specific invoice not created","duration":"3 business days after complete inputs; internal prototype only","required_fields":["business_name","business_email","website","target_vertical","fictional_demo_business","brand_direction","handoff_contact","approved_demo_scope"]},
+    {"campaign_id":"LA-DENTAL-AUDIT-01","offer_id":"DENTAL-295","title":"Dental booking-path diagnostic","price_cents":29500,"fee_cents":29500,"media_reserve_cents":0,"payment_asset":"proposed; order-specific invoice not created","duration":"2 business days after complete inputs","required_fields":["business_name","business_email","website","location","target_service","booking_url","handoff_contact"]}
+  ],
+  "launch_flags":{"send_enabled":false,"payments_enabled":false,"live_call_enabled":false,"production_write_enabled":false,"ad_spend_enabled":false},
+  "approval_required":["sender_authentication_and_smtp_test","source_and_suppression_clearance","pricing_and_scope","verified_payment_adapter","durable_onboarding_save","human_qa_and_activation","healthcare_privacy_review_if_applicable"]
+}
