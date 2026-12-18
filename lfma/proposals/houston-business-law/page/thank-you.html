@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request received | The Houston Business Law Firm</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Jost,sans-serif;background:#1b4639;color:#fff}
+.mark{font-family:Cinzel,serif;font-size:22px;letter-spacing:.04em}h1{font-weight:400;font-size:34px;margin:22px 0 10px}p{font-weight:300;font-size:17px;line-height:1.5;max-width:28em}
+a.btn{display:block;max-width:360px;width:100%;margin:22px auto 0;padding:16px;background:#fff;color:#1b4639;text-decoration:none;border-radius:3px;font-weight:500;font-size:17px}
+.small{font-size:12px;opacity:.75;margin-top:26px}.bub{max-width:340px;width:100%;margin:18px auto 0;text-align:left;background:#fff;color:#1a1716;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.45;opacity:0;transform:translateY(8px);transition:all .5s}
+.bub.on{opacity:1;transform:none}.who{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cfe0d8;margin-top:18px}
+@media(prefers-reduced-motion:reduce){.bub{transition:none}}</style>
+<script>
+/* QUALIFIED THANK-YOU = the conversion page.
+   Fires: Meta Lead (pixel, event_id = form event_id, deduped with server CAPI),
+          Google Ads conversion "HBL FGC lead" (gtag, transaction_id = event_id),
+          LinkedIn conversion (Insight tag, deduped with LinkedIn CAPI by event_id).
+   Tags load via the firm GTM container at launch; IDs are added then, not stored here. */
+window.dataLayer=window.dataLayer||[];
+var eid=new URLSearchParams(location.search).get("eid")||sessionStorage.getItem("hbl_event_id")||"";
+dataLayer.push({event:"ee_qualified_thank_you",campaign_id:"HBL-FGC-001",destination:"hbl/fractional-general-counsel",event_id:eid,conversion:"lead_qualified"});
+</script></head><body>
+<div class="mark">THE HOUSTON</div>
+<h1>Got it. Devin will be in touch.</h1>
+<p>Sofia, the firm's AI scheduling assistant, will text you in the next minute with times for your free counsel review with Devin. Or pick a time now.</p>
+<div class="who">Text from Sofia · preview</div><div class="bub" id="bub"></div>
+<a class="btn" id="book" href="#" onclick="dataLayer.push({event:'ee_book_click',event_id:eid})">Pick a time with Devin</a><!-- BOOKING_URL: Devin's book-online page -->
+<p class="small">Attorney advertising. The Houston Business Law Firm, Houston, TX. Submitting does not create an attorney-client relationship.</p>
+<script>{const N={contracts:"your contracts",people:"hiring and your team",governance:"your partners and owners",compliance:"compliance",disputes:"the dispute",oncall:"having counsel on call"};
+let f="",n="";try{f=sessionStorage.getItem("hbl_first")||"";n=(sessionStorage.getItem("hbl_need")||"").split(",")[0];}catch(e){}
+const b=document.getElementById("bub");b.textContent="Hi"+(f?" "+f:"")+", this is Sofia with The Houston Business Law Firm. Thanks for asking about "+(N[n]||"The Fractional General Counsel")+". Devin has times open this week for your free counsel review. Want me to book one?";
+setTimeout(()=>b.classList.add("on"),600);}</script>
+</body></html>
