@@ -61,8 +61,6 @@ A firm says what it wants, watches Kyle and AI build the campaign, and keeps the
 - [AI is here. Are you ready to own it? | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/own/ready/): Own your marketing. Let AI book your intakes. Watch 30 seconds, call the demo line, then sign up.
 - [Stop renting cases. Own the system that brings them. | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/own/stop-renting/): Bought cases stop when the contract stops. A system you own keeps working: your page, your intake line, your ads, your data.
 - [Every call. Every transcript. In your hands. | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/own/your-data/): See where each person came from, what they said and what happened next. It's your firm's record, and you own it.
-- [Paraquat 14-Day Pilot — $5,000 | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/paraquat-pilot/): One Paraquat campaign. Two weeks. $4,000 into Google and Facebook advertising, $1,000 to set up and run the campaign. A clear continue / adjust / stop decision on day 14.
-- [LFMA Campaign Printer](https://lawfirmmarketingapes.com/printer/)
 - [Privacy Policy | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/privacy.html): Privacy policy for Law Firm Marketing Apes. Marketing Apes LLC is not a law firm.
 - [SEO for Law Firms | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/seo.html): Law firm SEO that ranks. Technical SEO, local SEO, content strategy, and link building designed for competitive legal markets. Measurable organic growth.
 - [Try Sofia — AI Intake Agent](https://lawfirmmarketingapes.com/sofia/): Take Sofia for a spin — the AI intake agent that answers in seconds, qualifies every caller, and transfers the good ones live.
