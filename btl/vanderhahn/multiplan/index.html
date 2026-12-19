@@ -352,7 +352,7 @@ html.vb .proof{display:flex}
       <div class="step" data-step="4">
         <span class="result-badge">✓ Good fit for a first conversation</span>
         <h3>A conversation with Devin looks like a useful next step</h3>
-        <p class="hint">Tell us where to reach you. Devin's office will confirm the criteria and reach out to set up a time.</p>
+        <p class="hint" id="fitHint">Tell us where to reach you. Devin's office will confirm the criteria and reach out to set up a time.</p>
         <div class="grid2">
           <div class="field"><label for="full_name">Your name</label><input id="full_name" name="full_name" autocomplete="name" required></div>
           <div class="field"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization" required></div>
@@ -566,7 +566,9 @@ html.vb .proof{display:flex}
     WEBHOOK_URL: "https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va",
     // Option D (Kyle, 2026-11-18): Tier A (billed OON + $1M+/yr) books straight onto Devin's calendar;
     // Tier B/C go to Kyle first, then an office callback. Empty = everyone gets the callback message.
-    BOOKING_URL: "",            // Devin's calendar link — paste here when he sends it
+    // VanderHahn's own book-online page (Jamie Wolfe sent it Dec 11). It holds Devin's Calendly
+    // "Healthcare Price Fixing Consult" (30 min, web conference). Opens in a new tab after the request is stored.
+    BOOKING_URL: "https://www.vanderhahn.com/book-online/",
     // Tap to call (version b only). Empty = no call link shown. Set to the approved number, e.g. "+15551234567".
     CALL_NUMBER: "",
     EXPERIMENT_ID: "mp-easy-form-2026-12",
@@ -635,6 +637,10 @@ html.vb .proof{display:flex}
       var tier = (val('oon_2015_2026')==='yes' && e.target.value==='1m_plus') ? 'A' :
                  (e.target.value==='below') ? 'C' : 'B';
       document.getElementById('prequal_tier').value = tier;
+      /* Tier A books its own time on VanderHahn's calendar after this step; B and C keep the office callback. */
+      document.getElementById('fitHint').textContent = (tier==='A' && CONFIG.BOOKING_URL)
+        ? "Tell us where to reach you. Next, you can pick a time on Devin's calendar."
+        : "Tell us where to reach you. Devin's office will confirm the criteria and reach out to set up a time.";
       track('ee_form_step_complete',{step:3, answer:e.target.value, prequal_tier:tier});
       setTimeout(function(){show(4); track('ee_prequal_pass',{prequal_tier:tier},true);},220);
     }
@@ -694,7 +700,7 @@ html.vb .proof{display:flex}
         if(tier==='A' && CONFIG.BOOKING_URL){ var b=document.getElementById('bookBtn'); b.href=CONFIG.BOOKING_URL; b.hidden=false;
           b.target='_blank'; b.rel='noopener';
           document.querySelector('[data-step=done] h3').textContent='You look like a strong fit. Pick a time with Devin.';
-          document.getElementById('doneMsg').textContent='Choose a time that works for you below. Devin’s office will confirm the details before the call.';
+          document.getElementById('doneMsg').textContent='This opens VanderHahn’s calendar in a new tab. Pick a 30-minute consult with Devin, and his office will confirm the details before the call.';
           track('ee_booking_offered',{prequal_tier:tier},true); }
         var handed=false;
         try{ sessionStorage.setItem(THANKS_KEY, JSON.stringify({conv:(tier==='A'||tier==='B') && j.status==='received', real:!isTest, kind:'qualified',

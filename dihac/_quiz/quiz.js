@@ -47,14 +47,17 @@
 
   /* ---- quiz ---- (two looks: 'card' = Glassman pages.css markup; 'chat' = BTL friendly.css thread/dock markup) */
   var Q = C.questions, idx = 0, A = {}, started = false, result = null, handedOff = false;
+  /* Inline firm form (lane.inline, DIHAC check): S = the matched firm's own page config, AM = that firm's answers (lane.map). */
+  var S = null, AM = null;
   var chat = !!$('thread'), contact = $('contactWrap');
   var body = $('qBody'), count = $('qCount') || $('chatCount'), bar = $('qProg') || $('meterFill'), thread = $('thread'), dock = $('dock');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Every question must have an allowed answer; anything missing or not in the option list is INCOMPLETE (never QUALIFIED). */
   function allowed(q) { return q.type === 'state' ? C.states : q.opts.map(function (p) { return p[0]; }); }
-  function outcome() {
+  function outcome() { return outcomeOf(Q, A); }
+  function outcomeOf(Qs, Ans) {
     var dq = false, rv = false, bad = false;
-    Q.forEach(function (q) { var v = A[q.key];
+    Qs.forEach(function (q) { var v = Ans[q.key];
       if (typeof v !== 'string' || allowed(q).indexOf(v) < 0) { bad = true; return; }
       if ((q.dq || []).indexOf(v) >= 0) dq = true; if ((q.review || []).indexOf(v) >= 0) rv = true; });
     return bad ? 'INCOMPLETE' : dq ? 'NOT_A_FIT' : rv ? 'FIRM_REVIEW' : 'QUALIFIED';
@@ -121,6 +124,47 @@
     /* Answers came from the check: this page is just the consult request form (no questions shown again). */
     document.documentElement.classList.add('ee-handoff');
   })();
+  /* Kyle 2026-12-15 ("Build it"): the matched firm's request form opens right on the check's result screen, so people
+     don't load a second page. The form uses that firm's own page config (lane.inline): campaign, page id, criteria,
+     consent text, fields, thank-you. Each lane posts only its own campaign, so Glassman people never reach Go Referral. */
+  var fineEl = null, fineHtml = '', discHtml = '';
+  function inlineForm(L, mapped) {
+    var LI = L.inline, r = outcomeOf(LI.questions, mapped);
+    if (r !== 'QUALIFIED' && r !== 'FIRM_REVIEW') return false;
+    S = LI; AM = mapped; result = r;
+    var cp = L.copy || C.copy;
+    push('quiz_qualified', { result: r, handoff: 'firm_form_inline', lane: L.id });
+    push('firm_page_click', { result: r, lane: L.id, form: 'inline' }); /* same step as the old firm-page click (audiences) */
+    body.innerHTML = '';
+    var q = el('div', 'result good'); q.tabIndex = -1;
+    if (cp.ok_kicker) q.appendChild(el('span', 'match', cp.ok_kicker));
+    q.appendChild(el('b', '', LI.title || cp.ok_title));
+    if (LI.text) q.appendChild(el('p', '', LI.text));
+    /* Kyle 2026-12-16: someone who passes can call Sofia right away instead of typing (C.call_now: {tel, label}). */
+    if (C.call_now && /^\+1[2-9]\d{9}$/.test(C.call_now.tel || '')) {
+      var cl = el('a', 'btn ghost wide', C.call_now.label || 'Or call now'); cl.href = 'tel:' + C.call_now.tel; cl.id = 'callNowInline';
+      cl.addEventListener('click', function () { push('call_click', { lane: L.id, from: 'check_result' }); });
+      q.appendChild(cl);
+    }
+    body.appendChild(q);
+    var dz = $('laneDobZip'); if (dz) dz.hidden = !LI.dob_zip;
+    var d = $('disclosure'); if (!discHtml) discHtml = d.innerHTML; d.innerHTML = LI.consent_html;
+    setButton(LI.button || 'Request my consult');
+    fineEl = document.querySelector('#check .fine'); if (fineEl && LI.fine_html) { if (!fineHtml) fineHtml = fineEl.innerHTML; fineEl.innerHTML = LI.fine_html; }
+    document.documentElement.classList.add('ee-inline');
+    contact.hidden = false;
+    var row = el('p', 'backrow'), bk = el('button', 'back', '← Change an answer'); bk.type = 'button';
+    bk.addEventListener('click', function () {
+      S = null; AM = null; result = null; contact.hidden = true; document.documentElement.classList.remove('ee-inline');
+      if (dz) dz.hidden = true; if (discHtml) d.innerHTML = discHtml; if (fineEl && fineHtml) fineEl.innerHTML = fineHtml;
+      setButton(C.copy.nf_button || 'Send'); idx = Q.length - 1; render(true);
+    });
+    body.appendChild(row); row.appendChild(bk);
+    if (bar) bar.style.width = '100%';
+    var f = $('full_name') || $('first_name'); if (f) f.focus({ preventScroll: true });
+    q.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    return true;
+  }
   function finish() {
     result = outcome(); progress();
     /* Lanes (DIHAC general check): each buyer lane has its own criteria (dq lists on the general answers) and a
@@ -141,6 +185,7 @@
     /* Tool mode (DIHAC): a qualifying result shows where to go; the person chooses to visit the firm's page. */
     if (result !== 'INCOMPLETE' && result !== 'NOT_A_FIT' && (L || C.qualified_redirect)) {
       var dest = L ? L.url : C.qualified_redirect, mapped = L && L.map ? L.map(A) : A;
+      if (L && L.inline && inlineForm(L, mapped)) return;
       push('quiz_qualified', { result: result, handoff: 'firm_offer', lane: L ? L.id : 'default' });
       body.innerHTML = '';
       var q = el('div', 'result good'); q.tabIndex = -1;
@@ -214,17 +259,20 @@
     return age >= 18 && age <= 100 ? y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d : ''; }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
   function err(id, m) { var e = $(id + '-e'), i = $(id); if (e) e.textContent = m || ''; if (i) { if (m) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); } }
-  function sid() { var k = 'btl_sid_' + C.campaign_id; try { var v = sessionStorage.getItem(k); if (v) return v; } catch (e) {}
+  function on(id) { var e = $(id); return !!e && !e.closest('[hidden]'); } /* a field counts only while shown */
+  function sid(cid) { var k = 'btl_sid_' + (cid || C.campaign_id); try { var v = sessionStorage.getItem(k); if (v) return v; } catch (e) {}
     var u = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : r & 3 | 8).toString(16); }));
     try { sessionStorage.setItem(k, u); } catch (e) {} return u; }
   /* C.capture_ip: look up the visitor's public IP once (buyers such as Go Referral require it). Never blocks the form. */
   var clientIp = '';
-  if (C.capture_ip && window.fetch) { try { fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
+  if ((C.capture_ip || (C.lanes || []).some(function (l) { return l.inline && l.inline.capture_ip; })) && window.fetch) { try { fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
     .then(function (r) { return r.json(); }).then(function (j) { if (j && /^[0-9a-fA-F:.]{3,45}$/.test(j.ip || '')) clientIp = j.ip; })
     .catch(function () {}); } catch (e) {} }
   var pending = false, done = false, form = $('leadForm');
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (pending || done || !result || (!C.lanes && outcome() !== result) || result === 'INCOMPLETE' || outcome() === 'INCOMPLETE') return;
+    if (S && outcomeOf(S.questions, AM) !== result) return;
+    var K = S || C, Ans = S ? AM : A; /* inline firm form: that firm's config and answers; otherwise this page's */
     var ok = true, st = $('formStatus'); st.className = 'status'; st.textContent = '';
     var full = !!$('full_name'), nm = full ? val('full_name').split(/\s+/) : [val('first_name'), val('last_name')];
     var first = nm[0] || '', last = full ? nm.slice(1).join(' ') : nm[1];
@@ -233,32 +281,33 @@
     if (val('email') && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(val('email'))) { err('email', 'Please enter a valid email.'); ok = false; }
     if (val('phone') && !e164(val('phone'))) { err('phone', 'Please enter a 10-digit US mobile number.'); ok = false; }
     /* Date of birth: only on pages that ask for it (buyers such as Go Referral require it). Sent as YYYY-MM-DD. */
-    var dob = $('date_of_birth') ? isoDob(val('date_of_birth')) : null;
-    if ($('date_of_birth')) { if (!val('date_of_birth')) { err('date_of_birth', 'Required.'); ok = false; }
+    var dob = on('date_of_birth') ? isoDob(val('date_of_birth')) : null;
+    if (on('date_of_birth')) { if (!val('date_of_birth')) { err('date_of_birth', 'Required.'); ok = false; }
       else if (!dob) { err('date_of_birth', 'Please enter your date of birth as MM/DD/YYYY.'); ok = false; } else err('date_of_birth', ''); }
     /* ZIP: only on pages that ask for it (Go Referral requires it). */
-    if ($('zip_code')) { if (!val('zip_code')) { err('zip_code', 'Required.'); ok = false; }
+    if (on('zip_code')) { if (!val('zip_code')) { err('zip_code', 'Required.'); ok = false; }
       else if (!/^\d{5}$/.test(val('zip_code'))) { err('zip_code', 'Please enter a 5-digit ZIP code.'); ok = false; } else err('zip_code', ''); }
     if (!ok) { push('lead_submit_error', { reason: 'validation' }); var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
     var nf = result === 'NOT_A_FIT', now = new Date().toISOString(), disc = $('disclosure').textContent.replace(/\s+/g, ' ').trim();
-    var answers = {}; for (var k in A) answers[k] = A[k]; answers.web_outcome = result;
+    var answers = {}; for (var k in Ans) answers[k] = Ans[k]; answers.web_outcome = result;
     var tf = form.querySelector('[name="xxTrustedFormCertUrl"]');
     var payload = {
-      schema: 'btl.intake.web/v1', submission_id: sid(), tenant_id: C.tenant_id, domain_id: C.domain_id || 'btl', campaign_id: C.campaign_id,
-      page_id: C.page_id, door: 'quiz', request_type: nf ? 'quiz_not_qualified' : 'quiz_submission', submitted_at: now,
-      contact: { full_name: first + ' ' + last, first_name: first, last_name: last, email: val('email'), phone_e164: e164(val('phone')), state: A.state || null },
-      screening: { web_outcome: result, criteria_version: C.criteria_version, answers: answers },
+      schema: 'btl.intake.web/v1', submission_id: sid(K.campaign_id), tenant_id: K.tenant_id, domain_id: K.domain_id || 'btl', campaign_id: K.campaign_id,
+      page_id: K.page_id, door: 'quiz', request_type: nf ? 'quiz_not_qualified' : 'quiz_submission', submitted_at: now,
+      contact: { full_name: first + ' ' + last, first_name: first, last_name: last, email: val('email'), phone_e164: e164(val('phone')), state: Ans.state || null },
+      screening: { web_outcome: result, criteria_version: K.criteria_version, answers: answers },
       routing: { route: nf ? 'hold' : 'firm_review', transfer_window: 'n/a' },
-      consent: { version: C.consent_version, captured_at: now, text: disc, method: 'clickwrap_submit',
-        calls: { granted: true, text: disc, version: C.consent_version + '-calls', method: 'clickwrap_submit', captured_at: now },
-        sms: { granted: true, text: disc, version: C.consent_version + '-sms', method: 'clickwrap_submit', captured_at: now } },
+      consent: { version: K.consent_version, captured_at: now, text: disc, method: 'clickwrap_submit',
+        calls: { granted: true, text: disc, version: K.consent_version + '-calls', method: 'clickwrap_submit', captured_at: now },
+        sms: { granted: true, text: disc, version: K.consent_version + '-sms', method: 'clickwrap_submit', captured_at: now } },
       trustedform_cert_url: tf && tf.value ? tf.value : null,
       page_url: location.origin + location.pathname, callback: { window: '', label: '' },
       attribution: attribution(), test: { synthetic: isTest }
     };
+    if (S) payload.attribution.form_on = C.page_id; /* the firm form was filled on the check page itself */
     if (dob) payload.contact.date_of_birth = dob; /* pages without the field send the same payload as before */
-    if ($('zip_code')) payload.contact.zip_code = val('zip_code');
-    if (C.capture_ip && clientIp) payload.client = { ip_address: clientIp }; /* buyers such as Go Referral require the submitter's IP */
+    if (on('zip_code')) payload.contact.zip_code = val('zip_code');
+    if (K.capture_ip && clientIp) payload.client = { ip_address: clientIp }; /* buyers such as Go Referral require the submitter's IP */
     pending = true; var btn = $('submitBtn'); btn.disabled = true; push('lead_submit_attempt');
     fetch(C.endpoint, { method: 'POST', body: new URLSearchParams({ payload: JSON.stringify(payload), submission_id: payload.submission_id }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.receipt_id) throw new Error('bad'); return j; }); })
@@ -268,10 +317,10 @@
            routed for firm review without a conversion. A 'duplicate' answer still counts as real: if the first response
            was lost, the retry is the only chance to fire, and the thank-you page fires each receipt at most once per
            browser (event_id = lead_id lets the platforms dedupe across browsers). */
-        try { sessionStorage.setItem('btl_ty', JSON.stringify({ campaign_id: C.campaign_id,
+        try { sessionStorage.setItem('btl_ty', JSON.stringify({ campaign_id: K.campaign_id,
           kind: nf ? 'not_qualified' : result === 'FIRM_REVIEW' ? 'review' : 'lead',
           receipt: j.receipt_id, real: !isTest && j.mode !== 'test', at: Date.now() })); } catch (e) {}
-        location.assign(C.thank_you + (isTest ? '?test=1' : ''));
+        location.assign(K.thank_you + (isTest ? '?test=1' : ''));
       })
       .catch(function () {
         pending = false; btn.disabled = false; push('lead_submit_error', { reason: 'network' });

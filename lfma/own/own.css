@@ -80,3 +80,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
 @media (max-width:640px){.top{flex-direction:column;justify-content:center;gap:12px;padding-block:14px 4px}.call-top{align-self:center}}
 /* Let the page rest at the very top on load, so the header and its call button show first. */
 body>.wrap:first-child{scroll-snap-align:start}
+.choice.listen audio{display:block;width:100%;margin-top:12px;height:40px}
