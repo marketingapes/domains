@@ -42,6 +42,7 @@
     if (fbp) o.fbp = fbp; if (fbc) o.fbc = fbc; if (ttp) o.ttp = ttp; if (gcl) o.gcl_aw = gcl;
     if (ga.length >= 4) o.ga_client_id = ga.slice(-2).join('.');
     o.source_site = location.hostname;
+    o.user_agent = (navigator.userAgent || '').slice(0, 300); /* Kyle 2026-12-17: server-side Lead per page destination (Meta CAPI) needs the browser's user agent */
     return o;
   }
 
