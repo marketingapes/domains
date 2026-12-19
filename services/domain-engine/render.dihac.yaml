@@ -1,0 +1,55 @@
+# DIHAC · Render project "DIHAC" · the domain-engine template, first copy.
+# Next domain = copy this file, change DOMAIN_KEY and the names, add domains/<key>.json. Same code.
+# Faces stay where they are: dihac-site (static, root render.yaml) is the website.
+# Secrets live ONLY in the env group (sync: false). Never in git, Drive or chat.
+envVarGroups:
+  - name: dihac-env
+    envVars:
+      - key: ENGINE_API_TOKEN
+        generateValue: true
+      - { key: MAKE_HOOK_INTAKE, sync: false }        # Campaign Kit intake (Make 6777650)
+      - { key: META_CAPI_TOKEN, sync: false }         # Meta Events Manager > DIHAC pixel > Conversions API token
+      - { key: META_TEST_EVENT_CODE, sync: false }    # only while testing in Events Manager
+      - { key: GA4_MEASUREMENT_ID, sync: false }
+      - { key: GA4_API_SECRET, sync: false }          # GA4 > Data streams > Measurement Protocol API secrets
+      - { key: MAKE_HOOK_SOFIA_CALL, sync: false }
+      - { key: MAKE_HOOK_TEXT, sync: false }
+      - { key: MAKE_HOOK_EMAIL, sync: false }
+      - { key: MAKE_HOOK_SOCIAL, sync: false }
+      - { key: MAKE_HOOK_CAMPAIGN_REQUEST, sync: false }
+
+services:
+  - type: web
+    name: dihac-api
+    runtime: node
+    plan: starter            # stays awake; free plan sleeps and a sleeping intake loses leads
+    region: oregon
+    buildCommand: node --test services/domain-engine/test/engine.test.mjs
+    startCommand: node services/domain-engine/server.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    buildFilter:
+      paths: [services/domain-engine/**]
+    envVars:
+      - { key: DOMAIN_KEY, value: dihac }
+      - { key: RELAY_DISABLED, value: "1" }   # flip to 0 after the marked staging test passes
+      - { key: CAPI_ENABLED, value: "0" }     # flip to 1 after the token is in and a test event shows in Events Manager
+      - { key: GA4_MP_ENABLED, value: "0" }
+      - fromGroup: dihac-env
+
+  - type: cron
+    name: dihac-worker
+    runtime: node
+    plan: starter
+    region: oregon
+    schedule: "*/15 * * * *"
+    buildCommand: node --version
+    startCommand: node services/domain-engine/worker.mjs
+    envVars:
+      - { key: DOMAIN_KEY, value: dihac }
+      - key: ENGINE_API_HOSTPORT
+        fromService: { type: web, name: dihac-api, property: hostport }
+      - { key: JOB_FOLLOWUPS, value: "0" }
+      - { key: JOB_SOCIAL, value: "0" }
+      - { key: JOB_NIGHTLY, value: "0" }
+      - fromGroup: dihac-env
