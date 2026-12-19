@@ -1,0 +1,12 @@
+# Butthole Sause
+
+> Butthole Sause's website is being prepared. The page today only says to check back for updates.
+
+## Pages
+
+- [Butthole Sause](https://buttholesause.com/)
+
+## More
+
+- [About Butthole Sause (readme)](https://buttholesause.com/readme.md)
+- [Sitemap](https://buttholesause.com/sitemap.xml)

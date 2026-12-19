@@ -33,6 +33,11 @@ jobs:
         run: |
           set -o pipefail
           bash tools/check-release.sh 2>&1 | tee release-checks.log
+      - name: AI-readable standard (DOMAIN-STANDARD.md)
+        # Warns, does not block a deploy: run python3 tools/ai-readable.py and commit the result.
+        continue-on-error: true
+        run: |
+          python3 tools/ai-readable.py --check || { echo "::warning::Sitemap, robots, llms.txt or readme.md is out of date. Run python3 tools/ai-readable.py"; exit 1; }
       - name: Perspective browser isolation (owner -> Lock -> restricted user, 390px and 1280px)
         # Real Chromium against the Phillips portal page with a mocked Perspective server and synthetic data only.
         # Fails the job if anything from one person's session survives Lock or a late reply crosses into the next.
