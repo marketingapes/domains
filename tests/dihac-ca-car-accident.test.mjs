@@ -58,3 +58,11 @@ test('timing is the first question and the cutoff is one year', () => {
   const h = read('index.html'); const q = h.slice(h.indexOf('var Q = ['));
   assert.match(q, /^var Q = \[\s*\{ key: 'when'/); assert.match(read('partner.js'), /recent_cutoff: '6_12mo'/);
 });
+test('the call spots dial the campaign line in test mode, and stay hidden on an open page until the line is ready', () => {
+  const run = edit => { const num = {}, a = { querySelector: () => num, addEventListener() {}, removeAttribute() {}, setAttribute() {} }, box = { hidden: false, dataset: {}, querySelector: () => a };
+    const w = { location: { hostname: 'doihaveaclaim.ai' }, document: { querySelectorAll: () => [box] } };
+    vm.runInNewContext(edit(read('partner.js')), { window: w }); w.CA_CAR.fillCalls(); return { href: a.href, text: num.textContent, hidden: box.hidden }; };
+  assert.deepEqual(run(s => s), { href: 'tel:+12136647069', text: '(213) 664-7069', hidden: false });
+  assert.equal(run(go).hidden, true);
+  assert.equal(run(s => go(s).replace('call_ready: false', 'call_ready: true')).hidden, false);
+});

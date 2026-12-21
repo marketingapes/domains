@@ -26,8 +26,11 @@
     open_to_public: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
-    /* 6. Sofia's number for this campaign. Must ring the California car accident assistant and nothing else. */
-    call: { tel: '', display: '' }
+    /* 6. Sofia's number for this campaign (Kyle 2026-12-21: put it on the test page). It rings the California car accident
+       assistant and nothing else. It is a TEST LINE today: she says so, and nothing is transferred or saved.
+       call_ready turns true only once her test wording is gone and the number is call-tracked; until then an open page hides the call spots. */
+    call: { tel: '+12136647069', display: '(213) 664-7069' },
+    call_ready: false
   };
   var PROD = 'doihaveaclaim.ai';
   P.is_prod = w.location.hostname === PROD;
@@ -50,7 +53,7 @@
   };
   /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
   P.fillCalls = function () {
-    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel);
+    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && (!P.live || P.call_ready);
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
       if (!ok && P.live) { box.hidden = true; return; }
       var a = box.querySelector('a');
