@@ -58,7 +58,7 @@ p{margin:0;color:var(--mute)}a{color:inherit}
 #qBody .opts button:active{border-color:var(--mint);background:rgba(117,240,189,.22)}
 @media(hover:hover) and (pointer:fine){#qBody .opts button:hover{border-color:var(--mint);background:rgba(117,240,189,.22)}} /* no leftover highlight on the next question after a tap */
 .callrow{display:grid;gap:4px}.callrow a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;font:800 17px Figtree,sans-serif;text-decoration:none}.callrow i{font-style:normal;white-space:nowrap}.callrow p{font-size:12.5px;line-height:1.3}
-/* with the form open, Send my details is the one filled button; calling stays as an outline */
+/* with the form open, Yes, I want to talk to someone is the one filled button; calling stays as an outline */
 .ee-inline .callrow a{background:none;border:1px solid var(--mint);color:var(--mint)}
 .test-flag{padding-bottom:6px;font-size:13px;line-height:1.3;color:#ffd166}
 /* result with the form: the headline steps aside so the form and its consent hold the card */
@@ -104,7 +104,7 @@ mark.todo{background:none;color:#ffd166;font-weight:600}
           <div class="half" id="laneDobZip" hidden><div class="field"><label class="sr" for="zip_code">ZIP code</label><input id="zip_code" name="zip_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code"><span class="ferr" id="zip_code-e" aria-live="polite"></span></div></div>
           <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
           <p class="disclosure" id="disclosure" data-tf-element-role="consent-language"></p>
-          <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Send my details <span aria-hidden="true">→</span></button>
+          <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Yes, I want to talk to someone <span aria-hidden="true">→</span></button>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -156,21 +156,21 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   var dq = {}; Q.forEach(function (q) { if (q.dq) dq[q.key] = q.dq; });
   var partner = P.slot('partner_name', 'partner name');
   /* The partner's consent wording. Changed: "By checking this box" is "By clicking" (Kyle's rule), DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
-  var consent = 'By clicking “<span id="tfSubmitText">Send my details</span>,” I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
+  var consent = 'By clicking “<span id="tfSubmitText">Yes, I want to talk to someone</span>,” I ask to talk to someone about my claim and I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
   document.getElementById('fine').innerHTML = P.adLine();
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
   if (P.try_key) document.getElementById('previewFlag').textContent = 'Private test: your entry is saved, marked as a test and sent to no one.';
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
-    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v6-same-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v2-2026-12-21', questions: Q
+    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v6-same-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v3-2026-12-21', questions: Q
   };
-  var inline = Object.assign({}, base, { capture_ip: P.live, dob_zip: true, button: 'Send my details', consent_html: consent, fine_html: P.adLine(),
+  var inline = Object.assign({}, base, { capture_ip: P.live, dob_zip: true, button: 'Yes, I want to talk to someone', consent_html: consent, fine_html: P.adLine(),
     title: 'This is the kind of accident a California firm may review.', text: 'The firm decides whether to take a claim.' });
   window.BTL_CAMPAIGN = Object.assign({}, base, {
     trustedform_direct: true, handoff_key: 'dihac_ca_car_answers', nf_redirect: '/california-car-accident-lawyers/not-a-match/',
     endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake: stores first, this campaign id has no firm route until launch */
-    copy: { ok_title: 'You may have a claim.', ok_text: '', nf_title: 'Not a match today.', nf_text: '', nf_button: 'Send', ok_button: 'Send my details' },
+    copy: { ok_title: 'You may have a claim.', ok_text: '', nf_title: 'Not a match today.', nf_text: '', nf_button: 'Send', ok_button: 'Yes, I want to talk to someone' },
     lanes: [{ id: 'ca_car', dq: dq, copy: {}, inline: inline }]
   });
   if (!P.live) { /* previews and the test page never post: answer the form locally and keep what would have been sent for the thank-you page */
