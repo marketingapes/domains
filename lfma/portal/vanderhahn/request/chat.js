@@ -22,6 +22,7 @@ const ask = [
   {key: 'fit', q: 'What makes someone a qualified request, and what rules someone out?'},
   {key: 'intake', q: 'Who on your team gets each request? Their email or phone.'},
   {key: 'booking', q: 'Booking link for Sofia to book people onto (Calendly or similar), or "none" to book with your office.'},
+  {key: 'transfer', q: 'When Sofia reaches a good fit, which phone number should she transfer the call to live, and during what hours? Or say "book only".', chips: ['Book only']},
   {key: 'notes', q: 'Anything the ads must say or avoid? Licensed states, bar rules, disclaimers. Say "none" if nothing.'}
 ];
 /* Kyle 2026-12-21: every campaign runs as a two-week sprint: $2,500 per sprint plus $5,000 ad spend across channels in those two weeks. */
@@ -33,7 +34,7 @@ const NEXT = (booked, complex) => [
           : `Kyle gets an invoice for the sprint, ready for him to check and send you through QuickBooks.`,
   'Once the invoice is paid, we build the campaign page from our page templates, and Kyle checks it before it goes live. The campaign shows here as building.',
   'We run a two-week sprint with ads on Facebook, Google, TikTok and ChatGPT.',
-  `Sofia texts and calls each person who submits and books them ${booked}.`,
+  `Sofia texts and calls each person who submits, asks your qualifying questions and books them ${booked}${/book only/i.test(answers.transfer || '') ? '' : ', or transfers good fits to you live'}.`,
   'Every request shows here in your Perspective.',
   `Cost: ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend = ${usd(PRICE.setup + PRICE.spend)}.`
 ];
@@ -78,7 +79,7 @@ function plan() {
   const booked = /none/i.test(answers.booking || '') || !answers.booking ? 'with your office' : 'on your calendar';
   say(`<b>Your request</b>` + esc(
     `• Offer: ${answers.offer}\n• Who it's for: ${answers.who}\n• Where: ${answers.where}\n` +
-    `• Qualified request: ${answers.fit}\n• Requests go to: ${answers.intake}\n• Booking: ${answers.booking}\n` +
+    `• Qualified request: ${answers.fit}\n• Requests go to: ${answers.intake}\n• Booking: ${answers.booking}\n• Sofia live transfer: ${answers.transfer}\n` +
     `• Must say or avoid: ${answers.notes}`), 'bot', 'plan');
   say(`<b>What happens next</b>` + esc(NEXT(booked, isComplex()).map(l => '• ' + l).join('\n')), 'bot', 'plan');
   controls({chips: ['Send request to Kyle', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
@@ -86,7 +87,7 @@ function plan() {
 async function send() {
   if (sending) return; sending = true;
   const notes = ['Who: ' + answers.who, 'Qualified request: ' + answers.fit, 'Requests go to: ' + answers.intake, 'Booking link: ' + answers.booking,
-    'Follow-up: Sofia texts and calls each person (part of every sprint)', 'Must say / avoid: ' + answers.notes,
+    'Follow-up: Sofia texts and calls each person (part of every sprint)', 'Sofia live transfer: ' + answers.transfer, 'Must say / avoid: ' + answers.notes,
     `Sprint: two weeks, Facebook, Google, TikTok and ChatGPT, ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend = ${usd(PRICE.setup + PRICE.spend)}.`,
     isComplex() ? 'Review: complex request, Kyle reviews and works out the plan before invoicing.' : 'Review: standard sprint, invoice draft for Kyle to check and send.',
     'Sent from the Request a campaign chat in Perspective.'].join('\n').slice(0, 2000);
