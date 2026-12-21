@@ -2,10 +2,11 @@
  * Sofia can schedule reviews". The firm owner connects their own Calendly (Calendly's sign-in page), picks the event
  * Sofia books, or disconnects. Template: every firm page sets data-client and data-hub on <body>.
  * Sign-in: the same session as the campaign pages (sessionStorage, this tab). Off the LFMA site it is a preview. */
+import {currentSession, signIn} from '../signin.js';
+
 const body = document.body, hub = body.dataset.hub, client = body.dataset.client;
-const KEY = 'perspective-session-' + client;
 const LIVE = /(^|\.)lawfirmmarketingapes\.com$/.test(location.hostname);
-const session = LIVE ? (sessionStorage.getItem(KEY) || '') : '';
+let session = LIVE ? currentSession(client) : '';
 const state = document.querySelector('#state'), note = document.querySelector('#note');
 document.querySelector('#mode').textContent = LIVE ? '' : 'Preview: nothing is saved';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -65,7 +66,11 @@ async function connect() {
 async function load() {
   if (!LIVE) { render({configured: true, connected: false}); document.querySelector('#connect').disabled = true; return; }
   if (!session) {
-    state.innerHTML = '<p class="muted">You\'re not signed in on this tab. Open one of your campaign pages above, sign in with your email code, then come back to this page.</p>';
+    const card = document.querySelector('.card');
+    card.hidden = true;
+    const box = document.createElement('div'); card.after(box);
+    signIn({hub, client, mount: box, title: 'Sign in to Sofia scheduling',
+            onSignedIn: s => { session = s; box.remove(); card.hidden = false; load(); }});
     return;
   }
   try { render(await api('/calendly')); } catch (e) { show(e.message, 'warn'); }

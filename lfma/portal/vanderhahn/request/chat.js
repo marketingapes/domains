@@ -4,10 +4,11 @@
  * (campaign_request_events, tenant = this client). Nothing runs or spends from here.
  * Sign-in: the same session as the campaign pages (sessionStorage, this tab). Off the LFMA site (a preview) it
  * runs as a walk-through and saves nothing. */
+import {currentSession, signIn} from '../signin.js';
+
 const body = document.body, hub = body.dataset.hub, client = body.dataset.client;
-const KEY = 'perspective-session-' + client;
 const LIVE = /(^|\.)lawfirmmarketingapes\.com$/.test(location.hostname);
-const session = LIVE ? (sessionStorage.getItem(KEY) || '') : '';
+let session = LIVE ? currentSession(client) : '';
 const log = document.querySelector('#log'), reply = document.querySelector('#reply');
 document.querySelector('#mode').textContent = LIVE ? '' : 'Preview: nothing is saved';
 
@@ -112,4 +113,10 @@ function start() {
   say(`Hi ${esc(person)}. Answer a few questions and I'll send your campaign request to Kyle. Nothing runs or is charged from here.`);
   next();
 }
-start();
+/* Kyle 2026-12-21: Request a campaign sits behind the firm's sign-in. Off the LFMA site the preview walks through. */
+if (LIVE && !session) {
+  signIn({hub, client, mount: log, title: 'Sign in to request a campaign',
+          onSignedIn: s => { session = s; log.innerHTML = ''; start(); }});
+} else {
+  start();
+}
