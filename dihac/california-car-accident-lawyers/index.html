@@ -173,7 +173,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
     var real = window.fetch;
     window.fetch = function (u, o) {
       if (String(u) !== window.BTL_CAMPAIGN.endpoint) return real.apply(window, arguments);
-      try { sessionStorage.setItem('ca_car_preview', JSON.parse(JSON.stringify(o.body.get('payload')))); } catch (e) {}
+      if (!P.is_prod) try { sessionStorage.setItem('ca_car_preview', JSON.parse(JSON.stringify(o.body.get('payload')))); } catch (e) {}
       return Promise.resolve(new Response(JSON.stringify({ status: 'received', receipt_id: 'BTLK-0000000000', mode: 'test' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     };
   }

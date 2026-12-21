@@ -65,7 +65,7 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
     document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. We’ll text or call you about the next step.'; }
   document.getElementById('fine').innerHTML = P.adLine(); P.fillCalls();
   if (!P.live) { document.getElementById('tm').hidden = false; var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
-    if (v) { var d = document.getElementById('pv'); d.hidden = false; d.querySelector('pre').textContent = JSON.stringify(v, null, 1); } }
+    if (v && !P.is_prod) { var d = document.getElementById('pv'); d.hidden = false; d.querySelector('pre').textContent = JSON.stringify(v, null, 1); } }
 })();
 </script>
 </body>
