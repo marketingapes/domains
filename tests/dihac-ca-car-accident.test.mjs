@@ -72,7 +72,21 @@ test('the private test link opens only the consent recorder and the test save; a
     vm.runInNewContext(edit(read('partner.js')), { window: w }); return { key: w.CA_CAR.try_key, csp: metas[0] && metas[0].content }; };
   for (const h of ['', '#try=', '#try=short', '#try=has spaces in it here']) { assert.equal(run(h).key, ''); assert.match(run(h).csp, /connect-src 'none'/); }
   const t = run('#try=AAAAAAAAAAAAAAAAAAAAAAAA');
-  assert.match(t.csp, /connect-src https:\/\/hook\.us2\.make\.com\/pauq[a-z0-9]+ https:\/\/api\.trustedform\.com/); assert.doesNotMatch(t.csp, /googletagmanager|facebook|\*/); assert.match(t.csp, /form-action 'none'/);
+  assert.match(t.csp, /connect-src https:\/\/hook\.us2\.make\.com\/pauq[a-z0-9]+ https:\/\/hook\.us2\.make\.com\/bhbc[a-z0-9]+ https:\/\/api\.ipify\.org https:\/\/api\.trustedform\.com/); assert.doesNotMatch(t.csp, /googletagmanager|facebook|\*/); assert.match(t.csp, /form-action 'none'/);
   assert.equal(run('#try=AAAAAAAAAAAAAAAAAAAAAAAA', go).key, '', 'no test link once the page is open to the public');
   assert.match(read('index.html'), /b\.set\('try_key', P\.try_key\)/); assert.match(read('index.html'), /Private test: your entry is saved, marked as a test/);
+});
+test('a call tap is stored with its source and nothing about the person; without the private link nothing goes out', () => {
+  const run = (hash, edit = s => s) => { const sent = [], store = { btl_attr_v1: JSON.stringify({ at: Date.now(), page: '/california-car-accident-lawyers/', ref: 'https://l.facebook.com/', o: { utm_source: 'facebook', utm_content: 'ad one', ad_id: '123' } }) };
+    const area = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+    const w = { location: { hostname: 'doihaveaclaim.ai', origin: 'https://doihaveaclaim.ai', pathname: '/california-car-accident-lawyers/', hash }, sessionStorage: area, localStorage: area, crypto: globalThis.crypto,
+      navigator: { sendBeacon: (u, b) => sent.push([u, Object.fromEntries(b)]) }, document: { referrer: '', querySelectorAll: () => [], createElement: () => ({}), head: { appendChild() {} } } };
+    vm.runInNewContext(edit(read('partner.js')), { window: w, URLSearchParams, Date, JSON }); w.CA_CAR.tapped('check_screen'); w.CA_CAR.tapped('check_screen'); return { sent, url: w.CA_CAR.tap_endpoint }; };
+  assert.equal(run('').sent.length, 0);
+  const { sent, url } = run('#try=AAAAAAAAAAAAAAAAAAAAAAAA'); assert.equal(sent[0][0], url);
+  const p = sent.map(x => JSON.parse(x[1].payload));
+  assert.deepEqual(Object.keys(p[0]).slice(0, 4), ['schema', 'campaign_id', 'tap', 'visit'], 'the save step checks this order'); assert.match(p[0].tap, /^[0-9a-f]{24}$/);
+  assert.equal(p[0].visit, p[1].visit); assert.notEqual(p[0].tap, p[1].tap); assert.equal(p[0].is_test, true); assert.equal(p[0].attribution.ad_id, '123');
+  assert.deepEqual(Object.keys(p[0]), ['schema', 'campaign_id', 'tap', 'visit', 'is_test', 'from', 'page_url', 'attribution']);
+  const open = run('', go).sent[0][1]; assert.equal(JSON.parse(open.payload).is_test, false); assert.equal(open.try_key, '');
 });

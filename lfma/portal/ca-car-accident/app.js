@@ -22,6 +22,18 @@ const when = p => { const a = p.answers || {}; return a.when || a.accident_timin
 const via = p => (p.delivery || {}).via || '';
 const result = p => p.status.status || (p.status.signed ? 'Signed' : '');
 const handoff = p => ({live_transfer: ['ok', 'Live transfer'], transfer_missed: ['warn', 'Transfer missed'], posted: ['', 'Sent from survey']})[via(p)] || ['', p.is_test ? 'Sent to no one' : 'Not sent yet'];
+/* Where a person came from, and what the buyer's own system answered when we posted them. */
+const from = p => p.from || {};
+const adOf = p => [from(p).utm_campaign, from(p).utm_term, from(p).utm_content].filter(Boolean).join(' · ');
+const pageOf = p => { try { const u = new URL(from(p).page); return u.hostname + u.pathname; } catch { return ''; } };
+const POSTED = {ACCEPTED: 'Accepted', DUPLICATED: 'Already had them', REJECTED: 'Turned down', ERROR: 'Not taken, error', NO_ANSWER: 'No answer'};
+const posted = p => { const b = p.buyer || {}; return !b.status ? '' : (b.mode === 'test' ? 'Test post: ' : '') + (POSTED[b.status] || b.status) + (b.code ? ` (code ${b.code})` : '') + (b.message ? '. ' + b.message : '') + ` · ${stamp(b.at)}` + (b.lead_id || b.post_id ? ` · ID ${b.lead_id || b.post_id}` : ''); };
+const usd = v => v == null ? '' : '$' + Number(v).toLocaleString('en-US', {maximumFractionDigits: 0});
+/* Only the owner's feed carries this: what each channel brought in and what one person cost there. */
+function channels() {
+  const c = feed.channels; if (!c || !c.rows.length) return '';
+  return `<h2>By channel</h2><p>Only you see this part.</p><div class="scroll"><table><thead><tr><th>Channel</th>${c.columns.map(x => `<th>${esc(x[0])}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r => `<tr><th scope="row">${esc(r.channel)}</th>${c.columns.map(([, k, money]) => `<td>${money ? usd(r[k]) || 'Not in yet' : esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 const FILTERS = [['Everyone', () => true], ['By phone', p => p.kind === 'phone'], ['By survey', p => p.kind === 'survey'], ['Live transfers', p => via(p) === 'live_transfer'], ['Transfer missed', p => via(p) === 'transfer_missed'], ['Not marked yet', p => !result(p)]];
 
 async function call(path, opts = {}) {
@@ -97,7 +109,7 @@ function person(p) {
   const row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : '';
   return `<article class="person">${head}<div class="body"><div><h3>${p.kind === 'phone' ? 'What they told Sofia' : 'What they answered'}</h3><dl>
     ${row('Phone', p.phone ? `<a href="tel:${esc(p.phone.replace(/[^+0-9]/g, ''))}">${esc(phone(p.phone))}</a>` : '')}${row('Email', p.email ? `<a href="mailto:${esc(encodeURI(p.email))}">${esc(p.email)}</a>` : '')}${row('ZIP code', esc(p.zip_code))}
-    ${ASKED.map(([l, k]) => row(l, esc(answer(p, k)))).join('')}${row('Fit', esc(p.tier))}${row('Handoff', esc(h[1]) + (p.delivery && p.delivery.at ? ' · ' + esc(stamp(p.delivery.at)) : ''))}</dl>${consent(p)}</div>
+    ${ASKED.map(([l, k]) => row(l, esc(answer(p, k)))).join('')}${row('Fit', esc(p.tier))}${row('Came from', esc(from(p).channel))}${row('How', esc(from(p).how))}${row('Ad', esc(adOf(p)))}${row('Page', esc(pageOf(p)))}${row('Their system', esc(posted(p)))}${row('Handoff', esc(h[1]) + (p.delivery && p.delivery.at ? ' · ' + esc(stamp(p.delivery.at)) : ''))}</dl>${consent(p)}</div>
     <div>${(p.calls || []).length ? '<h3>Calls</h3>' + p.calls.map((c, i) => callBox(p, c, i)).join('') : ''}${form(p)}</div></div></article>`;
 }
 function workspace() {
@@ -108,7 +120,7 @@ function workspace() {
     ${error && !open ? `<div class="err" role="alert">${esc(error)}</div>` : ''}<div class="stats">${stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div>
     ${real.length ? `<div class="two"><div class="box"><h3>When the accident happened</h3>${bars(Object.keys(WHEN).map(k => [WHEN[k], n(p => when(p) === k)]))}</div>
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
-    <h2>People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
+    ${channels()}<h2>People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
     ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}`;
 }

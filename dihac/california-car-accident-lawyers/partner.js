@@ -39,13 +39,17 @@
   /* Private test link (Kyle 2026-12-21): the page opened with #try=<key> really saves its one entry, marked as a test and sent to
      no one. The key is checked where the entry is saved, never here; without the right key nothing is stored. */
   P.try_endpoint = 'https://hook.us2.make.com/pauqyx4lt0xvrs8pxjrrld1qynwbqw8y';
+  /* One number is on every page, so a tap on a call button is stored here with where the visitor came from (ad tags and click
+     ids, never a name or a phone). A call that arrives right after it gets that source. */
+  P.tap_endpoint = 'https://hook.us2.make.com/bhbcbyts2uphi0hx51inoifmjckjqzlm';
   P.try_key = '';
   if (!P.live) { try { var k = /^#try=([A-Za-z0-9_-]{16,64})$/.exec(w.location.hash || ''); if (k) w.sessionStorage.setItem('ca_car_try', k[1]); P.try_key = w.sessionStorage.getItem('ca_car_try') || ''; } catch (e) {} }
   /* Test mode: this policy makes the browser refuse every outgoing request a script could make (form posts, tag manager,
      consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right.
-     The private test link opens exactly two doors: the consent recorder and the place its entry is saved. */
+     The private test link opens only what an open page would: the consent recorder, the visitor's own IP address, and the
+     places its entry and its call taps are saved. */
   P.test_policy = P.try_key
-    ? "script-src 'self' 'unsafe-inline' https://api.trustedform.com https://cdn.trustedform.com; connect-src " + P.try_endpoint + " https://api.trustedform.com https://cdn.trustedform.com https://ping.trustedform.com; form-action 'none'; frame-src 'none'; object-src 'none'"
+    ? "script-src 'self' 'unsafe-inline' https://api.trustedform.com https://cdn.trustedform.com; connect-src " + P.try_endpoint + " " + P.tap_endpoint + " https://api.ipify.org https://api.trustedform.com https://cdn.trustedform.com https://ping.trustedform.com; form-action 'none'; frame-src 'none'; object-src 'none'"
     : "script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
   if (!P.live && w.document.head) { var m = w.document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = P.test_policy; w.document.head.appendChild(m); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -59,6 +63,18 @@
     /* The partner's page says "Results may vary. Data backed, not a guarantee" under a payout figure. We show no payout data, so "data backed" is left out. */
     return '<strong>ATTORNEY ADVERTISING.</strong> Results may vary. Not a guarantee. ' + body + ' Not legal advice.<br><a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · <a href="https://doihaveaclaim.ai/terms.html">Terms</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy') + ' · ' + P.link(P.partner_terms_url, 'Auto Relief Assistance terms');
   };
+  function rnd() { var a = new Uint8Array(12); w.crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  P.tapped = function (from) {
+    if (!P.live && !P.try_key) return;
+    var s = null, o = {}, v = '';
+    try { s = JSON.parse(w.localStorage.getItem('btl_attr_v1') || 'null'); } catch (e) {}   /* kept by /_quiz/quiz.js for 90 days */
+    if (s && s.o && Date.now() - s.at < 90 * 864e5) { for (var k in s.o) o[k] = s.o[k]; o.referrer = s.ref || ''; o.landing_page = s.page; }
+    else o.referrer = String(w.document.referrer || '').slice(0, 250);
+    try { v = w.sessionStorage.getItem('ca_car_visit') || ''; if (!v) { v = rnd(); w.sessionStorage.setItem('ca_car_visit', v); } } catch (e) { v = v || rnd(); }
+    var b = new URLSearchParams({ payload: JSON.stringify({ schema: 'dihac.tap/v1', campaign_id: P.campaign_id, tap: rnd(), visit: v, is_test: !P.live, from: from,
+      page_url: w.location.origin + w.location.pathname, attribution: o }), try_key: P.try_key });
+    try { if (!(w.navigator.sendBeacon && w.navigator.sendBeacon(P.tap_endpoint, b))) w.fetch(P.tap_endpoint, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }).catch(function () {}); } catch (e) {}
+  };
   /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
   P.fillCalls = function () {
     var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && (!P.live || P.call_ready);
@@ -67,7 +83,7 @@
       var a = box.querySelector('a');
       a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
-      a.addEventListener('click', function () { if (!ok) return; w.dataLayer = w.dataLayer || [];
+      a.addEventListener('click', function () { if (!ok) return; P.tapped(box.dataset.call); w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });
     });
   };

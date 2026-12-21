@@ -18,7 +18,7 @@
 <meta property="og:title" content="California Car Accident Lawyers">
 <meta property="og:description" content="Seven taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/california-car-accident-lawyers/">
-<script src="/california-car-accident-lawyers/partner.js?v=20261221h"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261221i"></script>
 <script>/* Tag Manager only once the page is open to the public (partner.js); previews and the test page load nothing. */
 if(CA_CAR.live){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
 <meta name="description" content="Injured in a California car accident in the last year? Answer seven quick questions, or call, and let us find you a firm. Free, no obligation.">
@@ -165,7 +165,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
     thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v6-same-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v3-2026-12-21', questions: Q
   };
-  var inline = Object.assign({}, base, { capture_ip: P.live, dob_zip: true, button: 'Yes, I want to talk to someone', consent_html: consent, fine_html: P.adLine(),
+  var inline = Object.assign({}, base, { capture_ip: P.live || !!P.try_key, capture_ua: true, dob_zip: true, button: 'Yes, I want to talk to someone', consent_html: consent, fine_html: P.adLine(),
     title: 'This is the kind of accident a California firm may review.', text: 'The firm decides whether to take a claim.' });
   window.BTL_CAMPAIGN = Object.assign({}, base, {
     trustedform_direct: true, handoff_key: 'dihac_ca_car_answers', nf_redirect: '/california-car-accident-lawyers/not-a-match/',
@@ -182,7 +182,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
       return Promise.resolve(new Response(JSON.stringify({ status: 'received', receipt_id: 'BTLK-0000000000', mode: 'test' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     };
   }
-  var s = document.createElement('script'); s.src = '/_quiz/quiz.js?v=20261217c'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = '/_quiz/quiz.js?v=20261221a'; document.body.appendChild(s);
 })();
 </script>
 </body>
