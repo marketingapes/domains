@@ -32,8 +32,6 @@ const ask = [
   {key: 'who', q: 'Who is the right person for it? For example: business owners with 10 to 200 staff, or practices that billed out of network.'},
   {key: 'where', q: 'Where should it run? A city and radius, or the states you take these matters in.', chips: ['Houston area', 'All of Texas', 'Several states']},
   {key: 'fit', q: 'What makes someone a fit, and what rules someone out? These become the questions on the page.'},
-  {key: 'follow_up', q: 'When a request comes in, how should the person hear back?',
-   chips: ['Sofia texts and calls, and books my calendar', 'My office calls them back', 'Both: Sofia first, then my office']},
   {key: 'booking', q: 'If someone should book straight onto your calendar, paste the booking link (Calendly or similar). Otherwise say "none".'},
   {key: 'intake', q: 'Who should get each request besides Perspective? Give the email or phone of the person who follows up.'},
   {key: 'goal', q: 'How many new clients or booked consults a month would make this a win?', chips: ['5', '10', '20', 'Not sure yet']},
@@ -50,7 +48,8 @@ const SPRINT = close => [
   `We spend ${usd(PRICE.spend)} on ads over 14 days, about ${usd(Math.round(PRICE.spend / 14))} a day.`,
   'We check the results every day and move money to the ads and channels bringing requests.',
   'We show ads again to people who visited the page but didn\'t finish.',
-  'People agree to be contacted by clicking submit. ' + close,
+  'People agree to be contacted by clicking submit.',
+  close,
   'Every request shows in your Perspective the moment it comes in, with the ad it came from. Your team marks each one booked, signed or not a fit.',
   'After 14 days you get a strategy report: spend, requests and cost per request for each channel, the ads and audiences that worked, how many your team booked and signed, and what we would run next.'
 ];
@@ -91,8 +90,8 @@ function next() {
 const money = v => { const n = Number(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
 
 function plan() {
-  const fu = answers.follow_up || '';
-  const close = /sofia/i.test(fu) ? 'Sofia texts and calls each person and books them' + (/none/i.test(answers.booking || '') || !answers.booking ? ' with your office' : ' on your calendar') + (/both/i.test(fu) ? '. Your office calls anyone she can\'t reach.' : '.') : 'Your office calls each person back.';
+  /* Kyle 2026-12-21: Sofia is part of every sprint. */
+  const close = 'Sofia texts and calls each person who submits and books them ' + (/none/i.test(answers.booking || '') || !answers.booking ? 'with your office.' : 'on your calendar.');
   say(`<b>Your request</b>` + esc(
     `• Offer: ${answers.offer}\n• Who it's for: ${answers.who}\n• Where: ${answers.where}\n` +
     `• The page asks what makes someone a fit: ${answers.fit}\n` +
@@ -106,7 +105,7 @@ function plan() {
 }
 async function send() {
   if (sending) return; sending = true;
-  const notes = ['Who: ' + answers.who, 'Fit / not a fit: ' + answers.fit, 'Follow-up: ' + answers.follow_up, 'Booking link: ' + answers.booking,
+  const notes = ['Who: ' + answers.who, 'Fit / not a fit: ' + answers.fit, 'Follow-up: Sofia texts and calls each person (part of every sprint)', 'Booking link: ' + answers.booking,
     'Intake contact: ' + answers.intake, 'Goal: ' + answers.goal,
     `Invoice requested: two-week sprint, ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend across channels = ${usd(PRICE.setup + PRICE.spend)}. Kyle reviews and sends it through QuickBooks.`, 'Start: ' + answers.start, 'Must say / avoid: ' + answers.notes,
     'Sent from the Request a campaign chat in Perspective.'].join('\n').slice(0, 2000);
