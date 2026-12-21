@@ -16,6 +16,7 @@
     partner_disclaimer: 'Dramatized scenes, symbols, figures, or testimonials are illustrative, not based on actual events and may feature paid actors or spokespersons. Recoveries vary; past results do not predict future outcomes. "No fee" describes attorney fees; costs may apply. Phrases such as "best" are slogans, not rankings or awards. Consultation does not create an attorney-client relationship. DoIHaveAClaim.ai is run by Marketing Apes, a marketing company. DoIHaveAClaim.ai, Marketing Apes and Auto Relief Assistance are not law firms and do not provide legal services. CA RESIDENTS: Paid independent joint attorney advertising including {firm}, {city}. Full listing at {sponsors}.',
     sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
     partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
+    partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
     /* 4. True only once the partner confirms: a) the questions and what counts as a fit (criteria in index.html),
        b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep production closed. */
     criteria_confirmed: false,
@@ -37,7 +38,8 @@
     var body = P.slot('partner_disclaimer', 'partner disclaimer, word for word')
       .replace('{firm}', P.slot('responsible_firm', 'California lawyer or firm name')).replace('{city}', P.slot('responsible_city', 'office city'))
       .replace('{sponsors}', P.link(P.sponsors_url, P.sponsors_url));
-    return '<strong>ATTORNEY ADVERTISING.</strong> ' + body + ' Not legal advice. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
+    /* The partner's page says "Results may vary. Data backed, not a guarantee" under a payout figure. We show no payout data, so "data backed" is left out. */
+    return '<strong>ATTORNEY ADVERTISING.</strong> Results may vary. Not a guarantee. ' + body + ' Not legal advice.<br><a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · <a href="https://doihaveaclaim.ai/terms.html">Terms</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy') + ' · ' + P.link(P.partner_terms_url, 'Auto Relief Assistance terms');
   };
   /* Call spots: every [data-call] on the page. No number: a marked blank on previews, hidden in production. */
   P.fillCalls = function () {
@@ -45,7 +47,7 @@
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
       if (!ok && P.is_prod) { box.hidden = true; return; }
       var a = box.querySelector('a');
-      a.querySelector('span').textContent = ok ? P.call.display : '[number set at launch]';
+      a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       a.addEventListener('click', function () { if (!ok) return; w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });

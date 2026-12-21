@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="DIHAC-CA-CAR-001">
 <meta name="ee-page-id" content="dihac-ca-car-accident-thank-you">
-<script src="/car-accident/california/partner.js?v=20261221d"></script>
+<script src="/car-accident/california/partner.js?v=20261221e"></script>
 <!-- Qualified thank-you: generate_lead and Meta Lead fire once per real QUALIFIED receipt (DIHAC-CA-CAR-001). Nobody else fires a conversion. -->
 <script>(function(w,d){var r=null;try{r=JSON.parse(sessionStorage.getItem('btl_ty')||'null');sessionStorage.removeItem('btl_ty')}catch(e){}
 w.BTL_TY=r;var prod=location.hostname==='doihaveaclaim.ai';
@@ -25,21 +25,25 @@ if(prod){w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#071412;--ink:#f3f8f4;--mute:#a8bbb4;--mint:#75f0bd;--edge:rgba(117,240,189,.22)}
+/* Phone first: the message and the next step fit one small phone window, the disclaimer follows in full. */
+:root{color-scheme:dark;--bg:#071412;--ink:#f3f8f4;--mute:#b3c6be;--mint:#75f0bd;--edge:rgba(117,240,189,.26)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
-main{min-height:100dvh;display:grid;place-items:center;padding:32px 22px;text-align:center;background:linear-gradient(180deg,rgba(7,20,18,.25),rgba(7,20,18,.72) 38%,var(--bg) 78%),url(/assets/ca-car/coast.webp) 60% center/cover no-repeat}
-.in{width:min(460px,100%);display:grid;gap:18px;justify-items:center}
-.logo{font:800 19px Sora,Figtree,sans-serif;display:inline-flex;align-items:center;gap:8px}.logo b{color:var(--mint)}.logo .mk{height:44px;width:auto;display:block}
-h1{margin:0;font:800 clamp(30px,7.5vw,42px)/1.08 Sora,Figtree,sans-serif;letter-spacing:-.025em;text-wrap:balance}
-p{margin:0;color:var(--mute);max-width:36ch}.big{color:var(--ink);font-size:18px}
-a.btn{display:block;width:100%;border-radius:999px;background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;font-weight:800;padding:16px 24px;text-decoration:none}
-a.btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--edge);color:var(--ink)}
-a.btn:focus-visible{outline:3px solid #64ddeb;outline-offset:3px}a[aria-disabled]{opacity:.75}
-.callrow{width:100%;display:grid;gap:8px;justify-items:center}.callrow p{font-size:13px;max-width:none}
-.fine{font-size:12px;color:#87a49a;max-width:none}.fine a{color:var(--mute)}
-mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-weight:700}
-details{width:100%;text-align:left;border:1px dashed #ffd166;border-radius:16px;padding:12px 14px;font-size:13px;color:#ffd166}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:12px;margin:10px 0 0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+[hidden]{display:none!important}
+main{min-height:100dvh;display:grid;align-content:start;justify-items:center;padding:14px 18px 20px;text-align:center;background:linear-gradient(180deg,rgba(7,20,18,.35),rgba(7,20,18,.72) 240px,var(--bg) 460px),url(/assets/ca-car/coast.webp) 60% top/auto 460px no-repeat}
+.in{width:min(440px,100%);display:grid;gap:16px;justify-items:center}
+.logo{font:800 17px Sora,Figtree,sans-serif;letter-spacing:-.025em;display:inline-flex;align-items:center;gap:8px;margin-bottom:26px}.logo b{color:var(--mint)}.logo .mk{height:30px;width:auto;display:block}
+h1{margin:0;font:800 30px/1.08 Sora,Figtree,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0;color:var(--mute)}.big{color:var(--ink);font-size:17px;text-wrap:pretty}
+a{color:inherit}:focus-visible{outline:3px solid #64ddeb;outline-offset:3px}
+a.btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;width:100%;min-height:52px;border-radius:999px;background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;font-weight:800;padding:8px 20px;text-decoration:none}
+a.btn.ghost{background:rgba(18,48,41,.72);border:1px solid var(--edge);color:var(--ink)}
+.callrow{width:100%;display:grid;gap:8px;justify-items:center}.callrow p{font-size:14px}
+.change{display:inline-flex;align-items:center;min-height:44px}
+.fine{font-size:12px;line-height:1.5;color:#9fb6ad;overflow-wrap:break-word;margin-top:8px}
+mark.todo{background:none;color:#ffd166;font-weight:600}
+details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:12px;margin:10px 0 0}
+@media(min-width:760px){main{align-content:center;background:linear-gradient(180deg,rgba(7,20,18,.5),rgba(7,20,18,.82) 55%,var(--bg)),url(/assets/ca-car/coast.webp) center 40%/cover no-repeat}.in{width:min(780px,100%)}.in>.btn,.callrow a.btn{max-width:440px}.big{max-width:46ch}h1{font-size:40px}.logo{font-size:20px}.logo .mk{height:38px}}
 </style>
 </head>
 <body>
@@ -47,10 +51,10 @@ details{width:100%;text-align:left;border:1px dashed #ffd166;border-radius:16px;
   <span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span>
   <h1 id="h">You’re in. One tap left.</h1>
   <p class="big" id="lede"></p>
-  <div class="callrow" data-call="thank_you"><a class="btn">Talk now, it’s faster. Call Sofia <span></span></a><p>Sofia is our AI assistant and can connect you right away. Calls are recorded.</p></div>
+  <div class="callrow" data-call="thank_you"><a class="btn"><span>Talk now. Call Sofia</span> <i data-num style="font-style:normal"></i></a><p>She’s our AI assistant and can connect you right away. Calls are recorded.</p></div>
   <p>While you wait, keep your photos, the police report number and your medical bills together.</p>
-  <details id="pv" hidden><summary>Preview only: what this would send</summary><pre></pre></details>
   <p class="fine" id="fine"></p>
+  <details id="pv" hidden><summary>Preview only: what this would send</summary><pre></pre></details>
 </div></main>
 <script>
 (function () {
