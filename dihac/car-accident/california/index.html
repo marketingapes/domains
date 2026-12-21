@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Recent California Car Accident? Free 6-Question Check | DoIHaveAClaim.ai</title>
+<title>Recent California Car Accident? Free 7-Question Check | DoIHaveAClaim.ai</title>
 <link rel="canonical" href="https://doihaveaclaim.ai/car-accident/california/">
 <meta name="robots" content="noindex,nofollow"><!-- becomes index,follow on launch, with the sitemap and llms.txt lines -->
 <meta name="theme-color" content="#071412">
@@ -16,11 +16,11 @@
 <meta name="ee-page-id" content="dihac-ca-car-accident">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoIHaveAClaim.ai">
 <meta property="og:title" content="In a California car accident recently? Take the free check.">
-<meta property="og:description" content="Six taps, about a minute. Free and no obligation.">
+<meta property="og:description" content="Seven taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/car-accident/california/">
 <script>/* Tag Manager on the production host only; previews load nothing. */
 if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
-<meta name="description" content="In a recent car accident in California? Answer six quick questions, or call, and see if a law firm reviews situations like yours. Free, no obligation.">
+<meta name="description" content="In a recent car accident in California? Answer seven quick questions, or call, and see if a law firm reviews situations like yours. Free, no obligation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -212,10 +212,10 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
   <div class="in">
     <span class="kicker"><i></i>Free · Recent California accidents</span>
     <h1 class="lead">In a California car accident recently?</h1>
-    <p class="big">Is it time to find out if you have a claim? Take six taps, or call and tell us what happened.</p>
+    <p class="big">Is it time to find out if you have a claim? Take seven taps, or call and tell us what happened.</p>
     <div class="panel" id="quizCard" aria-label="Car accident check">
       <p class="preview-flag" id="previewFlag" hidden>Preview: nothing you enter is sent anywhere</p>
-      <div class="meta"><span>Car accident check</span><span id="qCount">1 of 6</span></div>
+      <div class="meta"><span>Car accident check</span><span id="qCount">1 of 7</span></div>
       <div class="prog" aria-hidden="true"><i id="qProg"></i></div>
       <div id="qBody" aria-live="polite"></div>
       <div id="contactWrap" hidden>
@@ -245,7 +245,7 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
       <li><span>✓</span>Someone else may have caused it</li>
       <li><span>✓</span>You don’t have a lawyer for it yet</li>
     </ul>
-    <p>Driver, passenger, on foot or on a bike.</p>
+    <p>Driver or passenger, in your car or someone else’s.</p>
     <button class="btn" data-go="check">That sounds like me</button>
   </div>
 </section>
@@ -282,7 +282,7 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
   <div class="in">
     <h2>What happens next</h2>
     <div class="steps">
-      <div><b>1</b><span><strong>Tap through 6 questions, or call</strong><small>Same questions either way. No Social Security number.</small></span></div>
+      <div><b>1</b><span><strong>Tap through 7 questions, or call</strong><small>Same questions either way. No Social Security number.</small></span></div>
       <div><b>2</b><span><strong>See where you stand</strong><small>Before anyone asks for your phone number.</small></span></div>
       <div><b>3</b><span><strong>You choose to connect</strong><small>We name who gets your details before you send them. The review is free.</small></span></div>
     </div>
@@ -331,6 +331,8 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
   var Q = [
     { key: 'when', text: 'When did the accident happen?', opts: WHEN },
     { key: 'state', text: 'Did it happen in California?', opts: [['CA','Yes, in California'],['other','No, another state']], dq: ['other'] },
+    /* Kyle 2026-12-21: car accidents only. Anyone not riding in a vehicle like a car goes to review, not to the partner. */
+    { key: 'vehicle', text: 'What were you riding in?', opts: [['car','A car, SUV, van or pickup'],['rideshare','An Uber, Lyft or taxi'],['something_else','Something else']], review: ['something_else'] },
     { key: 'injured', text: 'Were you hurt?', opts: [['yes','Yes'],['not_sure','Not sure yet'],['no','No']], dq: ['no'], review: ['not_sure'] },
     { key: 'treatment', text: 'Have you seen a doctor, urgent care or the ER for it?', opts: [['yes','Yes'],['not_yet','Not yet']] },
     { key: 'fault', text: 'Who caused the accident?', opts: [['other','Someone else'],['not_sure','Not sure'],['me','I did']], dq: ['me'] },
@@ -353,7 +355,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
   }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: 'doihaveaclaim.ai',
-    thank_you: '/car-accident/california/thank-you/', criteria_version: 'dihac-ca-car-proposed-v2-recent-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v1-2026-12-21', questions: Q
+    thank_you: '/car-accident/california/thank-you/', criteria_version: 'dihac-ca-car-proposed-v3-car-only-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v1-2026-12-21', questions: Q
   };
   var inline = Object.assign({}, base, { capture_ip: true, dob_zip: true, button: 'Send my details', consent_html: consent, fine_html: P.adLine(),
     title: 'This is the kind of accident a California firm may review.', text: 'Add your details to connect. The firm decides whether to take a claim.' });
