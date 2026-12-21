@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="DIHAC-CA-CAR-001">
 <meta name="ee-page-id" content="dihac-ca-car-accident-thank-you">
-<script src="/california-car-accident-lawyers/partner.js?v=20261221g"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261221h"></script>
 <!-- Qualified thank-you: generate_lead and Meta Lead fire once per real QUALIFIED receipt (DIHAC-CA-CAR-001). Nobody else fires a conversion. -->
 <script>(function(w,d){var r=null;try{r=JSON.parse(sessionStorage.getItem('btl_ty')||'null');sessionStorage.removeItem('btl_ty')}catch(e){}
 w.BTL_TY=r;var prod=w.CA_CAR.live;
@@ -49,7 +49,7 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
 <body>
 <main><div class="in">
   <span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span>
-  <h1 id="h">You’re in. One tap left.</h1>
+  <h1 id="h">You’re in. One reply left.</h1>
   <p class="big" id="lede"></p>
   <p id="tm" style="color:#ffd166;font-size:14px" hidden>Test page: nothing was saved or sent, and no text or call is coming.</p>
   <div class="callrow" data-call="thank_you"><a class="btn"><span>Talk now. Call Sofia</span> <i data-num style="font-style:normal"></i></a><p>She’s our AI assistant and can connect you right away. Calls are recorded.</p></div>
@@ -60,11 +60,11 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
 <script>
 (function () {
   var P = window.CA_CAR, r = window.BTL_TY;
-  document.getElementById('lede').innerHTML = 'We’re texting you a link. Tap it to confirm, and we’ll send your details to ' + P.slot('partner_short', 'partner name') + '. We only text from 8 AM to 9 PM.';
+  document.getElementById('lede').innerHTML = 'We’re texting you now. Reply YES and we’ll send your details to ' + P.slot('partner_short', 'partner name') + '. We only text from 8 AM to 9 PM.';
   if (r && r.kind === 'review') { document.getElementById('h').textContent = 'Thanks. We got your details.';
     document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. We’ll text or call you about the next step.'; }
   document.getElementById('fine').innerHTML = P.adLine(); P.fillCalls();
-  if (!P.live) { document.getElementById('tm').hidden = false; var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
+  if (!P.live) { var tm = document.getElementById('tm'); tm.hidden = false; if (P.try_key) tm.textContent = 'Private test: your entry is saved, marked as a test and sent to no one.'; var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
     if (v && !P.is_prod) { var d = document.getElementById('pv'); d.hidden = false; d.querySelector('pre').textContent = JSON.stringify(v, null, 1); } }
 })();
 </script>

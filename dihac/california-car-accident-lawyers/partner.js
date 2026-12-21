@@ -36,9 +36,17 @@
   P.is_prod = w.location.hostname === PROD;
   P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed && P.listing_confirmed);
   P.live = P.is_prod && P.ready && P.open_to_public;
+  /* Private test link (Kyle 2026-12-21): the page opened with #try=<key> really saves its one entry, marked as a test and sent to
+     no one. The key is checked where the entry is saved, never here; without the right key nothing is stored. */
+  P.try_endpoint = 'https://hook.us2.make.com/pauqyx4lt0xvrs8pxjrrld1qynwbqw8y';
+  P.try_key = '';
+  if (!P.live) { try { var k = /^#try=([A-Za-z0-9_-]{16,64})$/.exec(w.location.hash || ''); if (k) w.sessionStorage.setItem('ca_car_try', k[1]); P.try_key = w.sessionStorage.getItem('ca_car_try') || ''; } catch (e) {} }
   /* Test mode: this policy makes the browser refuse every outgoing request a script could make (form posts, tag manager,
-     consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right. */
-  P.test_policy = "script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
+     consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right.
+     The private test link opens exactly two doors: the consent recorder and the place its entry is saved. */
+  P.test_policy = P.try_key
+    ? "script-src 'self' 'unsafe-inline' https://api.trustedform.com https://cdn.trustedform.com; connect-src " + P.try_endpoint + " https://api.trustedform.com https://cdn.trustedform.com https://ping.trustedform.com; form-action 'none'; frame-src 'none'; object-src 'none'"
+    : "script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
   if (!P.live && w.document.head) { var m = w.document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = P.test_policy; w.document.head.appendChild(m); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* A filled value, or a marked blank on previews. */
