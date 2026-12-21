@@ -55,7 +55,8 @@ p{margin:0;color:var(--mute)}a{color:inherit}
 .qs{text-wrap:balance;margin-top:6px;font-size:14px;line-height:1.35}.qs b{display:none}
 #qBody .opts{display:grid;gap:var(--gap);margin-top:10px}
 #qBody .opts button{appearance:none;width:100%;min-height:46px;padding:6px 14px;text-align:center;border:1px solid var(--edge);border-radius:14px;background:rgba(117,240,189,.09);color:var(--ink);font:600 16.5px/1.2 Figtree,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
-#qBody .opts button:hover,#qBody .opts button:active{border-color:var(--mint);background:rgba(117,240,189,.22)}
+#qBody .opts button:active{border-color:var(--mint);background:rgba(117,240,189,.22)}
+@media(hover:hover) and (pointer:fine){#qBody .opts button:hover{border-color:var(--mint);background:rgba(117,240,189,.22)}} /* no leftover highlight on the next question after a tap */
 .callrow a{display:grid;align-content:center;min-height:44px;font-size:14px;line-height:1.35;color:var(--mute);text-decoration:none}.callrow b{color:var(--mint)}.callrow i{font-style:normal}
 .test-flag{padding-bottom:6px;font-size:13px;line-height:1.3;color:#ffd166}
 /* result with the form: the headline steps aside so the form and its consent hold the card */
