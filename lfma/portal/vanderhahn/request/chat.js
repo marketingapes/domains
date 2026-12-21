@@ -40,7 +40,7 @@ const ask = [
   {key: 'start', q: 'When do you want it running?', chips: ['As soon as possible', 'In the next two weeks', 'Next month']},
   {key: 'notes', q: 'Last one: anything we must say or avoid? Licensed states, bar rules, disclaimers, words you never want used. Say "none" if nothing.'}
 ];
-/* Kyle 2026-12-21: every campaign is $2,500 setup plus $5,000 for ad spend. */
+/* Kyle 2026-12-21: every campaign runs as a two-week sprint: $2,500 per sprint plus $5,000 ad spend across channels in those two weeks. */
 const PRICE = {setup: 2500, spend: 5000};
 const usd = n => '$' + n.toLocaleString('en-US');
 const answers = {};
@@ -88,16 +88,17 @@ function plan() {
     `• Ads: Meta and Google, aimed only at a submitted request, never clicks or views. We start in one area and grow what works.\n` +
     `• Goal: ${/^\d+$/.test(answers.goal || '') ? answers.goal + ' new clients or booked consults a month' : 'not set yet. Kyle suggests one from your MultiPlan results'}.\n` +
     `• Timing: ${answers.start}.\n• Every request shows here in Perspective, next to MultiPlan and Fractional General Counsel.`), 'bot', 'plan');
-  say(`<b>Price</b>` + esc(
-    `• Campaign setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)}\n• Total: ${usd(PRICE.setup + PRICE.spend)}\n` +
-    `When you request the invoice, Kyle gets this plan and sends you the invoice through QuickBooks once he confirms it with you. Nothing is charged here, and no ads run until the invoice is paid.`), 'bot', 'plan');
+  say(`<b>Two-week sprint</b>` + esc(
+    `• Setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)} across channels over the two weeks\n• Total: ${usd(PRICE.setup + PRICE.spend)}\n` +
+    `In the sprint we test the channels, retarget people the whole way through and find the funnel that brings the best requests. At the end you get a strategy report with what worked and what to scale.\n` +
+    `When you request the invoice, Kyle gets this plan and sends you the invoice through QuickBooks once he confirms it with you. Nothing is charged here.`), 'bot', 'plan');
   controls({chips: ['Request invoice', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
 }
 async function send() {
   if (sending) return; sending = true;
   const notes = ['Who: ' + answers.who, 'Fit / not a fit: ' + answers.fit, 'Follow-up: ' + answers.follow_up, 'Booking link: ' + answers.booking,
     'Intake contact: ' + answers.intake, 'Goal: ' + answers.goal,
-    `Invoice requested: ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend = ${usd(PRICE.setup + PRICE.spend)}. Kyle reviews and sends it through QuickBooks.`, 'Start: ' + answers.start, 'Must say / avoid: ' + answers.notes,
+    `Invoice requested: two-week sprint, ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend across channels = ${usd(PRICE.setup + PRICE.spend)}. Kyle reviews and sends it through QuickBooks.`, 'Start: ' + answers.start, 'Must say / avoid: ' + answers.notes,
     'Sent from the Request a campaign chat in Perspective.'].join('\n').slice(0, 2000);
   const payload = {case_type: answers.offer.slice(0, 120), states: answers.where.slice(0, 200), monthly_goal: Math.min(10000, Math.round(money(answers.goal))),
     budget: PRICE.spend, notes};
@@ -110,7 +111,7 @@ async function send() {
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) throw new Error('Your session ended. Sign in again on one of your campaign pages, then come back.');
     if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'That did not go through. Try again.');
-    say(`Done. Your request is saved (reference ${esc(j.request_id)}) and Kyle has it with your invoice request for ${usd(PRICE.setup + PRICE.spend)}. He confirms the plan with you, then sends the invoice through QuickBooks. Nothing is charged here.`);
+    say(`Done. Your request is saved (reference ${esc(j.request_id)}) and Kyle has it with your invoice request for a ${usd(PRICE.setup + PRICE.spend)} two-week sprint. He confirms the plan with you, then sends the invoice through QuickBooks. Nothing is charged here.`);
     controls({chips: ['Request another campaign'], free: false, onAnswer: restart});
   } catch (e) { say(esc(e.message)); sending = false; controls({chips: ['Try again'], free: false, onAnswer: send}); }
 }
