@@ -36,10 +36,10 @@ export function signIn({hub, client, mount, title = 'Sign in', lead = 'Enter you
     const f = mount.querySelector('#login');
     f.onsubmit = async e => {
       e.preventDefault();
-      email = f.email.value.trim().toLowerCase(); error = notice = '';
+      email = f.elements.email.value.trim().toLowerCase(); error = notice = '';
       try {
         if (codeSent) {
-          const j = await post('/verify', {email, code: f.code.value.trim()});
+          const j = await post('/verify', {email, code: f.elements.code.value.trim()});
           sessionStorage.setItem('perspective-session-' + client, j.session);
           return onSignedIn(j.session);
         }
