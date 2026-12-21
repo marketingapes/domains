@@ -10,14 +10,20 @@ function partner(hostname, edit = s => s) {
   const w = { location: { hostname }, document: { querySelectorAll: () => [] } };
   vm.runInNewContext(edit(read('partner.js')), { window: w }); return w.CA_CAR;
 }
-const fill = s => s.replace("partner_name: ''", "partner_name: 'Test Partner'").replace("responsible_firm: ''", "responsible_firm: 'Test Firm'")
-  .replace("responsible_city: ''", "responsible_city: 'Los Angeles'").replace("partner_disclaimer: ''", "partner_disclaimer: 'Test disclaimer.'").replace('criteria_confirmed: false', 'criteria_confirmed: true');
-test('stays closed in production until everything the partner owes us is filled in', () => {
+const go = s => s.replace('criteria_confirmed: false', 'criteria_confirmed: true').replace('listing_confirmed: false', 'listing_confirmed: true');
+test('stays closed in production until the partner confirms everything', () => {
   assert.equal(partner('doihaveaclaim.ai').closed, true);
-  assert.equal(partner('doihaveaclaim.ai', fill).closed, false);
+  assert.equal(partner('doihaveaclaim.ai', go).closed, false);
   assert.equal(partner('preview.onrender.com').closed, false);
-  for (const k of ['Test Partner', 'Test Firm', 'Los Angeles', 'Test disclaimer.'])
-    assert.equal(partner('doihaveaclaim.ai', s => fill(s).replace(`'${k}'`, "''")).closed, true, k);
+  for (const flag of ['criteria_confirmed', 'listing_confirmed'])
+    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(`${flag}: true`, `${flag}: false`)).closed, true, flag);
+  for (const k of ['partner_name', 'responsible_firm', 'responsible_city', 'partner_disclaimer'])
+    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(new RegExp(`(\\n    ${k}: )'[^\\n]*',`), "$1'',")).closed, true, k);
+});
+test('the partner disclaimer and named attorney show on every page that needs them', () => {
+  const line = partner('doihaveaclaim.ai').adLine();
+  for (const s of ['ATTORNEY ADVERTISING.', 'Dramatized scenes', 'past results do not predict future outcomes', 'Paid independent joint attorney advertising including David F Makkabi, Beverly Hills', 'https://cawa.autoreliefassistance.com/sponsors', 'run by Marketing Apes']) assert.ok(line.includes(s), s);
+  assert.doesNotMatch(line, /\{|class="todo"/);
 });
 test('own campaign id; no other buyer, campaign or phone line on any page', () => {
   for (const p of pages) {

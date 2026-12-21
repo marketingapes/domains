@@ -21,11 +21,12 @@
 <script>/* Tag Manager on the production host only; previews load nothing. */
 if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
 <meta name="description" content="In a recent car accident in California? Answer seven quick questions, or call, and see if a law firm reviews situations like yours. Free, no obligation.">
+<link rel="preload" as="image" href="/assets/ca-car/street.webp" media="(max-width:759px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Look: the live /ssdi/ check (Dec 17 2026), our most recent DIHAC page. Swipe screens, check first, no sticky bar.
-   Picture: a California night road with the brand's green light. Drawn, so no actor or client is depicted. */
+   Pictures (assets/ca-car): made for this page, light damage and people getting back to normal. No client or lawyer is shown. */
 :root{color-scheme:dark;--bg:#0a1730;--bg2:#0f2147;--ink:#f3f6ff;--mute:#a9b6d6;--blue:#1f6bff;--blue2:#5b93ff;--mint:#3ee6b0;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
@@ -118,8 +119,12 @@ body{background:var(--bg);color:var(--ink)}
   radial-gradient(120% 70% at 50% -10%,rgba(117,240,189,.18),transparent 60%),
   radial-gradient(80% 50% at 100% 100%,rgba(100,221,235,.10),transparent 60%)}
 #check::before{background:
-  linear-gradient(180deg,rgba(7,20,18,.10) 0%,rgba(7,20,18,.72) 34%,var(--bg) 74%),
-  url(/assets/home/ca-night-road.svg) center top/cover no-repeat}
+  linear-gradient(180deg,rgba(7,20,18,.15) 0%,rgba(7,20,18,.45) 34%,rgba(7,20,18,.82) 62%,var(--bg) 92%),
+  url(/assets/ca-car/street.webp) center 30%/cover no-repeat}
+@media(min-width:760px){#check::before{background:linear-gradient(180deg,rgba(7,20,18,.30) 0%,rgba(7,20,18,.72) 40%,var(--bg) 82%),url(/assets/ca-car/coast.webp) center 40%/cover no-repeat}}
+/* photo screens: picture on top fading into the page, words below it */
+.photo .in{align-self:end}.photo::after{content:"";position:absolute;inset:0 0 auto 0;height:46%;z-index:-1;background:var(--shot) var(--at,center)/cover no-repeat;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+@media(max-height:700px){.photo::after{height:34%}}
 h1,h2,.q,.qh,.res,.result b,.logo{font-family:Sora,Figtree,system-ui,sans-serif;letter-spacing:-.025em}
 h1,h2{background:linear-gradient(180deg,#fff 35%,#b8ffdc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top{background:linear-gradient(180deg,rgba(7,20,18,.92),rgba(7,20,18,0))}
@@ -173,7 +178,7 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
 mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-weight:700}
 .closed{font-size:19px;color:var(--ink)}
 </style>
-<script src="/car-accident/california/partner.js?v=20261221c"></script>
+<script src="/car-accident/california/partner.js?v=20261221d"></script>
 </head>
 <body>
 <header class="top"><span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span><span class="tag">California Car Accident</span><button class="fs" id="fsBtn" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
@@ -238,7 +243,7 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
   </div>
 </section>
 
-<section class="card" data-screen="who" aria-label="Who this is for">
+<section class="card photo" style="--shot:url(/assets/ca-car/porch.webp);--at:38% 12%" data-screen="who" aria-label="Who this is for">
   <div class="in">
     <h2>This is for you if…</h2>
     <ul class="list">
@@ -252,7 +257,7 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
   </div>
 </section>
 
-<section class="card" data-screen="keep" aria-label="What to keep">
+<section class="card photo" style="--shot:url(/assets/ca-car/photo.webp);--at:42% 45%" data-screen="keep" aria-label="What to keep">
   <div class="in">
     <h2>Just happened? Keep these four things.</h2>
     <ul class="list">
@@ -280,7 +285,7 @@ mark.todo{background:#ffd166;color:#241a00;border-radius:4px;padding:0 4px;font-
   </div>
 </section>
 
-<section class="card" data-screen="next" aria-label="What happens next">
+<section class="card photo" style="--shot:url(/assets/ca-car/coast.webp);--at:50% 60%" data-screen="next" aria-label="What happens next">
   <div class="in">
     <h2>What happens next</h2>
     <div class="steps">
@@ -322,21 +327,23 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 }
 </script>
 <script>
-/* PROPOSED questions and fit rules, waiting on the partner's own criteria (partner.js: criteria_confirmed).
+/* Questions follow the partner's own survey (read 2026-12-21): injury, treatment within 30 days, fault, timing, lawyer.
+   Kyle's rules win where they differ: timing first, within a year, car accidents only, California only.
+   PROPOSED questions and fit rules, waiting on the partner's own criteria (partner.js: criteria_confirmed).
    Starting point = Kyle's existing Car Accident screen (hurt, not the at-fault driver, no lawyer yet) plus California.
    Treatment is recorded and never turns anyone away. */
 (function () {
   var P = window.CA_CAR;
   /* Kyle 2026-12-21: recent accidents first. Timing is question 1. The cutoff is partner.js recent_cutoff:
      empty = nobody is turned away on timing and over a year goes to review; set = older than that is not a match. */
-  var WHEN = [['0_7d','In the last 7 days'],['8_30d','1 to 4 weeks ago'],['1_6mo','1 to 6 months ago'],['6_12mo','6 to 12 months ago'],['over_1yr','More than a year ago']];
+  var WHEN = [['0_7d','In the last 7 days'],['8_30d','8 to 30 days ago'],['1_6mo','1 to 6 months ago'],['6_12mo','7 to 12 months ago'],['over_1yr','More than a year ago']];
   var Q = [
     { key: 'when', text: 'When did the accident happen?', opts: WHEN },
     { key: 'state', text: 'Did it happen in California?', opts: [['CA','Yes, in California'],['other','No, another state']], dq: ['other'] },
     /* Kyle 2026-12-21: car accidents only. Anyone not riding in a vehicle like a car goes to review, not to the partner. */
     { key: 'vehicle', text: 'What were you riding in?', opts: [['car','A car, SUV, van or pickup'],['rideshare','An Uber, Lyft or taxi'],['something_else','Something else']], review: ['something_else'] },
-    { key: 'injured', text: 'Were you hurt?', opts: [['yes','Yes'],['not_sure','Not sure yet'],['no','No']], dq: ['no'], review: ['not_sure'] },
-    { key: 'treatment', text: 'Have you seen a doctor, urgent care or the ER for it?', opts: [['yes','Yes'],['not_yet','Not yet']] },
+    { key: 'injured', text: 'Were you hurt?', opts: [['yes_bad','Yes, badly'],['yes_minor','Yes, minor injuries'],['not_sure','Not sure yet'],['no','No']], dq: ['no'], review: ['not_sure'] },
+    { key: 'treatment', text: 'Did you get medical treatment within 30 days of the accident?', opts: [['within_30d','Yes, within 30 days'],['later','Yes, but later'],['not_yet','Not yet']] },
     { key: 'fault', text: 'Who caused the accident?', opts: [['other','Someone else'],['not_sure','Not sure'],['me','I did']], dq: ['me'] },
     { key: 'lawyer', text: 'Last one. Do you already have a lawyer for this accident?', opts: [['no','No'],['yes','Yes']], dq: ['yes'] }
   ];
@@ -347,7 +354,8 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
     WHEN.forEach(function (o) { if (o[1] === b.textContent) window.dataLayer.push({ event: 'accident_timing', accident_timing: o[0], page_id: 'dihac-ca-car-accident', campaign_id: P.campaign_id }); }); }, true);
   var dq = {}; Q.forEach(function (q) { if (q.dq) dq[q.key] = q.dq; });
   var partner = P.slot('partner_name', 'partner name');
-  var consent = 'By clicking “<span id="tfSubmitText">Send my details</span>,” I agree that <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span> and <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> may call, text and email me about my car accident at the number and email I gave, including with automated technology and an artificial or AI voice, and that Marketing Apes may share my details with ' + partner + '. Calls may be recorded. My consent is not a condition of buying anything. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a>';
+  /* The partner's consent wording. Changed: "By checking this box" is "By clicking" (Kyle's rule), DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
+  var consent = 'By clicking “<span id="tfSubmitText">Send my details</span>,” I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
   document.getElementById('fine').innerHTML = P.adLine();
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
@@ -357,7 +365,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
   }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: 'doihaveaclaim.ai',
-    thank_you: '/car-accident/california/thank-you/', criteria_version: 'dihac-ca-car-proposed-v3-car-only-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v1-2026-12-21', questions: Q
+    thank_you: '/car-accident/california/thank-you/', criteria_version: 'dihac-ca-car-proposed-v4-partner-survey-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v2-2026-12-21', questions: Q
   };
   var inline = Object.assign({}, base, { capture_ip: true, dob_zip: true, button: 'Send my details', consent_html: consent, fine_html: P.adLine(),
     title: 'This is the kind of accident a California firm may review.', text: 'Add your details to connect. The firm decides whether to take a claim.' });

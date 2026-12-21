@@ -5,15 +5,21 @@
 (function (w) {
   var P = {
     campaign_id: 'DIHAC-CA-CAR-001',
-    /* 1. Who receives the person's details, exactly as it should read in the consent. */
-    partner_name: '',
-    /* 2. Attorney advertising line: responsible California lawyer or firm, and the city of a real office. */
-    responsible_firm: '',
-    responsible_city: '',
-    /* 3. The partner's own disclaimer, word for word from their page. */
-    partner_disclaimer: '',
-    /* 4. True only once the partner confirms the questions and what counts as a fit (criteria in index.html). */
+    /* 1. Who receives the person's details, exactly as it reads in the consent (partner's page, read 2026-12-21). */
+    partner_name: '1800theLaw2 or Auto Relief Assistance',
+    partner_short: 'Auto Relief Assistance',
+    /* 2. California attorney named in the advertising line, and the city, as the partner's page gives them. */
+    responsible_firm: 'David F Makkabi',
+    responsible_city: 'Beverly Hills',
+    /* 3. The partner's own disclaimer. Their words, in their order. {firm} and {city} come from 2.
+       One change so it stays true here: "Auto Relief Assistance is not a law firm" also names who runs this site. */
+    partner_disclaimer: 'Dramatized scenes, symbols, figures, or testimonials are illustrative, not based on actual events and may feature paid actors or spokespersons. Recoveries vary; past results do not predict future outcomes. "No fee" describes attorney fees; costs may apply. Phrases such as "best" are slogans, not rankings or awards. Consultation does not create an attorney-client relationship. DoIHaveAClaim.ai is run by Marketing Apes, a marketing company. DoIHaveAClaim.ai, Marketing Apes and Auto Relief Assistance are not law firms and do not provide legal services. CA RESIDENTS: Paid independent joint attorney advertising including {firm}, {city}. Full listing at {sponsors}.',
+    sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
+    partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
+    /* 4. True only once the partner confirms: a) the questions and what counts as a fit (criteria in index.html),
+       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep production closed. */
     criteria_confirmed: false,
+    listing_confirmed: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
     /* 6. Sofia's number for this campaign. Must ring the California car accident assistant and nothing else. */
@@ -21,15 +27,17 @@
   };
   var PROD = 'doihaveaclaim.ai';
   P.is_prod = w.location.hostname === PROD;
-  P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed);
+  P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed && P.listing_confirmed);
   P.closed = P.is_prod && !P.ready;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* A filled value, or a marked blank on previews. */
   P.slot = function (key, blank) { return P[key] ? esc(P[key]) : '<mark class="todo">[' + esc(blank) + ']</mark>'; };
+  P.link = function (url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>'; };
   P.adLine = function () {
-    return '<strong>ATTORNEY ADVERTISING.</strong> ' + P.slot('responsible_firm', 'California lawyer or firm name') + ' · ' + P.slot('responsible_city', 'office city') +
-      '. ' + P.slot('partner_disclaimer', 'partner disclaimer, word for word') +
-      ' DoIHaveAClaim.ai is run by Marketing Apes, a marketing company and not a law firm. Not legal advice. No attorney-client relationship until a firm accepts in writing. No outcome is guaranteed. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a>';
+    var body = P.slot('partner_disclaimer', 'partner disclaimer, word for word')
+      .replace('{firm}', P.slot('responsible_firm', 'California lawyer or firm name')).replace('{city}', P.slot('responsible_city', 'office city'))
+      .replace('{sponsors}', P.link(P.sponsors_url, P.sponsors_url));
+    return '<strong>ATTORNEY ADVERTISING.</strong> ' + body + ' Not legal advice. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
   };
   /* Call spots: every [data-call] on the page. No number: a marked blank on previews, hidden in production. */
   P.fillCalls = function () {
