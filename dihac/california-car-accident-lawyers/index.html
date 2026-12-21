@@ -127,11 +127,11 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
 </script>
 <script>
 /* Questions follow the partner's own survey (read 2026-12-21): injury, treatment, fault, timing, lawyer.
-   Injury, hospital and lawyer use the same words as the phone line (Kyle 2026-12-21).
+   Injury, fault, care and lawyer use the same words as the phone line (Kyle 2026-12-21).
    Kyle's rules win where they differ: timing first, within a year, car accidents only, California only.
    PROPOSED questions and fit rules, waiting on the partner's own criteria (partner.js: criteria_confirmed).
    Starting point = Kyle's existing Car Accident screen (hurt, not the at-fault driver, no lawyer yet) plus California.
-   Treatment is recorded and never turns anyone away. */
+   No care yet, or not sure who was at fault, goes to review and is never sent straight on. */
 (function () {
   var P = window.CA_CAR;
   /* Kyle 2026-12-21: recent accidents first. Timing is question 1. The cutoff is partner.js recent_cutoff:
@@ -144,8 +144,8 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
     /* Kyle 2026-12-21: car accidents only. Anyone not riding in a vehicle like a car goes to review, not to the partner. */
     { key: 'vehicle', text: 'What were you riding in?', opts: [['car','A car, SUV, van or pickup'],['rideshare','An Uber, Lyft or taxi'],['something_else','Something else']], review: ['something_else'] },
     { key: 'injured', text: 'Were you injured in the accident?', opts: [['yes_bad','Yes, badly'],['yes_minor','Yes, minor injuries'],['not_sure','Not sure yet'],['no','No']], dq: ['no'], review: ['not_sure'] },
-    { key: 'treatment', text: 'Did you go to the hospital after the accident?', opts: [['hospital','Yes'],['other_care','No, a doctor or urgent care'],['not_yet','No, not seen yet']] },
-    { key: 'fault', text: 'Who caused the accident?', opts: [['other','Someone else'],['not_sure','Not sure'],['me','I did']], dq: ['me'] },
+    { key: 'treatment', text: 'Did you see a doctor or go to the hospital within 30 days?', opts: [['hospital','Yes, the hospital'],['other_care','Yes, a doctor or urgent care'],['later','Yes, but later'],['not_yet','Not yet']], review: ['later','not_yet'] },
+    { key: 'fault', text: 'Was the other driver at fault?', opts: [['other','Yes, someone else was'],['not_sure','Not sure'],['me','No, I was']], dq: ['me'], review: ['not_sure'] },
     { key: 'lawyer', text: 'Last one. Do you currently have a lawyer?', opts: [['no','No'],['yes','Yes']], dq: ['yes'] }
   ];
   var keys = WHEN.map(function (o) { return o[0]; }), cut = keys.indexOf(P.recent_cutoff);
@@ -163,7 +163,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   if (P.try_key) document.getElementById('previewFlag').textContent = 'Private test: your entry is saved, marked as a test and sent to no one.';
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
-    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v5-same-words-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v2-2026-12-21', questions: Q
+    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v6-same-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v2-2026-12-21', questions: Q
   };
   var inline = Object.assign({}, base, { capture_ip: P.live, dob_zip: true, button: 'Send my details', consent_html: consent, fine_html: P.adLine(),
     title: 'This is the kind of accident a California firm may review.', text: 'The firm decides whether to take a claim.' });
