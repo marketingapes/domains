@@ -85,12 +85,12 @@ function plan() {
   say(`<b>Here's the plan, in plain words</b>` + esc(
     `• Offer: ${answers.offer}\n• Who it's for: ${answers.who}\n• Where: ${answers.where}\n` +
     `• The page asks what makes someone a fit: ${answers.fit}\n• Follow-up: ${close}\n` +
-    `• Ads: Meta and Google, aimed only at a submitted request, never clicks or views. We start in one area and grow what works.\n` +
+    `• Ads: Facebook, Google, TikTok and ChatGPT, optimized every day and aimed only at a submitted request, never clicks or views.\n` +
     `• Goal: ${/^\d+$/.test(answers.goal || '') ? answers.goal + ' new clients or booked consults a month' : 'not set yet. Kyle suggests one from your MultiPlan results'}.\n` +
     `• Timing: ${answers.start}.\n• Every request shows here in Perspective, next to MultiPlan and Fractional General Counsel.`), 'bot', 'plan');
   say(`<b>Two-week sprint</b>` + esc(
     `• Setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)} across channels over the two weeks\n• Total: ${usd(PRICE.setup + PRICE.spend)}\n` +
-    `In the sprint we test the channels, retarget people the whole way through and find the funnel that brings the best requests. At the end you get a strategy report with what worked and what to scale.\n` +
+    `In the sprint we run Facebook, Google, TikTok and ChatGPT ads, optimize them every day and retarget people the whole way through. Each person goes through our full funnel: a short intake page, agreeing to be contacted by clicking submit, then a confirm text or a live call from Sofia. At the end you get a strategy report with what worked and what to scale.\n` +
     `When you request the invoice, Kyle gets this plan and sends you the invoice through QuickBooks once he confirms it with you. Nothing is charged here.`), 'bot', 'plan');
   controls({chips: ['Request invoice', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
 }
