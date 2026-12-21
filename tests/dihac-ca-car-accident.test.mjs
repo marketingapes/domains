@@ -66,3 +66,13 @@ test('the call spots dial the campaign line in test mode, and stay hidden on an 
   assert.equal(run(go).hidden, true);
   assert.equal(run(s => go(s).replace('call_ready: false', 'call_ready: true')).hidden, false);
 });
+test('the private test link opens only the consent recorder and the test save; a wrong or missing link changes nothing', () => {
+  const run = (hash, edit = s => s) => { const metas = [], store = {}, w = { location: { hostname: 'doihaveaclaim.ai', hash }, sessionStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
+    document: { querySelectorAll: () => [], createElement: () => ({}), head: { appendChild: m => metas.push(m) } } };
+    vm.runInNewContext(edit(read('partner.js')), { window: w }); return { key: w.CA_CAR.try_key, csp: metas[0] && metas[0].content }; };
+  for (const h of ['', '#try=', '#try=short', '#try=has spaces in it here']) { assert.equal(run(h).key, ''); assert.match(run(h).csp, /connect-src 'none'/); }
+  const t = run('#try=AAAAAAAAAAAAAAAAAAAAAAAA');
+  assert.match(t.csp, /connect-src https:\/\/hook\.us2\.make\.com\/pauq[a-z0-9]+ https:\/\/api\.trustedform\.com/); assert.doesNotMatch(t.csp, /googletagmanager|facebook|\*/); assert.match(t.csp, /form-action 'none'/);
+  assert.equal(run('#try=AAAAAAAAAAAAAAAAAAAAAAAA', go).key, '', 'no test link once the page is open to the public');
+  assert.match(read('index.html'), /b\.set\('try_key', P\.try_key\)/); assert.match(read('index.html'), /Private test: your entry is saved, marked as a test/);
+});
