@@ -43,6 +43,17 @@ const ask = [
 /* Kyle 2026-12-21: every campaign runs as a two-week sprint: $2,500 per sprint plus $5,000 ad spend across channels in those two weeks. */
 const PRICE = {setup: 2500, spend: 5000};
 const usd = n => '$' + n.toLocaleString('en-US');
+/* The sprint in plain words: only what we will actually do. close = the follow-up Devin picked. */
+const SPRINT = close => [
+  'We build one page for this offer, with the questions you gave us.',
+  'We run ads on Facebook, Google, TikTok and ChatGPT. Every ad is set to get a submitted request, never clicks or views.',
+  `We spend ${usd(PRICE.spend)} on ads over 14 days, about ${usd(Math.round(PRICE.spend / 14))} a day.`,
+  'We check the results every day and move money to the ads and channels bringing requests.',
+  'We show ads again to people who visited the page but didn\'t finish.',
+  'People agree to be contacted by clicking submit. ' + close,
+  'Every request shows in your Perspective the moment it comes in, with the ad it came from. Your team marks each one booked, signed or not a fit.',
+  'After 14 days you get a strategy report: spend, requests and cost per request for each channel, the ads and audiences that worked, how many your team booked and signed, and what we would run next.'
+];
 const answers = {};
 let step = -1, sending = false;
 
@@ -81,17 +92,16 @@ const money = v => { const n = Number(String(v).replace(/[^0-9.]/g, '')); return
 
 function plan() {
   const fu = answers.follow_up || '';
-  const close = /sofia/i.test(fu) ? 'Sofia texts and calls each person within minutes and books them' + (/none/i.test(answers.booking || '') || !answers.booking ? ' with your office' : ' on your calendar') + (/both/i.test(fu) ? ', and your office picks up anyone she can\'t reach.' : '.') : 'Your office calls each person back, and the request is in your Perspective right away.';
-  say(`<b>Here's the plan, in plain words</b>` + esc(
+  const close = /sofia/i.test(fu) ? 'Sofia texts and calls each person and books them' + (/none/i.test(answers.booking || '') || !answers.booking ? ' with your office' : ' on your calendar') + (/both/i.test(fu) ? '. Your office calls anyone she can\'t reach.' : '.') : 'Your office calls each person back.';
+  say(`<b>Your request</b>` + esc(
     `• Offer: ${answers.offer}\n• Who it's for: ${answers.who}\n• Where: ${answers.where}\n` +
-    `• The page asks what makes someone a fit: ${answers.fit}\n• Follow-up: ${close}\n` +
-    `• Ads: Facebook, Google, TikTok and ChatGPT, optimized every day and aimed only at a submitted request, never clicks or views.\n` +
+    `• The page asks what makes someone a fit: ${answers.fit}\n` +
     `• Goal: ${/^\d+$/.test(answers.goal || '') ? answers.goal + ' new clients or booked consults a month' : 'not set yet. Kyle suggests one from your MultiPlan results'}.\n` +
-    `• Timing: ${answers.start}.\n• Every request shows here in Perspective, next to MultiPlan and Fractional General Counsel.`), 'bot', 'plan');
-  say(`<b>Two-week sprint</b>` + esc(
-    `• Setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)} across channels over the two weeks\n• Total: ${usd(PRICE.setup + PRICE.spend)}\n` +
-    `In the sprint we run Facebook, Google, TikTok and ChatGPT ads, optimize them every day and retarget people the whole way through. Each person goes through our full funnel: a short intake page, agreeing to be contacted by clicking submit, then a confirm text or a live call from Sofia. At the end you get a strategy report with what worked and what to scale.\n` +
-    `When you request the invoice, Kyle gets this plan and sends you the invoice through QuickBooks once he confirms it with you. Nothing is charged here.`), 'bot', 'plan');
+    `• Timing: ${answers.start}.`), 'bot', 'plan');
+  say(`<b>What we do in the two-week sprint</b>` + esc(SPRINT(close).map(l => '• ' + l).join('\n')), 'bot', 'plan');
+  say(`<b>Price</b>` + esc(
+    `• Setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)} over the 14 days\n• Total for the sprint: ${usd(PRICE.setup + PRICE.spend)}\n` +
+    `Kyle confirms this plan with you, then sends the invoice through QuickBooks. Nothing is charged here.`), 'bot', 'plan');
   controls({chips: ['Request invoice', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
 }
 async function send() {
