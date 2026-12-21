@@ -1,0 +1,64 @@
+/* California Car Accident campaign: the one file that opens this page to the public.
+   Everything the partner has to give us sits here; the three pages (check, thank-you, not-a-match) read from it.
+   Until everything below is filled, confirmed and opened, the page runs in TEST MODE on every host, doihaveaclaim.ai
+   included: it opens by link, says it is a test, and the browser is barred from sending anything anywhere.
+   Never put API keys, webhook secrets or the partner's transfer number in this file: it is public. */
+(function (w) {
+  var P = {
+    campaign_id: 'DIHAC-CA-CAR-001',
+    /* 1. Who receives the person's details, exactly as it reads in the consent (partner's page, read 2026-12-21). */
+    partner_name: '1800theLaw2 or Auto Relief Assistance',
+    partner_short: 'Auto Relief Assistance',
+    /* 2. California attorney named in the advertising line, and the city, as the partner's page gives them. */
+    responsible_firm: 'David F Makkabi',
+    responsible_city: 'Beverly Hills',
+    /* 3. The partner's own disclaimer. Their words, in their order. {firm} and {city} come from 2.
+       One change so it stays true here: "Auto Relief Assistance is not a law firm" also names who runs this site. */
+    partner_disclaimer: 'Dramatized scenes, symbols, figures, or testimonials are illustrative, not based on actual events and may feature paid actors or spokespersons. Recoveries vary; past results do not predict future outcomes. "No fee" describes attorney fees; costs may apply. Phrases such as "best" are slogans, not rankings or awards. Consultation does not create an attorney-client relationship. DoIHaveAClaim.ai is run by Marketing Apes, a marketing company. DoIHaveAClaim.ai, Marketing Apes and Auto Relief Assistance are not law firms and do not provide legal services. CA RESIDENTS: Paid independent joint attorney advertising including {firm}, {city}. Full listing at {sponsors}.',
+    sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
+    partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
+    partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
+    /* 4. True only once the partner confirms: a) the questions and what counts as a fit (criteria in index.html),
+       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep the page in test mode. */
+    criteria_confirmed: false,
+    listing_confirmed: false,
+    /* c) Kyle's own go to open the form to real people. */
+    open_to_public: false,
+    /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
+    recent_cutoff: '6_12mo',
+    /* 6. Sofia's number for this campaign. Must ring the California car accident assistant and nothing else. */
+    call: { tel: '', display: '' }
+  };
+  var PROD = 'doihaveaclaim.ai';
+  P.is_prod = w.location.hostname === PROD;
+  P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed && P.listing_confirmed);
+  P.live = P.is_prod && P.ready && P.open_to_public;
+  /* Test mode: this policy makes the browser refuse every outgoing request a script could make (form posts, tag manager,
+     consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right. */
+  P.test_policy = "script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
+  if (!P.live && w.document.head) { var m = w.document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = P.test_policy; w.document.head.appendChild(m); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* A filled value, or a marked blank on previews. */
+  P.slot = function (key, blank) { return P[key] ? esc(P[key]) : '<mark class="todo">[' + esc(blank) + ']</mark>'; };
+  P.link = function (url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>'; };
+  P.adLine = function () {
+    var body = P.slot('partner_disclaimer', 'partner disclaimer, word for word')
+      .replace('{firm}', P.slot('responsible_firm', 'California lawyer or firm name')).replace('{city}', P.slot('responsible_city', 'office city'))
+      .replace('{sponsors}', P.link(P.sponsors_url, P.sponsors_url));
+    /* The partner's page says "Results may vary. Data backed, not a guarantee" under a payout figure. We show no payout data, so "data backed" is left out. */
+    return '<strong>ATTORNEY ADVERTISING.</strong> Results may vary. Not a guarantee. ' + body + ' Not legal advice.<br><a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · <a href="https://doihaveaclaim.ai/terms.html">Terms</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy') + ' · ' + P.link(P.partner_terms_url, 'Auto Relief Assistance terms');
+  };
+  /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
+  P.fillCalls = function () {
+    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel);
+    w.document.querySelectorAll('[data-call]').forEach(function (box) {
+      if (!ok && P.live) { box.hidden = true; return; }
+      var a = box.querySelector('a');
+      a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
+      if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+      a.addEventListener('click', function () { if (!ok) return; w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });
+    });
+  };
+  w.CA_CAR = P;
+})(window);
