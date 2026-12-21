@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
 const phone = v => { const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(v || ''); return m ? `(${m[1]}) ${m[2]}-${m[3]}` : v || ''; };
 const mmss = s => s == null ? '' : Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
-const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months'};
+const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months', within_1yr: 'Within the last year'};
 /* The survey and Sofia store the same facts under their own keys: [label, keys, wording]. */
 const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car, SUV, van or pickup',
   rideshare: 'Uber, Lyft or taxi', something_else: 'Something else', other: 'Someone else', someone_else: 'Someone else', me: 'They did', caller: 'They did', over_1yr: 'More than a year ago',
