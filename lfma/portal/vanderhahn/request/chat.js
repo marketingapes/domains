@@ -36,11 +36,13 @@ const ask = [
    chips: ['Sofia texts and calls, and books my calendar', 'My office calls them back', 'Both: Sofia first, then my office']},
   {key: 'booking', q: 'If someone should book straight onto your calendar, paste the booking link (Calendly or similar). Otherwise say "none".'},
   {key: 'intake', q: 'Who should get each request besides Perspective? Give the email or phone of the person who follows up.'},
-  {key: 'budget', q: 'What monthly ad budget should we plan around? Spend never starts until you and Kyle confirm it.', chips: ['$1,500', '$3,000', '$5,000', 'Not sure yet']},
   {key: 'goal', q: 'How many new clients or booked consults a month would make this a win?', chips: ['5', '10', '20', 'Not sure yet']},
   {key: 'start', q: 'When do you want it running?', chips: ['As soon as possible', 'In the next two weeks', 'Next month']},
   {key: 'notes', q: 'Last one: anything we must say or avoid? Licensed states, bar rules, disclaimers, words you never want used. Say "none" if nothing.'}
 ];
+/* Kyle 2026-12-21: every campaign is $2,500 setup plus $5,000 for ad spend. */
+const PRICE = {setup: 2500, spend: 5000};
+const usd = n => '$' + n.toLocaleString('en-US');
 const answers = {};
 let step = -1, sending = false;
 
@@ -84,18 +86,22 @@ function plan() {
     `• Offer: ${answers.offer}\n• Who it's for: ${answers.who}\n• Where: ${answers.where}\n` +
     `• The page asks what makes someone a fit: ${answers.fit}\n• Follow-up: ${close}\n` +
     `• Ads: Meta and Google, aimed only at a submitted request, never clicks or views. We start in one area and grow what works.\n` +
-    `• Budget to plan around: ${answers.budget} a month, goal ${answers.goal}. Nothing spends until you and Kyle confirm it.\n` +
+    `• Goal: ${/^\d+$/.test(answers.goal || '') ? answers.goal + ' new clients or booked consults a month' : 'not set yet. Kyle suggests one from your MultiPlan results'}.\n` +
     `• Timing: ${answers.start}.\n• Every request shows here in Perspective, next to MultiPlan and Fractional General Counsel.`), 'bot', 'plan');
-  controls({chips: ['Send this request to Kyle', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
+  say(`<b>Price</b>` + esc(
+    `• Campaign setup: ${usd(PRICE.setup)}\n• Ad spend: ${usd(PRICE.spend)}\n• Total: ${usd(PRICE.setup + PRICE.spend)}\n` +
+    `When you request the invoice, Kyle gets this plan and sends you the invoice through QuickBooks once he confirms it with you. Nothing is charged here, and no ads run until the invoice is paid.`), 'bot', 'plan');
+  controls({chips: ['Request invoice', 'Start over'], free: false, onAnswer: v => v === 'Start over' ? restart() : send()});
 }
 async function send() {
   if (sending) return; sending = true;
   const notes = ['Who: ' + answers.who, 'Fit / not a fit: ' + answers.fit, 'Follow-up: ' + answers.follow_up, 'Booking link: ' + answers.booking,
-    'Intake contact: ' + answers.intake, 'Goal: ' + answers.goal, 'Start: ' + answers.start, 'Must say / avoid: ' + answers.notes,
+    'Intake contact: ' + answers.intake, 'Goal: ' + answers.goal,
+    `Invoice requested: ${usd(PRICE.setup)} setup + ${usd(PRICE.spend)} ad spend = ${usd(PRICE.setup + PRICE.spend)}. Kyle reviews and sends it through QuickBooks.`, 'Start: ' + answers.start, 'Must say / avoid: ' + answers.notes,
     'Sent from the Request a campaign chat in Perspective.'].join('\n').slice(0, 2000);
   const payload = {case_type: answers.offer.slice(0, 120), states: answers.where.slice(0, 200), monthly_goal: Math.min(10000, Math.round(money(answers.goal))),
-    budget: Math.min(10000000, money(answers.budget)), notes};
-  say('Send this request to Kyle', 'me');
+    budget: PRICE.spend, notes};
+  say('Request invoice', 'me');
   if (!LIVE) { say('Preview only: this is the request that would be saved for VanderHahn and emailed to Kyle. Nothing was sent.\n\n' + esc(JSON.stringify(payload, null, 2))); controls({chips: ['Start over'], free: false, onAnswer: restart}); return; }
   if (!session) { say('You\'re not signed in on this tab. Open one of your campaign pages above, sign in with your email code, then come back to this page.'); sending = false; return; }
   try {
@@ -104,7 +110,7 @@ async function send() {
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) throw new Error('Your session ended. Sign in again on one of your campaign pages, then come back.');
     if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'That did not go through. Try again.');
-    say(`Done. Your request is saved (reference ${esc(j.request_id)}) and Kyle has it. Nothing runs or spends until he confirms the plan and budget with you.`);
+    say(`Done. Your request is saved (reference ${esc(j.request_id)}) and Kyle has it with your invoice request for ${usd(PRICE.setup + PRICE.spend)}. He confirms the plan with you, then sends the invoice through QuickBooks. Nothing is charged here.`);
     controls({chips: ['Request another campaign'], free: false, onAnswer: restart});
   } catch (e) { say(esc(e.message)); sending = false; controls({chips: ['Try again'], free: false, onAnswer: send}); }
 }
