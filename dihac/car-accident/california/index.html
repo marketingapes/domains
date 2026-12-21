@@ -119,8 +119,8 @@ body{background:var(--bg);color:var(--ink)}
   radial-gradient(120% 70% at 50% -10%,rgba(117,240,189,.18),transparent 60%),
   radial-gradient(80% 50% at 100% 100%,rgba(100,221,235,.10),transparent 60%)}
 #check::before{background:
-  linear-gradient(180deg,rgba(7,20,18,.15) 0%,rgba(7,20,18,.45) 34%,rgba(7,20,18,.82) 62%,var(--bg) 92%),
-  url(/assets/ca-car/street.webp) center 30%/cover no-repeat}
+  linear-gradient(180deg,rgba(7,20,18,.30) 0,rgba(7,20,18,.30) 90px,rgba(7,20,18,.50) 240px,rgba(7,20,18,.70) 420px,var(--bg) 640px),
+  url(/assets/ca-car/street.webp) center -44vw/max(100%,460px) auto no-repeat}
 @media(min-width:760px){#check::before{background:linear-gradient(180deg,rgba(7,20,18,.30) 0%,rgba(7,20,18,.72) 40%,var(--bg) 82%),url(/assets/ca-car/coast.webp) center 40%/cover no-repeat}}
 /* photo screens: picture on top fading into the page, words below it */
 .photo .in{align-self:end}.photo::after{content:"";position:absolute;inset:0 0 auto 0;height:46%;z-index:-1;background:var(--shot) var(--at,center)/cover no-repeat;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
