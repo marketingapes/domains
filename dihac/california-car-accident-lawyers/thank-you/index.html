@@ -5,16 +5,16 @@
 <link rel="apple-touch-icon" href="/assets/app/icon-180.png"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thanks, we got your details | DoIHaveAClaim.ai</title>
-<link rel="canonical" href="https://doihaveaclaim.ai/car-accident/california/thank-you/">
+<link rel="canonical" href="https://doihaveaclaim.ai/california-car-accident-lawyers/thank-you/">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="DIHAC-CA-CAR-001">
 <meta name="ee-page-id" content="dihac-ca-car-accident-thank-you">
-<script src="/car-accident/california/partner.js?v=20261221e"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261221f"></script>
 <!-- Qualified thank-you: generate_lead and Meta Lead fire once per real QUALIFIED receipt (DIHAC-CA-CAR-001). Nobody else fires a conversion. -->
 <script>(function(w,d){var r=null;try{r=JSON.parse(sessionStorage.getItem('btl_ty')||'null');sessionStorage.removeItem('btl_ty')}catch(e){}
-w.BTL_TY=r;var prod=location.hostname==='doihaveaclaim.ai';
-var fresh=r&&r.campaign_id==='DIHAC-CA-CAR-001'&&r.kind==='lead'&&r.real===true&&(Date.now()-r.at<6e5)&&!/(?:^|[?&])test=1(?:&|$)/.test(location.search)&&typeof r.receipt==='string'&&/^BTLK-[0-9A-F]{10}$/.test(r.receipt);
+w.BTL_TY=r;var prod=w.CA_CAR.live;
+var fresh=prod&&r&&r.campaign_id==='DIHAC-CA-CAR-001'&&r.kind==='lead'&&r.real===true&&(Date.now()-r.at<6e5)&&!/(?:^|[?&])test=1(?:&|$)/.test(location.search)&&typeof r.receipt==='string'&&/^BTLK-[0-9A-F]{10}$/.test(r.receipt);
 w.dataLayer=w.dataLayer||[];
 var fired=[];try{fired=JSON.parse(localStorage.getItem('btl_fired')||'[]')}catch(e){}
 if(fresh&&fired.indexOf(r.receipt)<0){w.dataLayer.push({event:'generate_lead',page_id:'dihac-ca-car-accident-thank-you',campaign_id:'DIHAC-CA-CAR-001',tenant_id:'dihac',lead_id:r.receipt});
@@ -51,10 +51,11 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
   <span class="logo"><img class="mk" src="/assets/brand/mark-animated.svg" width="17" height="28" alt=""><span>DoIHaveAClaim<b>.ai</b></span></span>
   <h1 id="h">You’re in. One tap left.</h1>
   <p class="big" id="lede"></p>
+  <p id="tm" style="color:#ffd166;font-size:14px" hidden>Test page: nothing was saved or sent, and no text or call is coming.</p>
   <div class="callrow" data-call="thank_you"><a class="btn"><span>Talk now. Call Sofia</span> <i data-num style="font-style:normal"></i></a><p>She’s our AI assistant and can connect you right away. Calls are recorded.</p></div>
   <p>While you wait, keep your photos, the police report number and your medical bills together.</p>
   <p class="fine" id="fine"></p>
-  <details id="pv" hidden><summary>Preview only: what this would send</summary><pre></pre></details>
+  <details id="pv" hidden><summary>Test only: what this would send</summary><pre></pre></details>
 </div></main>
 <script>
 (function () {
@@ -63,7 +64,7 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
   if (r && r.kind === 'review') { document.getElementById('h').textContent = 'Thanks. We got your details.';
     document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. We’ll text or call you about the next step.'; }
   document.getElementById('fine').innerHTML = P.adLine(); P.fillCalls();
-  if (!P.is_prod) { var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
+  if (!P.live) { document.getElementById('tm').hidden = false; var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
     if (v) { var d = document.getElementById('pv'); d.hidden = false; d.querySelector('pre').textContent = JSON.stringify(v, null, 1); } }
 })();
 </script>

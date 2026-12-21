@@ -3,27 +3,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const dir = new URL('../dihac/car-accident/california/', import.meta.url);
+const dir = new URL('../dihac/california-car-accident-lawyers/', import.meta.url);
 const read = p => readFileSync(new URL(p, dir), 'utf8');
 const pages = ['index.html', 'thank-you/index.html', 'not-a-match/index.html'];
 function partner(hostname, edit = s => s) {
   const w = { location: { hostname }, document: { querySelectorAll: () => [] } };
   vm.runInNewContext(edit(read('partner.js')), { window: w }); return w.CA_CAR;
 }
-const go = s => s.replace('criteria_confirmed: false', 'criteria_confirmed: true').replace('listing_confirmed: false', 'listing_confirmed: true');
-test('stays closed in production until the partner confirms everything', () => {
-  assert.equal(partner('doihaveaclaim.ai').closed, true);
-  assert.equal(partner('doihaveaclaim.ai', go).closed, false);
-  assert.equal(partner('preview.onrender.com').closed, false);
-  for (const flag of ['criteria_confirmed', 'listing_confirmed'])
-    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(`${flag}: true`, `${flag}: false`)).closed, true, flag);
+const go = s => s.replace('criteria_confirmed: false', 'criteria_confirmed: true').replace('listing_confirmed: false', 'listing_confirmed: true').replace('open_to_public: false', 'open_to_public: true');
+test('stays in test mode, on production too, until the partner confirms and Kyle opens it', () => {
+  assert.equal(partner('doihaveaclaim.ai').live, false);
+  assert.equal(partner('doihaveaclaim.ai', go).live, true);
+  assert.equal(partner('preview.onrender.com', go).live, false);
+  for (const flag of ['criteria_confirmed', 'listing_confirmed', 'open_to_public'])
+    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(`${flag}: true`, `${flag}: false`)).live, false, flag);
   for (const k of ['partner_name', 'responsible_firm', 'responsible_city', 'partner_disclaimer'])
-    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(new RegExp(`(\\n    ${k}: )'[^\\n]*',`), "$1'',")).closed, true, k);
+    assert.equal(partner('doihaveaclaim.ai', s => go(s).replace(new RegExp(`(\\n    ${k}: )'[^\\n]*',`), "$1'',")).live, false, k);
+});
+test('test mode bars every outgoing request and loads no tags; the page is unlisted', () => {
+  const metas = [], w = { location: { hostname: 'doihaveaclaim.ai' }, document: { querySelectorAll: () => [], createElement: () => ({}), head: { appendChild: m => metas.push(m) } } };
+  vm.runInNewContext(read('partner.js'), { window: w });
+  assert.equal(metas[0].httpEquiv, 'Content-Security-Policy'); assert.match(metas[0].content, /connect-src 'none'; form-action 'none'/); assert.match(metas[0].content, /^script-src 'self' 'unsafe-inline';/);
+  for (const p of pages) { const h = read(p); assert.match(h, /name="robots" content="noindex,nofollow"/); assert.ok(h.indexOf('partner.js') < h.indexOf('googletagmanager'), p);
+    assert.doesNotMatch(h, /location\.hostname==='doihaveaclaim\.ai'/); }
+  const h = read('index.html'); assert.match(h, /if\(CA_CAR\.live\)/); assert.match(h, /if \(!P\.live\) \{/); assert.match(h, /nothing you enter is saved or sent/);
+  for (const f of ['sitemap.xml', 'llms.txt', 'index.html']) assert.doesNotMatch(readFileSync(new URL('../dihac/' + f, import.meta.url), 'utf8'), /california-car-accident-lawyers/);
 });
 test('the partner disclaimer and named attorney show on every page that needs them', () => {
   const line = partner('doihaveaclaim.ai').adLine();
   for (const s of ['ATTORNEY ADVERTISING.', 'Dramatized scenes', 'past results do not predict future outcomes', 'Paid independent joint attorney advertising including David F Makkabi, Beverly Hills', 'https://cawa.autoreliefassistance.com/sponsors', 'run by Marketing Apes']) assert.ok(line.includes(s), s);
+  for (const s of ['Results may vary. Not a guarantee.', 'termsandconditons-ara', 'privacypolicy-ara']) assert.ok(line.includes(s), s);
   assert.doesNotMatch(line, /\{|class="todo"/);
+  for (const p of pages) assert.match(read(p), /getElementById\('fine'\)\.innerHTML = P\.adLine\(\)/, p);
 });
 test('own campaign id; no other buyer, campaign or phone line on any page', () => {
   for (const p of pages) {

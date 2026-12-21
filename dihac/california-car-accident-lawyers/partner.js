@@ -1,6 +1,7 @@
-/* California Car Accident campaign: the one file to fill in before this page can go live.
+/* California Car Accident campaign: the one file that opens this page to the public.
    Everything the partner has to give us sits here; the three pages (check, thank-you, not-a-match) read from it.
-   While anything required is empty the page shows a marked blank on previews and stays closed on doihaveaclaim.ai.
+   Until everything below is filled, confirmed and opened, the page runs in TEST MODE on every host, doihaveaclaim.ai
+   included: it opens by link, says it is a test, and the browser is barred from sending anything anywhere.
    Never put API keys, webhook secrets or the partner's transfer number in this file: it is public. */
 (function (w) {
   var P = {
@@ -18,9 +19,11 @@
     partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
     partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
     /* 4. True only once the partner confirms: a) the questions and what counts as a fit (criteria in index.html),
-       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep production closed. */
+       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep the page in test mode. */
     criteria_confirmed: false,
     listing_confirmed: false,
+    /* c) Kyle's own go to open the form to real people. */
+    open_to_public: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
     /* 6. Sofia's number for this campaign. Must ring the California car accident assistant and nothing else. */
@@ -29,7 +32,11 @@
   var PROD = 'doihaveaclaim.ai';
   P.is_prod = w.location.hostname === PROD;
   P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed && P.listing_confirmed);
-  P.closed = P.is_prod && !P.ready;
+  P.live = P.is_prod && P.ready && P.open_to_public;
+  /* Test mode: this policy makes the browser refuse every outgoing request a script could make (form posts, tag manager,
+     consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right. */
+  P.test_policy = "script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
+  if (!P.live && w.document.head) { var m = w.document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = P.test_policy; w.document.head.appendChild(m); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* A filled value, or a marked blank on previews. */
   P.slot = function (key, blank) { return P[key] ? esc(P[key]) : '<mark class="todo">[' + esc(blank) + ']</mark>'; };
@@ -41,11 +48,11 @@
     /* The partner's page says "Results may vary. Data backed, not a guarantee" under a payout figure. We show no payout data, so "data backed" is left out. */
     return '<strong>ATTORNEY ADVERTISING.</strong> Results may vary. Not a guarantee. ' + body + ' Not legal advice.<br><a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · <a href="https://doihaveaclaim.ai/terms.html">Terms</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy') + ' · ' + P.link(P.partner_terms_url, 'Auto Relief Assistance terms');
   };
-  /* Call spots: every [data-call] on the page. No number: a marked blank on previews, hidden in production. */
+  /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
   P.fillCalls = function () {
     var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel);
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
-      if (!ok && P.is_prod) { box.hidden = true; return; }
+      if (!ok && P.live) { box.hidden = true; return; }
       var a = box.querySelector('a');
       a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
