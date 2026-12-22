@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const SRC = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lfma', 'assets', 'human-gate.js'), 'utf8');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function makeEnv({ webdriver = false, ua = 'Mozilla/5.0 (Macintosh) Chrome/131', screen = [1470, 956], visible = 'visible' } = {}) {
+function makeEnv({ webdriver = false, ua = 'Mozilla/5.0 (Macintosh) Chrome/131', screen = [1470, 956], visible = 'visible', host = 'lawfirmmarketingapes.com' } = {}) {
   const listeners = {}, docListeners = {}, added = [];
   const on = (map) => (t, fn) => { (map[t] = map[t] || []).push(fn); };
   const document = {
@@ -19,9 +19,10 @@ function makeEnv({ webdriver = false, ua = 'Mozilla/5.0 (Macintosh) Chrome/131',
     createElement: () => ({}),
     addEventListener: on(docListeners),
   };
-  const window = { document, navigator: { webdriver, userAgent: ua }, screen: { width: screen[0], height: screen[1] }, scrollY: 0, addEventListener: on(listeners), setTimeout, Date, Math, Object, encodeURIComponent };
+  const location = { href: 'https://' + host + '/', hostname: host };
+  const window = { document, location, navigator: { webdriver, userAgent: ua }, screen: { width: screen[0], height: screen[1] }, scrollY: 0, addEventListener: on(listeners), setTimeout, Date, Math, Object, encodeURIComponent };
   window.window = window;
-  const ctx = vm.createContext({ window, document, navigator: window.navigator, location: { href: 'https://example.test/' }, setTimeout, Date, Math, Object, encodeURIComponent });
+  const ctx = vm.createContext({ window, document, navigator: window.navigator, location, setTimeout, Date, Math, Object, encodeURIComponent });
   vm.runInContext(SRC, ctx);
   const fire = (t, ev = {}) => (listeners[t] || []).forEach((fn) => fn({ isTrusted: true, ...ev }));
   const events = () => window.dataLayer.map((e) => (e && e[0] === 'event') ? 'gtag:' + e[1] : (e && e.event) || '');
@@ -29,7 +30,7 @@ function makeEnv({ webdriver = false, ua = 'Mozilla/5.0 (Macintosh) Chrome/131',
 }
 
 // 1. Automation flag, bot UA, 800x600: blocked, nothing loads even on a click.
-for (const opt of [{ webdriver: true }, { ua: 'Mozilla/5.0 HeadlessChrome/131' }, { screen: [800, 600] }]) {
+for (const opt of [{ webdriver: true }, { ua: 'Mozilla/5.0 HeadlessChrome/131' }, { screen: [800, 600] }, { host: 'lfma-site.onrender.com' }, { host: 'localhost' }]) {
   const e = makeEnv(opt); e.fire('pointerdown', { pointerType: 'mouse' }); await sleep(2700);
   assert.equal(e.added.length, 0, JSON.stringify(opt)); assert.ok(e.window.EE_HUMAN.blocked);
 }
@@ -51,4 +52,6 @@ for (const opt of [{ webdriver: true }, { ua: 'Mozilla/5.0 HeadlessChrome/131' }
 // 6. A form send opens it at once, and onOpen callbacks run once.
 { const e = makeEnv(); let n = 0; e.window.EE_HUMAN.onOpen(() => n++); e.window.EE_HUMAN.open('form_submit'); e.window.EE_HUMAN.open('again');
   assert.equal(e.added.length, 2); assert.equal(n, 1); let m = 0; e.window.EE_HUMAN.onOpen(() => m++); assert.equal(m, 1); }
+// 7. LFMA never counts in Best Tort Lawyers' Analytics, which rides on the shared Google Ads tag.
+{ const e = makeEnv(); assert.equal(e.window['ga-disable-G-CTY3Z0DZ5K'], true); }
 console.log('lfma human gate: ALL PASS');

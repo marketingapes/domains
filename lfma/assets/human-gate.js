@@ -11,7 +11,7 @@
 
    A person is: on a touch screen, any touch. On desktop, after 2.5 s on a visible page, a click, a key press, or two
    different kinds of movement (a real mouse path, a scroll, a wheel turn). Or pressing play on a video.
-   Never: navigator.webdriver, a bot user agent, or a 800x600 / 0-size window.
+   Never: navigator.webdriver, a bot user agent, a 800x600 / 0-size window, or a preview address.
 
    Other scripts: window.EE_HUMAN.onOpen(fn) runs fn once the gate is open (or now if it is).
    window.EE_HUMAN.open('form_submit') opens it at once, for acts only a person does (a form send). */
@@ -25,6 +25,11 @@
   var t0 = Date.now();
   var state = { open: false, how: null, cbs: [] };
   w.dataLayer = w.dataLayer || [];
+
+  // LFMA visits count in LFMA's own Analytics only. The shared Google Ads tag (AW-927549150) also carries Best Tort
+  // Lawyers' Analytics; this is Google's own off switch for that one property here. Google Ads itself still gets the
+  // click and the sign-up. It has to be set before any Google tag loads.
+  w['ga-disable-G-CTY3Z0DZ5K'] = true;
 
   function runCbs() { var c = state.cbs; state.cbs = []; c.forEach(function (fn) { try { fn(state.how); } catch (x) {} }); }
 
@@ -68,7 +73,8 @@
   var sw = (w.screen && w.screen.width) || 0, sh = (w.screen && w.screen.height) || 0;
   if (nav.webdriver === true ||
       /bot|crawl|spider|slurp|headless|lighthouse|phantom|selenium|puppeteer|playwright|python|curl|wget/i.test(ua) ||
-      (sw === 800 && sh === 600) || sw === 0 || sh === 0) {
+      (sw === 800 && sh === 600) || sw === 0 || sh === 0 ||
+      !/(^|\.)lawfirmmarketingapes\.com$/.test((w.location && w.location.hostname) || '')) {   // previews and localhost never count
     w.EE_HUMAN.blocked = true;
     return;
   }
