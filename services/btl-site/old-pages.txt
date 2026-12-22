@@ -1,5 +1,5 @@
 # Old besttortlawyers.com addresses that no longer open. One per line.
-# Each forwards to the home page with a 301. A trailing /* covers everything under a folder.
+# Each forwards to the home page with a 301. Everything under a listed address goes too.
 # Sources: GA4 (all page views on record), Search Console, ad final URLs.
 /-automobile-accident-attorneys-near-me-may-2025
 /-new-old-home

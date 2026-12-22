@@ -30,397 +30,157 @@ services:
         source: "/vanderhahn/multiplan."
         destination: /vanderhahn/multiplan/
       - type: redirect
-        source: "/-automobile-accident-attorneys-near-me-may-2025"
+        source: "/-automobile-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/-automobile-accident-attorneys-near-me-may-2025/*"
+        source: "/-new-old-home*"
         destination: /
       - type: redirect
-        source: "/-new-old-home"
-        destination: /
-      - type: redirect
-        source: "/-new-old-home/*"
-        destination: /
-      - type: redirect
-        source: "/5k-tort-campaign-request"
-        destination: /
-      - type: redirect
-        source: "/5k-tort-campaign-request/*"
+        source: "/5k-tort-campaign-request*"
         destination: /
       - type: redirect
         source: "/a-form_confirmation.html"
         destination: /
       - type: redirect
-        source: "/a_main_btl_gaming-addiction-help"
+        source: "/a_main_btl_gaming-addiction-help*"
         destination: /
       - type: redirect
-        source: "/a_main_btl_gaming-addiction-help/*"
+        source: "/abogados-accidentes-auto-mayo-2025*"
         destination: /
       - type: redirect
-        source: "/abogados-accidentes-auto-mayo-2025"
+        source: "/accident-car-lawyer-may-2025*"
         destination: /
       - type: redirect
-        source: "/abogados-accidentes-auto-mayo-2025/*"
+        source: "/accident-lawyer-car-accident-lawyer-may-2025*"
         destination: /
       - type: redirect
-        source: "/accident-car-lawyer-may-2025"
+        source: "/accident-lawyers-car-may-2025*"
         destination: /
       - type: redirect
-        source: "/accident-car-lawyer-may-2025/*"
+        source: "/accident-lawyers-car-may-2033*"
         destination: /
       - type: redirect
-        source: "/accident-lawyer-car-accident-lawyer-may-2025"
+        source: "/arizona-car-accident-help-best-tort-lawyers*"
         destination: /
       - type: redirect
-        source: "/accident-lawyer-car-accident-lawyer-may-2025/*"
+        source: "/arizonas-lawyer-finding-service*"
         destination: /
       - type: redirect
-        source: "/accident-lawyers-car-may-2025"
+        source: "/army-doctor-major-blaine-mcgraw-obgyn-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/accident-lawyers-car-may-2025/*"
+        source: "/attorney-car-accident-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/accident-lawyers-car-may-2033"
+        source: "/attorney-near-me-car-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/accident-lawyers-car-may-2033/*"
+        source: "/auto-accident-attorneys-near-me-best-tort-car-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers"
+        source: "/auto-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers/*"
+        source: "/auto-accident-lawyers-near-me-car-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-2"
+        source: "/auto-accident-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-2/*"
+        source: "/auto-injury-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-3"
+        source: "/automobile-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-3/*"
+        source: "/automobile-accident-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-4"
+        source: "/btl-auto-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizona-car-accident-help-best-tort-lawyers-4/*"
+        source: "/btl-auto-accident-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizonas-lawyer-finding-service"
+        source: "/btl-automobile-accident-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizonas-lawyer-finding-service/*"
+        source: "/btl-car-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizonas-lawyer-finding-service-1"
+        source: "/btl-car-crash-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/arizonas-lawyer-finding-service-1/*"
+        source: "/campaign-request*"
         destination: /
       - type: redirect
-        source: "/army-doctor-major-blaine-mcgraw-obgyn-abuse-claims"
+        source: "/campaigndemo*"
         destination: /
       - type: redirect
-        source: "/army-doctor-major-blaine-mcgraw-obgyn-abuse-claims/*"
+        source: "/canopy-legal-partners*"
         destination: /
       - type: redirect
-        source: "/attorney-car-accident-near-me-may-2025"
+        source: "/cape-cod-healthcare*"
         destination: /
       - type: redirect
-        source: "/attorney-car-accident-near-me-may-2025/*"
+        source: "/car-accident-attorneys-may-2025*"
         destination: /
       - type: redirect
-        source: "/attorney-near-me-car-accident-may-2025"
+        source: "/car-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/attorney-near-me-car-accident-may-2025/*"
+        source: "/car-accident-lawyer*"
         destination: /
       - type: redirect
-        source: "/auto-accident-attorneys-near-me-best-tort-car-accident-may-2025"
+        source: "/car-collision-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-attorneys-near-me-best-tort-car-accident-may-2025/*"
+        source: "/car-crash-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-attorneys-near-me-may-2025"
+        source: "/car-crash-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-attorneys-near-me-may-2025/*"
+        source: "/car-injury-attorney-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-lawyers-near-me-car-accident-may-2025"
+        source: "/car-injury-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-lawyers-near-me-car-accident-may-2025/*"
+        source: "/car-lawyer-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-lawyers-near-me-may-2025"
+        source: "/car-wreck-attorney-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-accident-lawyers-near-me-may-2025/*"
+        source: "/car-wreck-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/auto-injury-lawyers-near-me-may-2025"
+        source: "/compensacin-para-trabajadores*"
         destination: /
       - type: redirect
-        source: "/auto-injury-lawyers-near-me-may-2025/*"
+        source: "/compensacion-para-trabajadores*"
         destination: /
       - type: redirect
-        source: "/automobile-accident-attorneys-near-me-may-2025"
+        source: "/crash-in-arizona-best-tort-lawyers-2*"
         destination: /
       - type: redirect
-        source: "/automobile-accident-attorneys-near-me-may-2025/*"
+        source: "/crash-in-arizona-best-tort-lawyers-3*"
         destination: /
       - type: redirect
-        source: "/automobile-accident-lawyers-near-me-may-2025"
+        source: "/crash-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/automobile-accident-lawyers-near-me-may-2025/*"
+        source: "/dearie-vcf-eng*"
         destination: /
       - type: redirect
-        source: "/btl-auto-accident-attorneys-near-me-may-2025"
+        source: "/dearie-vcf-es*"
         destination: /
       - type: redirect
-        source: "/btl-auto-accident-attorneys-near-me-may-2025/*"
+        source: "/demo*"
         destination: /
       - type: redirect
-        source: "/btl-auto-accident-lawyers-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/btl-auto-accident-lawyers-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/btl-automobile-accident-lawyers-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/btl-automobile-accident-lawyers-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/btl-car-accident-attorneys-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/btl-car-accident-attorneys-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/btl-car-crash-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/btl-car-crash-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/campaign-request"
-        destination: /
-      - type: redirect
-        source: "/campaign-request/*"
-        destination: /
-      - type: redirect
-        source: "/campaigndemo"
-        destination: /
-      - type: redirect
-        source: "/campaigndemo/*"
-        destination: /
-      - type: redirect
-        source: "/canopy-legal-partners"
-        destination: /
-      - type: redirect
-        source: "/canopy-legal-partners/*"
-        destination: /
-      - type: redirect
-        source: "/cape-cod-healthcare"
-        destination: /
-      - type: redirect
-        source: "/cape-cod-healthcare/*"
-        destination: /
-      - type: redirect
-        source: "/cape-cod-healthcare-data-breach-claims"
-        destination: /
-      - type: redirect
-        source: "/cape-cod-healthcare-data-breach-claims/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-attorneys-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-attorneys-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-attorneys-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-attorneys-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer-2041"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer-2041/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer-in-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyer-in-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-s-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-accident-lawyers-s-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-collision-lawyers-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-collision-lawyers-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-crash-attorneys-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-crash-attorneys-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-crash-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-crash-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-injury-attorney-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-injury-attorney-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-injury-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-injury-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-lawyer-accident-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-lawyer-accident-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-wreck-attorney-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-wreck-attorney-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/car-wreck-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/car-wreck-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/compensacin-para-trabajadores"
-        destination: /
-      - type: redirect
-        source: "/compensacin-para-trabajadores/*"
-        destination: /
-      - type: redirect
-        source: "/compensacion-para-trabajadores"
-        destination: /
-      - type: redirect
-        source: "/compensacion-para-trabajadores/*"
-        destination: /
-      - type: redirect
-        source: "/crash-in-arizona-best-tort-lawyers-2"
-        destination: /
-      - type: redirect
-        source: "/crash-in-arizona-best-tort-lawyers-2/*"
-        destination: /
-      - type: redirect
-        source: "/crash-in-arizona-best-tort-lawyers-3"
-        destination: /
-      - type: redirect
-        source: "/crash-in-arizona-best-tort-lawyers-3/*"
-        destination: /
-      - type: redirect
-        source: "/crash-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/crash-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-eng"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-eng/*"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-eng-qualified"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-eng-qualified/*"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-es"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-es/*"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-es-qualified"
-        destination: /
-      - type: redirect
-        source: "/dearie-vcf-es-qualified/*"
-        destination: /
-      - type: redirect
-        source: "/demo"
-        destination: /
-      - type: redirect
-        source: "/demo/*"
-        destination: /
-      - type: redirect
-        source: "/depo-provera"
-        destination: /
-      - type: redirect
-        source: "/depo-provera/*"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-claims"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-claims/*"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-lawsuit"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-lawsuit/*"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-lawsuit-2"
-        destination: /
-      - type: redirect
-        source: "/depo-provera-lawsuit-2/*"
+        source: "/depo-provera*"
         destination: /
       - type: redirect
         source: "/disqualified-referral.html"
@@ -429,337 +189,136 @@ services:
         source: "/disqualified.html"
         destination: /
       - type: redirect
-        source: "/do-i-qualify"
+        source: "/do-i-qualify*"
         destination: /
       - type: redirect
-        source: "/do-i-qualify/*"
+        source: "/drbarrybrock*"
         destination: /
       - type: redirect
-        source: "/drbarrybrock"
+        source: "/dupixent*"
         destination: /
       - type: redirect
-        source: "/drbarrybrock/*"
+        source: "/el-servicio-de-bsqueda-de-abogados-de-arizona*"
         destination: /
       - type: redirect
-        source: "/dupixent"
+        source: "/emerson-health*"
         destination: /
       - type: redirect
-        source: "/dupixent/*"
+        source: "/fit-life-fitness*"
         destination: /
       - type: redirect
-        source: "/el-servicio-de-bsqueda-de-abogados-de-arizona"
+        source: "/florida-injury-lawyers*"
         destination: /
       - type: redirect
-        source: "/el-servicio-de-bsqueda-de-abogados-de-arizona/*"
+        source: "/gaming-addiction-help*"
         destination: /
       - type: redirect
-        source: "/emerson-health"
+        source: "/get-justice-after-your-car-accident-best-tort-lawyers*"
         destination: /
       - type: redirect
-        source: "/emerson-health/*"
+        source: "/glp-1*"
         destination: /
       - type: redirect
-        source: "/fit-life-fitness"
+        source: "/hair-relaxer*"
         destination: /
       - type: redirect
-        source: "/fit-life-fitness/*"
+        source: "/hurricane-beryl-chat*"
         destination: /
       - type: redirect
-        source: "/florida-injury-lawyers"
+        source: "/hurricane-beryl-damage-claims*"
         destination: /
       - type: redirect
-        source: "/florida-injury-lawyers/*"
-        destination: /
-      - type: redirect
-        source: "/florida-injury-lawyers-es"
-        destination: /
-      - type: redirect
-        source: "/florida-injury-lawyers-es/*"
-        destination: /
-      - type: redirect
-        source: "/gaming-addiction-help"
-        destination: /
-      - type: redirect
-        source: "/gaming-addiction-help/*"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers/*"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers-2"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers-2/*"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers-3"
-        destination: /
-      - type: redirect
-        source: "/get-justice-after-your-car-accident-best-tort-lawyers-3/*"
-        destination: /
-      - type: redirect
-        source: "/glp-1"
-        destination: /
-      - type: redirect
-        source: "/glp-1/*"
-        destination: /
-      - type: redirect
-        source: "/hair-relaxer"
-        destination: /
-      - type: redirect
-        source: "/hair-relaxer/*"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-chat"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-chat/*"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-damage-claims"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-damage-claims/*"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-damage-claims-1"
-        destination: /
-      - type: redirect
-        source: "/hurricane-beryl-damage-claims-1/*"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job/*"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital/*"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-1"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-1/*"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-3"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-3/*"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-5"
-        destination: /
-      - type: redirect
-        source: "/hurt-on-the-job-working-capital-5/*"
+        source: "/hurt-on-the-job*"
         destination: /
       - type: redirect
         source: "/id-upload.html"
         destination: /
       - type: redirect
-        source: "/lawyer-car-accident-near-me-may-2025"
+        source: "/lawyer-car-accident-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/lawyer-car-accident-near-me-may-2025/*"
+        source: "/lawyer-for-auto-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/lawyer-for-auto-accident-may-2025"
+        source: "/lawyers-car-accident-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/lawyer-for-auto-accident-may-2025/*"
+        source: "/lawyers-near-me-car-accident-may-2025*"
         destination: /
       - type: redirect
-        source: "/lawyers-car-accident-near-me-may-2025"
+        source: "/los-angeles-county-probation-claims*"
         destination: /
       - type: redirect
-        source: "/lawyers-car-accident-near-me-may-2025/*"
+        source: "/louisiana-clergy-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/lawyers-near-me-car-accident-may-2025"
+        source: "/louisiana-sex-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/lawyers-near-me-car-accident-may-2025/*"
+        source: "/maryland-juvenile-claims*"
         destination: /
       - type: redirect
-        source: "/los-angeles-county-probation-claims"
+        source: "/mormon-church-sex-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/los-angeles-county-probation-claims/*"
+        source: "/nationwide-mva-pi*"
         destination: /
       - type: redirect
-        source: "/louisiana-clergy-abuse-claims"
+        source: "/necrotizing-entercolitis*"
         destination: /
       - type: redirect
-        source: "/louisiana-clergy-abuse-claims/*"
+        source: "/new-beta-page-1*"
         destination: /
       - type: redirect
-        source: "/louisiana-sex-abuse-claims"
+        source: "/new-beta-page-2*"
         destination: /
       - type: redirect
-        source: "/louisiana-sex-abuse-claims/*"
+        source: "/new-beta-page-3*"
         destination: /
       - type: redirect
-        source: "/maryland-juvenile-claims"
+        source: "/new-beta-page-4*"
         destination: /
       - type: redirect
-        source: "/maryland-juvenile-claims/*"
+        source: "/no-mo-depo*"
         destination: /
       - type: redirect
-        source: "/mormon-church-sex-abuse-claims"
+        source: "/not-sure-what-to-do-after-a-crash-best-tort-lawyers*"
         destination: /
       - type: redirect
-        source: "/mormon-church-sex-abuse-claims/*"
+        source: "/old-home*"
         destination: /
       - type: redirect
-        source: "/nationwide-mva-pi"
+        source: "/ozempic-claims*"
         destination: /
       - type: redirect
-        source: "/nationwide-mva-pi/*"
+        source: "/ozempic-glp1-lawsuit*"
         destination: /
       - type: redirect
-        source: "/necrotizing-entercolitis"
+        source: "/ozempic-naion*"
         destination: /
       - type: redirect
-        source: "/necrotizing-entercolitis/*"
-        destination: /
-      - type: redirect
-        source: "/necrotizing-entercolitis-nec-claims"
-        destination: /
-      - type: redirect
-        source: "/necrotizing-entercolitis-nec-claims/*"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-1"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-1/*"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-2"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-2/*"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-3"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-3/*"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-4"
-        destination: /
-      - type: redirect
-        source: "/new-beta-page-4/*"
-        destination: /
-      - type: redirect
-        source: "/no-mo-depo"
-        destination: /
-      - type: redirect
-        source: "/no-mo-depo/*"
-        destination: /
-      - type: redirect
-        source: "/not-sure-what-to-do-after-a-crash-best-tort-lawyers"
-        destination: /
-      - type: redirect
-        source: "/not-sure-what-to-do-after-a-crash-best-tort-lawyers/*"
-        destination: /
-      - type: redirect
-        source: "/not-sure-what-to-do-after-a-crash-best-tort-lawyers-2"
-        destination: /
-      - type: redirect
-        source: "/not-sure-what-to-do-after-a-crash-best-tort-lawyers-2/*"
-        destination: /
-      - type: redirect
-        source: "/old-home"
-        destination: /
-      - type: redirect
-        source: "/old-home/*"
-        destination: /
-      - type: redirect
-        source: "/ozempic-claims"
-        destination: /
-      - type: redirect
-        source: "/ozempic-claims/*"
-        destination: /
-      - type: redirect
-        source: "/ozempic-glp1-lawsuit"
-        destination: /
-      - type: redirect
-        source: "/ozempic-glp1-lawsuit/*"
-        destination: /
-      - type: redirect
-        source: "/ozempic-naion"
-        destination: /
-      - type: redirect
-        source: "/ozempic-naion/*"
-        destination: /
-      - type: redirect
-        source: "/paraquat-claims"
-        destination: /
-      - type: redirect
-        source: "/paraquat-claims/*"
+        source: "/paraquat-claims*"
         destination: /
       - type: redirect
         source: "/paraquat.html"
         destination: /
       - type: redirect
-        source: "/phillips-law/arizona-injury-lawyers"
+        source: "/phillips-law/arizona-injury-lawyers*"
         destination: /
       - type: redirect
-        source: "/phillips-law/arizona-injury-lawyers/*"
+        source: "/phillips-law/sex-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/phillips-law/sex-abuse-claims"
+        source: "/potential*"
         destination: /
       - type: redirect
-        source: "/phillips-law/sex-abuse-claims/*"
+        source: "/preview*"
         destination: /
       - type: redirect
-        source: "/potential"
+        source: "/qualified*"
         destination: /
       - type: redirect
-        source: "/potential/*"
-        destination: /
-      - type: redirect
-        source: "/preview"
-        destination: /
-      - type: redirect
-        source: "/preview/*"
-        destination: /
-      - type: redirect
-        source: "/qualified"
-        destination: /
-      - type: redirect
-        source: "/qualified/*"
-        destination: /
-      - type: redirect
-        source: "/qualified-ozempic-naion"
-        destination: /
-      - type: redirect
-        source: "/qualified-ozempic-naion/*"
-        destination: /
-      - type: redirect
-        source: "/qualified-ozempicnaion"
-        destination: /
-      - type: redirect
-        source: "/qualified-ozempicnaion/*"
-        destination: /
-      - type: redirect
-        source: "/qualified.html"
-        destination: /
-      - type: redirect
-        source: "/request-campaign-sprint"
-        destination: /
-      - type: redirect
-        source: "/request-campaign-sprint/*"
+        source: "/request-campaign-sprint*"
         destination: /
       - type: redirect
         source: "/sex-abuse"
@@ -768,164 +327,71 @@ services:
         source: "/sex-abuse/*"
         destination: /
       - type: redirect
-        source: "/sofia-phone"
+        source: "/sofia-phone*"
         destination: /
       - type: redirect
-        source: "/sofia-phone/*"
+        source: "/sorry*"
         destination: /
       - type: redirect
-        source: "/sorry"
+        source: "/storm-damage-claims*"
         destination: /
       - type: redirect
-        source: "/sorry/*"
+        source: "/talc*"
         destination: /
       - type: redirect
-        source: "/storm-damage-claims"
+        source: "/texas-storm-damage-claims*"
         destination: /
       - type: redirect
-        source: "/storm-damage-claims/*"
+        source: "/texas-storm-damage-help*"
         destination: /
       - type: redirect
-        source: "/talc"
+        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers*"
         destination: /
       - type: redirect
-        source: "/talc/*"
+        source: "/tort-campaign-request*"
         destination: /
       - type: redirect
-        source: "/texas-storm-damage-claims"
+        source: "/trabajadores-lesionados*"
         destination: /
       - type: redirect
-        source: "/texas-storm-damage-claims/*"
+        source: "/traffic-accident-attorney-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/texas-storm-damage-help"
+        source: "/traffic-accident-lawyer-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/texas-storm-damage-help/*"
+        source: "/uber-lyft-sex-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers"
+        source: "/uber-lyft-sexual-abuse-claims*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers/*"
+        source: "/university-of-missouri-health-care-data-breach*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers-2"
+        source: "/viatical*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers-2/*"
+        source: "/video-game-addiction*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers-3"
+        source: "/weiss-michigan-coach-data-breach*"
         destination: /
       - type: redirect
-        source: "/the-help-you-need-after-a-car-accident-in-arizona-best-tort-lawyers-3/*"
+        source: "/wilfredo-figueroa-nurse*"
         destination: /
       - type: redirect
-        source: "/tort-campaign-request"
+        source: "/willis-knighton-health*"
         destination: /
       - type: redirect
-        source: "/tort-campaign-request/*"
+        source: "/workers-compensation*"
         destination: /
       - type: redirect
-        source: "/trabajadores-lesionados"
+        source: "/wreck-lawyers-near-me-may-2025*"
         destination: /
       - type: redirect
-        source: "/trabajadores-lesionados/*"
+        source: "/zantac-cancer-lawsuit*"
         destination: /
       - type: redirect
-        source: "/traffic-accident-attorney-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/traffic-accident-attorney-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/traffic-accident-lawyer-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/traffic-accident-lawyer-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/uber-lyft-sex-abuse-claims"
-        destination: /
-      - type: redirect
-        source: "/uber-lyft-sex-abuse-claims/*"
-        destination: /
-      - type: redirect
-        source: "/uber-lyft-sexual-abuse-claims"
-        destination: /
-      - type: redirect
-        source: "/uber-lyft-sexual-abuse-claims/*"
-        destination: /
-      - type: redirect
-        source: "/university-of-missouri-health-care-data-breach"
-        destination: /
-      - type: redirect
-        source: "/university-of-missouri-health-care-data-breach/*"
-        destination: /
-      - type: redirect
-        source: "/viatical"
-        destination: /
-      - type: redirect
-        source: "/viatical/*"
-        destination: /
-      - type: redirect
-        source: "/video-game-addiction"
-        destination: /
-      - type: redirect
-        source: "/video-game-addiction/*"
-        destination: /
-      - type: redirect
-        source: "/video-game-addiction-lawsuits"
-        destination: /
-      - type: redirect
-        source: "/video-game-addiction-lawsuits/*"
-        destination: /
-      - type: redirect
-        source: "/weiss-michigan-coach-data-breach"
-        destination: /
-      - type: redirect
-        source: "/weiss-michigan-coach-data-breach/*"
-        destination: /
-      - type: redirect
-        source: "/wilfredo-figueroa-nurse"
-        destination: /
-      - type: redirect
-        source: "/wilfredo-figueroa-nurse/*"
-        destination: /
-      - type: redirect
-        source: "/willis-knighton-health"
-        destination: /
-      - type: redirect
-        source: "/willis-knighton-health/*"
-        destination: /
-      - type: redirect
-        source: "/workers-compensation"
-        destination: /
-      - type: redirect
-        source: "/workers-compensation/*"
-        destination: /
-      - type: redirect
-        source: "/workers-compensation-1"
-        destination: /
-      - type: redirect
-        source: "/workers-compensation-1/*"
-        destination: /
-      - type: redirect
-        source: "/wreck-lawyers-near-me-may-2025"
-        destination: /
-      - type: redirect
-        source: "/wreck-lawyers-near-me-may-2025/*"
-        destination: /
-      - type: redirect
-        source: "/zantac-cancer-lawsuit"
-        destination: /
-      - type: redirect
-        source: "/zantac-cancer-lawsuit/*"
-        destination: /
-      - type: redirect
-        source: "/zvi-levran-hockey-doctor"
-        destination: /
-      - type: redirect
-        source: "/zvi-levran-hockey-doctor/*"
+        source: "/zvi-levran-hockey-doctor*"
         destination: /

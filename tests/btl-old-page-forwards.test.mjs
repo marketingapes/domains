@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { oldPages, render, rules, SAME_PAGE } from '../services/btl-site/build-forwards.mjs';
+import { MAX_RULES, oldPages, render, rules, SAME_PAGE } from '../services/btl-site/build-forwards.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const btl = join(root, 'btl');
@@ -11,7 +11,7 @@ const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);
   return statSync(p).isDirectory() ? walk(p) : [p.slice(btl.length)];
 });
-const matches = (source, path) => source.endsWith('/*')
+const matches = (source, path) => source.endsWith('*')
   ? path.startsWith(source.slice(0, -1)) : path === source;
 
 test('render.yaml is up to date with old-pages.txt', () => {
@@ -44,6 +44,15 @@ test('the MTMP demo and other old pages forward home', () => {
     '/phillips-law/arizona-injury-lawyers/es/abogado-de-accidentes-de-camion.html', '/sex-abuse/ca-detention-abuse/',
     '/qualified.html', '/dearie-vcf-es/']) {
     assert.equal(rules().find((r) => matches(r.source, path))?.destination, '/', path);
+  }
+});
+
+test('every old page is forwarded, inside the rule limit', () => {
+  assert.ok(rules().length <= MAX_RULES, `${rules().length} rules`);
+  for (const p of oldPages()) {
+    for (const path of /\.html$/.test(p) ? [p] : [p, `${p}/`, `${p}/any/page`]) {
+      assert.equal(rules().find((r) => matches(r.source, path))?.destination, '/', path);
+    }
   }
 });
 

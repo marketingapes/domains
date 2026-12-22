@@ -17,13 +17,27 @@ export const SAME_PAGE = [
 export const oldPages = () => readFileSync(join(here, 'old-pages.txt'), 'utf8')
   .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
+// Render refuses the whole update above this many rules, and then no forward works.
+export const MAX_RULES = 200;
+
+// Old pages whose address is the start of a live page's address (/sex-abuse and
+// /sex-abuse-la-county/). They get two exact rules instead of one open-ended rule.
+export const EXACT = ['/sex-abuse'];
+
+// Every other old page gets one rule: "/talc*" takes /talc, /talc/ and everything under it.
+// A page whose address starts with another old page's address needs no rule of its own.
 export function rules() {
-  const out = SAME_PAGE.map(([source, destination]) => ({ source, destination }));
-  for (const p of oldPages()) {
-    out.push({ source: p, destination: '/' });
-    if (!/\.html$/.test(p)) out.push({ source: `${p}/*`, destination: '/' });
-  }
-  return out;
+  const pages = oldPages();
+  const open = pages.filter((p) => !/\.html$/.test(p) && !EXACT.includes(p));
+  const covered = (p) => open.some((q) => q !== p && p.startsWith(q));
+  const home = (source) => ({ source, destination: '/' });
+  return [
+    ...SAME_PAGE.map(([source, destination]) => ({ source, destination })),
+    ...pages.filter((p) => !covered(p)).flatMap((p) => {
+      if (EXACT.includes(p)) return [home(p), home(`${p}/*`)];
+      return [home(open.includes(p) ? `${p}*` : p)];
+    }),
+  ];
 }
 
 export function render() {
