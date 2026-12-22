@@ -46,6 +46,7 @@ function signOut(msg) {
   session = ''; feed = null; open = ''; error = msg || ''; notice = ''; sessionStorage.removeItem(KEY); clearTimeout(timer);
   for (const k in audio) { if (audio[k].startsWith('blob:')) URL.revokeObjectURL(audio[k]); delete audio[k]; }
   for (const k in drafts) delete drafts[k];
+  Object.assign(api, {key: '', info: null, sure: false, error: '', note: ''});
   brand(null); render();
 }
 async function load(quiet) {
@@ -58,7 +59,7 @@ async function load(quiet) {
     if (!quiet || !feed) error = 'The workspace could not load. Try Refresh.';
   }
   if (!quiet || !typing()) render();
-  clearTimeout(timer); timer = setTimeout(() => load(true), RELOAD);
+  keyInfo(); clearTimeout(timer); timer = setTimeout(() => load(true), RELOAD);
 }
 const typing = () => { const a = document.activeElement; return main.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) || [...main.querySelectorAll('audio')].some(x => !x.paused); };
 
@@ -109,7 +110,7 @@ function person(p) {
   const row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : '';
   return `<article class="person">${head}<div class="body"><div><h3>${p.kind === 'phone' ? 'What they told Sofia' : 'What they answered'}</h3><dl>
     ${row('Phone', p.phone ? `<a href="tel:${esc(p.phone.replace(/[^+0-9]/g, ''))}">${esc(phone(p.phone))}</a>` : '')}${row('Email', p.email ? `<a href="mailto:${esc(encodeURI(p.email))}">${esc(p.email)}</a>` : '')}${row('ZIP code', esc(p.zip_code))}
-    ${ASKED.map(([l, k]) => row(l, esc(answer(p, k)))).join('')}${row('Fit', esc(p.tier))}${row('Came from', esc(from(p).channel))}${row('How', esc(from(p).how))}${row('Ad', esc(adOf(p)))}${row('Page', esc(pageOf(p)))}${row('Their system', esc(posted(p)))}${row('Handoff', esc(h[1]) + (p.delivery && p.delivery.at ? ' · ' + esc(stamp(p.delivery.at)) : ''))}</dl>${consent(p)}</div>
+    ${ASKED.map(([l, k]) => row(l, esc(answer(p, k)))).join('')}${row('Fit', esc(p.tier))}${row('Came from', esc(from(p).channel))}${row('How', esc(from(p).how))}${row('Ad', esc(adOf(p)))}${row('Page', esc(pageOf(p)))}${row('Their system', esc(posted(p)))}${feed.results_api ? row('Person number', '<code>' + esc(p.lead_uid) + '</code>') : ''}${row('Handoff', esc(h[1]) + (p.delivery && p.delivery.at ? ' · ' + esc(stamp(p.delivery.at)) : ''))}</dl>${consent(p)}</div>
     <div>${(p.calls || []).length ? '<h3>Calls</h3>' + p.calls.map((c, i) => callBox(p, c, i)).join('') : ''}${form(p)}</div></div></article>`;
 }
 /* The ads and the page, for everyone who signs in. Words come with the feed; pictures are files beside this page. */
@@ -122,19 +123,35 @@ function showcase(before) {
     <h2 id="ads">Facebook and Instagram ads</h2><div class="ads">${s.social.map(a => `<article class="ad"><header><b>${esc(s.account)}</b><small>Sponsored</small></header><div class="txt">${paras(a.text)}</div><img src="${esc(pic(a.image))}" width="720" height="900" alt="${esc(a.alt)}" loading="lazy"><footer><b>${esc(a.headline)}</b><span>Learn more</span></footer></article>`).join('')}</div>
     <h2 id="search">Google Search ads</h2><p>Google mixes the headlines, so these are examples.</p><div class="ads three">${s.search.map(a => `<article class="ad g"><small>${esc(a.who)}</small><b class="sp">Sponsored</b><small>doihaveaclaim.ai</small><b class="hl">${esc(a.headline)}</b><p>${esc(a.text)}</p></article>`).join('')}</div>`;
 }
+/* For the client's developer: their system sends each result to one address with their own key. The key is made here, shown once
+ * and kept nowhere in the page. The feed says who may see this. */
+const api = {key: '', info: null, sure: false, error: '', note: ''};
+async function keyInfo() { if (!feed || !feed.results_api || api.info) return; const mine = session; try { const j = await (await call('/results-key')).json(); if (session !== mine) return; api.info = j; } catch { if (session !== mine) return; api.error = "We couldn't check your key. Press Refresh."; } render(); }
+function results() {
+  if (!feed.results_api) return '';
+  const g = feed.results_api, i = api.info || {}, list = rows => `<dl>${rows.map(([a, b]) => `<dt><code>${esc(a)}</code></dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+  return `<h2 id="api">Send results from your own system</h2><div class="box api"><p>Your system can send each result here as it happens, instead of someone marking it by hand. It shows on that person within a minute.</p>
+    <h3>Your key</h3>${api.key ? `<p>Copy it now. It is shown only once.</p><div class="key"><code id="newkey">${esc(api.key)}</code><button class="btn ghost" data-api="copy">${esc(api.note || 'Copy')}</button></div>`
+      : !api.info ? '' : `<p>${i.exists ? `The key in use ends in ${esc(i.last4)}, made ${esc(stamp(i.at))}${i.by ? ' by ' + esc(i.by) : ''}.` : 'No key yet.'}${api.sure ? ' A new key stops the old one right away.' : ''}</p>
+      <div class="save"><button class="btn" data-api="make">${!i.exists ? 'Make a key' : api.sure ? 'Yes, replace the key' : 'Make a new key'}</button>${api.sure ? '<button class="btn ghost" data-api="keep">Keep the old one</button>' : ''}</div>`}
+    ${api.error ? `<div class="err" role="alert">${esc(api.error)}</div>` : ''}
+    <details data-t="api"><summary>Guide for your developer</summary>
+    ${list(g.basics)}<h3>Fields</h3>${list(g.fields)}<h3>Example</h3><pre>${esc(g.example)}</pre><p>A good call gets this back:</p><pre>${esc(g.answer)}</pre>
+    <h3>Replies</h3>${list(g.replies)}<p>${esc(g.note)}</p></details></div>`;
+}
 function workspace() {
   const real = feed.leads.filter(p => !p.is_test), tests = feed.leads.filter(p => p.is_test), n = f => real.filter(f).length;
   const live = n(p => via(p) === 'live_transfer'), missed = n(p => via(p) === 'transfer_missed'), signed = n(p => p.status.signed), shown = real.filter(FILTERS[filter][1]);
   const stats = [[n(p => p.kind === 'phone'), 'Qualified by phone'], [n(p => p.kind === 'survey'), 'Qualified by survey'], [live + missed, 'Live transfers tried'], [live + missed ? Math.round(live / (live + missed) * 100) + '%' : '0', 'Transfers you answered'], [n(p => result(p) === 'Accepted' || p.status.signed), 'Accepted'], [signed, 'Signed']];
   const s = feed.showcase, before = !real.length;
   return `<h1>Every person we sent you</h1><p>Phone and survey are counted apart. Mark each result here so the ads learn who to look for.</p>
-    ${s ? '<nav class="chips" aria-label="On this page"><a href="#people">People</a><a href="#page">The page</a><a href="#ads">The ads</a></nav>' : ''}
+    ${s ? `<nav class="chips" aria-label="On this page"><a href="#people">People</a><a href="#page">The page</a><a href="#ads">The ads</a>${feed.results_api ? '<a href="#api">Send results</a>' : ''}</nav>` : ''}
     ${error && !open ? `<div class="err" role="alert">${esc(error)}</div>` : ''}<div class="stats">${stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div>
     ${real.length ? `<div class="two"><div class="box"><h3>When the accident happened</h3>${bars(Object.keys(WHEN).map(k => [WHEN[k], n(p => when(p) === k)]))}</div>
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
     ${channels()}<h2 id="people">People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
-    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${showcase(before)}`;
+    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
 }
 const signIn = () => `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email and we'll send you a 6-digit code. No password.</p>
   <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>
@@ -157,6 +174,14 @@ main.addEventListener('click', async e => {
   if (t.dataset.play) {
     const k = t.dataset.play, [id, i] = k.split('/'), mine = session; audio[k] = 'wait'; render();
     try { const b = await (await call(`/basic/calls/${encodeURIComponent(id)}/${i}/audio`)).blob(); if (session !== mine) return; audio[k] = URL.createObjectURL(b); } catch { if (session !== mine) return; audio[k] = 'fail'; }
+    return render();
+  }
+  if (t.dataset.api) {
+    const what = t.dataset.api, mine = session; api.error = '';
+    if (what === 'keep') api.sure = false;
+    else if (what === 'copy') { try { await navigator.clipboard.writeText(api.key); api.note = 'Copied'; } catch { api.error = 'Select the key and copy it by hand.'; } }
+    else if ((api.info || {}).exists && !api.sure) api.sure = true;
+    else { t.disabled = true; try { const j = await send('/results-key', {}); if (session !== mine) return; api.key = j.key; api.info = {exists: true, last4: j.last4, at: j.at, by: j.by}; } catch (x) { if (session !== mine) return; if (x.status === 401) return signOut('Your session ended. Sign in again.'); api.error = 'That did not work. Try again.'; } api.sure = false; }
     return render();
   }
   if (t.id === 'resend') { error = notice = ''; try { await send('/login', {email}); notice = 'A new code is on its way.'; } catch (x) { error = x.message; } render(); }

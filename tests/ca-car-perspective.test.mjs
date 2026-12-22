@@ -35,3 +35,7 @@ test('the ads and the page come with the feed: own pictures only, and a link to 
   assert.match(js, /const s = feed\.showcase; if \(!s\) return ''/); assert.match(js, /\^https:\\\/\\\/doihaveaclaim\\\.ai/);
   assert.match(html, /img-src 'self' data:;/);
 });
+test('the results key: shown only when the feed allows it, kept nowhere, gone at sign-out', () => {
+  assert.match(js, /if \(!feed\.results_api\) return ''/); assert.match(js, /signOut[\s\S]*?Object\.assign\(api, \{key: ''/);
+  assert.doesNotMatch(js, /setItem\([^)]*api/); assert.doesNotMatch(js, /api\/results|person_id/, 'the guide comes with the signed-in feed');
+});
