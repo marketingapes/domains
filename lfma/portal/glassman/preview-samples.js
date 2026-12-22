@@ -20,6 +20,6 @@ window.fetch = async (url, o = {}) => {
   if (o.method === 'POST') { const m = /leads\/([^/]+)\/status/.exec(url), l = m && leads.find(x => x.lead_uid === decodeURIComponent(m[1])); if (l) l.status = {...l.status, ...JSON.parse(o.body), at: ago(0), source: 'portal', by: 'sample@example.com', words: ''}; return json({ok: true}); }
   if (++loads === 2) leads[1].status = {...none, status: 'Contacted', at: ago(0), source: 'firm_system', words: 'Contacted', by: 'lawruler-webhook'};   // press Refresh once: a status arrives
   return json({campaign_id: 'sample', generated_at: ago(0), viewer: {contact: true, can_edit: true, can_request: true}, statuses: ['New', 'Contacted', 'Consult booked', 'Retained', 'Not a fit', 'No response'],
-    data_notes: {web: 'Each person appears here when we send them to your LawRuler, with the number it gave back.', firm: 'A status you save here is yours and wins. Until then we show the newest status your LawRuler or your report sent us.'}, marketing: null, campaigns: [], leads});
+    data_notes: {web: 'Each person appears here when we send them to your LawRuler, with the number it gave back.', firm: 'We show the newest status, whether you saved it here or your LawRuler sent it. Until there is one, we show your latest report.'}, marketing: null, campaigns: [], leads});
 };
 document.querySelector('.top').insertAdjacentHTML('afterend', '<div class="notice" role="note" id="sample-note">Preview with made-up people. Nothing here is real or saved. Press Refresh once to see a status arrive from LawRuler.</div>');
