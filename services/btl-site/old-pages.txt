@@ -154,3 +154,11 @@
 /wreck-lawyers-near-me-may-2025
 /zantac-cancer-lawsuit
 /zvi-levran-hockey-doctor
+# Retired Dec 22, 2026 on Kyle's yes. Images under /glassman-ssdi/img/ and
+# /glassman-bard-powerport/img/ stay, because pages in use load them.
+/campaigns
+/glassman-bard-powerport
+/glassman-ssdi
+/paraquat
+/ssdi-preview-b
+/thanksgiving

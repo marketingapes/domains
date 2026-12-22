@@ -14,6 +14,11 @@ export const SAME_PAGE = [
   ['/vanderhahn/multiplan.', '/vanderhahn/multiplan/'],
 ];
 
+// Old pages that moved to another site.
+export const MOVED = [
+  ['/nadrich-sex-abuse-demo*', 'https://lawfirmmarketingapes.com/nadrich'],
+];
+
 export const oldPages = () => readFileSync(join(here, 'old-pages.txt'), 'utf8')
   .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
@@ -32,7 +37,7 @@ export function rules() {
   const covered = (p) => open.some((q) => q !== p && p.startsWith(q));
   const home = (source) => ({ source, destination: '/' });
   return [
-    ...SAME_PAGE.map(([source, destination]) => ({ source, destination })),
+    ...[...SAME_PAGE, ...MOVED].map(([source, destination]) => ({ source, destination })),
     ...pages.filter((p) => !covered(p)).flatMap((p) => {
       if (EXACT.includes(p)) return [home(p), home(`${p}/*`)];
       return [home(open.includes(p) ? `${p}*` : p)];

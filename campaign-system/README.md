@@ -1,6 +1,6 @@
 # Shared domain campaign studio
 
-Built September 8, 2026. One public, secret-free source produces seven branded campaign studios and 25 topic previews per brand. This is a working demo/planning release, not a live lead collection or autonomous advertising release.
+Built September 8, 2026. One public, secret-free source produces six branded campaign studios (Best Tort Lawyers was retired Dec 22, 2026, see `retired.mjs`) and 25 topic previews per brand. This is a working demo/planning release, not a live lead collection or autonomous advertising release.
 
 ## Build and verify
 
