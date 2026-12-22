@@ -53,6 +53,9 @@ test('call spot before the survey and again after it', () => {
 test('never fires ViewContent or a step event; Lead only on the thank-you page', () => {
   assert.doesNotMatch(read('index.html'), /ViewContent|fbq\(/); assert.doesNotMatch(read('not-a-match/index.html'), /fbq|generate_lead/);
   assert.match(read('thank-you/index.html'), /r\.kind==='lead'&&r\.real===true/);
+  // Google Ads counts the same one sign-up: only on the thank-you page, only for a real receipt.
+  assert.doesNotMatch(read('index.html'), /'conversion'/); assert.doesNotMatch(read('not-a-match/index.html'), /AW-|'conversion'/);
+  const t = read('thank-you/index.html'); assert.ok(t.indexOf("if(fresh&&") < t.indexOf("'conversion',{send_to:") && t.includes('transaction_id:r.receipt'));
 });
 test('timing is the first question and the cutoff is one year', () => {
   const h = read('index.html'); const q = h.slice(h.indexOf('var Q = ['));
