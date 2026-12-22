@@ -32,3 +32,4 @@ input,select,textarea{width:100%;min-height:46px;font:16px inherit;font-family:i
 .signin{max-width:440px;margin:40px auto;padding:26px}.empty{border-style:dashed;padding:28px;text-align:center;color:var(--muted)}
 .foot{max-width:1120px;margin:0 auto;padding:0 16px 28px;font-size:14px;color:var(--muted)}
 @media(max-width:600px){.head{grid-template-columns:1fr auto}.head .mid{display:none}.brand img{height:44px}dl{grid-template-columns:104px 1fr}}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line,#dfe3ea);border-radius:12px}.scroll table{border-collapse:collapse;width:100%;font-size:15px}.scroll th,.scroll td{padding:10px 14px;text-align:right;white-space:nowrap}.scroll th:first-child{text-align:left}.scroll tbody tr{border-top:1px solid var(--line,#dfe3ea)}
