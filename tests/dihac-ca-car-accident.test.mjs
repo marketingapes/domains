@@ -101,3 +101,11 @@ test('a call tap is stored with its source and nothing about the person; a marke
   assert.equal(JSON.parse(run('', undefined, '?test=1').sent[0][1].payload).is_test, true);
   const open = run('').sent[0][1]; assert.equal(JSON.parse(open.payload).is_test, false); assert.equal(open.try_key, '');
 });
+
+test('visits count in DoIHaveAClaim.ai Analytics only, once per page, and a marked test never sends a key event', () => {
+  const w = { location: { hostname: 'doihaveaclaim.ai', search: '' }, document: { querySelectorAll: () => [], createElement: () => ({}), head: { appendChild() {} } } };
+  vm.runInNewContext(read('partner.js'), { window: w }); assert.equal(w['ga-disable-G-CTY3Z0DZ5K'], true);
+  for (const f of ['index.html', 'thank-you/index.html', 'not-a-match/index.html']) { const h = read(f);
+    assert.equal(h.split("{event:'page_view'}").length, 2, f); assert.ok(h.indexOf('partner.js') < h.indexOf('googletagmanager'), f); }
+  assert.match(read('../_quiz/quiz.js'), /isTest && \(evt === 'quiz_qualified' \|\| evt === 'lead_submit_success'\)\) evt \+= '_test'/);
+});

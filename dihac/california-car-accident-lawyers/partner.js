@@ -37,6 +37,10 @@
     call: { tel: '+12136647069', display: '(213) 664-7069' },
     call_ready: true
   };
+  /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
+     pages load is one shared Google tag that also carries Best Tort Lawyers' Analytics; this is Google's own off switch for that one
+     property on this page. Ad clicks and sign-ups still reach Google Ads. It has to run before any Google tag loads. */
+  w['ga-disable-G-CTY3Z0DZ5K'] = true;
   var PROD = 'doihaveaclaim.ai';
   P.is_prod = w.location.hostname === PROD;
   P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer);
