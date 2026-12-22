@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import {brands,topics,VERSION,intakeModes,defaultClass} from './catalog.mjs';
 import {createPlan} from './model.mjs';
 import {renderIntakePage} from './pages.mjs';
+import {RETIRED} from './retired.mjs';
 const source='campaign-system';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-for(const b of brands){
+const live=brands.filter(b=>!RETIRED.has(b.id));
+for(const b of live){
  const dir=`${b.id}/campaigns`;fs.mkdirSync(dir,{recursive:true});
  for(const file of ['catalog.mjs','model.mjs','app.mjs','style.css','pages.mjs','preview.mjs'])fs.copyFileSync(`${source}/${file}`,`${dir}/${file}`);
  fs.writeFileSync(`${dir}/index.html`,fs.readFileSync(`${source}/studio.html`,'utf8').replaceAll('__BRAND__',esc(b.name)).replaceAll('__ID__',b.id));
@@ -21,4 +23,4 @@ for(const b of brands){
  // never written by a campaign build. Campaign state belongs to the campaign artifact --
  // ${dir}/release.json above is the build record. Do not reintroduce a domain.json write.
 }
-console.log(`Built ${brands.length} studios and ${brands.length*topics.length} topic previews.`);
+console.log(`Built ${live.length} studios and ${live.length*topics.length} topic previews.`);

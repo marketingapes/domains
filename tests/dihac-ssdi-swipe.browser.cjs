@@ -69,19 +69,16 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await page.locator('#contactWrap').isVisible(), false);
       assert.equal(sent.length, 0);
 
-      // 3. Qualifies: handed to the firm page with answers carried; firm-named consent; GLASSMAN-SSDI-002.
+      // 3. Qualifies (Kyle 2026-12-15): the matched firm's form opens on the check's result screen with that firm's
+      //    consent and config; posts GLASSMAN-SSDI-002 exactly as the Glassman page would, without a second page.
       await page.evaluate(() => sessionStorage.clear());
       await page.goto(origin + '/ssdi/?utm_source=facebook');
       await answer(glassman);
       assert.match(await page.locator('#qBody').innerText(), /Jeffrey Glassman Injury Lawyers is taking SSDI cases like yours/);
-      assert.equal(await page.locator('#contactWrap').isVisible(), false);
-      await page.locator('#qBody').getByRole('button', {name:/^Request my consult with Glassman/}).click();
-      await page.waitForURL(/\/ssdi\/glassman\/\?utm_source=facebook$/);
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
-      // Answers came from the check, so the firm page is only the consult request form: no questions, no result block.
-      assert.equal(await page.locator('#qBody').isVisible(), false);
+      assert.equal(await page.locator('#date_of_birth').isVisible(), false);
       assert.match(await page.locator('#submitBtn').innerText(), /Request my consult/);
-      assert.match(await page.locator('main').innerText(), /ATTORNEY ADVERTISING/);
+      assert.match(await page.locator('#check').innerText(), /ATTORNEY ADVERTISING/);
       assert.match(await page.locator('#disclosure').innerText(), /you agree Jeffrey Glassman Injury Lawyers and Marketing Apes may call or text you/);
       await fill();
       await Promise.all([page.waitForURL(/\/ssdi\/glassman\/thank-you\/\?test=1$/), page.locator('#submitBtn').click()]);
@@ -92,6 +89,8 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(p.request_type, 'quiz_submission');
       assert.equal(p.screening.web_outcome, 'QUALIFIED');
       assert.equal(p.screening.answers.age, '48_64');
+      assert.equal(p.attribution.form_on, 'dihac-ssdi-check');
+      assert.equal(p.client, undefined);
       assert.equal(p.test.synthetic, true);
       // Off the production host a test lead never fires the conversion.
       assert.equal(await page.evaluate(() => (window.dataLayer || []).filter(e => e.event === 'generate_lead').length), 0);
@@ -115,10 +114,9 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
         await answer(list, state);
         const txt = await page.locator('#qBody').innerText();
         if (/Glassman/.test(txt)) assert.match(txt, /Jeffrey Glassman Injury Lawyers is taking/);
-        else assert.match(txt, /A law firm is taking SSDI cases like yours/); // Go Referral is never named
-        await page.locator('#qBody').getByRole('button', {name:/^Request my/}).click();
-        await page.waitForURL(/\/ssdi\/(glassman|review)\/$/);
-        return new URL(page.url()).pathname;
+        else assert.match(txt, /A law firm is taking SSDI cases like yours/);
+        // The form opens inline; which firm it is shows in the consent (each lane keeps its own page config).
+        return /Go Referral/.test(await page.locator('#disclosure').innerText()) ? '/ssdi/review/' : '/ssdi/glassman/';
       }
       // 3 Glassman : 1 Go Referral where both fit, read from the live switch; draw is per visit.
       sw = {go_on:true, go_share:1};
@@ -130,7 +128,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       assert.equal(await laneFor(both, 'MA'), '/ssdi/glassman/'); // switch unreachable: Go Referral treated as paused
       sw = {go_on:false, go_share:1};
       await page.evaluate(() => sessionStorage.clear()); await page.goto(origin + '/ssdi/'); await answer(goOnly, 'TX');
-      assert.equal(await page.locator('#qBody').getByRole('button', {name:/^Request my/}).count(), 0); // Go-only case, Go paused: no match
+      assert.equal(await page.locator('#contactWrap').isVisible(), false); // Go-only case, Go paused: no match
       sw = {go_on:true, go_share:0};
       assert.equal(await laneFor(goOnly, 'TX'), '/ssdi/review/'); // Go-only case goes to Go Referral even at share 0
       assert.equal(await page.locator('#contactWrap').isVisible(), true);
@@ -138,7 +136,7 @@ const firmNotAFit = ['Under 48', 'Yes', 'Yes', 'No', 'No'];
       const disc = await page.locator('#disclosure').innerText();
       assert.match(disc, /you agree Marketing Apes and Go Referral may call or text you about your disability claim/);
       assert.match(disc, /including your date of birth and ZIP code, with Go Referral/);
-      assert.doesNotMatch(await page.locator('main').innerText(), /Glassman/);
+      assert.doesNotMatch(await page.locator('#check').innerText(), /Glassman/);
       await fill();
       // Date of birth is required (Go Referral needs it) and must be a real date for an adult.
       await page.locator('#submitBtn').click();
