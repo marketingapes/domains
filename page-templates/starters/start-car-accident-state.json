@@ -1,0 +1,126 @@
+{
+ "page_id": "start-car-accident-state",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Starter 3. One state, your four questions, phone next to the form. No car accident page has a clean win yet, so treat every slot as open.",
+ "status": "preview",
+ "domain": "[domain.com]",
+ "path": "/[claim]/[place]/",
+ "campaign_id": "[CAMPAIGN-ID]",
+ "tenant_id": "[tenant]",
+ "claim_type": "Car Accident",
+ "brand_name": "[Brand]",
+ "logo_url": null,
+ "firm_name": "[Firm]",
+ "color_bg": "#08122b",
+ "color_accent": "#2fbfa3",
+ "color_ink": "#f5f8fc",
+ "color_on_accent": "#04201a",
+ "kicker": "[State] car accident",
+ "headline": "Car accident in [State] in the last year?",
+ "subhead": "Four quick questions. If it fits, we connect you with a law firm that takes [State] claims.",
+ "focus_object": "form",
+ "qualify": [
+  {
+   "key": "when",
+   "label": "Was it in the last year?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": true
+    },
+    {
+     "label": "No",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "fault",
+   "label": "Was the other driver at fault?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": true
+    },
+    {
+     "label": "Not sure",
+     "fit": true
+    },
+    {
+     "label": "No",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "label": "Did you see a doctor within 30 days?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": true
+    },
+    {
+     "label": "No",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "lawyer",
+   "label": "Do you have a lawyer now?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": false
+    },
+    {
+     "label": "No",
+     "fit": true
+    }
+   ]
+  }
+ ],
+ "qualify_mode": "first",
+ "form_fields": [
+  "name",
+  "phone",
+  "email"
+ ],
+ "cta_label": "Check my claim",
+ "cta_href": null,
+ "consent_text": "By clicking Check my claim, I agree that my information will be sent to {firm} to look at my claim. I agree that {firm} and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+ "consent_version": "starter-v1-DRAFT",
+ "success_text": "Got it. Watch for a text from us.",
+ "thank_you_qualified": "/[claim]/qualified/",
+ "thank_you_not_qualified": "/[claim]/thank-you/",
+ "webhook_url": null,
+ "screens": [
+  {
+   "title": "Another lawyer said no?",
+   "body": "Firms take different cases. Tell us what happened and we check it again.",
+   "points": [
+    "[State] only",
+    "Injured in the last year",
+    "No lawyer yet"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We text you a link to check your details. If it fits, [Firm] reaches out to you.",
+   "points": [
+    "Free to ask",
+    "You decide what happens next"
+   ]
+  },
+  {
+   "title": "Rather talk?",
+   "body": "Call and tell Sofia what happened, day or night. If it fits, Sofia connects you.",
+   "points": [
+    "[Tracked number for this page]"
+   ]
+  }
+ ],
+ "legal_text": "ATTORNEY ADVERTISEMENT. [Brand] is a matching service operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. It is not a law firm and does not give legal advice. Submitting information does not create an attorney-client relationship. A connection, case acceptance or result is not guaranteed. © 2026 Marketing Apes LLC"
+}

@@ -48,6 +48,7 @@ jobs:
           node tests/dihac-ssdi-swipe.browser.cjs 2>&1 | tee -a perspective-browser.log
           node tests/plg-az-accident.browser.cjs 2>&1 | tee -a perspective-browser.log
           SHOTS=campaign-kit-evidence node tests/campaign-kit.browser.cjs 2>&1 | tee -a perspective-browser.log
+          SHOTS=page-template-evidence node tests/page-templates-qualify.browser.cjs 2>&1 | tee -a perspective-browser.log
           node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_DISCLAIMER_ALTERNATIVE=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_DISCLAIMER_UNDER_FORM=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
@@ -62,5 +63,6 @@ jobs:
             perspective-browser.log
             glassman-quiz-evidence/
             campaign-kit-evidence/
+            page-template-evidence/
           if-no-files-found: warn
           retention-days: 7

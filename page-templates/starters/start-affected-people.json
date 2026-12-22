@@ -1,0 +1,95 @@
+{
+ "page_id": "start-affected-people",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Starter 2. For a breach, a storm or a drug: name the company or event, the date and who it reached, the pattern behind the Cape Cod page.",
+ "status": "preview",
+ "domain": "[domain.com]",
+ "path": "/[claim]/[place]/",
+ "campaign_id": "[CAMPAIGN-ID]",
+ "tenant_id": "[tenant]",
+ "claim_type": "[Breach, storm or drug]",
+ "brand_name": "[Brand]",
+ "logo_url": null,
+ "firm_name": "[Firm]",
+ "color_bg": "#111827",
+ "color_accent": "#c6a15b",
+ "color_ink": "#f6f1e7",
+ "color_on_accent": "#111827",
+ "kicker": "[Company or event]",
+ "headline": "Were you a [Company] patient before [date]?",
+ "subhead": "[Company] says [what happened] on [date]. Two quick questions show if you may qualify.",
+ "focus_object": "form",
+ "qualify": [
+  {
+   "key": "affected",
+   "label": "Were you a patient there before [date]?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": true
+    },
+    {
+     "label": "No",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "proof",
+   "label": "Did you get a letter or email about it?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": true
+    },
+    {
+     "label": "Not sure",
+     "fit": true
+    },
+    {
+     "label": "No",
+     "fit": true
+    }
+   ]
+  }
+ ],
+ "qualify_mode": "first",
+ "form_fields": [
+  "name",
+  "phone",
+  "email"
+ ],
+ "cta_label": "Do I qualify?",
+ "cta_href": null,
+ "consent_text": "By clicking Do I qualify?, I agree that my information will be sent to {firm} to look at my claim. I agree that {firm} and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+ "consent_version": "starter-v1-DRAFT",
+ "success_text": "Got it. Watch for a text from us.",
+ "thank_you_qualified": "/[claim]/qualified/",
+ "thank_you_not_qualified": "/[claim]/thank-you/",
+ "webhook_url": null,
+ "screens": [
+  {
+   "title": "What happened",
+   "body": "[One plain sentence on the event, with the source checked on the day you publish.]",
+   "points": [
+    "[What was exposed or damaged]",
+    "[Dates it covers]"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We text you a link to check your details. If it fits, [Firm] reaches out to you.",
+   "points": [
+    "Free to ask",
+    "You decide what happens next"
+   ]
+  },
+  {
+   "title": "Free to ask",
+   "body": "Sending your details costs nothing and does not hire a lawyer.",
+   "points": []
+  }
+ ],
+ "legal_text": "ATTORNEY ADVERTISEMENT. [Brand] is a matching service operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. It is not a law firm and does not give legal advice. Submitting information does not create an attorney-client relationship. A connection, case acceptance or result is not guaranteed. © 2026 Marketing Apes LLC"
+}
