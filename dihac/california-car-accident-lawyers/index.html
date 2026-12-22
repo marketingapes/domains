@@ -18,7 +18,7 @@
 <meta property="og:title" content="California Car Accident Lawyers">
 <meta property="og:description" content="Seven taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/california-car-accident-lawyers/">
-<script src="/california-car-accident-lawyers/partner.js?v=20261221i"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261222a"></script>
 <script>/* Tag Manager only once the page is open to the public (partner.js); previews and the test page load nothing. */
 if(CA_CAR.live){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');
 /* Google Ads: remembers which ad brought the person, so a sign-up can be credited. No conversion fires on this page. */
@@ -163,6 +163,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
   if (P.try_key) document.getElementById('previewFlag').textContent = 'Private test: your entry is saved, marked as a test and sent to no one.';
+  else if (P.live && P.marked_test) { document.getElementById('previewFlag').hidden = false; document.getElementById('previewFlag').textContent = 'Marked test: your entry is saved as a test and sent to no one.'; }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
     thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-proposed-v6-same-as-phone-2026-12-21' + (P.recent_cutoff ? '-max-' + P.recent_cutoff : ''), consent_version: 'dihac-ca-car-consent-v3-2026-12-21', questions: Q
@@ -171,7 +172,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
     title: 'This is the kind of accident a California firm may review.', text: 'The firm decides whether to take a claim.' });
   window.BTL_CAMPAIGN = Object.assign({}, base, {
     trustedform_direct: true, handoff_key: 'dihac_ca_car_answers', nf_redirect: '/california-car-accident-lawyers/not-a-match/',
-    endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake: stores first, this campaign id has no firm route until launch */
+    endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake: stores first, this campaign id has no firm route: held with us, Kyle is emailed */
     copy: { ok_title: 'You may have a claim.', ok_text: '', nf_title: 'Not a match today.', nf_text: '', nf_button: 'Send', ok_button: 'Yes, I want to talk to someone' },
     lanes: [{ id: 'ca_car', dq: dq, copy: {}, inline: inline }]
   });

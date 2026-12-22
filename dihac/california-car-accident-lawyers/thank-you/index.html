@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#071412">
 <meta name="ee-campaign" content="DIHAC-CA-CAR-001">
 <meta name="ee-page-id" content="dihac-ca-car-accident-thank-you">
-<script src="/california-car-accident-lawyers/partner.js?v=20261221i"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261222a"></script>
 <!-- Qualified thank-you: generate_lead and Meta Lead fire once per real QUALIFIED receipt (DIHAC-CA-CAR-001). Nobody else fires a conversion. -->
 <script>(function(w,d){var r=null;try{r=JSON.parse(sessionStorage.getItem('btl_ty')||'null');sessionStorage.removeItem('btl_ty')}catch(e){}
 w.BTL_TY=r;var prod=w.CA_CAR.live;
@@ -63,7 +63,10 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
 <script>
 (function () {
   var P = window.CA_CAR, r = window.BTL_TY;
-  document.getElementById('lede').innerHTML = 'We’re texting you now. Reply YES and we’ll send your details to ' + P.slot('partner_short', 'partner name') + '. We only text from 8 AM to 9 PM.';
+  /* partner.js handover_on: with the handover off nobody is texted or passed on, so the page doesn't promise it. */
+  if (P.live && !P.handover_on) { document.getElementById('h').textContent = 'Thanks. We got your details.'; document.getElementById('lede').textContent = 'We’ll text or call you about the next step.'; }
+  else if (P.handover_on) document.getElementById('lede').innerHTML = 'We’re sending your details to ' + P.slot('partner_short', 'partner name') + ' so they can call you. Please reply YES to our text so we know this number is yours. We only text from 8 AM to 9 PM.';
+  else document.getElementById('lede').innerHTML = 'We’re texting you now. Reply YES and we’ll send your details to ' + P.slot('partner_short', 'partner name') + '. We only text from 8 AM to 9 PM.';
   if (r && r.kind === 'review') { document.getElementById('h').textContent = 'Thanks. We got your details.';
     document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. We’ll text or call you about the next step.'; }
   document.getElementById('fine').innerHTML = P.adLine(); P.fillCalls();
