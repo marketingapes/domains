@@ -88,6 +88,7 @@ p{margin:0;color:var(--mute);max-width:36ch}
 .panel ::placeholder{color:var(--mute)}
 .screen.has-form .in{gap:12px}.screen.has-form h1{font-size:clamp(30px,7.6vw,44px)}.screen.has-form .hint{display:none}
 .ask,.who{display:grid;gap:8px}.ask[hidden],.who[hidden]{display:none}
+@media(max-height:700px){.screen.has-form.step2 .copy>p{display:none}.screen.has-form.step2 .panel{padding:12px}}
 .consent{font-size:12px;line-height:1.45;color:var(--mute);max-width:none;text-align:left}
 .consent a{color:var(--ink)}
 .status{font-size:14px;color:var(--ink);margin:0}
@@ -216,7 +217,7 @@ window.__PAGE__={{page_json}};
     return q.every(function(s){var o=s.options[s.selectedIndex];return o&&o.getAttribute('data-fit')==='1'})}
   if(nx)nx.addEventListener('click',function(){var q=[].slice.call(ask.querySelectorAll('[data-q]'));
     for(var i=0;i<q.length;i++)if(!q[i].reportValidity())return;
-    push('ee_questions_done',{ee_fit:fits()});ask.hidden=true;who.hidden=false;var n=who.querySelector('input');if(n)n.focus({preventScroll:true})});
+    push('ee_questions_done',{ee_fit:fits()});ask.hidden=true;who.hidden=false;document.getElementById('s0').classList.add('step2');var n=who.querySelector('input');if(n)n.focus({preventScroll:true})});
   if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var st=document.getElementById('formStatus');
     if(!form.reportValidity())return;
     var data={};[].forEach.call(form.elements,function(el){if(el.name)data[el.name]=el.value.trim()});

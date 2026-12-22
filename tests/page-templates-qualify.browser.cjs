@@ -6,6 +6,8 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const PT = path.join(__dirname, '..', 'page-templates');
+// Full screen, then what is left once the phone browser's own bars are showing.
+const SIZES = [['390x844', { width: 390, height: 844 }], ['390x664', { width: 390, height: 664 }], ['375x667', { width: 375, height: 667 }], ['360x640', { width: 360, height: 640 }]];
 const SHOTS = process.env.SHOTS || '';
 
 (async () => {
@@ -29,13 +31,13 @@ const SHOTS = process.env.SHOTS || '';
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const problems = [];
-  for (const [name, viewport] of [['390', { width: 390, height: 844 }], ['375', { width: 375, height: 667 }]]) {
+  for (const [name, viewport] of SIZES) {
     const ctx = await browser.newContext({ viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     await ctx.route('**/*', (rt) => (rt.request().url().startsWith(base) ? rt.continue() : rt.abort()));
     for (const row of rows) {
       const p = await ctx.newPage();
       const shot = (s) => (SHOTS ? p.screenshot({ path: path.join(SHOTS, `${row.page_id}-${name}-${s}.png`) }) : null);
-      const inView = async (sel, what) => { const b = await p.locator(sel).first().boundingBox(); if (!b || b.y < 0 || b.y + b.height > viewport.height || b.x < 0 || b.x + b.width > viewport.width) problems.push(`${row.page_id} ${name}: ${what} is outside the first screen (${b ? `${Math.round(b.y)}-${Math.round(b.y + b.height)} of ${viewport.height}` : 'not shown'})`); };
+      const inView = async (sel, what) => { const b = await p.locator(sel).first().boundingBox(); console.log(`${row.page_id} ${name} ${what}: ${b ? `${Math.round(b.y)}-${Math.round(b.y + b.height)}` : 'not shown'}`); if (!b || b.y < 0 || b.y + b.height > viewport.height || b.x < 0 || b.x + b.width > viewport.width) problems.push(`${row.page_id} ${name}: ${what} is outside the first screen (${b ? `${Math.round(b.y)}-${Math.round(b.y + b.height)} of ${viewport.height}` : 'not shown'})`); };
       await p.goto(`${base}/p/${row.page_id}`); await p.waitForTimeout(400);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
       await inView('h1', 'headline'); await inView('[data-next]', 'Next button'); await shot('1-questions');
@@ -62,5 +64,5 @@ const SHOTS = process.env.SHOTS || '';
   }
   await browser.close(); srv.close();
   assert.deepEqual(problems, [], problems.join('\n'));
-  console.log(`PAGE TEMPLATE STARTERS: PASS (${rows.length} pages, 2 phone sizes)`);
+  console.log(`PAGE TEMPLATE STARTERS: PASS (${rows.length} pages, ${SIZES.length} phone sizes)`);
 })().catch((e) => { console.error(e); process.exit(1); });
