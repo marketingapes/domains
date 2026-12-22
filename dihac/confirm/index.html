@@ -107,7 +107,7 @@ footer nav a{margin:0 7px;white-space:nowrap}
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push({ event: 'generate_lead', page_id: 'dihac-confirm', campaign_id: j.campaign_id, tenant_id: 'dihac', lead_id: j.lead_id });
     if (prod) {
-      w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });w.dataLayer.push({event:'page_view'});
       var g = d.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WJCZF46W'; d.head.appendChild(g);
     }
   }

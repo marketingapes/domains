@@ -3,6 +3,8 @@
    Reads window.OFFER_CONFIG from config.js. endpoint null = preview, nothing is sent. */
 (function () {
   'use strict';
+  // The shared Google Ads tag also carries BestTortLawyers.com's GA4. Keep these visits out of BTL's numbers.
+  window['ga-disable-G-CTY3Z0DZ5K'] = true;
   var C = window.OFFER_CONFIG || {};
   var fired = {};
   function track(ev, extra) {

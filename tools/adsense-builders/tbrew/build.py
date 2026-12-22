@@ -15,6 +15,7 @@ ARTS = ARTICLES_A + ARTICLES_B
 BY = {a["slug"]: a for a in ARTS}
 
 GTM_HEAD = """<script>window.dataLayer=window.dataLayer||[];</script>
+<script>(function(d,h,i){if(location.hostname!==h&&location.hostname!=='www.'+h)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',i);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+i;d.head.appendChild(s);})(document,'tossedbrew.com','G-GNVNRWZJJM');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PFJV3F');</script>"""
 GTM_BODY = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFJV3F" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
