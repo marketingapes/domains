@@ -19,13 +19,15 @@
 w.BTL_TY=r;var prod=location.hostname==='besttortlawyers.com';
 var fresh=r&&r.campaign_id==='GLASSMAN-SSDI-002'&&r.kind==='lead'&&r.real===true&&(Date.now()-r.at<6e5)&&!/(?:^|[?&])test=1(?:&|$)/.test(location.search)&&typeof r.receipt==='string'&&/^BTLK-[0-9A-F]{10}$/.test(r.receipt);
 w.dataLayer=w.dataLayer||[];
+/* Tag Manager starts first: its page tags load TikTok and the server route, and a sign-up pushed before them is lost there. */
+if(prod){w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});}
 var fired=[];try{fired=JSON.parse(localStorage.getItem('btl_fired')||'[]')}catch(e){}
 if(fresh&&fired.indexOf(r.receipt)<0){w.dataLayer.push({event:'generate_lead',page_id:'glassman-ssdi-b-thank-you',campaign_id:'GLASSMAN-SSDI-002',tenant_id:'glassman',lead_id:r.receipt});
 try{fired.push(r.receipt);localStorage.setItem('btl_fired',JSON.stringify(fired.slice(-50)))}catch(e){}
 /* Meta: the standard Lead event is suppressed on this pixel (restricted event), so a real first-time QUALIFIED lead also sends the custom event QuizLead (event id = receipt). Not sent for not-a-fit, firm-review, tests, reloads or duplicates. */
 if(prod){var n=0,t=setInterval(function(){n++;var f=w.fbq,ok=false;try{ok=typeof f==='function'&&f.getState&&f.getState().pixels.length>0}catch(e){}
 if(ok||n>=60){clearInterval(t);if(typeof f==='function')f('trackSingleCustom','673552078259404','QuizLead',{},{eventID:r.receipt});}},250);}}
-if(prod){w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);}
+if(prod){var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);}
 })(window,document);</script>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/glassman/ssdi/pages.css?v=20261106-simple-form-339">
