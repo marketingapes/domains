@@ -109,3 +109,9 @@ test('visits count in DoIHaveAClaim.ai Analytics only, once per page, and a mark
     assert.equal(h.split("{event:'page_view'}").length, 2, f); assert.ok(h.indexOf('partner.js') < h.indexOf('googletagmanager'), f); }
   assert.match(read('../_quiz/quiz.js'), /isTest && \(evt === 'quiz_qualified' \|\| evt === 'lead_submit_success'\)\) evt \+= '_test'/);
 });
+
+test('TikTok gets one Lead for a fresh real sign-up, inside the same once-per-receipt check as Meta and Google', () => {
+  const h = read('thank-you/index.html'), all = pages.map(read).join('');
+  assert.equal(all.split("ttq.track(").length, 2); const at = h.indexOf("ttq.track('Lead'"), open = h.indexOf('if(fresh&&fired.indexOf(r.receipt)<0){'), end = h.indexOf("if(prod){w.dataLayer.push({'gtm.start'");
+  assert.ok(open > 0 && at > open && at < end);
+});
