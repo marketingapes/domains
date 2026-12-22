@@ -1,7 +1,9 @@
 /* California Car Accident campaign: the one file that opens this page to the public.
    Everything the partner has to give us sits here; the three pages (check, thank-you, not-a-match) read from it.
-   Until everything below is filled, confirmed and opened, the page runs in TEST MODE on every host, doihaveaclaim.ai
-   included: it opens by link, says it is a test, and the browser is barred from sending anything anywhere.
+   Kyle 2026-12-22 ("testing or not we have to see track", "remove testing"): on doihaveaclaim.ai the page is out of test mode.
+   Visits and steps are recorded, entries are really saved and Kyle is emailed. People are held with us until handover_on is true.
+   TEST MODE stays on every other host and on the private test link (#try=<key>): it says it is a test and the browser is barred
+   from sending anything but that link's own marked entry. One marked entry on the open page: add ?test=1 (never a conversion).
    Never put API keys, webhook secrets or the partner's transfer number in this file: it is public. */
 (function (w) {
   var P = {
@@ -18,24 +20,26 @@
     sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
     partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
     partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
-    /* 4. True only once the partner confirms: a) the questions and what counts as a fit (criteria in index.html),
-       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. Both keep the page in test mode. */
+    /* 4. Still open with the partner, to settle before ads start: a) the questions and what counts as a fit (criteria in index.html),
+       b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. */
     criteria_confirmed: false,
     listing_confirmed: false,
-    /* c) Kyle's own go to open the form to real people. */
-    open_to_public: false,
+    /* c) Kyle's own go to open the form to real people (2026-12-22, "remove testing"). false puts the whole page back in test mode. */
+    open_to_public: true,
+    /* d) People go to the partner as soon as they submit. false: they are held with us, and the thank-you page promises no text and
+       no handover. true: only on Kyle's word, together with the handover itself and the confirmation text. */
+    handover_on: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
     /* 6. Sofia's number for this campaign (Kyle 2026-12-21: put it on the test page). It rings the California car accident
-       assistant and nothing else. It is a TEST LINE today: she says so, and nothing is transferred or saved.
-       call_ready turns true only once her test wording is gone and the number is call-tracked; until then an open page hides the call spots. */
+       assistant and nothing else.
+       call_ready false hides the call spots on the open page. */
     call: { tel: '+12136647069', display: '(213) 664-7069' },
-    call_ready: false
+    call_ready: true
   };
   var PROD = 'doihaveaclaim.ai';
   P.is_prod = w.location.hostname === PROD;
-  P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer && P.criteria_confirmed && P.listing_confirmed);
-  P.live = P.is_prod && P.ready && P.open_to_public;
+  P.ready = !!(P.partner_name && P.responsible_firm && P.responsible_city && P.partner_disclaimer);
   /* Private test link (Kyle 2026-12-21): the page opened with #try=<key> really saves its one entry, marked as a test and sent to
      no one. The key is checked where the entry is saved, never here; without the right key nothing is stored. */
   P.try_endpoint = 'https://hook.us2.make.com/pauqyx4lt0xvrs8pxjrrld1qynwbqw8y';
@@ -43,7 +47,9 @@
      ids, never a name or a phone). A call that arrives right after it gets that source. */
   P.tap_endpoint = 'https://hook.us2.make.com/bhbcbyts2uphi0hx51inoifmjckjqzlm';
   P.try_key = '';
-  if (!P.live) { try { var k = /^#try=([A-Za-z0-9_-]{16,64})$/.exec(w.location.hash || ''); if (k) w.sessionStorage.setItem('ca_car_try', k[1]); P.try_key = w.sessionStorage.getItem('ca_car_try') || ''; } catch (e) {} }
+  try { var k = /^#try=([A-Za-z0-9_-]{16,64})$/.exec(w.location.hash || ''); if (k) w.sessionStorage.setItem('ca_car_try', k[1]); P.try_key = w.sessionStorage.getItem('ca_car_try') || ''; } catch (e) {}
+  P.marked_test = /(?:^|[?&])test=1(?:&|$)/.test(w.location.search);   /* the same mark /_quiz/quiz.js reads */
+  P.live = P.is_prod && P.ready && P.open_to_public && !P.try_key;       /* the private test link always stays a test */
   /* Test mode: this policy makes the browser refuse every outgoing request a script could make (form posts, tag manager,
      consent recorder, IP lookup), so "nothing you enter is saved or sent" does not depend on the page code being right.
      The private test link opens only what an open page would: the consent recorder, the visitor's own IP address, and the
@@ -71,7 +77,7 @@
     if (s && s.o && Date.now() - s.at < 90 * 864e5) { for (var k in s.o) o[k] = s.o[k]; o.referrer = s.ref || ''; o.landing_page = s.page; }
     else o.referrer = String(w.document.referrer || '').slice(0, 250);
     try { v = w.sessionStorage.getItem('ca_car_visit') || ''; if (!v) { v = rnd(); w.sessionStorage.setItem('ca_car_visit', v); } } catch (e) { v = v || rnd(); }
-    var b = new URLSearchParams({ payload: JSON.stringify({ schema: 'dihac.tap/v1', campaign_id: P.campaign_id, tap: rnd(), visit: v, is_test: !P.live, from: from,
+    var b = new URLSearchParams({ payload: JSON.stringify({ schema: 'dihac.tap/v1', campaign_id: P.campaign_id, tap: rnd(), visit: v, is_test: !P.live || P.marked_test, from: from,
       page_url: w.location.origin + w.location.pathname, attribution: o }), try_key: P.try_key });
     try { if (!(w.navigator.sendBeacon && w.navigator.sendBeacon(P.tap_endpoint, b))) w.fetch(P.tap_endpoint, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }).catch(function () {}); } catch (e) {}
   };
