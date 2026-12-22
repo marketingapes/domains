@@ -19,8 +19,10 @@ if(/(?:^|[?&])test=1(?:&|$)/.test(location.search)||!r||r.conv!==true||r.real!==
 if(typeof r.receipt!=='string'||!/^[A-Za-z0-9-]{1,40}$/.test(r.receipt))return;
 try{r.conv=false;sessionStorage.setItem(K,JSON.stringify(r))}catch(e){return}
 w.dataLayer=w.dataLayer||[];
+/* Tag Manager starts first: its page tags load TikTok and the server route, and a sign-up pushed before them is lost there. */
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 w.dataLayer.push({event:'generate_lead',page_id:'btl-vanderhahn-multiplan-thank-you',campaign_id:'MULTIPLAN-PILOT-001',tenant_id:'vanderhahn',lead_id:r.receipt});
-w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
+var j=d.createElement('script');j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);
 /* Meta Lead to dataset 1210492827616258 (unrestricted). Dataset 673552078259404 in Tag Manager suppresses Lead (Meta data restriction),
    so this page sends the one Lead here, same gate as above, eventID = the receipt so the server-side copy dedupes. No PII. */
