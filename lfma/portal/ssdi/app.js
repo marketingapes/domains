@@ -22,7 +22,7 @@ const CALL_FIRST_ON = body.dataset.callFirst !== 'off';
 const PEOPLE = body.dataset.people === 'on', RECORD = PEOPLE ? body.dataset.record || '' : '';
 const REQUEST_PAGE = /^\/portal\/[a-z0-9/-]+\/$/.test(body.dataset.requestPage || '') ? body.dataset.requestPage : '';
 const W = PEOPLE ? {tab: 'People', who: 'Person ', id: 'Reference', sentTo: 'Sent to you', sentAt: 'Sent to you ', noOne: 'No one here yet.', noMatch: 'No one matches this view.',
-    search: 'Search name, phone, state' + (RECORD ? ', ' + RECORD + ' number' : ''), label: 'Search people', where: 'Where does this person stand?', file: '-people-',
+    search: 'Search name, phone' + (RECORD ? ' or ' + RECORD + ' number' : ''), label: 'Search people', where: 'Where does this person stand?', file: '-people-',
     first: 'People with no status yet come first, newest on top. Then people your team could not reach.', only: 'Only people we actually sent to your firm are listed.',
     view: 'Your access can view people but not change status.', produced: 'People sent to you', pack: 'Package', packNote: 'You paid for the package, not for ad spend. Ad spend on this campaign is ours.'}
   : {tab: 'Leads', who: 'Lead ', id: 'Lead ID', sentTo: 'Handed to you', sentAt: 'Handed to you ', noOne: 'No leads yet.', noMatch: 'No leads match this view.',
@@ -235,7 +235,7 @@ function truthSystem(t) {
 }
 /* The people page: how many people we sent, how many have an answer, and nothing about calls we cannot see. */
 function truthPeople(t) {
-  const parts = [`We have sent you <b>${plural(t.total, 'person', 'people')}</b>${feed.requests > t.total ? ' (' + feed.requests + ' requests, because some asked more than once)' : ''}.`];
+  const parts = [`We have sent you <b>${plural(t.total, 'person', 'people')}</b>${feed.requests > t.total ? ' (' + feed.requests + ' requests in all)' : ''}.`];
   if (t.waiting) parts.push(`<b>${t.waiting}</b> ${t.waiting === 1 ? 'has' : 'have'} no status from your team yet.`);
   if (t.reached + t.signed) parts.push(`Your team has reached <b>${t.reached + t.signed}</b>.`);
   if (t.unreached) parts.push(`<b>${t.unreached}</b> could not be reached so far.`);
