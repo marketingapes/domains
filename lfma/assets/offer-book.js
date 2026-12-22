@@ -34,6 +34,22 @@
     } catch (x) {}
     // Meta Lead already fires through the site's tag manager on form submit, so it is not sent again here.
   }
+  // First-party count, because GA4 on LFMA misses most page events. Only live pages (endpoint set) send.
+  // Scanners never trigger these, so BigQuery rows are real people only.
+  var EV_HOOK = C.eventsEndpoint || (C.tenant === 'lfma' ? 'https://hook.us2.make.com/8ihrx1z8xj29id6a3ie7xmfzdvu0r2ia' : '');
+  var T0 = Date.now(), VISIT = Math.random().toString(36).slice(2, 10) + T0.toString(36);
+  function utmGet(k) { try { return (new URLSearchParams(location.search).get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); } catch (x) { return ''; } }
+  function count(ev, extra) {
+    if (!C.endpoint || !EV_HOOK) return;
+    try {
+      var ua = navigator.userAgent || '', dev = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Mac OS X/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : /Linux/.test(ua) ? 'linux' : 'other';
+      var b = new URLSearchParams({ event: ev, visit_id: VISIT, page_id: C.pageId || '', campaign_id: C.campaignId || '', page_path: location.pathname,
+        utm_source: utmGet('utm_source'), utm_medium: utmGet('utm_medium'), utm_campaign: utmGet('utm_campaign'), utm_content: utmGet('utm_content'),
+        seconds_on_page: String(Math.round((Date.now() - T0) / 1000)), device: dev });
+      for (var k in (extra || {})) b.set(k, extra[k]);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(EV_HOOK, b))) fetch(EV_HOOK, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' });
+    } catch (x) {}
+  }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
     return out.join(', '); } catch (x) { return ''; } })();
@@ -47,6 +63,7 @@
     function fire(how) {
       if (done) return; done = true;
       track('ee_human', { human_signal: how });
+      count('human_verified', { human_signal: how });
       try { if (L.ga && window.gtag) window.gtag('event', 'human_verified', { send_to: L.ga, page_id: C.pageId, campaign_id: C.campaignId, human_signal: how, came_from: UTM || '(none)' }); } catch (x) {}
     }
     function onInput(e) {
@@ -103,7 +120,13 @@
     });
     document.querySelectorAll('option[data-date]').forEach(function (o) { if (o.getAttribute('data-date') < todayKey) o.remove(); });
   })();
-  document.querySelectorAll('[data-call]').forEach(function (a) { a.addEventListener('click', function () { track('ee_call_click'); }); });
+  // Call now taps: GA4 event, BigQuery row, and a tap is itself a real-person signal.
+  document.querySelectorAll('[data-call]').forEach(function (a) { a.addEventListener('click', function () {
+    human('call_click');
+    if (!fired.ee_call_click) count('call_click', { human_signal: 'call_click' });
+    track('ee_call_click');
+    try { if (L.ga && window.gtag) window.gtag('event', 'call_click', { send_to: L.ga, page_id: C.pageId, campaign_id: C.campaignId, phone_line: (a.getAttribute('href') || '').replace('tel:', '') }); } catch (x) {}
+  }); });
   var priceEl = document.querySelector('[data-price]');
   if (priceEl) { if (C.price) priceEl.textContent = C.price; else priceEl.closest('[data-price-wrap]').remove(); }
 
