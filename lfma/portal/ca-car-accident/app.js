@@ -15,7 +15,7 @@ const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 m
 /* The survey and Sofia store the same facts under their own keys: [label, keys, wording]. */
 const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car, SUV, van or pickup',
   rideshare: 'Uber, Lyft or taxi', something_else: 'Something else', other: 'Someone else', someone_else: 'Someone else', me: 'They did', caller: 'They did', over_1yr: 'More than a year ago',
-  hospital: 'Went to the hospital', other_care: 'Saw a doctor or urgent care', CA: 'California', en: 'English', es: 'Spanish', ...WHEN};
+  hospital: 'Went to the hospital', other_care: 'Saw a doctor or urgent care', CA: 'California', ...WHEN};
 const ASKED = [['Accident', ['when', 'accident_timing']], ['City', ['city']], ['Hurt', ['injured', 'hurt']], ['Treatment', ['treatment', 'care', 'seen_doctor']], ['Riding in', ['vehicle']], ['At fault', ['fault', 'who_caused_it']], ['Has a lawyer', ['lawyer', 'has_lawyer']], ['Language', ['language']]];
 const answer = (p, keys) => { const a = p.answers || {}, k = keys.find(k => a[k] && a[k] !== 'unknown'); return k ? SAY[a[k]] || a[k] : ''; };
 const when = p => { const a = p.answers || {}; return a.when || a.accident_timing || ''; };
@@ -127,14 +127,14 @@ function workspace() {
   const live = n(p => via(p) === 'live_transfer'), missed = n(p => via(p) === 'transfer_missed'), signed = n(p => p.status.signed), shown = real.filter(FILTERS[filter][1]);
   const stats = [[n(p => p.kind === 'phone'), 'Qualified by phone'], [n(p => p.kind === 'survey'), 'Qualified by survey'], [live + missed, 'Live transfers tried'], [live + missed ? Math.round(live / (live + missed) * 100) + '%' : '0', 'Transfers you answered'], [n(p => result(p) === 'Accepted' || p.status.signed), 'Accepted'], [signed, 'Signed']];
   const s = feed.showcase, before = !real.length;
-  return `<h1>${before && s ? esc(s.title) : 'Every person we sent you'}</h1><p>${before && s ? esc(s.dates) + '. The people we send you show up here.' : "Phone and survey are counted apart. Mark each result here, and we'll use it to improve the ads."}</p>
+  return `<h1>Every person we sent you</h1><p>Phone and survey are counted apart. Mark each result here so the ads learn who to look for.</p>
     ${s ? '<nav class="chips" aria-label="On this page"><a href="#people">People</a><a href="#page">The page</a><a href="#ads">The ads</a></nav>' : ''}
     ${error && !open ? `<div class="err" role="alert">${esc(error)}</div>` : ''}<div class="stats">${stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div>
     ${real.length ? `<div class="two"><div class="box"><h3>When the accident happened</h3>${bars(Object.keys(WHEN).map(k => [WHEN[k], n(p => when(p) === k)]))}</div>
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
     ${channels()}<h2 id="people">People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
-    ${tests.length ? `<h2>Test entries</h2><p>Only you see these. They're left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${showcase(before)}`;
+    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${showcase(before)}`;
 }
 const signIn = () => `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email and we'll send you a 6-digit code. No password.</p>
   <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>
