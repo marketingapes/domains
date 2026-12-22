@@ -60,7 +60,7 @@ function controls({chips = [], free = true, onAnswer}) {
     f.innerHTML = '<textarea name="t" maxlength="600" placeholder="Type your answer" aria-label="Your answer"></textarea><button class="btn" type="submit">Next</button>';
     f.onsubmit = e => { e.preventDefault(); const v = f.t.value.trim(); if (v) onAnswer(v); };
     f.t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
-    reply.append(f); f.t.focus({preventScroll: true});
+    reply.append(f); if (!chips.length || matchMedia('(min-width:761px)').matches) f.t.focus({preventScroll: true});   // no keyboard over the choices on a phone
   }
 }
 function next() {

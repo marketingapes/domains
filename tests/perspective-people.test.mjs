@@ -66,7 +66,7 @@ test('the Glassman page shows numbers, statuses as they arrive and no word "lead
     await page.click({ open: uid }); out = page.html();
     assert.doesNotMatch(out.replace(/<[^>]+>/g, ' '), /\bleads?\b/i, uid);
     if (uid === 'N1') assert.match(out, /Asked before<\/dt><dd>LawRuler 90001 · sent Nov 1/);
-    if (uid === 'N2') assert.match(out, /already in use before we sent them/);
+    if (uid === 'N2') assert.match(out, /older LawRuler number, so they may be on a record from before/);
     if (uid === 'N5') assert.match(out, /reached you by phone, not through LawRuler/);
   }
   await page.click({ filter: 'older' }); assert.equal((page.html().match(/<article/g) || []).length, 1);
