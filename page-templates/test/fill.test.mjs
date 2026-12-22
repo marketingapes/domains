@@ -111,3 +111,47 @@ test('a desktop layout exists and no rule pins anything to the bottom', () => {
   assert.ok(tpl.includes('@media(min-width:960px)'));
   assert.ok(!/position:\s*(fixed|sticky)[^}]*bottom\s*:\s*0/.test(tpl));
 });
+
+const asked = () => Object.assign(base(), { qualify: [
+  { key: 'when', label: 'When did it happen?', options: [{ label: 'In the last year', fit: true }, { label: 'Longer ago', fit: false }] },
+  { key: 'lawyer', label: 'Do you have a lawyer?', options: [{ label: 'No', fit: true }, { label: 'Yes', fit: false }] },
+] });
+
+test('fit questions come before name and phone, on screen 1', () => {
+  const r = asked();
+  assert.deepEqual(validate(r, spec), []);
+  const html = render(r, tpl, { live: false });
+  assert.ok(html.indexOf('name="q_when"') > 0 && html.indexOf('name="q_when"') < html.indexOf('name="name"'));
+  assert.ok(html.indexOf('name="name"') < html.indexOf('id="s1"'));
+  assert.ok(html.includes('data-next') && html.includes('data-who hidden'));
+  r.qualify_mode = 'together';
+  const both = render(r, tpl, { live: false });
+  assert.ok(!both.includes('type="button" data-next') && !both.includes('data-who hidden'));
+});
+
+test('consent sits right above the submit button and there is no checkbox', () => {
+  for (const r of [base(), asked()]) {
+    const html = render(r, tpl, { live: false });
+    assert.match(html, /<p class="consent">[^<]*<\/p>\s*<button class="btn wide" type="submit">/);
+    assert.ok(!html.includes('type="checkbox"'));
+  }
+});
+
+test('a live page with fit questions needs both thank-you pages', () => {
+  const r = asked(); r.status = 'live';
+  assert.ok(validate(r, spec).some((e) => e.includes('thank_you_qualified')));
+  r.thank_you_qualified = '/qualified/'; r.thank_you_not_qualified = '/thank-you/';
+  assert.ok(!validate(r, spec).some((e) => e.includes('thank_you')));
+});
+
+test('a question with no fitting answer, or a bad key, is refused', () => {
+  const r = asked(); r.qualify[0].options.forEach((o) => { o.fit = false; });
+  assert.ok(validate(r, spec).some((e) => e.includes('no answer that fits')));
+  const k = asked(); k.qualify[0].key = 'When?';
+  assert.ok(validate(k, spec).some((e) => e.includes('key')));
+});
+
+test('every inline script still parses', () => {
+  const html = render(asked(), tpl, { live: false });
+  for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
+});

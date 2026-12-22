@@ -26,7 +26,7 @@ export function loadRows(files) {
     else for (const line of txt.split('\n')) if (line.trim()) rows.push(JSON.parse(line));
   }
   // BigQuery JSON columns may arrive as strings
-  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields', 'plan_options', 'quiz_options', 'tiles']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
+  for (const r of rows) for (const k of ['screens', 'chat_lines', 'form_fields', 'plan_options', 'quiz_options', 'tiles', 'qualify']) if (typeof r[k] === 'string') r[k] = JSON.parse(r[k]);
   return rows;
 }
 
@@ -56,6 +56,20 @@ export function validate(row, spec) {
     });
   } else errs.push('screens must be a list');
   if (row.focus_object === 'form' && !row.consent_text) errs.push('consent_text is required when focus_object is form');
+  const ql = row.qualify || [];
+  if (ql.length) {
+    if (row.focus_object !== 'form') errs.push('qualify only works when focus_object is form');
+    if (ql.length > 4) errs.push('qualify: at most 4 questions');
+    ql.forEach((q, i) => {
+      if (!/^[a-z0-9_]+$/.test(q.key || '')) errs.push(`qualify[${i}].key must be lower-case letters, digits or _`);
+      if (!q.label || q.label.length > 60) errs.push(`qualify[${i}].label missing or over 60`);
+      const o = q.options || [];
+      if (o.length < 2 || o.length > 8 || o.some((x) => !x.label || x.label.length > 48 || typeof x.fit !== 'boolean')) errs.push(`qualify[${i}].options: want 2-8, each {label (max 48), fit: true or false}`);
+      else if (!o.some((x) => x.fit)) errs.push(`qualify[${i}] has no answer that fits`);
+    });
+    if (new Set(ql.map((q) => q.key)).size !== ql.length) errs.push('qualify keys must be different');
+    if (row.status === 'live' && (!row.thank_you_qualified || !row.thank_you_not_qualified)) errs.push('a live page with qualify questions needs thank_you_qualified and thank_you_not_qualified');
+  }
   if (row.focus_object === 'quiz') {
     if (!row.quiz_question || row.quiz_question.length > 90) errs.push('quiz_question is required (max 90) when focus_object is quiz');
     const qo = row.quiz_options || [];
@@ -77,7 +91,7 @@ export function validate(row, spec) {
   }
   (row.chat_lines || []).forEach((c, i) => { if (!['them', 'you'].includes(c.who) || !c.text || c.text.length > 90) errs.push(`chat_lines[${i}] bad`); });
   // Kyle, Dec 2: don't call people leads in copy
-  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(row.plan_options || []), ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text), row.quiz_question, ...(row.quiz_options || []).flatMap((o) => [o.label, o.result]), ...(row.tiles || []).flatMap((t) => [t.title, t.text, t.tag])].join(' ');
+  const visible = [row.kicker, row.headline, row.subhead, row.cta_label, row.success_text, row.episode_title, row.offer_price, ...(row.plan_options || []), ...(sc || []).flatMap((s) => [s.title, s.body, s.link_label, ...(s.points || [])]), ...(row.chat_lines || []).map((c) => c.text), row.quiz_question, ...(row.quiz_options || []).flatMap((o) => [o.label, o.result]), ...ql.flatMap((q) => [q.label, ...(q.options || []).map((o) => o.label)]), ...(row.tiles || []).flatMap((t) => [t.title, t.text, t.tag])].join(' ');
   if (/\blead(s)?\b/i.test(visible)) errs.push('copy calls people "leads"; say people');
   return errs;
 }
@@ -99,9 +113,12 @@ export function render(row, tpl, { live }) {
   const formHtml = (hidden) => {
     const firmForm = (row.form_fields || []).includes('firm');
     const F = { ...FIELD, firm: FIELD.firm.replace('Firm name', esc(row.firm_placeholder || 'Firm name')), request: FIELD.request.replace('What happened? (optional)', esc(row.request_placeholder || 'What happened? (optional)')) };
-    return `<form class="panel" id="pageForm" novalidate>${hidden || ''}${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (f === 'email' && firmForm ? F.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : f === 'email' && !(row.form_fields || []).includes('phone') ? F.email.replace('Email (optional)', 'Email').replace('maxlength', 'required maxlength') : F[f])).join('')}
-      <button class="btn wide" type="submit">${esc(row.cta_label)}</button>
+    const ask = (row.qualify || []).map((q) => `<label><span>${esc(q.label)}</span><select name="q_${esc(q.key)}" data-q required><option value="" selected disabled>${esc(q.label)}</option>${q.options.map((o) => `<option data-fit="${o.fit ? 1 : 0}">${esc(o.label)}</option>`).join('')}</select></label>`).join('');
+    const first = ask && (row.qualify_mode || 'first') === 'first';
+    const open = ask ? `<div class="ask" data-ask>${ask}${first ? '<button class="btn wide" type="button" data-next>Next</button>' : ''}</div><div class="who" data-who${first ? ' hidden' : ''}>` : '';
+    return `<form class="panel" id="pageForm" novalidate>${hidden || ''}${open}${(row.form_fields || []).map((f) => f === 'plan' ? `<label><span>Plan</span><select name="plan" required>${(row.plan_options || []).map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : (f === 'email' && firmForm ? F.email.replace('Email (optional)', 'Work email').replace('maxlength', 'required maxlength') : f === 'email' && !(row.form_fields || []).includes('phone') ? F.email.replace('Email (optional)', 'Email').replace('maxlength', 'required maxlength') : F[f])).join('')}
       <p class="consent">${consent}</p>
+      <button class="btn wide" type="submit">${esc(row.cta_label)}</button>${ask ? '</div>' : ''}
       ${live ? '' : '<p class="preview-flag">Preview: this form sends nothing.</p>'}
       <p class="status" id="formStatus" role="status" aria-live="polite"></p></form>`;
   };
@@ -144,6 +161,7 @@ export function render(row, tpl, { live }) {
     request_type: row.request_type || 'web_inquiry', page_id: row.page_id, template_id: row.template_id || 'swipe-base-v1', campaign_id: row.campaign_id, tenant_id: row.tenant_id || '',
     mode: live ? 'live' : 'preview', webhook: live ? row.webhook_url || '' : '', consent_version: row.consent_version || '',
     consent_text: (row.consent_text || '').replaceAll('{firm}', firm), success_text: row.success_text || 'Got it. Watch for a text from us.',
+    go_yes: row.thank_you_qualified || '', go_no: row.thank_you_not_qualified || '',
   }).replace(/</g, '\\u003c');
   const map = {
     title: esc(`${row.headline} | ${row.brand_name}`), robots: live ? 'noindex,follow' : 'noindex,nofollow',
