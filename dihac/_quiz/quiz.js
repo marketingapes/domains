@@ -15,6 +15,7 @@
   var isTest = /(?:^|[?&])test=1(?:&|$)/.test(location.search) || location.hostname !== (C.prod_host || 'besttortlawyers.com');
   window.dataLayer = window.dataLayer || [];
   function push(evt, extra) {
+    if (isTest && (evt === 'quiz_qualified' || evt === 'lead_submit_success')) evt += '_test';   // key events in Analytics: a marked test never counts
     var o = { event: evt, page_id: C.page_id, campaign_id: C.campaign_id, tenant_id: C.tenant_id };
     if (extra) for (var k in extra) o[k] = extra[k];
     window.dataLayer.push(o);
