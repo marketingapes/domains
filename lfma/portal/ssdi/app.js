@@ -3,7 +3,7 @@
  * The page ships with zero data: leads come from GET <hub>/portal/<client>/basic with the session header, and a
  * status save is POST <hub>/portal/<client>/basic/leads/<lead>/status. The session lives in sessionStorage only.
  * One firm per page (body data-client); a firm's sign-in never opens another firm's page. */
-import {groupPeople, statusFrom, numberLine, matchesNumber} from './people.js?v=20261222a';
+import {groupPeople, statusFrom, numberLine, matchesNumber} from './people.js?v=20261222b';
 
 const body = document.body, hub = body.dataset.hub, client = body.dataset.client, main = document.querySelector('#main');
 const KEY = 'perspective-session-' + client;
@@ -144,11 +144,11 @@ function callsBlock(l) {
       ${c.transcript == null && c.player == null ? '<p class="muted">The recording and transcript need access to contact details.</p>' : ''}</div>`; }).join('') + '</div>';
 }
 
-/* The firm's own number for this person, and what to do when that number was already theirs before we sent them. */
+/* The firm's own number for this person, and what to do when it is an older number. */
 function recordRows(l, d) {
   if (!RECORD) return '';
   let h = `<dt>${esc(RECORD)} number</dt><dd>${d.number ? `<b class="num">${esc(d.number)}</b>` : 'None on record. ' + (d.via === 'lawruler' ? 'We sent them, but no number came back.' : 'They reached you by phone, not through ' + esc(RECORD) + '.')}</dd>`;
-  if (d.older_record) h += `<dt></dt><dd class="flag">This number was already in use before we sent them, so ${esc(RECORD)} may have added them to an older record. Search ${esc(RECORD)} by the number, not by date.</dd>`;
+  if (d.older_record) h += `<dt></dt><dd class="flag">This is an older ${esc(RECORD)} number, so they may be on a record from before we sent them. Search ${esc(RECORD)} by the number, not by date.</dd>`;
   (l.earlier || []).forEach(e => { const x = delivery(e), from = statusFrom(e.status, RECORD, stamp);
     h += `<dt>Asked before</dt><dd>${esc(numberLine(x, RECORD, day))}${e.status.status ? ' · ' + esc(e.status.status) + ' <span class="muted">(' + esc(from) + ')</span>' : ''}</dd>`; });
   return h;
@@ -263,7 +263,7 @@ function downloadCsv() {
   if (!session || !feed) return;
   if (PEOPLE) {   // one row per request, so every number we sent is in the file
     const from = {firm_system: 'Your ' + (RECORD || 'system'), firm_report: 'Your report', portal: 'Saved here'};
-    return saveCsv([['Reference', (RECORD || 'Your system') + ' number', 'Number already in use before', 'Sent to you UTC', 'Asked for help UTC', 'How', 'Our screening', 'Came from', 'Status', 'Status from', 'Status time UTC', 'Your exact words', 'Signed']]
+    return saveCsv([['Reference', (RECORD || 'Your system') + ' number', 'Older number', 'Sent to you UTC', 'Asked for help UTC', 'How', 'Our screening', 'Came from', 'Status', 'Status from', 'Status time UTC', 'Your exact words', 'Signed']]
       .concat(feed.leads.filter(l => !l.is_test).flatMap(p => [p, ...p.earlier]).map(l => { const d = delivery(l); return [l.lead_uid, d.number || '', d.older_record ? 'Yes' : 'No', d.at, l.first_seen, VIA[d.via] || '', l.tier, cameFrom(l).src,
         l.status.status || WAITING, l.status.status ? from[l.status.source] || '' : '', l.status.status ? l.status.at || '' : '', l.status.words || d.firm_report_status, l.status.signed ? 'Yes' : 'No']; })));
   }
