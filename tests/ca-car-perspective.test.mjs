@@ -28,3 +28,8 @@ test('plain words, no dashes, never "leads" in the copy', () => {
   const copy = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/feed\.leads|basic\/leads/g, '');
   assert.doesNotMatch(copy, /\blead(s)?\b/i); assert.doesNotMatch(html + js, /[\u2013\u2014]/); assert.doesNotMatch(html + js, /\bMVA\b/);
 });
+test('the ads and the page come with the feed: own pictures only, and a link to our own page only', () => {
+  for (const f of ['a', 'b', 'c', 'd', 'page']) assert.ok(readFileSync(new URL(`../lfma/portal/ca-car-accident/ads/${f}.webp`, import.meta.url)).length > 10000, f);
+  assert.match(js, /const s = feed\.showcase; if \(!s\) return ''/); assert.match(js, /\^https:\\\/\\\/doihaveaclaim\\\.ai/);
+  assert.match(html, /img-src 'self' data:;/);
+});
