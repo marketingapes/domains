@@ -1,0 +1,118 @@
+{
+ "page_id": "start-institution-abuse",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Starter 1. Names the place, the event and who fits, the pattern behind the best abuse pages. Keep the age question only after checking the firm's written limit against the ages it has really signed. Change one slot per version.",
+ "status": "preview",
+ "domain": "[domain.com]",
+ "path": "/[claim]/[place]/",
+ "campaign_id": "[CAMPAIGN-ID]",
+ "tenant_id": "[tenant]",
+ "claim_type": "[Abuse claim]",
+ "brand_name": "[Brand]",
+ "logo_url": null,
+ "firm_name": "[Firm]",
+ "color_bg": "#111827",
+ "color_accent": "#c6a15b",
+ "color_ink": "#f6f1e7",
+ "color_on_accent": "#111827",
+ "kicker": "[Place] claims",
+ "headline": "Were you abused at [place]?",
+ "subhead": "[Place] has [the event, with its date]. Answer three quick questions to see if you may qualify.",
+ "focus_object": "form",
+ "qualify": [
+  {
+   "key": "place",
+   "label": "Which place was it?",
+   "options": [
+    {
+     "label": "[Place 1]",
+     "fit": true
+    },
+    {
+     "label": "[Place 2]",
+     "fit": true
+    },
+    {
+     "label": "[Place 3]",
+     "fit": true
+    },
+    {
+     "label": "Somewhere else",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "age_now",
+   "label": "How old are you now?",
+   "options": [
+    {
+     "label": "[Inside the firm's age limit]",
+     "fit": true
+    },
+    {
+     "label": "[Outside it]",
+     "fit": false
+    }
+   ]
+  },
+  {
+   "key": "lawyer",
+   "label": "Do you have a lawyer for this already?",
+   "options": [
+    {
+     "label": "Yes",
+     "fit": false
+    },
+    {
+     "label": "No",
+     "fit": true
+    }
+   ]
+  }
+ ],
+ "qualify_mode": "first",
+ "form_fields": [
+  "name",
+  "phone",
+  "email"
+ ],
+ "cta_label": "Do I qualify?",
+ "cta_href": null,
+ "consent_text": "By clicking Do I qualify?, I agree that my information will be sent to {firm} to look at my claim. I agree that {firm} and Marketing Apes may call and text me at the number I entered about my request, including with automated technology. Consent is not a condition of any purchase or service. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+ "consent_version": "starter-v1-DRAFT",
+ "success_text": "Got it. Watch for a text from us.",
+ "thank_you_qualified": "/[claim]/qualified/",
+ "thank_you_not_qualified": "/[claim]/thank-you/",
+ "webhook_url": null,
+ "screens": [
+  {
+   "title": "Who this is for",
+   "body": "People who were at one of these places when they were under 18.",
+   "points": [
+    "[Place 1]",
+    "[Place 2]",
+    "[Place 3]",
+    "[Years covered]"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "We text you a link to check your details. If it fits, [Firm] reaches out to you.",
+   "points": [
+    "Free to ask",
+    "You decide what happens next"
+   ]
+  },
+  {
+   "title": "Private and free",
+   "body": "You do not have to write down what happened. You can tell it in your own words when we talk.",
+   "points": [
+    "No cost to ask",
+    "Asking does not hire a lawyer"
+   ]
+  }
+ ],
+ "legal_text": "ATTORNEY ADVERTISEMENT. [Brand] is a matching service operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. It is not a law firm and does not give legal advice. Submitting information does not create an attorney-client relationship. A connection, case acceptance or result is not guaranteed. © 2026 Marketing Apes LLC"
+}

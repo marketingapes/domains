@@ -155,6 +155,38 @@
       ],
       "note": "firm, claim_types and states are for firm opt-in pages"
     },
+    "qualify": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "key_pattern": "^[a-z0-9_]+$",
+        "label_max": 60,
+        "options": "2-8",
+        "option_max": 48
+      },
+      "note": "form only: the fit questions, asked before name and phone. Each is {key, label, options:[{label, fit}]}. fit:false marks the person not qualified. Learned from the three claim pages Kyle built by hand."
+    },
+    "qualify_mode": {
+      "required": false,
+      "enum": [
+        "first",
+        "together"
+      ],
+      "default": "first",
+      "note": "first: questions, then name and phone in the same spot, so screen 1 fits a phone. together: everything in one form, like the old pages"
+    },
+    "thank_you_qualified": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)",
+      "note": "where a qualified person lands. The conversion is counted there. Required for a live page with qualify questions"
+    },
+    "thank_you_not_qualified": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)",
+      "note": "where everyone else lands. No conversion there"
+    },
     "cta_label": {
       "required": true,
       "max": 28
