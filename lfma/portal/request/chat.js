@@ -62,6 +62,7 @@ function controls({chips = [], free = true, onAnswer}) {
     f.t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
     reply.append(f); if (!chips.length || matchMedia('(min-width:761px)').matches) f.t.focus({preventScroll: true});   // no keyboard over the choices on a phone
   }
+  if (step > 0) reply.scrollIntoView({block: 'end', behavior: 'smooth'});   // the answer box stays in view as the conversation grows
 }
 function next() {
   step += 1;
