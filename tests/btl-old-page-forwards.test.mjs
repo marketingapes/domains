@@ -18,8 +18,12 @@ test('render.yaml is up to date with old-pages.txt', () => {
   assert.equal(readFileSync(join(root, 'services/btl-site/render.yaml'), 'utf8'), render());
 });
 
+// Images the retired Glassman drafts left behind. Pages in use load the logo, and
+// Render serves an existing file before it looks at any forward.
+const KEPT_IMAGES = /^\/glassman-(ssdi|bard-powerport)\/img\//;
+
 test('no forward covers a live page or asset', () => {
-  const live = walk(btl).flatMap((f) => f.endsWith('/index.html')
+  const live = walk(btl).filter((f) => !KEPT_IMAGES.test(f)).flatMap((f) => f.endsWith('/index.html')
     ? [f, f.slice(0, -10), f.slice(0, -11)] : [f, f.replace(/\.b64$/, '')]);
   for (const { source } of rules()) {
     const hit = live.find((p) => p && matches(source, p));
@@ -54,6 +58,15 @@ test('every old page is forwarded, inside the rule limit', () => {
       assert.equal(rules().find((r) => matches(r.source, path))?.destination, '/', path);
     }
   }
+});
+
+test('the retired pages are gone, and the Nadrich demo goes to its new page', () => {
+  const to = (path) => rules().find((r) => matches(r.source, path))?.destination;
+  for (const path of ['/paraquat/quiz/', '/thanksgiving/', '/campaigns/mva/open/', '/glassman-ssdi/sofia.html',
+    '/glassman-bard-powerport/', '/ssdi-preview-b/perspective/']) assert.equal(to(path), '/', path);
+  assert.equal(to('/nadrich-sex-abuse-demo'), 'https://lawfirmmarketingapes.com/nadrich');
+  assert.equal(to('/nadrich-sex-abuse-demo/'), 'https://lawfirmmarketingapes.com/nadrich');
+  assert.ok(existsSync(join(btl, 'glassman-ssdi/img/logo.svg')), 'the Glassman logo stays');
 });
 
 test('same-page forwards land on pages that exist, and the list has no repeats', () => {

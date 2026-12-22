@@ -30,6 +30,9 @@ services:
         source: "/vanderhahn/multiplan."
         destination: /vanderhahn/multiplan/
       - type: redirect
+        source: "/nadrich-sex-abuse-demo*"
+        destination: https://lawfirmmarketingapes.com/nadrich
+      - type: redirect
         source: "/-automobile-accident-attorneys-near-me-may-2025*"
         destination: /
       - type: redirect
@@ -297,12 +300,6 @@ services:
         source: "/ozempic-naion*"
         destination: /
       - type: redirect
-        source: "/paraquat-claims*"
-        destination: /
-      - type: redirect
-        source: "/paraquat.html"
-        destination: /
-      - type: redirect
         source: "/phillips-law/arizona-injury-lawyers*"
         destination: /
       - type: redirect
@@ -394,4 +391,22 @@ services:
         destination: /
       - type: redirect
         source: "/zvi-levran-hockey-doctor*"
+        destination: /
+      - type: redirect
+        source: "/campaigns*"
+        destination: /
+      - type: redirect
+        source: "/glassman-bard-powerport*"
+        destination: /
+      - type: redirect
+        source: "/glassman-ssdi*"
+        destination: /
+      - type: redirect
+        source: "/paraquat*"
+        destination: /
+      - type: redirect
+        source: "/ssdi-preview-b*"
+        destination: /
+      - type: redirect
+        source: "/thanksgiving*"
         destination: /
