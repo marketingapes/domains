@@ -23,6 +23,8 @@ test('branding is taken only as valid colors and an image data address', () => {
 });
 test('test entries sit in their own section and out of every count', () => {
   assert.match(js, /const real = feed\.leads\.filter\(p => !p\.is_test\)/); assert.match(js, /n = f => real\.filter\(f\)\.length/);
+  assert.match(js, /Every person we sent you/); assert.match(js, /Made by us to check the path/);   // Kyle 2026-12-21: leave the records part as it was
+
 });
 test('plain words, no dashes, never "leads" in the copy', () => {
   const copy = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/feed\.leads|basic\/leads/g, '');
