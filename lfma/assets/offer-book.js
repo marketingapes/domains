@@ -19,9 +19,11 @@
   var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
             ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : '') };
   var GATE = window.EE_HUMAN || null;
-  // With Tag Manager on the page (the human gate loads it), Tag Manager owns LFMA's GA4: it sends the page_view through
-  // the server container and forwards generate_lead from the dataLayer. A second config of the same GA4 id here would
-  // win the race and silence Tag Manager's GA4 tag, so this file then sets up Google Ads only.
+  // With Tag Manager on the page (the human gate loads it), Tag Manager's Google tag owns LFMA's GA4 and sends the
+  // page_view through the server container. A second config of the same GA4 id here would win the race and silence it,
+  // so this file then configures Google Ads only. GA4 events below still go out once: Tag Manager's Google tag picks up
+  // gtag('event', ..., { send_to: G-... }) from the dataLayer and sends it through the server. (It does not forward the
+  // plain dataLayer generate_lead to GA4, only to Facebook and TikTok.)
   var VIA_GTM = !!(GATE && document.querySelector('script[data-gtm]'));
   var GA_HERE = L.ga && !VIA_GTM;
   function withTags(fn) {
@@ -40,10 +42,10 @@
   function countLead(eventId) {
     if (GATE) GATE.open('form_submit');
     withTags(function () {
-      if (GA_HERE) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
+      if (L.ga) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
       if (L.ads) window.gtag('event', 'conversion', { send_to: L.ads, transaction_id: eventId });
     });
-    // Meta Lead and (with Tag Manager) GA4 generate_lead fire through Tag Manager on the dataLayer generate_lead.
+    // Meta Lead and TikTok Lead fire through Tag Manager on the dataLayer generate_lead, so they are not sent here.
   }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
@@ -55,11 +57,11 @@
     var name = v.getAttribute('data-track');
     v.addEventListener('play', function () {
       track('ee_video_play', { video: name });
-      withTags(function () { if (GA_HERE) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
+      withTags(function () { if (L.ga) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
     v.addEventListener('ended', function () {
       track('ee_video_complete', { video: name });
-      withTags(function () { if (GA_HERE) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
+      withTags(function () { if (L.ga) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
   });
 
