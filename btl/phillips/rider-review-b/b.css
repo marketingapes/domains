@@ -23,3 +23,5 @@
 .one main h1{max-width:16ch}
 @media(max-width:430px){.exitbar button{margin-right:16px;margin-top:14px}}
 @media(min-width:900px){.exitbar button{margin-top:22px}#check .head{min-height:84px}}
+/* the page always opens on the disclaimer, never past it */
+.top{scroll-snap-align:start}#check{scroll-snap-align:none}
