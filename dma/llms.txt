@@ -1,0 +1,13 @@
+# Digital Marketing Apes
+
+> Digital Marketing Apes's website is being prepared. The page today only says to check back for updates.
+
+## Pages
+
+- [Digital Marketing Apes](https://digitalmarketingapes.com/): Digital Marketing Apes. Our website is being prepared. Please check back for updates.
+- [Give the next campaign a clear handoff. | Digital Marketing Apes](https://digitalmarketingapes.com/campaign-handoff/): Turn a campaign idea into a brief that a person or an AI-assisted workflow can execute and review.
+
+## More
+
+- [About Digital Marketing Apes (readme)](https://digitalmarketingapes.com/readme.md)
+- [Sitemap](https://digitalmarketingapes.com/sitemap.xml)

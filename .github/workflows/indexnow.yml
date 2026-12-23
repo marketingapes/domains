@@ -1,0 +1,54 @@
+name: IndexNow ping
+
+# Tells Bing, Yandex and the other IndexNow engines which pages changed, after Render has deployed them.
+# The key is public by design: each site serves it at /<key>.txt. No secrets are used here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*/**.html'
+      - '*/sitemap.xml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Ping every page in every sitemap (first run, or after a big change)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Work out which pages changed
+        id: urls
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            files=$(git ls-files '*.html')
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
+            files=$(git diff --name-only "$before" HEAD -- '*.html')
+          fi
+          python3 tools/ai-readable.py --urls $files > urls.json
+          cat urls.json
+      - name: Wait for Render to deploy
+        if: github.event_name == 'push'
+        run: sleep 420
+      - name: Send to IndexNow
+        shell: bash
+        run: python3 tools/indexnow-ping.py urls.json
