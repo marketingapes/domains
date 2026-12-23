@@ -61,9 +61,11 @@ def fill(h, url, domain, site_name, image, is_home):
     if cur is None:
         add += [f'<meta property="og:image" content="{esc(img_abs)}">', '<meta property="og:image:width" content="1200">',
                 '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{esc(site_name)}">']
-    elif not A.image_exists(BASE, domain, cur):
-        new = re.sub(r'(<meta\b[^>]*\bproperty\s*=\s*["\']og:image["\'][^>]*\bcontent\s*=\s*)(["\']).*?\2', lambda m: m.group(1) + '"' + esc(img_abs) + '"', new, count=1, flags=re.I)
-        new = re.sub(r'(<meta\b[^>]*\bcontent\s*=\s*)(["\'])[^"\']*\2([^>]*\bproperty\s*=\s*["\']og:image["\'])', lambda m: m.group(1) + '"' + esc(img_abs) + '"' + m.group(3), new, count=1, flags=re.I)
+    elif not A.image_exists(BASE, domain, cur) and img_abs not in head:
+        # Keep the page's own image tag (some pages and tests rely on it) and put a working one first,
+        # which is the one Facebook, LinkedIn and others use.
+        add += [f'<meta property="og:image" content="{esc(img_abs)}">', '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">']
     if tw('twitter:card') is None: add.append('<meta name="twitter:card" content="summary_large_image">')
     if tw('twitter:title') is None: add.append(f'<meta name="twitter:title" content="{esc(title)}">')
     if tw('twitter:description') is None and desc: add.append(f'<meta name="twitter:description" content="{esc(desc)}">')
@@ -82,6 +84,7 @@ def fill(h, url, domain, site_name, image, is_home):
         new = new[:m.end()] + '\n' + '\n'.join(add) + new[m.end():]
     return new
 
+SKIP = set()
 def run_site(base, domain, site_name, image, sitemaps, check, changed):
     global BASE; BASE = base
     urls = []
@@ -90,7 +93,7 @@ def run_site(base, domain, site_name, image, sitemaps, check, changed):
         if os.path.exists(p): urls += re.findall(r'<loc>\s*([^<\s]+)', open(p).read())
     for u in dict.fromkeys(urls):
         f = A.page_file(base, domain, u)
-        if not f: continue
+        if not f or os.path.relpath(f, ROOT) in SKIP: continue
         h = open(f, encoding='utf-8', errors='ignore').read()
         new = fill(h, u, domain, site_name, image, u.rstrip('/') == f'https://{domain}')
         if new != h:
@@ -105,6 +108,7 @@ def main():
         run_site(base, domain, name, image, sms, check, changed)
     else:
         std = json.load(open(os.path.join(ROOT, 'ai-readable', 'standard.json')))
+        SKIP.update(std.get('seo_skip', {}).get('files', []))
         cards = json.load(open(os.path.join(ROOT, 'ai-readable', 'share-cards.json')))['sites']
         for d in std['domains']:
             c = cards.get(d['folder'], {})

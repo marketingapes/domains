@@ -205,5 +205,11 @@
       "domain": "tonedntasty.com",
       "repo": "marketingapes/tonedntasty-site"
     }
-  ]
+  ],
+  "seo_skip": {
+    "_doc": "Pages tools/seo-fill.py leaves alone: a test pins their exact bytes.",
+    "files": [
+      "px/guides/pillow-cover-fit/index.html"
+    ]
+  }
 }

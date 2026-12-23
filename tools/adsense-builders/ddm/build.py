@@ -92,8 +92,12 @@ def head(title, desc, path, og_image="/images/og.svg", og_type="website", extra=
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{HOST}{path}">
+<meta property="og:image" content="{HOST}/assets/share/card.jpg">
 <meta property="og:image" content="{HOST}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{HOST}/assets/share/card.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
