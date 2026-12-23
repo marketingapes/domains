@@ -18,6 +18,24 @@ Every domain in `ai-readable/standard.json` gets all of this, and every new doma
 The words in `llms.txt` and `readme.md` come from `ai-readable/about/<folder>.md`, written only from what the
 site's own pages say. The page lists are built from the pages themselves, so they stay true.
 
+## Every public page
+
+Kyle, Dec 22 2026: "optimize all pages seo Open graph the whole thing."
+
+Each page in a sitemap has: a title, a meta description (its own words), a canonical address, Open Graph
+title, description, address, type, site name and image, an X card, and the homepage has Organization and
+WebSite structured data. The link preview image is a real 1200x630 JPEG (`<folder>/assets/share/card.jpg`,
+made by `tools/share-cards.py` from `ai-readable/share-cards.json`), because SVG images do not show in
+Facebook, LinkedIn, X or iMessage previews.
+
+```sh
+python3 tools/seo-audit.py      # per-site counts of what each page is missing
+python3 tools/seo-fill.py       # add what is missing (never rewrites an existing title or description)
+python3 tools/share-cards.py    # remake the preview cards after a name or line changes
+```
+
+Titles over 65 characters and descriptions outside 50-170 are reported, not rewritten: wording is Kyle's call.
+
 ## Index, follow
 
 Every page is `index,follow` unless one of these applies. Each has a reason:
