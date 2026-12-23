@@ -19,26 +19,31 @@
   var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
             ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : '') };
   var GATE = window.EE_HUMAN || null;
+  // With Tag Manager on the page (the human gate loads it), Tag Manager owns LFMA's GA4: it sends the page_view through
+  // the server container and forwards generate_lead from the dataLayer. A second config of the same GA4 id here would
+  // win the race and silence Tag Manager's GA4 tag, so this file then sets up Google Ads only.
+  var VIA_GTM = !!(GATE && document.querySelector('script[data-gtm]'));
+  var GA_HERE = L.ga && !VIA_GTM;
   function withTags(fn) {
     if (GATE) GATE.onOpen(function () { try { fn(); } catch (x) {} });
   }
-  if (C.endpoint && (L.ga || L.ads)) withTags(function () {
+  if (C.endpoint && (GA_HERE || L.ads)) withTags(function () {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     var gs = document.createElement('script'); gs.async = true;
-    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.ga || L.ads.split('/')[0]);
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_HERE ? L.ga : L.ads.split('/')[0]);
     document.head.appendChild(gs);
     window.gtag('js', new Date());
-    if (L.ga) window.gtag('config', L.ga, { send_page_view: false });
+    if (GA_HERE) window.gtag('config', L.ga, { send_page_view: false });
     if (L.ads) window.gtag('config', L.ads.split('/')[0]);
   });
   function countLead(eventId) {
     if (GATE) GATE.open('form_submit');
     withTags(function () {
-      if (L.ga) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
+      if (GA_HERE) window.gtag('event', 'generate_lead', { send_to: L.ga, form_id: 'lfma_offer_book', offer: C.offer, page_id: C.pageId, event_id: eventId });
       if (L.ads) window.gtag('event', 'conversion', { send_to: L.ads, transaction_id: eventId });
     });
-    // Meta Lead already fires through the site's tag manager on form submit, so it is not sent again here.
+    // Meta Lead and (with Tag Manager) GA4 generate_lead fire through Tag Manager on the dataLayer generate_lead.
   }
   var UTM = (function () { try { var p = new URLSearchParams(location.search), out = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
@@ -50,11 +55,11 @@
     var name = v.getAttribute('data-track');
     v.addEventListener('play', function () {
       track('ee_video_play', { video: name });
-      withTags(function () { if (L.ga) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
+      withTags(function () { if (GA_HERE) window.gtag('event', 'video_start', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
     v.addEventListener('ended', function () {
       track('ee_video_complete', { video: name });
-      withTags(function () { if (L.ga) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
+      withTags(function () { if (GA_HERE) window.gtag('event', 'video_complete', { send_to: L.ga, video_title: name, page_id: C.pageId }); });
     });
   });
 
