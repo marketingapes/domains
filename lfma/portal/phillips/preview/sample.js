@@ -8,8 +8,8 @@ const person = (n, letter, state, day, answers, status, extra = {}) => ({
   status: {status, signed: status === 'Signed', source: status ? 'firm_report' : '', at: '', note: '', by: ''}});
 
 /* The six ads as previewed. The counts add up to the six sample people; no spend, so no cost. */
-const ads = empty => [['See if you have a case', 'Everywhere else', 2, 1, 1], ['A free, private rider review', 'Everywhere else', 2, 1, 0], ['Start the private check', 'Everywhere else', 1, 1, 0],
-  ['See if you have a case', 'California', 1, 1, 0], ['A free, private rider review', 'California', 0, 0, 0], ['Start the private check', 'California', 0, 0, 0]]
+const ads = empty => [['See if you have a case', 'Everywhere else', 2, 1, 1], ['Survivors have rights', 'Everywhere else', 2, 1, 0], ['Start the private check', 'Everywhere else', 1, 1, 0],
+  ['See if you have a case', 'California', 1, 1, 0], ['Survivors have rights', 'California', 0, 0, 0], ['Start the private check', 'California', 0, 0, 0]]
   .map(([ad, page, people, qualified, signed]) => ({ad, page, people: empty ? 0 : people, qualified: empty ? 0 : qualified, signed: empty ? 0 : signed, spend: null, cost_per_signed: null}));
 
 export function sample(empty) {
