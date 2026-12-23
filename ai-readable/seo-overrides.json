@@ -75,6 +75,13 @@
    "index.html": {
     "description": "Nearest Injury Lawyers is a free matching service for people hurt in vehicle accidents. Not a law firm."
    }
+  },
+  "kylegosselin.com": {
+   "index.html": {
+    "title": "Evolution Engine, 14-day pilots | Kyle Gosselin",
+    "og:title": "Evolution Engine, 14-day pilots | Kyle Gosselin",
+    "twitter:title": "Evolution Engine, 14-day pilots | Kyle Gosselin"
+   }
   }
  }
 }
