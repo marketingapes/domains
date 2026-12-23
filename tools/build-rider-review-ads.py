@@ -24,8 +24,12 @@ def card(n, k):
 <img src="/phillips/rider-review/ads/{p}feed.jpg?v=3" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
 <footer><div><small>BESTTORTLAWYERS.COM</small><b>{html.escape(ADS[n][1])}</b><small>{DESC}</small></div><span>Learn more</span></footer></article>'''
 def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=3" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
+VIDS = {'rights': 'Survivors have rights', 'verdict': 'See if you have a case'}   # 15 seconds each, words on screen, no voice
+def video(n, k):
+    p = f'/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}'
+    return f'<video controls muted loop playsinline preload="none" poster="{p}feed-video.jpg?v=1" width="1080" height="1350" aria-label="{html.escape(VIDS[n])}, video"><source src="{p}feed.mp4?v=1" type="video/mp4"></video>'
 def block(k, title, sub):
-    return f'<section><h2>{title}</h2><p class="sub">{sub}</p><div class="row">{"".join(card(n, k) for n in ADS)}</div><h3>Stories and Reels</h3><div class="row st">{"".join(story(n, k) for n in ADS)}</div></section>'
+    return f'<section><h2>{title}</h2><p class="sub">{sub}</p><div class="row">{"".join(card(n, k) for n in ADS)}</div><h3>Stories and Reels</h3><div class="row st">{"".join(story(n, k) for n in ADS)}</div><h3>Videos</h3><div class="row st">{"".join(video(n, k) for n in VIDS)}</div></section>'
 page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +47,7 @@ section{{margin-top:44px}}.row{{display:grid;grid-template-columns:repeat(auto-f
 .ad{{background:#fff;border:1px solid #ddd8d0;border-radius:12px;overflow:hidden}}.ad header{{display:flex;gap:10px;align-items:center;padding:12px 14px 6px}}
 .ad header i{{width:38px;height:38px;border-radius:50%;background:#0f2f52;color:#fff;font:700 .72rem/38px sans-serif;text-align:center}}.ad small{{display:block;color:#5d636d;font-size:.76rem}}
 .copy{{margin:0;padding:4px 14px 12px;font-size:.9rem}}img{{display:block;width:100%;height:auto}}.ad footer{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#f7f5f2}}
-.ad footer span{{background:#e3e0da;border-radius:8px;padding:9px 13px;font-weight:650;font-size:.86rem;white-space:nowrap}}.st img{{border-radius:14px}}.st{{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.ad footer span{{background:#e3e0da;border-radius:8px;padding:9px 13px;font-weight:650;font-size:.86rem;white-space:nowrap}}.st img,.st video{{border-radius:14px}}video{{display:block;width:100%;height:auto;background:#15171c}}.st{{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 </style>
 </head>
 <body><main>
