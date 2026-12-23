@@ -15,6 +15,7 @@
   var isTest = /(?:^|[?&])test=1(?:&|$)/.test(location.search) || location.hostname !== (C.prod_host || 'besttortlawyers.com');
   window.dataLayer = window.dataLayer || [];
   function push(evt, extra) {
+    if (isTest && (evt === 'quiz_qualified' || evt === 'lead_submit_success')) evt += '_test';   // key events in Analytics: a marked test never counts
     var o = { event: evt, page_id: C.page_id, campaign_id: C.campaign_id, tenant_id: C.tenant_id };
     if (extra) for (var k in extra) o[k] = extra[k];
     window.dataLayer.push(o);
@@ -308,6 +309,7 @@
     if (dob) payload.contact.date_of_birth = dob; /* pages without the field send the same payload as before */
     if (on('zip_code')) payload.contact.zip_code = val('zip_code');
     if (K.capture_ip && clientIp) payload.client = { ip_address: clientIp }; /* buyers such as Go Referral require the submitter's IP */
+    if (K.capture_ua) payload.client = Object.assign(payload.client || {}, { user_agent: navigator.userAgent.slice(0, 400) }); /* same reason, only on pages that turn it on */
     pending = true; var btn = $('submitBtn'); btn.disabled = true; push('lead_submit_attempt');
     fetch(C.endpoint, { method: 'POST', body: new URLSearchParams({ payload: JSON.stringify(payload), submission_id: payload.submission_id }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.receipt_id) throw new Error('bad'); return j; }); })
