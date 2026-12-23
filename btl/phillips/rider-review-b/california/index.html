@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/phillips/rider-review/page.css?v=8">
-<link rel="stylesheet" href="/phillips/rider-review-b/b.css?v=1798067694">
+<link rel="stylesheet" href="/phillips/rider-review-b/b.css?v=1798068118">
 </head>
 <body>
 <main class="deck" id="deck">
@@ -22,22 +22,14 @@
   <header class="head"><div class="firm"><img src="/phillips/rider-review/assets/phillips-logo.webp" width="74" height="42" alt=""><span><b>Phillips Law Group</b><small>Injury lawyers</small></span></div></header>
   <div class="hero">
     <h1>It was not your fault. What happens next is your choice.</h1>
-    <p class="lede">You deserve to be believed, and you are not alone. If a driver assaulted you on an Uber or Lyft ride, you can ask a law firm for help, free, when you feel ready.</p>
-    <ul class="calm">
-      <li><b>You never have to describe it.</b> Five short questions, and you can stop at any time.</li>
-      <li><b>Who sees your answers:</b> Phillips Law Group, and Marketing Apes, who runs this page for the firm. Only if you press send at the end.</li>
-    </ul>
-  </div>
-  <div class="go2">
-    <button class="btn" type="button" id="start">I’m ready to start</button>
-    <a class="ghost" href="tel:+18006564673">Talk to RAINN now: 1-800-656-4673</a>
+    <p class="lede">If an Uber or Lyft driver sexually assaulted you, you deserve to be believed, and you can ask for help here. It’s free and private.</p>
   </div>
   <div class="panel" id="panel">
-    <div class="bar"><span id="count">1 of 5</span><i aria-hidden="true"><b id="prog"></b></i></div>
+    <div class="bar"><span id="count">1 of 4</span><i aria-hidden="true"><b id="prog"></b></i></div>
     <div id="body" aria-live="polite"></div>
     <div id="contact" hidden>
-      <p class="good" id="contactHead" tabindex="-1">Thank you. Phillips Law Group can look at this.</p>
-      <p class="hint">How should the firm reach you? Nothing has been sent yet.</p>
+      <p class="good" id="contactHead" tabindex="-1">Thank you. The firm can look at this.</p>
+      <p class="hint">How should they reach you? Nothing has been sent yet.</p>
       <form class="form" id="form" novalidate>
         <div class="two">
           <label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label>
@@ -46,27 +38,19 @@
         <label>Mobile phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required></label>
         <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
         <div class="two">
-          <label>Best time to call<select name="best_time"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="any" selected>Any time</option></select></label>
-          <label>Is a message safe?<select name="voicemail"><option value="yes">Yes</option><option value="no" selected>No, don’t leave one</option></select></label>
+          <label>Reach me by<select name="method"><option value="any" selected>Any way</option><option value="text">Text first</option><option value="phone">Phone call</option><option value="email">Email first</option></select></label>
+          <label>Best time<select name="best_time"><option value="any" selected>Any time</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></label>
         </div>
+        <label class="tick"><input type="checkbox" name="voicemail">It’s safe to leave me a voicemail</label>
         <p class="consent" id="consent">By clicking Send my request to the firm, I agree that Phillips Law Group, and Marketing Apes LLC (Best Tort Lawyers) on its behalf, may call, text and email me at the number and address above about my request, including with automated technology. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out. <a href="/privacy-policy/">Privacy</a> · <a href="/terms-and-conditions/">Terms</a></p>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit" id="send">Send my request to the firm</button>
       </form>
     </div>
-    <div class="rowb"><button class="skip" id="back" type="button">Back</button></div>
-    <div class="ask">
-      <button class="askb" id="askb" type="button" aria-expanded="false" aria-controls="sofia"><b>Have a question, or want to talk it through?</b>Ask Sofia, an AI assistant. Your answers stay here.</button>
-      <div class="sofia" id="sofia" hidden>
-        <header><span>Sofia<small>AI assistant, not a lawyer or counselor</small></span><button type="button" id="askx">Back to the questions</button></header>
-        <div class="log" id="log" role="log" aria-live="polite"></div>
-        <form class="say" id="say"><input name="t" id="t" autocomplete="off" maxlength="500" placeholder="Type to Sofia" aria-label="Type to Sofia"><button type="submit">Send</button></form>
-        <button class="voice" type="button" id="voice">Talk out loud instead</button>
-        <p class="fine">This talk is recorded and kept by Marketing Apes so it can check that Sofia helps properly. In danger now? Call 911.</p>
-      </div>
-    </div>
+    <button class="skip" id="back" type="button" hidden>Back</button>
+    <p class="hold">You can stop at any time. Rather talk to someone first? RAINN is free and open day and night: <a href="tel:+18006564673">1-800-656-4673</a></p>
   </div>
-  <button class="swipe" type="button" data-go="support">Swipe up for support and answers</button>
+  <button class="swipe" type="button" data-go="support">Swipe up for support and who sees this</button>
 </section>
 
 <section class="screen" id="support" aria-label="Support">
@@ -84,18 +68,18 @@
   <h2>None of this makes it your fault</h2>
   <ul class="not"><li>You had been drinking</li><li>You sat in the front</li><li>You froze</li><li>You were polite</li><li>You didn’t report it</li><li>You waited to tell anyone</li><li>You told no one</li></ul>
   <p class="sub">You can still ask for help. No one here will ask you why.</p>
-  <button class="btn" type="button" data-top>I’m ready to start</button>
+  <button class="btn" type="button" data-top>Go to the questions</button>
 </section>
 
 <section class="screen" id="next" aria-label="What happens if you ask">
   <h2>What happens if you ask</h2>
   <ol class="steps">
-    <li><div><b>Five short questions</b><span>Each one says why it is there. Skip the ones you don’t want to answer.</span></div></li>
-    <li><div><b>You choose how and when</b><span>Pick the time to call, and say whether a message is safe.</span></div></li>
-    <li><div><b>Someone from the firm calls</b><span>They ask a little more, at your pace. You can stop or say no at any point.</span></div></li>
+    <li><div><b>Four short questions</b><span>You never have to describe what happened on this page.</span></div></li>
+    <li><div><b>You press send, or you don’t</b><span>Until you do, no one sees your answers. After that, Phillips Law Group sees them, and so does Marketing Apes, who runs this page for the firm.</span></div></li>
+    <li><div><b>Someone from the firm gets in touch</b><span>The way you chose. You can stop or say no at any point.</span></div></li>
     <li><div><b>They tell you if they can help</b><span>The review is free, and it doesn’t commit you to anything.</span></div></li>
   </ol>
-  <button class="btn" type="button" data-top>I’m ready to start</button>
+  <button class="btn" type="button" data-top>Go to the first question</button>
 </section>
 
 <section class="screen" id="others" aria-label="Others have come forward">
@@ -105,19 +89,19 @@
     <p>Juries have heard some of them. In February 2026 a federal jury in Phoenix held Uber responsible and awarded one rider $8.5 million. Uber said it would appeal. In April 2026 a North Carolina jury awarded another rider $5,000.</p>
     <p class="fine">These are news reports about other people’s cases. Every case is different, and no outcome is guaranteed.</p>
   </div>
-  <button class="btn" type="button" data-top>I’m ready to start</button>
+  <button class="btn" type="button" data-top>Go to the questions</button>
 </section>
 
 <section class="screen" id="firm" aria-label="Phillips Law Group">
   <h2>Phillips Law Group</h2>
   <img class="team" src="/phillips/rider-review/assets/team.webp" alt="The Phillips Law Group team" width="800" height="337" loading="lazy">
   <p class="sub">Injury lawyers based in Phoenix, Arizona. You can ask questions before you decide anything.</p>
-  <button class="btn" type="button" data-top>I’m ready to start</button>
+  <button class="btn" type="button" data-top>Go to the questions</button>
   <p class="fine">ATTORNEY ADVERTISING. Phillips Law Group, 3101 N. Central Ave, Suite 1500, Phoenix, AZ 85012. Not legal advice. Using this page does not create an attorney-client relationship. No representation, compensation or outcome is guaranteed. Photos are illustrative and do not show a client or event. RAINN is not affiliated with the firm. Marketing by Marketing Apes LLC (Best Tort Lawyers), which is not a law firm. <a href="/privacy-policy/">Privacy</a> · <a href="/terms-and-conditions/">Terms</a> · <a href="/sms-terms/">SMS terms</a></p>
   <div id="discFoot"></div>
 </section>
 </main>
 <nav class="dots" id="dots" aria-label="Screens"></nav>
-<script src="/phillips/rider-review-b/b.js?v=1798067694"></script>
+<script src="/phillips/rider-review-b/b.js?v=1798068118"></script>
 </body>
 </html>

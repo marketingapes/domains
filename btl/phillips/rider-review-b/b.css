@@ -6,37 +6,12 @@
 .exitbar{position:sticky;top:0;height:0;width:100%;max-width:1040px;margin:0 auto;z-index:8;display:flex;justify-content:flex-end}
 .exitbar button{margin:16px 20px 0 0;height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#15171c;font-weight:700;font-size:.9rem;box-shadow:0 2px 12px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}
 .top{background:var(--night)}
-#check{padding-bottom:30px;min-height:calc(100dvh - 90px)}#check .head{min-height:66px}
-#check .hero{max-width:560px;padding-top:18px}
-#check h1{font-size:clamp(1.75rem,7.6vw,2.9rem)}
-#check .lede{max-width:40ch;margin-top:12px;color:#f3efe9}
-.calm{list-style:none;margin:18px auto 0;padding:0;display:grid;gap:10px;max-width:430px;text-align:left}
-.calm li{position:relative;padding-left:26px;font-size:.98rem;line-height:1.4;color:#f3efe9}
-.calm li::before{content:"";position:absolute;left:2px;top:.42em;width:9px;height:9px;border-radius:50%;background:#9fd0c6}
-.calm b{color:#fff}
-.go2{display:grid;gap:10px;width:min(400px,calc(100% - 40px));margin:20px auto 0}
-.go2 .btn{max-width:none;background:#fff;color:#15171c}.go2 .btn:hover{background:#eef4f2}
-.go2 .ghost{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;color:#fff;text-decoration:none;font-weight:650;background:none;cursor:pointer;padding:8px 16px}
-#check.on .hero,#check.on .go2{display:none}#check:not(.on) .panel{display:none}
-#check.on h1{font-size:1.3rem}
+#check .head{min-height:66px}#check .lede{max-width:38ch;color:#f3efe9}
 .why{margin:6px 0 0;font-size:.92rem;line-height:1.4;color:var(--mute)}
 .skip{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:.92rem;min-height:44px;cursor:pointer;padding:8px}
-.rowb{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-/* Sofia, inside the check card: opens in place, only when tapped */
-.ask{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.askb{display:block;width:100%;background:var(--soft);border:0;border-radius:14px;padding:12px 14px;min-height:48px;text-align:left;font-size:.95rem;line-height:1.35;cursor:pointer;color:var(--calm-deep)}
-.askb b{display:block;color:var(--calm-deep)}.askb[aria-expanded=true]{display:none}
-.sofia{text-align:left;background:var(--soft);border-radius:16px;padding:14px}
-.sofia header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
-.sofia header small{display:block;font-weight:500;color:var(--mute);font-size:.8rem}
-.sofia header button{background:none;border:0;text-decoration:underline;font-size:.88rem;min-height:40px;cursor:pointer;padding:0 4px;white-space:nowrap}
-.log{display:grid;gap:8px;margin:10px 0;max-height:230px;overflow-y:auto;overscroll-behavior:contain}
-.log p{margin:0;padding:9px 12px;border-radius:14px;font-size:.95rem;line-height:1.42;background:#fff;max-width:90%;justify-self:start;white-space:pre-line}
-.log p.me{background:var(--calm);color:#fff;justify-self:end}
-.log p.did{background:none;color:var(--calm-deep);font-size:.84rem;font-weight:650;padding:0 4px}
-.say{display:grid;grid-template-columns:1fr auto;gap:8px}.say input{min-height:48px;padding:10px 12px}.say button,.voice{min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--calm);color:#fff;font-weight:700;cursor:pointer}
-.voice{width:100%;margin-top:8px;background:#fff;color:var(--calm-deep);border:1.5px solid #bcd5cf}.voice[data-live="1"]{background:#a61b1b;color:#fff;border-color:#a61b1b}
-.sofia .fine{margin-top:8px;font-size:.78rem}
+.skip{display:block;margin:4px auto 0}
+.hold{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.42;color:var(--ink2)}.hold a{color:var(--calm-deep);font-weight:700;white-space:nowrap}
+.form label.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;font-weight:500}.tick input{flex:none;width:22px;min-height:22px;height:22px;padding:0;accent-color:var(--calm)}
 /* lower screens */
 .help{width:min(440px,100%);display:grid;gap:10px;text-align:left}
 .help a,.help div{display:block;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff;color:var(--ink);text-decoration:none}
@@ -48,5 +23,3 @@
 .one main h1{max-width:16ch}
 @media(max-width:430px){.exitbar button{margin-right:16px;margin-top:14px}}
 @media(min-width:900px){.exitbar button{margin-top:22px}#check .head{min-height:84px}}
-@media(max-height:700px){#check .lede{display:block}.calm{margin-top:13px;gap:7px}.go2{margin-top:14px}}
-.ca #check .lede{display:block!important}
