@@ -9,7 +9,8 @@ const KEY = 'perspective-session-' + client;
  * data-campaigns="id|Label;id|Label". The pick rides in ?c= and is sent to the hub as ?campaign=. A page without
  * data-campaigns (Glassman, Go Referral) behaves exactly as before. */
 const CAMPAIGNS = (body.dataset.campaigns || '').split(';').map(x => x.split('|')).filter(x => /^[a-z0-9-]{2,30}$/.test(x[0])).map(x => ({id: x[0], label: x[1] || x[0], href: /^\/portal\/[a-z0-9\/-]+\/$/.test(x[2] || '') ? x[2] : ''}));   // a third part is a campaign with its own page
-let campaign = CAMPAIGNS.length ? (CAMPAIGNS.find(c => !c.href && c.id === new URLSearchParams(location.search).get('c')) || CAMPAIGNS.find(c => !c.href)).id : '';
+const here = id => CAMPAIGNS.find(c => !c.href && c.id === id);   // data-first names the campaign that opens when the address has none
+let campaign = CAMPAIGNS.length ? (here(new URLSearchParams(location.search).get('c')) || here(body.dataset.first) || CAMPAIGNS.find(c => !c.href)).id : '';
 const qs = () => campaign ? '?campaign=' + encodeURIComponent(campaign) : '';
 const SYSTEM = body.dataset.firmSystem || '';   // the firm's own system, named on the page ("Litify"); empty for the SSDI firms
 const WAITING = body.dataset.waitingLabel || 'Waiting on a first call';
