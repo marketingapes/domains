@@ -9,7 +9,7 @@
 
 ## Pages
 
-- [Free claim check | DoIHaveAClaim.ai](https://doihaveaclaim.ai/): Not sure if it is worth calling a lawyer? Answer a few plain questions and see if a law firm reviews situations like yours. Free, no account, and you choose whether to connect.
+- [Free claim check | DoIHaveAClaim.ai](https://doihaveaclaim.ai/): Not sure if it is worth calling a lawyer? Answer a few plain questions and see if a law firm reviews situations like yours.
 - [About Us | DoIHaveAClaim.ai](https://doihaveaclaim.ai/about.html): Learn how DoIHaveAClaim.ai uses AI to evaluate your legal claim and connect you with qualified attorneys — fast, free, and confidential.
 - [Contact Us | DoIHaveAClaim.ai](https://doihaveaclaim.ai/contact.html): Get in touch with DoIHaveAClaim.ai. Call us or send a message — we respond within minutes.
 - [Disclosures | DoIHaveAClaim.ai](https://doihaveaclaim.ai/disclosures.html): Plain disclosures for DoIHaveAClaim.ai: who runs it, what it is not, and what happens to your answers.

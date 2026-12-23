@@ -20,14 +20,14 @@ Law firms and brands that want one partner for their digital presence and advert
 
 ## Pages
 
-- [Kyle + AI: the Evolution Engine for law firm and brand marketing | Marketing Apes](https://marketingapes.com/): The Evolution Engine connects ads, websites, intake and follow-up, using real outcomes to guide every improvement. See how Kyle and AI run it for law firms and brands.
+- [Evolution Engine: law firm and brand marketing | Marketing Apes](https://marketingapes.com/): The Evolution Engine connects ads, websites, intake and follow-up for law firms and brands, using real outcomes to guide every improvement.
 - [24-Hour Marketing Leak Audit — Marketing Apes](https://marketingapes.com/24-hour-audit/): 24-hour leak audit across Facebook, Google Ads, GMB, pages, tracking, CRM, and intake. Flat $295.
 - [Kyle “Tex” Gosselin — Marketing Apes](https://marketingapes.com/intro/): Kyle “Tex” Gosselin, CEO of Marketing Apes. Solopreneur media buyer. AI as a partner, not a fake staff. No invented ROAS. Call Tex.
 - [Marketing Apes — AI Marketing Agency](https://marketingapes.com/plan/): Marketing Apes is an AI marketing agency for websites, paid advertising, creative, AI assistants, integrations, and automation. Plan your next move.
 - [Raje-loudr · Kyle × Loudr](https://marketingapes.com/rajay-louder/): Kyle
 - [Build it live · Kyle × Loudr podcast plan](https://marketingapes.com/rajay-louder/podcast/): A live-build podcast proposal for Raje and Loudr: campaign, AI pre-qualifying bot, intake and feedback.
-- [Shop Desk — Free Beta · Marketing Apes](https://marketingapes.com/shop-desk/): Shop Desk: a free-beta Grok Bot assistant for local service businesses. Connect your website and socials — get a bot that already knows your brand. HVAC, salon, plumber, landscaper, and more.
-- [Marketing Apes — Tex](https://marketingapes.com/tex/): Hi. My name is Tex. I’m the AI avatar built by Grok and Kyle. Sign up for the first digital launch.
+- [Shop Desk — Free Beta · Marketing Apes](https://marketingapes.com/shop-desk/): Shop Desk: a free-beta Grok Bot assistant for local service businesses. Connect your website and socials — get a bot that already knows your brand.
+- [Marketing Apes — Tex](https://marketingapes.com/tex/): Hi. My name is Tex. I’m an AI avatar. Sign up for the first digital launch.
 - [Talk to Tex — order a campaign | Marketing Apes](https://marketingapes.com/tex/talk/): Tell Tex the tort. He explains the current play. Confirm and he invoices $7,500. Paid = campaign build starts. Ad spend separate.
 - [Make one business workflow easier to run. | Marketing Apes](https://marketingapes.com/workflow-review/): A focused walkthrough with Kyle Gosselin: bring a real process, identify the handoffs, and decide what is worth improving.
 

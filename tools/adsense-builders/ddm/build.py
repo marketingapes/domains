@@ -8,6 +8,9 @@ import os, re, html, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import svgs, deals, theme, client, events, worksheet, images, planner, bfcm
 import functools
+import importlib.util as _ilu
+_ls = _ilu.spec_from_file_location('seo_lengths', os.path.join(os.path.dirname(__file__), '..', '..', 'seo-lengths.py'))
+SEO = _ilu.module_from_spec(_ls); _ls.loader.exec_module(SEO)  # the same title and description lengths as every other site
 from articles1 import A as A1
 from articles2 import A as A2
 
@@ -76,6 +79,8 @@ def head(title, desc, path, og_image="/images/og.svg", og_type="website", extra=
     tag = ads_tag(path) if ads else ""
     adsense = ('<meta name="google-adsense-account" content="ca-pub-5194583669093303">\n' + tag) if tag else ""
     full = f"{title} | {BRAND}" if title != BRAND else f"{BRAND} | Shop by your specs, find the deal that fits"
+    full = SEO.short_title(full) or full
+    desc = SEO.fit_desc(desc, "") or desc
     return f'''<!doctype html>
 <html lang="en">
 <head>
