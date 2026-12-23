@@ -10,7 +10,7 @@ CLOSE = 'The check is seven taps, and no one has to describe what happened. The 
 ADS = {
     'verdict': ('A federal jury in Phoenix held Uber responsible after a rider said her driver assaulted her. The award on February 5, 2026 was $8.5 million.', 'See if you have a case'),
     'home': ('Being assaulted on an Uber or Lyft ride is never the rider’s fault. Survivors have rights, there are people whose job is to help, and others can be held responsible.', 'Survivors have rights'),
-    'check': ('Seven taps. That is the whole private rider review, and it starts with which app the ride was booked through.', 'Start the private check'),
+    'check': ('The private rider review is seven taps, then a way to reach you. It starts with which app the ride was booked through.', 'Start the private check'),
 }
 DESC = 'Free and private'
 def body(name, k): return ns['CA' if k == 'ca' else 'US'] + '\n\n' + ADS[name][0] + '\n\n' + fits(k) + '\n\n' + CLOSE
@@ -21,9 +21,9 @@ def card(n, k):
     p = f'{n}-{"ca-" if k == "ca" else ""}'
     return f'''<article class="ad"><header><i>BTL</i><div><b>Best Tort Lawyers</b><small>Sponsored</small></div></header>
 <p class="copy">{html.escape(body(n, k)).replace(chr(10), "<br>")}</p>
-<img src="/phillips/rider-review/ads/{p}feed.jpg?v=2" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
+<img src="/phillips/rider-review/ads/{p}feed.jpg?v=3" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
 <footer><div><small>BESTTORTLAWYERS.COM</small><b>{html.escape(ADS[n][1])}</b><small>{DESC}</small></div><span>Learn more</span></footer></article>'''
-def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=2" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
+def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=3" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
 def block(k, title, sub):
     return f'<section><h2>{title}</h2><p class="sub">{sub}</p><div class="row">{"".join(card(n, k) for n in ADS)}</div><h3>Stories and Reels</h3><div class="row st">{"".join(story(n, k) for n in ADS)}</div></section>'
 page = f'''<!DOCTYPE html>

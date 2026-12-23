@@ -77,6 +77,7 @@
     if (focus) h.focus({ preventScroll: true });
   }
   back.onclick = function () { if (i) { i--; draw(true); } };
+  $('exit').onclick = function () { location.replace('https://www.google.com/'); };   // leaves without a way back to this page
   try {
     var mv = JSON.parse(sessionStorage.getItem('plg_rr_move') || 'null'); sessionStorage.removeItem('plg_rr_move');
     if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; i = mv.i; }
@@ -110,7 +111,7 @@
       contact: { full_name: first + ' ' + last, first_name: first, last_name: last, phone_e164: '+1' + d, email: mail, state: A.state },
       screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: Object.assign({}, A, { best_time: f.best_time.value, voicemail_ok: f.voicemail.value }) },
       consent: { version: CONSENT_VERSION, method: 'clickwrap_submit_button', captured_at: new Date().toISOString(), page_url: location.origin + location.pathname, calls: { granted: true, text: text }, sms: { granted: true, text: text }, trustedform_cert_url: f.xxTrustedFormCertUrl.value || '' },
-      attribution: attribution(), callback: { window: f.best_time.value }, signals: f.website.value ? { honeypot_filled: true } : undefined, test: { synthetic: TEST }
+      trustedform_cert_url: f.xxTrustedFormCertUrl.value || '', attribution: attribution(), callback: { window: f.best_time.value }, signals: f.website.value ? { honeypot_filled: true } : undefined, test: { synthetic: TEST }
     };
     send.disabled = true; send.textContent = 'Sending…';
     var c = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (c) c.abort(); }, 20000);
