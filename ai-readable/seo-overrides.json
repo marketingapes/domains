@@ -1,0 +1,87 @@
+{
+ "_note": "Titles and descriptions a person chose, in each page's own words. builder_applies: sites whose builder applies the same length rules itself.",
+ "builder_applies": [
+  "ddm"
+ ],
+ "skip": {},
+ "pages": {
+  "forpetslikeblue.com": {
+   "index.html": {
+    "title": "What does your dog actually need? Free Dog Match quiz"
+   }
+  },
+  "lawfirmmarketingapes.com": {
+   "campaign-pilot/index.html": {
+    "title": "See Which Inquiries Became Signed Clients"
+   },
+   "launch/index.html": {
+    "title": "AI marketing and intake for law firms | Law Firm Marketing Apes",
+    "description": "Law Firm Marketing Apes: AI Optimization Systems for law firms. Book a 20-minute call to see what it would do for your firm."
+   },
+   "index.html": {
+    "description": "More signed cases, lower cost per case. Closing the gap between marketing and intake for personal injury firms.",
+    "replace": [
+     [
+      "Kyle Gosselin and AI close the gap between marketing and intake",
+      "Closing the gap between marketing and intake"
+     ]
+    ]
+   },
+   "own-it/index.html": {
+    "description": "Pick a case type. Watch the whole campaign get built for your firm, live: the page, the AI intake, the ads and the follow-up. You keep it."
+   },
+   "ape/index.html": {
+    "description": "An AI intake machine for law firms: ads in, qualified callers out, live transfers to your desk."
+   }
+  },
+  "marketingapes.com": {
+   "index.html": {
+    "title": "Evolution Engine: law firm and brand marketing | Marketing Apes",
+    "description": "The Evolution Engine connects ads, websites, intake and follow-up for law firms and brands, using real outcomes to guide every improvement.",
+    "og:title": "Evolution Engine: law firm and brand marketing | Marketing Apes",
+    "twitter:title": "Evolution Engine: law firm and brand marketing | Marketing Apes",
+    "replace": [
+     [
+      "using real outcomes to guide every improvement. See how Kyle and AI run it for law firms and brands.",
+      "using real outcomes to guide every improvement, for law firms and brands."
+     ]
+    ]
+   },
+   "tex/index.html": {
+    "description": "Hi. My name is Tex. I’m an AI avatar. Sign up for the first digital launch.",
+    "og:description": "Sign up for the first digital launch. Watch out — there are 14 behind it.",
+    "twitter:description": "Hi. My name is Tex. I’m an AI avatar. Sign up for the first digital launch."
+   }
+  },
+  "pillowexchange.com": {
+   "articles/back-sleeper-pillows/index.html": {
+    "title": "Back sleepers: finding a pillow that supports your neck"
+   },
+   "articles/travel-pillows/index.html": {
+    "title": "Travel pillows: what actually helps you sleep on planes"
+   }
+  },
+  "tossedbrew.com": {
+   "articles/beer-styles-explained/index.html": {
+    "title": "Beer Styles Explained: A Friendly Map of Ales and Lagers"
+   }
+  },
+  "hair2makeup.com": {
+   "articles/long-wear-makeup-that-lasts/index.html": {
+    "title": "Long-Wear Makeup: How to Make Your Look Last"
+   }
+  },
+  "nearestinjurylawyers.com": {
+   "index.html": {
+    "description": "Nearest Injury Lawyers is a free matching service for people hurt in vehicle accidents. Not a law firm."
+   }
+  },
+  "kylegosselin.com": {
+   "index.html": {
+    "title": "Evolution Engine, 14-day pilots | Kyle Gosselin",
+    "og:title": "Evolution Engine, 14-day pilots | Kyle Gosselin",
+    "twitter:title": "Evolution Engine, 14-day pilots | Kyle Gosselin"
+   }
+  }
+ }
+}

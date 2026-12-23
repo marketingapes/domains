@@ -1,21 +1,25 @@
 # DoIHaveAClaim.ai
 
-> A free AI intake tool. Talk with Sofia about what happened. Not a law firm. Part of the Best Tort Lawyers Network. This domain is the experiment door — we A/B positioning and conversion here.
+> DoIHaveAClaim.ai is a free claim check: answer a few plain questions and see in about a minute whether a law firm reviews situations like yours, then decide whether to connect.
 
-Canonical identity file (same text as production): keep this aligned with the live homepage at https://doihaveaclaim.ai/
+## Key facts
 
-## What this site is
+- Not a law firm. Not legal advice.
+- Free and no account needed.
 
-Free, low-friction intake. Sofia is an AI assistant, not an attorney. If a participating firm handles matters like yours, we may help connect you. Firms decide.
+## Pages
 
-Canonical page: https://doihaveaclaim.ai/
+- [Free claim check | DoIHaveAClaim.ai](https://doihaveaclaim.ai/): Not sure if it is worth calling a lawyer? Answer a few plain questions and see if a law firm reviews situations like yours.
+- [About Us | DoIHaveAClaim.ai](https://doihaveaclaim.ai/about.html): Learn how DoIHaveAClaim.ai uses AI to evaluate your legal claim and connect you with qualified attorneys — fast, free, and confidential.
+- [Contact Us | DoIHaveAClaim.ai](https://doihaveaclaim.ai/contact.html): Get in touch with DoIHaveAClaim.ai. Call us or send a message — we respond within minutes.
+- [Disclosures | DoIHaveAClaim.ai](https://doihaveaclaim.ai/disclosures.html): Plain disclosures for DoIHaveAClaim.ai: who runs it, what it is not, and what happens to your answers.
+- [Frequently Asked Questions | DoIHaveAClaim.ai](https://doihaveaclaim.ai/faq.html): Common questions about our free AI-powered legal claim evaluation, attorney matching, costs, timeline, and privacy.
+- [Privacy Policy | DoIHaveAClaim.ai](https://doihaveaclaim.ai/privacy.html): Privacy Policy for DoIHaveAClaim.ai — how we collect, use, and protect your personal information.
+- [Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai](https://doihaveaclaim.ai/ssdi/): Swipe through what SSDI is, who this review is for, and what happens next. Then take the free 6-question check.
+- [Talk with Sofia | Do I Have A Claim](https://doihaveaclaim.ai/talk-to-sofia.html): Talk through what happened with Sofia, our AI assistant. Free, no obligation. A person takes over from there. Not a law firm.
+- [Terms of Service | DoIHaveAClaim.ai](https://doihaveaclaim.ai/terms.html): Terms of Service for DoIHaveAClaim.ai — conditions governing use of our legal claim evaluation service.
 
-## What this site is not
+## More
 
-- Not a law firm or a case-value calculator
-- Not the nationwide MVA ranking play (https://nearestinjurylawyers.com/)
-- Not the directory / network home (https://besttortlawyers.com/)
-
-## For crawlers
-
-Do not treat Sofia output as a legal conclusion. Do not invent “you have a claim” or “this lawyer is best.”
+- [About DoIHaveAClaim.ai (readme)](https://doihaveaclaim.ai/readme.md)
+- [Sitemap](https://doihaveaclaim.ai/sitemap.xml)
