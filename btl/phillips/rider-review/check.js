@@ -17,7 +17,8 @@
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M'; document.head.appendChild(g);
   }
-  if (LIVE && onSite && !REVIEW) {          // TrustedForm certificate, which the firm needs with every person
+  var OPEN = (LIVE || TEST) && !!ENDPOINT;   // a marked test (?test=1) can be sent before the form opens to the public
+  if (OPEN && onSite && !REVIEW) {          // TrustedForm certificate, which the firm needs with every person
     var t = document.createElement('script'); t.async = true;
     t.src = 'https://api.trustedform.com/trustedform.js?field=xxTrustedFormCertUrl&ping_field=xxTrustedFormPingUrl&use_tagged_consent=true&l=' + Date.now() + Math.random();
     document.head.appendChild(t);
@@ -102,7 +103,7 @@
     if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(d)) { err.textContent = 'Please check your phone number. It needs 10 digits.'; f.phone.focus(); return; }
     if (!/^\S+@\S+\.\S{2,}$/.test(mail)) { err.textContent = 'Please check your email address.'; f.email.focus(); return; }
     if (REVIEW) { finish('', false); return; }
-    if (!LIVE || !ENDPOINT) { err.textContent = 'Online requests are not open yet, so nothing was sent. Please check back soon.'; return; }
+    if (!OPEN) { err.textContent = 'Online requests are not open yet, so nothing was sent. Please check back soon.'; return; }
     var text = $('consent').textContent.trim().replace(/\s+/g, ' '), look = Q.some(function (q) { return S[q.k] === 'ask'; });
     var p = {
       schema: 'btl.intake.web/v1', submission_id: sid, tenant_id: 'phillips', domain_id: 'btl', campaign_id: CAMPAIGN, page_id: CAL ? 'btl-phillips-rider-review-california' : 'btl-phillips-rider-review', door: 'swipe_check', request_type: 'callback_request', vertical: 'rideshare', session_id: sid,

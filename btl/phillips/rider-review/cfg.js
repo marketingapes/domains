@@ -1,2 +1,2 @@
-/* The one switch for these pages. While LIVE is false nothing is sent anywhere and no tag loads, on any address. */
-window.RR_CFG = { LIVE: false, ENDPOINT: '' };   // ENDPOINT: the btl.intake.web/v1 intake, set together with LIVE
+/* The one switch for these pages. While LIVE is false only a marked test (?test=1) can be sent, and no ad or analytics tag loads. */
+window.RR_CFG = { LIVE: false, ENDPOINT: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va' };   // btl.intake.web/v1
