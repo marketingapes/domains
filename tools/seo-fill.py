@@ -35,6 +35,25 @@ def page_text_description(h):
         return t if len(t) <= 160 else t[:157].rsplit(' ', 1)[0] + '…'
     return None
 
+def image_size(base, image):
+    """Width and height of a local JPEG or PNG, read from its header (no extra packages)."""
+    path = os.path.join(base, image.lstrip('/')) if image.startswith('/') else None
+    try:
+        b = open(path, 'rb').read() if path else b''
+    except OSError:
+        b = b''
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i + 9 < len(b):
+            if b[i] != 0xFF: i += 1; continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    return 1200, 630
+
 def fill(h, url, domain, site_name, image, is_home):
     head_end = h.find('</head>')
     if head_end < 0: return h
@@ -57,15 +76,16 @@ def fill(h, url, domain, site_name, image, is_home):
     if og('og:site_name') is None: add.append(f'<meta property="og:site_name" content="{esc(site_name)}">')
     img_abs = f'https://{domain}{image}' if image.startswith('/') else image
     cur = og('og:image')
+    iw, ih = image_size(BASE, image)
     new = h
     if cur is None:
-        add += [f'<meta property="og:image" content="{esc(img_abs)}">', '<meta property="og:image:width" content="1200">',
-                '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{esc(site_name)}">']
+        add += [f'<meta property="og:image" content="{esc(img_abs)}">', f'<meta property="og:image:width" content="{iw}">',
+                f'<meta property="og:image:height" content="{ih}">', f'<meta property="og:image:alt" content="{esc(site_name)}">']
     elif not A.image_exists(BASE, domain, cur) and img_abs not in head:
         # Keep the page's own image tag (some pages and tests rely on it) and put a working one first,
         # which is the one Facebook, LinkedIn and others use.
-        add += [f'<meta property="og:image" content="{esc(img_abs)}">', '<meta property="og:image:width" content="1200">',
-                '<meta property="og:image:height" content="630">']
+        add += [f'<meta property="og:image" content="{esc(img_abs)}">', f'<meta property="og:image:width" content="{iw}">',
+                f'<meta property="og:image:height" content="{ih}">']
     if tw('twitter:card') is None: add.append('<meta name="twitter:card" content="summary_large_image">')
     if tw('twitter:title') is None: add.append(f'<meta name="twitter:title" content="{esc(title)}">')
     if tw('twitter:description') is None and desc: add.append(f'<meta name="twitter:description" content="{esc(desc)}">')
