@@ -36,6 +36,8 @@ python3 tools/share-cards.py    # remake the preview cards after a name or line 
 
 Titles stay at 65 characters or less and descriptions at 50-170: `python3 tools/seo-lengths.py` shortens them from the page's own words (site name first, then the part after a colon; descriptions at a sentence end) and never touches page text. Choices a person made live in `ai-readable/seo-overrides.json`. Run it after any site builder, like the ad-unit injector. Tags carry no Kyle, Claude or AI-built credit.
 
+Every public page's footer carries one plain link, "About this site (for AI and search)", to the site's readme (`python3 tools/readme-link.py`; DDM's builder adds it itself). It is visible text pointing to true facts, with no hidden words and no instructions to AI or search engines.
+
 Share pictures are 1200x630. A portrait or square photo goes through `python3 tools/share-fit.py SRC OUT`, which keeps the whole photo so no head or face is cut off.
 
 ## Index, follow
