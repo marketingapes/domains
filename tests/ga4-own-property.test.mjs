@@ -62,3 +62,12 @@ test("LFMA offer pages stay out of BestTortLawyers.com's GA4", () => {
   assert.ok(js.indexOf("window['ga-disable-G-CTY3Z0DZ5K'] = true") > 0);
   assert.ok(js.indexOf("ga-disable-G-CTY3Z0DZ5K") < js.indexOf('googletagmanager.com'));
 });
+
+test('LFMA pages with Tag Manager do not load a second GA4 tag', () => {
+  for (const page of pages('lfma')) {
+    const html = readFileSync(join(root, page), 'utf8');
+    if (!html.includes('GTM-NWVHNTVK')) continue;
+    assert.ok(!/gtag\('config'/.test(html), `${page} would count each visit twice`);
+    assert.ok(!html.includes('PIXEL_ID_HERE'), `${page} carries a Facebook pixel with no id`);
+  }
+});
