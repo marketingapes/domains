@@ -37,8 +37,11 @@ h2{font-size:clamp(1.7rem,6.6vw,2.5rem);max-width:18ch}
 .hint{margin:6px 0 0;font-size:.92rem;color:var(--mute);line-height:1.4}
 .opts{display:grid;gap:9px;margin-top:13px}
 .opts button,.pick{width:100%;min-height:52px;padding:11px 16px;border:1.5px solid #d4cdc3;border-radius:14px;background:#fff;font-weight:650;cursor:pointer;transition:border-color .15s,background .15s}
-.opts button:hover{border-color:var(--red);background:#fdf5f5}
+@media(hover:hover){.opts button:not(.go):hover{border-color:var(--red)}}
 .opts button:active{transform:scale(.985)}
+/* past the first tap the check gets the room: shorter heading, then the form alone */
+#check.going .lede{display:none}#check.going h1{font-size:clamp(1.35rem,5.6vw,2.3rem)}#check.last .hero{display:none}#check.last .panel{margin-top:14px}
+.opts button.go{background:var(--red);border-color:var(--red);color:#fff}
 .opts.two{grid-template-columns:1fr 1fr}
 select,input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d4cdc3;border-radius:14px;background:#fff;font-size:16px}
 .back{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:.88rem;padding:10px 8px 0;cursor:pointer;min-height:40px}

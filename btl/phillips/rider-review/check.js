@@ -36,7 +36,7 @@
     { k: 'receipt', q: 'Could you have the ride receipt emailed to you from the app?', h: 'You don’t need it today.', o: [['yes', 'Yes', 'ok'], ['not_sure', 'I’m not sure how', 'ask'], ['no', 'No', 'ask']] },
     { k: 'lawyer', q: 'Has a lawyer worked on this for you?', o: [['no', 'No', 'ok'], ['now', 'Yes, one has it now', 'no'], ['before', 'Yes, in the past', 'no']] }
   ];
-  var A = {}, S = {}, i = 0, body = $('body'), back = $('back');
+  var deck = $('deck'), A = {}, S = {}, i = 0, body = $('body'), back = $('back');
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function answer(q, value, sig) {
@@ -49,6 +49,8 @@
     $('prog').style.width = Math.round((done ? 1 : (i + 0.35) / Q.length) * 100) + '%';
     $('count').textContent = done ? 'Last step' : (i + 1) + ' of ' + Q.length;
     back.hidden = i === 0; $('contact').hidden = !done; body.hidden = done; body.replaceChildren();
+    $('check').classList.toggle('going', i > 0); $('check').classList.toggle('last', done);
+    if (focus) deck.scrollTo({ top: 0, behavior: 'auto' });
     if (done) { if (focus) $('contactHead').focus({ preventScroll: true }); return; }
     var q = Q[i], h = el('p', 'q', q.q); h.tabIndex = -1; h.id = 'qh'; body.append(h);
     if (q.h) body.append(el('p', 'hint', q.h));
@@ -57,7 +59,7 @@
       var s = el('select'); s.setAttribute('aria-labelledby', 'qh'); s.append(new Option('Choose a state', ''));
       STATES.forEach(function (x) { s.append(new Option(x[1], x[0])); });
       if (A.state) s.value = A.state;
-      var b = el('button', '', 'Next'); b.type = 'button';
+      var b = el('button', 'go', 'Next'); b.type = 'button';
       b.onclick = function () { if (!s.value) { s.focus(); return; } answer(q, s.value, /^(CA|CO|TX)$/.test(s.value) ? 'no' : 'ok'); };
       box.append(s, b);
     } else q.o.forEach(function (o) { var b = el('button', '', o[1]); b.type = 'button'; b.onclick = function () { answer(q, o[0], o[2]); }; box.append(b); });
@@ -103,7 +105,7 @@
       .catch(function () { clearTimeout(to); send.disabled = false; send.textContent = 'Request my private review'; err.textContent = 'That didn’t go through, and nothing was sent. Please try again.'; });
   });
 
-  var deck = $('deck'), screens = [].slice.call(deck.querySelectorAll('.screen')), dots = $('dots');
+  var screens = [].slice.call(deck.querySelectorAll('.screen')), dots = $('dots');
   document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { $(b.dataset.go).scrollIntoView(); }; });
   document.querySelectorAll('[data-top]').forEach(function (b) { b.onclick = function () { deck.scrollTo({ top: 0 }); }; });
   screens.forEach(function (s, n) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Screen ' + (n + 1)); b.onclick = function () { s.scrollIntoView(); }; dots.append(b); });
