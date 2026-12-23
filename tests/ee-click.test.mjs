@@ -12,6 +12,8 @@ const SITES = { fplb: 'forpetslikeblue.com', ddm: 'discountdealme.com', h2m: 'ha
   cgg: 'crazygolfgame.com', kg: 'kylegosselin.com', ma: 'marketingapes.com', btl: 'besttortlawyers.com' };
 // Byte-pinned by tests/affiliate-guides.test.mjs, so it cannot take the tag.
 const PINNED = new Set(['px/guides/pillow-cover-fit/index.html']);
+// Assault claim pages: no 90-day visitor id or landing-page record is left on the person's device. They send their own click ids once, with the form.
+const PRIVATE = /^btl\/phillips\/rider-review\//;
 const DEAL = /^(offers|deals|gift-finder|gift-planner|gifts|black-friday|cyber-monday|coupons|deal-checklist|deal-checker|black-friday-golf-deals-2026)(\/|$)/;
 
 for (const [site, host] of Object.entries(SITES)) {
@@ -27,6 +29,7 @@ for (const [site, host] of Object.entries(SITES)) {
       if (!fs.existsSync(path.join(ROOT, f))) continue;
       const html = read(f);
       if (/http-equiv="refresh"/.test(html) || PINNED.has(f)) continue;
+      if (PRIVATE.test(f)) { assert.doesNotMatch(html, /ee-click/, `${f} must not load ee-click`); continue; }
       assert.match(html, /<script src="\/assets\/ee-click\.js\?v=1" defer data-site="[a-z0-9]+"/, `${f} missing ee-click`);
     }
   });
