@@ -50,6 +50,7 @@ def status(folder, rel, page_html):
         if rx.search(u) or rx.search(rel):
             if insert or is_noindex(page_html): return 'exclude', reason
             return 'index', ''  # left as it is: no tag means search engines may index it
+    if u in CFG.get('released', {}).get(folder, []): return 'index', ''   # one page Kyle put live inside a held folder
     for p in CFG['held'].get(folder, []):
         if u.startswith(p) or rel.startswith(p): return 'held', 'held for Kyle'
     if disallowed(folder, u) or disallowed(folder, rel): return 'held', 'blocked by robots.txt'
