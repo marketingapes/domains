@@ -4,7 +4,7 @@ const PLAYS = {
   mva: 'Car accident / MVA: ads to a live talk page. Sofia answers while it’s hot, prequalifies, and we attempt a live transfer to your intake. Attention and talk are live. Closer and learn are still being wired. Not clients tomorrow.',
   abuse: 'Sexual abuse / similar: intent page, careful copy, Sofia on the talk. We do not run this as a cheap-lead dump. Delivery has to be proven before spend scales.',
   roundup: 'Roundup / herbicide: campaign + page + talk. Qualify before staff waste a morning. Mass-tort matching, not a promise a firm will take every file.',
-  talc: 'Talc: same machine. Ads, page, talk while hot, prequalify. Ad spend separate from the $7,500 build.',
+  talc: 'Talc: same machine. Ads, page, talk while hot, prequalify. Ad spend separate from the $7,500 a month.',
   rideshare: 'Uber / Lyft assault: intent landing + Sofia. State and facts matter. We route what we can; we do not invent a signed case.',
   other: 'Other tort: you name criteria (tort, states, who you can take). I map it to the current play: campaign + page + talk + prequalify. Live pieces stay live. Dark nodes stay dark.'
 };
@@ -53,7 +53,7 @@ function you(text) {
   log.scrollTop = log.scrollHeight;
 }
 
-say('Anyway… what can we build for ya today?\n\nTell me the tort and the state. I’ll explain the current strategy based on that tort. If you confirm, I send an invoice for $' + PRICE.toLocaleString() + '. Ad spend is separate. As soon as it’s paid, campaign build starts. Then we’re done.');
+say('Anyway… what can we build for ya today?\n\nTell me the tort and the state. I’ll explain the current strategy based on that tort. If you confirm, I send an invoice for $' + PRICE.toLocaleString() + ', your first month. Ad spend is separate. As soon as it’s paid, campaign build starts. Then we’re done.');
 
 form.addEventListener('submit', function (e) {
   e.preventDefault();
@@ -66,7 +66,7 @@ form.addEventListener('submit', function (e) {
   if (step === 'hello' || step === 'tort') {
     tort = playFor(text);
     step = 'confirm';
-    say('Got it — ' + tort.label + '.\n\nCurrent strategy based on that tort:\n' + tort.body + '\n\nIf you confirm this now, I will send you an invoice for $' + PRICE.toLocaleString() + '. As soon as that is paid, your campaign build will start. Ad spend is separate. Not clients tomorrow.\n\nType YES to confirm, or name a different tort.');
+    say('Got it — ' + tort.label + '.\n\nCurrent strategy based on that tort:\n' + tort.body + '\n\nIf you confirm this now, I will send you an invoice for $' + PRICE.toLocaleString() + ', your first month. As soon as that is paid, your campaign build will start. Ad spend is separate. Not clients tomorrow.\n\nType YES to confirm, or name a different tort.');
     return;
   }
   if (step === 'confirm') {
@@ -93,8 +93,8 @@ form.addEventListener('submit', function (e) {
       contact_name: text,
       email: text,
       notify_email: 'kyleg@marketingapes.com',
-      notes: ['TEX CAMPAIGN CONFIRM — invoice $' + PRICE, 'tort=' + (tort && tort.key), 'last=' + lastUser].join(' | '),
-      lead_summary: 'Confirmed Tex campaign. Invoice $' + PRICE + '. Tort ' + (tort && tort.label)
+      notes: ['TEX CAMPAIGN CONFIRM — invoice $' + PRICE + ' a month', 'tort=' + (tort && tort.key), 'last=' + lastUser].join(' | '),
+      lead_summary: 'Confirmed Tex campaign. Invoice $' + PRICE + ' a month. Tort ' + (tort && tort.label)
     };
     fetch(HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
     window.dataLayer = window.dataLayer || [];

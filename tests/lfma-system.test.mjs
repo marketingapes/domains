@@ -22,7 +22,9 @@ test('public system copy stays inside the claim boundary', async () => {
   }
   const offer = await text('lfma/system/index.html');
   assert.match(offer, /\$7,500/);
-  assert.match(offer, /\$1,500/);
+  // One price since Dec 22 2026: $7,500 a month, no activation fee.
+  assert.match(offer, /Every month<\/span><strong>\$7,500/);
+  assert.doesNotMatch(offer, /\$1,500/);
   assert.match(offer, /not a law firm/i);
   assert.match(offer, /Still being built/);
   assert.match(offer, /the-refusal\.mp4/);

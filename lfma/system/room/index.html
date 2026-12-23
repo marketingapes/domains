@@ -117,7 +117,7 @@ Outside 12 months</textarea>
 
   <section id="request">
     <h2>Request the real room</h2>
-    <p class="lede">Kyle reads the brief. This form does not cut an invoice, authorize media, or activate a campaign. The quoted activation is $7,500. Management is $1,500 a month while the marks continue. Media is separate and is not included.</p>
+    <p class="lede">Kyle reads the brief. This form does not cut an invoice, authorize media, or activate a campaign. The price is $7,500 a month while the marks continue. Media is separate and is not included.</p>
     <form id="roomForm" class="card" novalidate>
       <div class="field"><label for="buyer_name">Firm</label><input id="buyer_name" name="buyer_name" required autocomplete="organization"></div>
       <div class="field"><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" required autocomplete="name"></div>
@@ -198,8 +198,8 @@ function publish() {
   byId('turn_downs').value = byId('reject').value.trim();
   byId('notes').value = [
     'One Case, One Door room request. Scope only. Not an accepted order, invoice, or approved spend.',
-    'Quoted activation: $7,500, earned when the rules are written and intake accepts a test handoff.',
-    'Monthly management: $1,500 while marks continue. Media is separate, at cost, capped by the firm, and not authorized by this form.',
+    'Quoted price: $7,500 a month while marks continue, starting when the rules are written and intake accepts a test handoff.',
+    'Media is separate, at cost, capped by the firm, and not authorized by this form.',
     'No signed-case promise. No campaign has been activated. Demonstration inquiries were fictional.',
     'Matter: ' + matter,
     'Where: ' + byId('geo').value.trim(),
