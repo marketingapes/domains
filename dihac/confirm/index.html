@@ -105,9 +105,10 @@ footer nav a{margin:0 7px;white-space:nowrap}
     if (fired.indexOf(j.lead_id) >= 0) return;
     try { fired.push(j.lead_id); localStorage.setItem('dihac_fired', JSON.stringify(fired.slice(-50))); } catch (e) {}
     w.dataLayer = w.dataLayer || [];
+    /* Tag Manager starts first: its page tags load TikTok and the server route, and a sign-up pushed before them is lost there. */
+    if (prod) { w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });w.dataLayer.push({event:'page_view'}); }
     w.dataLayer.push({ event: 'generate_lead', page_id: 'dihac-confirm', campaign_id: j.campaign_id, tenant_id: 'dihac', lead_id: j.lead_id });
     if (prod) {
-      w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       var g = d.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WJCZF46W'; d.head.appendChild(g);
     }
   }

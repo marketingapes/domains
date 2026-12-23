@@ -3,6 +3,8 @@
    Reads window.OFFER_CONFIG from config.js. endpoint null = preview, nothing is sent. */
 (function () {
   'use strict';
+  // The shared Google Ads tag also carries BestTortLawyers.com's GA4. Keep these visits out of BTL's numbers.
+  window['ga-disable-G-CTY3Z0DZ5K'] = true;
   var C = window.OFFER_CONFIG || {};
   var fired = {};
   function track(ev, extra) {
@@ -12,15 +14,24 @@
   track('ee_page_view');
 
   // Lead counting. GA4 (LFMA stream) and Google Ads (LFMA lead conversion) get one lead each, only after a
-  // real send. Tags load through /assets/human-gate.js once a person shows up (email scanners never do), so the
-  // ad click is remembered for people and GA4 counts no scanner visits. This file loads no tag itself.
+  // real send. The Google tag loads once /assets/human-gate.js sees a person (email scanners never act like one), so
+  // the ad click is remembered for people and scanners load nothing. It sends no page view: Tag Manager does that.
   var L = { ga: C.ga4Id || (C.tenant === 'lfma' ? 'G-RQ8EWFTVSW' : ''),
             ads: C.adsSendTo || (C.tenant === 'lfma' ? 'AW-927549150/9cCMCMnJ1cwdEN6NpboD' : '') };
   var GATE = window.EE_HUMAN || null;
   function withTags(fn) {
     if (GATE) GATE.onOpen(function () { try { fn(); } catch (x) {} });
   }
-  if (C.endpoint && L.ads) withTags(function () { window.gtag('config', L.ads.split('/')[0]); });
+  if (C.endpoint && (L.ga || L.ads)) withTags(function () {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(L.ga || L.ads.split('/')[0]);
+    document.head.appendChild(gs);
+    window.gtag('js', new Date());
+    if (L.ga) window.gtag('config', L.ga, { send_page_view: false });
+    if (L.ads) window.gtag('config', L.ads.split('/')[0]);
+  });
   function countLead(eventId) {
     if (GATE) GATE.open('form_submit');
     withTags(function () {
@@ -33,7 +44,7 @@
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = (p.get(k) || '').replace(/[^\w.\-]/g, '').slice(0, 60); if (v) out.push(k.slice(4) + '=' + v); });
     return out.join(', '); } catch (x) { return ''; } })();
 
-  // Real-person signal (GA4 human_verified + page_view, dataLayer ee_human) lives in /assets/human-gate.js.
+  // Real-person signal (dataLayer human_verified, then Tag Manager's page_view) lives in /assets/human-gate.js.
 
   document.querySelectorAll('video[data-track]').forEach(function (v) {
     var name = v.getAttribute('data-track');
@@ -90,6 +101,8 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
+    // A send is something only a person does: start the tags now, so Tag Manager is up before generate_lead.
+    if (GATE) GATE.open('form_submit');
     var err = document.getElementById('formErr'), res = document.getElementById('result'), title = document.getElementById('resultTitle'), note = document.getElementById('saveNote'), btn = form.querySelector('button[type=submit]');
     var probs = [];
     if (!g('name')) probs.push('Add your name.');

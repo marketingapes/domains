@@ -85,6 +85,7 @@ def head(title, desc, path, og_image="/images/og.svg", og_type="website", extra=
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{HOST}{path}">
 {robots}{adsense}<script>window.dataLayer=window.dataLayer||[];</script>
+<script>(function(d,h,i){{if(location.hostname!==h&&location.hostname!=='www.'+h)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){{dataLayer.push(arguments);}};gtag('js',new Date());gtag('config',i);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+i;d.head.appendChild(s);}})(document,'discountdealme.com','G-ZMGYQ6K6QP');</script>
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}">

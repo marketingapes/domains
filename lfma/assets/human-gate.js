@@ -5,9 +5,9 @@
    headless Windows Chrome at 1920x1080 from data centers (San Jose, Moses Lake, Des Moines, Boardman). On Dec 16
    they made ~7,700 of ~7,770 LFMA GA4 sessions, and some of them faked a mouse move, which beat the old check.
 
-   What it does: nothing loads (GTM, so GA4, Meta and Ads tags inside it; and the direct GA4 tag) until the visitor
-   acts like a person on a visible page. Then, once per page view, it loads the tags, sends GA4 page_view and
-   human_verified, and pushes ee_human to the dataLayer. So in GA4, every session and every view is a person.
+   What it does: Tag Manager (and so GA4, Meta, TikTok and Ads tags inside it) does not load until the visitor acts
+   like a person on a visible page. Then, once per page view, it loads Tag Manager, which sends the page_view, and
+   pushes human_verified to the dataLayer. So in GA4, every session and every view is a person.
 
    A person is: on a touch screen, any touch. On desktop, after 2.5 s on a visible page, a click, a key press, or two
    different kinds of movement (a real mouse path, a scroll, a wheel turn). Or pressing play on a video.
@@ -33,24 +33,25 @@
 
   function runCbs() { var c = state.cbs; state.cbs = []; c.forEach(function (fn) { try { fn(state.how); } catch (x) {} }); }
 
+  // With Tag Manager on the page, Tag Manager sends the one page_view (through LFMA's server container) and forwards
+  // human_verified from the dataLayer, so this loads no GA4 tag of its own: a second one would count each visit twice.
+  // data-ga4 is used only on a page with no Tag Manager.
   function loadTags(how) {
+    var secs = Math.round((Date.now() - t0) / 100) / 10;
     if (GTM) {
       w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       var j = d.createElement('script'); j.async = true;
       j.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM);
       d.head.appendChild(j);
-    }
-    if (GA) {
+    } else if (GA) {
       w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
       var g = d.createElement('script'); g.async = true;
       g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
       d.head.appendChild(g);
       w.gtag('js', new Date());
-      w.gtag('config', GA, { send_page_view: false });
-      w.gtag('event', 'page_view', { send_to: GA, page_location: location.href, page_title: d.title });
-      w.gtag('event', 'human_verified', { send_to: GA, human_signal: how, seconds_to_human: Math.round((Date.now() - t0) / 100) / 10 });
+      w.gtag('config', GA);
     }
-    w.dataLayer.push({ event: 'ee_human', human_signal: how });
+    w.dataLayer.push({ event: 'human_verified', human_signal: how, seconds_to_human: secs });
   }
 
   function open(how, force) {
