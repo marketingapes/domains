@@ -7,7 +7,7 @@
   var STATES = 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC Washington DC|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming'
     .split('|').map(function (s) { return [s.slice(0, 2), s.slice(3)]; });
   var Q = [
-    { k: 'ride', q: 'Which ride was it?', o: [['uber_2022', 'Uber, 2022 or later'], ['lyft_2022', 'Lyft, 2022 or later'], ['not_sure', 'I’m not sure of the year'], ['other', 'Before 2022, or another app', 'no']] },
+    { k: 'ride', q: 'Which ride did it happen on?', o: [['uber_2022', 'Uber, 2022 or later'], ['lyft_2022', 'Lyft, 2022 or later'], ['not_sure', 'I’m not sure of the year'], ['other', 'Before 2022, or another app', 'no']] },
     CAL ? { k: 'state', q: 'Did the ride take place in California?', o: [['CA', 'Yes, in California'], ['else', 'No, in another state']] }
         : { k: 'state', q: 'Which state was the ride in?', w: 'The law is different in each state.', states: true },
     { k: 'lawyer', q: 'Is a lawyer already helping you with this?', w: 'The firm can only step in if no other lawyer has worked on it.', o: [['no', 'No'], ['yes', 'Yes, now or before', 'no']] },
