@@ -1,5 +1,5 @@
 /* Phillips Law Group, private rider review. Mobile first, one thing per screen, swipe up. Nothing fixed to the bottom. */
-:root{--red:#ae2424;--red-deep:#8a1a1a;--ink:#15171c;--ink2:#3a3f47;--mute:#5d636d;--line:#e6e1da;--paper:#faf8f5;--navy:#0f2f52;--ok:#17733f;
+:root{--red:#ae2424;--red-deep:#8a1a1a;--ink:#15171c;--ink2:#3a3f47;--mute:#5d636d;--line:#e6e1da;--paper:#faf8f5;--navy:#0f2f52;--night:#15171c;--ok:#17733f;
 --disp:"Montserrat",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
@@ -9,18 +9,21 @@ button,input,select{font:inherit;color:inherit}
 .deck{height:100dvh;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth}
 .screen{position:relative;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:44px 22px 34px;isolation:isolate}
 .screen:nth-child(even){background:#fff}
-/* The firm's disclaimer: first thing on the page, 12-point Roman, in view without scrolling. */
-.disc{width:100%;margin:0;padding:9px 16px;background:#fff;color:#000;font:12pt/1.25 "Times New Roman",Times,serif;text-align:left;border-bottom:1px solid var(--line)}
-.disc span{display:block;max-width:980px;margin:0 auto}
-#check{justify-content:flex-start;padding:0 0 26px;gap:0;color:#fff;background:#23262c}
+/* The firm's disclaimer: first thing on the page, 12-point Roman, in view without scrolling. It shares the header's dark tone and
+   fades into the photo, so the top reads as one piece. */
+.disc{width:100%;margin:0;padding:14px 20px 12px;background:var(--night);color:#f3efe9;font:12pt/1.25 "Times New Roman",Times,serif;text-align:center}
+.disc span{display:block;max-width:46rem;margin:0 auto;text-wrap:balance}
+#check .head::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:100vw;height:110px;transform:translateX(-50%);background:linear-gradient(var(--night),rgba(21,23,28,0))}
+#check{overflow-x:clip;justify-content:flex-start;padding:0 0 26px;gap:0;color:#fff;background:#23262c}
 #check .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2}
-#check::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,17,21,.62) 0%,rgba(15,17,21,.74) 45%,rgba(15,17,21,.9) 100%)}
-.head{width:100%;max-width:1040px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 0}
+#check::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,23,28,.66) 0%,rgba(15,17,21,.74) 45%,rgba(15,17,21,.9) 100%)}
+.head{position:relative;width:100%;max-width:1040px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px 0}
 .firm{display:flex;align-items:center;gap:10px;text-align:left}
-.firm img{height:42px;width:auto}
+/* a light tile behind the red toolbox, so its dark handle shows */
+.firm img{flex:none;height:50px;width:auto;padding:5px 7px;border-radius:12px;background:#fff}
 .firm b{display:block;font:800 1rem/1.1 var(--disp)}
 .firm small{display:block;margin-top:3px;font-size:.72rem;opacity:.85}
-.free{font-size:.8rem;font-weight:650;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.free{flex:none;font-size:.8rem;font-weight:650;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .hero{padding:16px 20px 0;max-width:640px}
 h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.7rem,7.4vw,3rem)}
@@ -78,10 +81,11 @@ select,input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d4
 .one{min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:var(--paper)}
 .one main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:26px 22px;max-width:620px}
 .one h1{font-size:clamp(1.9rem,7.6vw,2.8rem)}
-.one .firm{padding:18px 20px 0}
+.one .firm{width:100%;justify-content:center;padding:4px 20px 18px;background:var(--night);color:#fff}
 .one footer{padding:16px 22px 26px;text-align:center}
-@media(min-width:900px){#check .hero{padding-top:28px}.disc{padding:10px 24px}.panel{padding:22px 24px 24px}}
-@media(max-height:700px){.head{padding-top:9px}.firm img{height:34px}.hero{padding-top:10px}.lede{display:none}.panel{margin-top:12px;padding:13px 15px 15px}.opts{gap:8px;margin-top:10px}.opts button{min-height:47px;padding:9px 14px}.q{margin-top:9px;font-size:1.12rem}}
+@media(max-width:430px){.head{padding-left:16px;padding-right:16px;gap:8px}.firm{gap:8px}.firm img{height:44px;padding:4px 6px}.firm b{font-size:.86rem;white-space:nowrap}.free{font-size:.72rem;padding:5px 9px}}
+@media(min-width:900px){#check .hero{padding-top:28px}.disc{padding:18px 24px 14px}.head{padding-top:16px}.firm img{height:58px;padding:6px 8px}.firm b{font-size:1.12rem}.panel{padding:22px 24px 24px}}
+@media(max-height:700px){.head{padding-top:9px}.firm img{height:42px;padding:4px 6px}.disc{padding-top:10px;padding-bottom:8px}.hero{padding-top:10px}.lede{display:none}.panel{margin-top:12px;padding:13px 15px 15px}.opts{gap:8px;margin-top:10px}.opts button{min-height:47px;padding:9px 14px}.q{margin-top:9px;font-size:1.12rem}}
 @media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}*{transition:none!important}}
 /* the California disclaimer is longer, so the heading gives way */
 @media(max-width:899px){.ca #check .lede{display:none}.ca #check h1{font-size:clamp(1.4rem,5.8vw,2.3rem)}.ca #check .hero{padding-top:12px}}
