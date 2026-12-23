@@ -11,7 +11,7 @@
   "exclude": [
     {
       "reason": "end of a form (thank-you, not-a-fit, confirm): no one should land here from search, and a visit would count as a conversion",
-      "pattern": "(^|/)(thank-you|thanks|thankyou|not-a-fit|confirm|confirmed|other-options)(/|\\.html|$)|thank-you\\.html$|^404\\.html$",
+      "pattern": "(^|/)(thank-you|thanks|thankyou|not-a-fit|not-a-match|confirm|confirmed|other-options)(/|\\.html|$)|thank-you\\.html$|^404\\.html$",
       "insert_noindex": true
     },
     {
@@ -55,7 +55,8 @@
       "rideshare-sex-abuse"
     ],
     "dihac": [
-      "ssdi/glassman"
+      "ssdi/glassman",
+      "california-car-accident-lawyers"
     ],
     "lfma": [
       "loudr",
@@ -64,7 +65,9 @@
       "sprint",
       "campaign-offer-special",
       "paraquat-pilot",
-      "printer"
+      "printer",
+      "nadrich",
+      "proposals"
     ],
     "ma": [
       "glassman",
