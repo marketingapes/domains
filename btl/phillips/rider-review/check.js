@@ -91,7 +91,7 @@
   }
   var sid = uuid(), form = $('form'), err = $('err'), send = $('send');
   function finish(receipt, first) {
-    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, friend: A.told === 'friend_family', at: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, friend: A.told === 'friend_family', contact: A.told === 'friend_family' ? { first_name: form.elements.first.value.trim(), last_name: form.elements.last.value.trim(), phone_e164: '+1' + form.elements.phone.value.replace(/\D/g, '').slice(-10), state: A.state } : undefined, at: Date.now() })); } catch (e) {}
     go('thank-you/');
   }
   form.addEventListener('submit', function (e) {

@@ -27,6 +27,8 @@ People who had something serious happen to them, such as an injury, a health con
 ## Pages
 
 - [Best Tort Lawyers — Free Claim Checks, Matched to a Law Firm](https://besttortlawyers.com/): Answer a few questions about what happened. If your answers fit what a law firm is reviewing right now, you send your details and your request goes to that…
+- [Private Rider Review | Phillips Law Group](https://besttortlawyers.com/phillips/rider-review/): A free, private review from Phillips Law Group for Uber and Lyft riders. Seven quick taps, no story required.
+- [California Rider Review | Phillips Law Group](https://besttortlawyers.com/phillips/rider-review/california/): A free, private review from Phillips Law Group for Uber and Lyft riders in California. Seven quick taps, no story required.
 - [Privacy Policy | Best Tort Lawyers](https://besttortlawyers.com/privacy-policy/): Best Tort Lawyers privacy policy: what Sofia collects when you chat, call, or request a callback, how it is used, and your choices. Private by default, always.
 - [SMS Terms | Best Tort Lawyers](https://besttortlawyers.com/sms-terms/): Best Tort Lawyers SMS terms: what text messages you may receive, how often they arrive, and how to opt out at any time. Message and data rates may apply.
 - [Terms and Conditions | Best Tort Lawyers](https://besttortlawyers.com/terms-and-conditions/): Best Tort Lawyers terms and conditions: the plain-language rules for using this site and talking to Sofia. Read before you chat, call, or request a callback.

@@ -10,6 +10,7 @@ for name in ('index.html', 'thank-you/index.html', 'not-a-fit/index.html', 'who-
     s = s.replace(US, CA).replace('<html lang="en">', '<html lang="en" class="ca">')
     s = s.replace('content="btl-phillips-rider-review', 'content="btl-phillips-rider-review-california').replace("page_id:'btl-phillips-rider-review", "page_id:'btl-phillips-rider-review-california")
     s = s.replace('<title>Private Rider Review |', '<title>California Rider Review |')
+    s = s.replace('for Uber and Lyft riders. Seven', 'for Uber and Lyft riders in California. Seven')
     s = s.replace('<li>The ride was outside California, Colorado and Texas</li>', '<li>The ride was in California</li>')
     s = s.replace('https://besttortlawyers.com/phillips/rider-review/', 'https://besttortlawyers.com/phillips/rider-review/california/').replace('href="/phillips/rider-review/who-you-told/', 'href="/phillips/rider-review/california/who-you-told/')
     out = R / 'california' / name

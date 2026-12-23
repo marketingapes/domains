@@ -34,6 +34,9 @@
       "pattern": "(^|/)(black-friday[^/]*|cyber-monday[^/]*|thanksgiving)(/|\\.html|$)"
     }
   ],
+  "released": {
+    "btl": ["phillips/rider-review/", "phillips/rider-review/california/"]
+  },
   "held": {
     "_doc": "Left exactly as they are (not flipped) until Kyle says so. Firm-branded pages belong to the firm; survivor pages and pages a test pins as noindex were set that way on purpose. Pages a site's robots.txt already blocks (Disallow) are held too, and so are pages kept out of the sitemap until they carry the click-capture script.",
     "btl": [
