@@ -1,13 +1,12 @@
 /* Private rider review: 7 taps, then the firm's contact form.
-   LIVE is the one switch. While it is false nothing is sent anywhere and no tag loads, on any address.
+   cfg.js holds the one switch. While it is off nothing is sent anywhere and no tag loads, on any address.
    Privacy: no answer, name, phone, email or screening result is ever given to an ad or analytics tag. */
 (function () {
   'use strict';
-  var LIVE = false;
-  var ENDPOINT = '';                        // btl.intake.web/v1 intake, set together with LIVE
+  var LIVE = window.RR_CFG.LIVE === true, ENDPOINT = window.RR_CFG.ENDPOINT || '';
   var HOST = 'besttortlawyers.com';
-  var CAMPAIGN = 'PLG-RIDESHARE-SA-001', PAGE = 'btl-phillips-rider-review', CONSENT_VERSION = 'plg-rider-2026-12-23';
-  var BASE = '/phillips/rider-review/';
+  var CAMPAIGN = 'PLG-RIDESHARE-SA-001', CONSENT_VERSION = 'plg-rider-2026-12-23';
+  var ROOT = '/phillips/rider-review/', CAL = location.pathname.indexOf(ROOT + 'california/') === 0, BASE = ROOT + (CAL ? 'california/' : '');
   var P = new URLSearchParams(location.search), onSite = location.hostname === HOST;
   var REVIEW = P.get('review') === '1' || !onSite, TEST = P.get('test') === '1';
   var $ = function (id) { return document.getElementById(id); };
@@ -38,10 +37,20 @@
   ];
   var deck = $('deck'), A = {}, S = {}, i = 0, body = $('body'), back = $('back');
 
+  function go(page) { location.href = BASE + page + (REVIEW ? '?review=1' : TEST ? '?test=1' : ''); }
+  /* California rides belong on the California page and every other state on the main one, because each page may carry only
+     its own disclaimer. A pick of the other page's state moves the person there with their taps and ad tags kept. */
+  function stateIs(q, st) {
+    if (/^(CO|TX)$/.test(st)) { answer(q, st, 'no'); return; }
+    if ((st === 'CA') === CAL) { answer(q, st, 'ok'); return; }
+    A.state = st; S.state = 'ok';
+    try { sessionStorage.setItem('plg_rr_move', JSON.stringify({ a: A, s: S, i: i + 1, at: Date.now() })); } catch (e) {}
+    location.replace(ROOT + (st === 'CA' ? 'california/' : '') + location.search);
+  }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function answer(q, value, sig) {
     A[q.k] = value; S[q.k] = sig;
-    if (sig === 'no') { try { sessionStorage.removeItem('plg_rr_done'); } catch (e) {} location.href = BASE + 'not-a-fit/' + (REVIEW ? '?review=1' : ''); return; }
+    if (sig === 'no') { try { sessionStorage.removeItem('plg_rr_done'); } catch (e) {} go('not-a-fit/'); return; }
     i++; draw(true);
   }
   function draw(focus) {
@@ -58,15 +67,19 @@
     if (q.states) {
       var s = el('select'); s.setAttribute('aria-labelledby', 'qh'); s.append(new Option('Choose a state', ''));
       STATES.forEach(function (x) { s.append(new Option(x[1], x[0])); });
-      if (A.state) s.value = A.state;
+      s.value = A.state || (CAL ? 'CA' : '');
       var b = el('button', 'go', 'Next'); b.type = 'button';
-      b.onclick = function () { if (!s.value) { s.focus(); return; } answer(q, s.value, /^(CA|CO|TX)$/.test(s.value) ? 'no' : 'ok'); };
+      b.onclick = function () { if (!s.value) { s.focus(); return; } stateIs(q, s.value); };
       box.append(s, b);
     } else q.o.forEach(function (o) { var b = el('button', '', o[1]); b.type = 'button'; b.onclick = function () { answer(q, o[0], o[2]); }; box.append(b); });
     body.append(box);
     if (focus) h.focus({ preventScroll: true });
   }
   back.onclick = function () { if (i) { i--; draw(true); } };
+  try {
+    var mv = JSON.parse(sessionStorage.getItem('plg_rr_move') || 'null'); sessionStorage.removeItem('plg_rr_move');
+    if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; i = mv.i; }
+  } catch (e) {}
   draw(false);
 
   function uuid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2); }
@@ -74,12 +87,12 @@
   var AD = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
   function attribution() {
     var a = {}; AD.forEach(function (k) { a[k] = (P.get(k) || '').slice(0, 400); });
-    a.referrer = document.referrer; a.landing_url = location.href; a.fbp = cookie('_fbp'); a.fbc = cookie('_fbc'); a.user_agent = navigator.userAgent || ''; return a;
+    a.referrer = document.referrer; a.landing_url = location.href; a.disclaimer = CAL ? 'california' : 'nationwide'; a.fbp = cookie('_fbp'); a.fbc = cookie('_fbc'); a.user_agent = navigator.userAgent || ''; return a;
   }
   var sid = uuid(), form = $('form'), err = $('err'), send = $('send');
   function finish(receipt, first) {
-    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, at: Date.now() })); } catch (e) {}
-    location.href = BASE + 'thank-you/' + (REVIEW ? '?review=1' : TEST ? '?test=1' : '');
+    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, friend: A.told === 'friend_family', at: Date.now() })); } catch (e) {}
+    go('thank-you/');
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); err.textContent = '';
@@ -92,7 +105,7 @@
     if (!LIVE || !ENDPOINT) { err.textContent = 'Online requests are not open yet, so nothing was sent. Please check back soon.'; return; }
     var text = $('consent').textContent.trim().replace(/\s+/g, ' '), look = Q.some(function (q) { return S[q.k] === 'ask'; });
     var p = {
-      schema: 'btl.intake.web/v1', submission_id: sid, tenant_id: 'phillips', domain_id: 'btl', campaign_id: CAMPAIGN, page_id: PAGE, door: 'swipe_check', request_type: 'callback_request', vertical: 'rideshare', session_id: sid,
+      schema: 'btl.intake.web/v1', submission_id: sid, tenant_id: 'phillips', domain_id: 'btl', campaign_id: CAMPAIGN, page_id: CAL ? 'btl-phillips-rider-review-california' : 'btl-phillips-rider-review', door: 'swipe_check', request_type: 'callback_request', vertical: 'rideshare', session_id: sid,
       contact: { full_name: first + ' ' + last, first_name: first, last_name: last, phone_e164: '+1' + d, email: mail, state: A.state },
       screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: Object.assign({}, A, { best_time: f.best_time.value, voicemail_ok: f.voicemail.value }) },
       consent: { version: CONSENT_VERSION, method: 'clickwrap_submit_button', captured_at: new Date().toISOString(), page_url: location.origin + location.pathname, calls: { granted: true, text: text }, sms: { granted: true, text: text }, trustedform_cert_url: f.xxTrustedFormCertUrl.value || '' },

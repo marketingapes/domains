@@ -83,3 +83,5 @@ select,input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d4
 @media(min-width:900px){#check .hero{padding-top:28px}.disc{padding:10px 24px}.panel{padding:22px 24px 24px}}
 @media(max-height:700px){.head{padding-top:9px}.firm img{height:34px}.hero{padding-top:10px}.lede{display:none}.panel{margin-top:12px;padding:13px 15px 15px}.opts{gap:8px;margin-top:10px}.opts button{min-height:47px;padding:9px 14px}.q{margin-top:9px;font-size:1.12rem}}
 @media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}*{transition:none!important}}
+/* the California disclaimer is longer, so the heading gives way */
+@media(max-width:899px){.ca #check .lede{display:none}.ca #check h1{font-size:clamp(1.4rem,5.8vw,2.3rem)}.ca #check .hero{padding-top:12px}}
