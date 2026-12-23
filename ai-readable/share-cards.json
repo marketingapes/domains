@@ -1,0 +1,30 @@
+{
+  "_doc": "Link preview cards (1200x630) made by tools/share-cards.py into <folder>/assets/share/card.jpg. The line is the site's own words from its homepage. Sites with their own preview image (share_image) keep it.",
+  "mascot": "ai-readable/ape-mascot.png",
+  "sites": {
+    "btl": {"share_image": "/assets/og-btl.jpg"},
+    "lfma": {"share_image": "/assets/share/default.jpg"},
+    "cgg": {"share_image": "keep"},
+    "dihac": {"name": "DoIHaveAClaim.ai", "line": "Not sure it is worth calling a lawyer? Check first.", "bg": "#071412", "accent": "#35e0a1"},
+    "ma": {"name": "Marketing Apes", "line": "Want your advertising to work smarter?", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "kg": {"name": "Kyle Gosselin", "line": "Founder, Marketing Apes. Twenty years of the websites, the ads, all of it.", "bg": "#050806", "accent": "#3dff8a"},
+    "kylepractor": {"name": "Kylepractor", "line": "The Riemann song: drums on the primes, melody on the zeta zeros.", "bg": "#0b0b1a", "accent": "#a78bfa"},
+    "sliq": {"name": "SmartLife Insurance Quote", "line": "Don't leave your family with the bill.", "bg": "#061b38", "accent": "#4fa3ff"},
+    "fplb": {"name": "For Pets Like Blue", "line": "What does your dog actually need?", "bg": "#0a2a5e", "accent": "#ffc94a"},
+    "ddm": {"name": "Discount Deal Me", "line": "Shop by your specs, find the deal that fits.", "bg": "#0f172a", "accent": "#f97316"},
+    "px": {"name": "Pillow Exchange", "line": "Beautiful throw pillows, traded not bought.", "bg": "#2b2622", "accent": "#e8b98a"},
+    "ri": {"name": "Research Investigation", "line": "Know before you buy.", "bg": "#1b2440", "accent": "#f2c14e"},
+    "toss": {"name": "Toss Sports", "line": "Play again. Make friends. Know the rules.", "bg": "#13263a", "accent": "#ff8a3d"},
+    "leadapes": {"name": "Lead Apes", "line": "Your business needs a lead gen operating system.", "bg": "#070e0c", "accent": "#3dff8a", "mascot": true},
+    "seoapes": {"name": "SEO Apes", "line": "", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "reapes": {"name": "Real Estate Apes", "line": "", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "dma": {"name": "Digital Marketing Apes", "line": "", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "dental": {"name": "Dental Marketing Apes", "line": "", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "health": {"name": "Healthcare Marketing Apes", "line": "", "bg": "#050806", "accent": "#3dff8a", "mascot": true},
+    "tnd": {"name": "The Nearest Dentists", "line": "Less mystery, more smiles. Dental health, explained plainly.", "bg": "#0f4f4a", "accent": "#7ee8dc"},
+    "wiwc": {"name": "What Is Working Capital", "line": "Small-business finance in plain English.", "bg": "#16202e", "accent": "#5eead4"},
+    "tbrew": {"name": "Tossed Brew", "line": "The beer, and where to find it.", "bg": "#2a1a08", "accent": "#e8962e"},
+    "h2m": {"name": "Hair 2 Makeup", "line": "Event hair and makeup, planned calmly.", "bg": "#111111", "accent": "#f0a6c1"},
+    "bhs": {"name": "Butthole Sause", "line": "", "bg": "#1a0a0a", "accent": "#ff5a3d"}
+  }
+}

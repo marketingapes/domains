@@ -26,16 +26,16 @@ A firm says what it wants, watches Kyle and AI build the campaign, and keeps the
 ## Pages
 
 - [Law Firm Marketing Apes | AI Optimization Systems for law firms](https://lawfirmmarketingapes.com/): More signed cases, lower cost per case. Kyle Gosselin and AI close the gap between marketing and intake for personal injury firms. Tell me what you want, call (619) 539-1455 to hear Sofia take a Car Accident call, or call Tex at (213) 513-7977 to book time.
-- [Campaign ROI Calculator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/01-campaign-roi-calculator.html)
-- [Lead Qualification Analyzer | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/02-lead-qualification-tool.html)
+- [Campaign ROI Calculator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/01-campaign-roi-calculator.html): See exactly what your mass tort or legal campaign will return — before you spend a dollar.
+- [Lead Qualification Analyzer | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/02-lead-qualification-tool.html): Paste lead data below and instantly score qualification strength, flag risks, and get a routing recommendation.
 - [Do I Have a Case? | AI Case Analyzer](https://lawfirmmarketingapes.com/HTML-Tools/03-do-i-have-a-case-chatbot.html)
-- [Marketing Leak Detector | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/04-marketing-leak-detector.html)
+- [Marketing Leak Detector | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/04-marketing-leak-detector.html): Find out exactly where your law firm's marketing dollars are disappearing — and how much it's costing you.
 - [Ad Performance Analyzer | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/05-ad-performance-analyzer.html)
-- [Landing Page Builder | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/06-landing-page-builder.html)
-- [Audience Insight Generator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/07-audience-insight-generator.html)
-- [Conversion Funnel Visualizer | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/08-conversion-funnel-visualizer.html)
-- [Cost Per Case Estimator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/09-cost-per-case-estimator.html)
-- [Campaign Strategy Generator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/10-campaign-strategy-generator.html)
+- [Landing Page Builder | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/06-landing-page-builder.html): Configure your campaign parameters and watch a conversion-optimized landing page generate in real time.
+- [Audience Insight Generator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/07-audience-insight-generator.html): Select a tort vertical and target market to generate a complete audience intelligence profile for campaign planning.
+- [Conversion Funnel Visualizer | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/08-conversion-funnel-visualizer.html): Map your entire lead-to-signed-case pipeline and identify where cases are falling through the cracks.
+- [Cost Per Case Estimator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/09-cost-per-case-estimator.html): Enter your campaign parameters to get a precise cost-per-signed-case projection with industry benchmarks.
+- [Campaign Strategy Generator | Evolution Engine](https://lawfirmmarketingapes.com/HTML-Tools/10-campaign-strategy-generator.html): Answer a few questions and get a complete, deployable campaign strategy — channels, budget, timeline, KPIs, and creative direction.
 - [About Us | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/about.html): We
 - [Holiday after-hours intake: Sofia answers when your office is closed | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/after-hours/): From December 18 to January 4, Sofia, an AI intake assistant, answers, screens and books the people who reach your firm after hours. No new ads needed.
 - [Law Firm Marketing Apes — AI Intake Machine](https://lawfirmmarketingapes.com/ape/): An AI intake machine for law firms: ads in, qualified callers out, live transfers to your desk. Built by Kyle. Run by AI.

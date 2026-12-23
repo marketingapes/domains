@@ -21,7 +21,7 @@ Anyone who wants to know who is behind Marketing Apes, Law Firm Marketing Apes a
 
 - [Kyle + AI: Evolution Engine, 14-day pilots | Kyle Gosselin](https://kylegosselin.com/): The Evolution Engine connects ads, websites, intake and follow-up, using outcomes to guide improvements. Call my AI, Sofia: (213) 878-7408. Running 14-day pilots.
 - [Hey, mom. Look. — Kyle Gosselin](https://kylegosselin.com/hey-mom/): Twenty years of internet marketing, and this is the part Kyle always wanted to show his mom: a machine that answers the phone and gets hurt people to the right lawyer.
-- [This Is What the Web Sees](https://kylegosselin.com/i-am-here/)
+- [This Is What the Web Sees](https://kylegosselin.com/i-am-here/): Your browser will ask before sharing your location. This page does not store it; loading the map sends the coordinates to Google Maps.
 - [Now · October 2026 | Kyle Gosselin](https://kylegosselin.com/now/): What Kyle Gosselin is building in October 2026: Sofia
 - [Pay an Invoice | Kyle Gosselin](https://kylegosselin.com/pay/): Invoices for work with Kyle Gosselin are paid through Marketing Apes.
 - [Privacy Policy | Kyle Gosselin](https://kylegosselin.com/privacy/): How kylegosselin.com collects, uses, and protects information.

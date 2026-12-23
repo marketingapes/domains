@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Add the missing on-page basics to every public page (the pages in each sitemap). Additive only:
+an existing title, description, canonical or preview tag is never rewritten, except a preview image
+that cannot show (missing file, relative address, or SVG), which is pointed at the site's preview card.
+
+  python3 tools/seo-fill.py                 # every site in ai-readable/standard.json
+  python3 tools/seo-fill.py --check         # exit 1 if anything would change
+  python3 tools/seo-fill.py --site ROOT DOMAIN NAME IMAGE [sitemaps]   # another repo (NIL, TNT)
+Tags go right after </title>, so tracking code in the head is left as it is.
+"""
+import html, json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import importlib.util
+_s = importlib.util.spec_from_file_location('audit', os.path.join(ROOT, 'tools', 'seo-audit.py'))
+A = importlib.util.module_from_spec(_s); _s.loader.exec_module(A)
+
+def esc(s): return html.escape(s, quote=True)
+
+def page_text_description(h):
+    body = h.split('</head>', 1)[-1]
+    body = re.sub(r'(?is)<(script|style|noscript|svg|nav|header|footer|form|button)[^>]*>.*?</\1>', ' ', body)
+    for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body):
+        t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', p))).strip()
+        if len(t) >= 60:
+            if len(t) > 160:
+                t = t[:157].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+            return t
+    # short pages: the main heading and the first paragraphs, in the page's own words
+    h1 = re.search(r'(?is)<h1\b[^>]*>(.*?)</h1>', body)
+    parts = ([re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h1.group(1)))).strip().rstrip('.') + '.'] if h1 else [])
+    parts += [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', p))).strip() for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body)[:2]]
+    t = ' '.join(x for x in parts if x)
+    if len(t) >= 40:
+        return t if len(t) <= 160 else t[:157].rsplit(' ', 1)[0] + '…'
+    return None
+
+def fill(h, url, domain, site_name, image, is_home):
+    head_end = h.find('</head>')
+    if head_end < 0: return h
+    head = h[:head_end]
+    t = re.search(r'<title[^>]*>(.*?)</title>', head, re.I | re.S)
+    if not t: return h
+    title = html.unescape(re.sub(r'\s+', ' ', t.group(1))).strip()
+    desc = A.meta(head, 'name', 'description')
+    add = []
+    if not desc:
+        desc = page_text_description(h)
+        if desc: add.append(f'<meta name="description" content="{esc(desc)}">')
+    if A.link(head, 'canonical') is None: add.append(f'<link rel="canonical" href="{esc(url)}">')
+    og = lambda k: A.meta(head, 'property', k)
+    tw = lambda k: A.meta(head, 'name', k)
+    if og('og:title') is None: add.append(f'<meta property="og:title" content="{esc(title)}">')
+    if og('og:description') is None and desc: add.append(f'<meta property="og:description" content="{esc(desc)}">')
+    if og('og:url') is None: add.append(f'<meta property="og:url" content="{esc(url)}">')
+    if og('og:type') is None: add.append('<meta property="og:type" content="website">')
+    if og('og:site_name') is None: add.append(f'<meta property="og:site_name" content="{esc(site_name)}">')
+    img_abs = f'https://{domain}{image}' if image.startswith('/') else image
+    cur = og('og:image')
+    new = h
+    if cur is None:
+        add += [f'<meta property="og:image" content="{esc(img_abs)}">', '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{esc(site_name)}">']
+    elif not A.image_exists(BASE, domain, cur):
+        new = re.sub(r'(<meta\b[^>]*\bproperty\s*=\s*["\']og:image["\'][^>]*\bcontent\s*=\s*)(["\']).*?\2', lambda m: m.group(1) + '"' + esc(img_abs) + '"', new, count=1, flags=re.I)
+        new = re.sub(r'(<meta\b[^>]*\bcontent\s*=\s*)(["\'])[^"\']*\2([^>]*\bproperty\s*=\s*["\']og:image["\'])', lambda m: m.group(1) + '"' + esc(img_abs) + '"' + m.group(3), new, count=1, flags=re.I)
+    if tw('twitter:card') is None: add.append('<meta name="twitter:card" content="summary_large_image">')
+    if tw('twitter:title') is None: add.append(f'<meta name="twitter:title" content="{esc(title)}">')
+    if tw('twitter:description') is None and desc: add.append(f'<meta name="twitter:description" content="{esc(desc)}">')
+    ti = tw('twitter:image')
+    if ti is None: add.append(f'<meta name="twitter:image" content="{esc(img_abs)}">')
+    elif not A.image_exists(BASE, domain, ti):
+        new = re.sub(r'(<meta\b[^>]*\bname\s*=\s*["\']twitter:image["\'][^>]*\bcontent\s*=\s*)(["\']).*?\2', lambda m: m.group(1) + '"' + esc(img_abs) + '"', new, count=1, flags=re.I)
+    if is_home and 'application/ld+json' not in h:
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'Organization', '@id': f'https://{domain}/#org', 'name': site_name, 'url': f'https://{domain}/', 'logo': img_abs},
+            {'@type': 'WebSite', '@id': f'https://{domain}/#site', 'name': site_name, 'url': f'https://{domain}/', 'publisher': {'@id': f'https://{domain}/#org'}}
+            | ({'description': desc} if desc else {})]}
+        add.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>')
+    if add:
+        m = re.search(r'</title>', new, re.I)
+        new = new[:m.end()] + '\n' + '\n'.join(add) + new[m.end():]
+    return new
+
+def run_site(base, domain, site_name, image, sitemaps, check, changed):
+    global BASE; BASE = base
+    urls = []
+    for sm in sitemaps:
+        p = os.path.join(base, sm)
+        if os.path.exists(p): urls += re.findall(r'<loc>\s*([^<\s]+)', open(p).read())
+    for u in dict.fromkeys(urls):
+        f = A.page_file(base, domain, u)
+        if not f: continue
+        h = open(f, encoding='utf-8', errors='ignore').read()
+        new = fill(h, u, domain, site_name, image, u.rstrip('/') == f'https://{domain}')
+        if new != h:
+            changed.append(f)
+            if not check: open(f, 'w', encoding='utf-8').write(new)
+
+def main():
+    a = sys.argv[1:]; check = '--check' in a; changed = []
+    if '--site' in a:
+        i = a.index('--site'); base, domain, name, image = a[i + 1:i + 5]
+        sms = a[i + 5].split(',') if len(a) > i + 5 and not a[i + 5].startswith('--') else ['sitemap.xml']
+        run_site(base, domain, name, image, sms, check, changed)
+    else:
+        std = json.load(open(os.path.join(ROOT, 'ai-readable', 'standard.json')))
+        cards = json.load(open(os.path.join(ROOT, 'ai-readable', 'share-cards.json')))['sites']
+        for d in std['domains']:
+            c = cards.get(d['folder'], {})
+            if c.get('share_image') == 'keep': continue
+            about = os.path.join(ROOT, 'ai-readable', 'about', d['folder'] + '.md')
+            name = c.get('name') or re.search(r'^# (.+)$', open(about).read(), re.M).group(1).strip()
+            image = c.get('share_image') or '/assets/share/card.jpg'
+            sms = ['sitemap.xml'] + (['sitemap-tools.xml'] if d['folder'] == 'ddm' else [])
+            run_site(os.path.join(ROOT, d['folder']), d['domain'], name, image, sms, check, changed)
+    if check:
+        if changed: print('SEO basics missing on:\n  ' + '\n  '.join(os.path.relpath(x, ROOT) for x in changed[:40])); sys.exit(1)
+        print('SEO basics: up to date')
+    else: print(f'{len(changed)} pages updated')
+
+if __name__ == '__main__': main()
