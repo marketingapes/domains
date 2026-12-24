@@ -91,7 +91,7 @@ select,input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #d4
 @media(max-width:899px){.ca #check .lede{display:none}.ca #check h1{font-size:clamp(1.4rem,5.8vw,2.3rem)}.ca #check .hero{padding-top:12px}}
 
 .exit{display:block;margin:0 auto 14px;padding:10px 16px;border:0;background:none;color:inherit;font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer;opacity:.9}
-/* the check page carries the disclaimer small, directly under the check, still on the first screen */
-.disc.under{width:min(480px,calc(100% - 28px));margin:9px auto 0;padding:0 4px;background:none;color:#e4dfd8;font:12.5px/1.27 "Times New Roman",Times,serif}
-.disc.under span{max-width:none;text-wrap:pretty}
-.disc.under+.swipe{margin-top:4px}
+/* the check page carries the disclaimer in the page footer, word for word, in 12-point Roman */
+.foot{display:grid;gap:12px;justify-items:center;width:100%}
+.foot-disc{padding:0;background:none;color:var(--ink,#15171c);font:12pt/1.3 "Times New Roman",Times,serif}
+.foot-disc span{max-width:42rem;text-wrap:pretty}
