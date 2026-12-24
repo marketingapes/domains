@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Golf Club Should I Hit? Free Club Picker | CGG</title>
+<meta name="description" content="Slide to the distance, tap your lie, wind and slope, and get your club. Set your own yardages once and it remembers them. Free, no sign-up, works offline.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://crazygolfgame.com/which-club/">
+<meta name="google-adsense-account" content="ca-pub-5194583669093303">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6W2RXNMMXR");</script>
+<script data-cgg="nov15-tags">/* Tags load on first interaction or 3.5 s after load, so the page paints first. */(function(w,d){var done=0,ev=['scroll','pointerdown','keydown','touchstart','mousemove'];function add(src){var s=d.createElement('script');s.async=true;s.src=src;d.head.appendChild(s);}function go(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,true);});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id=GTM-K8TXN9');add('https://www.googletagmanager.com/gtag/js?id=G-6W2RXNMMXR');}ev.forEach(function(e){w.addEventListener(e,go,{capture:true,passive:true,once:true});});function later(){setTimeout(go,3500);}if(d.readyState==='complete')later();else w.addEventListener('load',later);})(window,document);</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crazy Golf Game">
+<meta property="og:title" content="Which club should I hit?">
+<meta property="og:description" content="Slide to the distance, tap your lie, and get your club. It learns your own yardages, and it works with no signal.">
+<meta property="og:url" content="https://crazygolfgame.com/which-club/">
+<meta property="og:image" content="https://crazygolfgame.com/images/og/clubs-in-bag.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@crazygolfgame">
+<meta name="theme-color" content="#0D1410">
+<link rel="icon" href="/images/brand/favicon-v4.svg" type="image/svg+xml">
+<link rel="icon" href="/images/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
+<link rel="manifest" href="/which-club/app.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/v4.css">
+<link rel="stylesheet" href="/which-club/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Which Club Should I Hit?","url":"https://crazygolfgame.com/which-club/","applicationCategory":"SportsApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pick a golf club from the distance, lie, wind and slope, using your own yardages."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crazygolfgame.com/"},{"@type":"ListItem","position":2,"name":"Which Club","item":"https://crazygolfgame.com/which-club/"}]}</script>
+<script src="/assets/ee-click.js?v=1" defer data-site="cgg"></script>
+<script src="/which-club/engine.js" defer></script>
+<script src="/which-club/app.js" defer></script>
+</head>
+<body class="wc">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K8TXN9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#tool">Skip to the club picker</a>
+<main id="main">
+
+<section class="scr s-tool" id="tool" aria-labelledby="h-tool">
+  <header class="top">
+    <a class="logo" href="/" aria-label="Crazy Golf Game home"><img src="/images/brand/logo-v4-light.svg" alt="Crazy Golf Game" width="268" height="33"></a>
+    <h1 class="sr" id="h-tool">Which club should I hit?</h1>
+    <div class="top-r">
+      <div class="mode" role="group" aria-label="View">
+        <button type="button" data-mode="caddie" aria-pressed="true">Caddie</button>
+        <button type="button" data-mode="card" aria-pressed="false">Card</button>
+      </div>
+      <button type="button" class="full" id="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <div class="caddie" id="v-caddie">
+    <div class="answer" id="answer">
+      <p class="a-swing" id="a-swing">Full swing</p>
+      <p class="a-club" id="a-club" aria-live="polite">6 iron</p>
+      <p class="a-why" id="a-why">Plays like 150. Yours goes 148.</p>
+      <div class="a-near"><span id="a-longer"></span><span id="a-shorter"></span></div>
+    </div>
+    <div class="ctl">
+      <div class="dist">
+        <button type="button" class="step" data-step="-1" aria-label="1 less">&minus;</button>
+        <div class="d-val"><b id="d-num">150</b><button type="button" id="unit" aria-label="Switch between yards and metres">yards</button></div>
+        <button type="button" class="step" data-step="1" aria-label="1 more">+</button>
+        <div class="tape-w"><div class="tape" id="tape" role="slider" tabindex="0" aria-label="Distance to the target" aria-valuemin="10" aria-valuemax="330" aria-valuenow="150"><div class="tape-in" id="tape-in"></div></div><i class="needle" aria-hidden="true"></i></div>
+      </div>
+      <fieldset class="row lies" id="lies"><legend>Where's the ball?</legend>
+        <button type="button" data-v="tee" aria-pressed="false"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 24h36M20 24v-7M16.5 16h7"/><circle cx="20" cy="10" r="5.5"/></svg>Tee</button>
+        <button type="button" data-v="fairway" aria-pressed="true"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 24h36"/><circle cx="20" cy="18" r="5.5"/></svg>Fairway</button>
+        <button type="button" data-v="rough" aria-pressed="false"><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="20" cy="15" r="5.5"/><path d="M2 24h36M8 24l-2-6M12 24l1-7M28 24l-1-7M33 24l2-6M17 24l-1-4M23 24l1-4"/></svg>Rough</button>
+        <button type="button" data-v="deep" aria-pressed="false"><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="20" cy="18" r="5.5"/><path d="M2 24h36M6 24L4 9M11 24l1-17M16 24l-1-13M20 24V10M24 24l1-13M29 24L28 7M34 24l2-15"/></svg>Deep</button>
+        <button type="button" data-v="sand" aria-pressed="false"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 12c4 0 5 12 18 12s14-12 18-12"/><circle cx="20" cy="17" r="5.5"/><path d="M11 14h.1M29 14h.1M8 9h.1M32 9h.1" class="dot"/></svg>Sand</button>
+        <button type="button" data-v="divot" aria-pressed="false"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 18h9l2 6h14l2-6h9"/><circle cx="20" cy="18" r="5.5"/></svg>Divot</button>
+      </fieldset>
+      <fieldset class="row seg" id="wind"><legend>Wind <span>mph</span></legend>
+        <button type="button" data-v="20" aria-pressed="false"><i>&darr;&darr;</i>Into 20</button>
+        <button type="button" data-v="10" aria-pressed="false"><i>&darr;</i>Into 10</button>
+        <button type="button" data-v="0" aria-pressed="true"><i>&middot;</i>Calm</button>
+        <button type="button" data-v="-10" aria-pressed="false"><i>&uarr;</i>Behind 10</button>
+        <button type="button" data-v="-20" aria-pressed="false"><i>&uarr;&uarr;</i>Behind 20</button>
+      </fieldset>
+      <fieldset class="row seg" id="slope"><legend>Up or downhill? <span id="slope-u">yards</span></legend>
+        <button type="button" data-v="-10" aria-pressed="false"><i>&#8600;&#8600;</i>Down 10</button>
+        <button type="button" data-v="-5" aria-pressed="false"><i>&#8600;</i>Down 5</button>
+        <button type="button" data-v="0" aria-pressed="true"><i>&middot;</i>Level</button>
+        <button type="button" data-v="5" aria-pressed="false"><i>&#8599;</i>Up 5</button>
+        <button type="button" data-v="10" aria-pressed="false"><i>&#8599;&#8599;</i>Up 10</button>
+      </fieldset>
+      <p class="under"><a href="#bag" id="to-bag">Set my distances</a><a href="#gear">Gear for this shot</a></p>
+    </div>
+  </div>
+
+  <div class="cardv" id="v-card" hidden>
+    <div class="cv-h"><h2>My <em>card</em></h2><p>Just the distances you saved, with no advice. Use this one when the score counts.</p></div>
+    <ul class="cv" id="cv"></ul>
+    <p class="cv-n">Golf's Rule 4.3 doesn't let an app pick your club in a round played under the Rules. A chart of your own distances from before the round is fine. An event can set its own phone rule, so check first.</p>
+  </div>
+</section>
+
+<section class="scr s-bag" id="bag" aria-labelledby="h-bag">
+  <div class="in">
+    <div class="sh"><h2 id="h-bag">Make it <em>yours</em></h2>
+    <p>Set your 7 iron and the rest of the bag follows. Tap any other club to change just that one. It's saved on this phone only.</p></div>
+    <div class="tiles" id="tiles" role="group" aria-label="Clubs"></div>
+    <div class="edit" id="edit">
+      <div class="e-h"><b id="e-name">7 iron</b><button type="button" id="e-in" aria-pressed="true">In my bag</button></div>
+      <div class="e-c"><button type="button" data-e="-5">&minus;5</button><button type="button" data-e="-1">&minus;1</button><output id="e-num">140</output><button type="button" data-e="1">+1</button><button type="button" data-e="5">+5</button></div>
+    </div>
+    <p class="e-note" id="e-note" role="status"></p>
+    <p class="acts"><a class="btn" href="#tool">Pick my club</a><button type="button" class="txt" id="reset">Start over</button></p>
+  </div>
+</section>
+
+<section class="scr s-gear" id="gear" aria-labelledby="h-gear">
+  <div class="in">
+    <div class="sh"><h2 id="h-gear">Gear for <em>this shot</em></h2>
+    <p class="disc">These shop links are ads. We may earn a commission if you buy. It never changes the club we pick.</p></div>
+    <div class="gears" id="gears">
+      <article class="gc" data-slot="club"><h3>Hybrids</h3><p>Easier to launch than a long iron, and better out of rough.</p><a class="btn aff-btn" href="https://golfpartner.sjv.io/c/335485/1433527/17026?subId1=cgg-club-hybrids&amp;u=https%3A%2F%2Fgolfpartnerusa.com%2Fcollections%2Fhybrids" rel="sponsored noopener" target="_blank" data-offer="golf-partner">See pre-owned hybrids</a></article>
+      <article class="gc" data-slot="numbers"><h3>Know your real numbers</h3><p>A launch monitor shows how far each club really goes.</p><a class="btn aff-btn" href="https://www.dpbolvw.net/click-101511730-17315782?sid=cgg-club-monitors&amp;url=https%3A%2F%2Fshopindoorgolf.com%2Fcollections%2Flaunch-monitors" rel="sponsored noopener" target="_blank" data-offer="indoor-golf-shop">Compare launch monitors</a></article>
+      <article class="gc" data-slot="balls"><h3>One ball, every hole</h3><p>Switch balls and your distances shift. Pick one model and stick with it.</p><a class="btn aff-btn" href="https://www.dpbolvw.net/click-101511730-15735305?sid=cgg-club-balls&amp;url=https%3A%2F%2Fwww.vicegolf.com%2Fcollections%2Fgolf-balls" rel="sponsored noopener" target="_blank" data-offer="vice-golf">See Vice golf balls</a></article>
+    </div>
+    <p class="acts"><a class="btn btn-ghost" href="#tool">Next shot</a></p>
+  </div>
+</section>
+
+<section class="scr s-how" id="how" aria-labelledby="h-how">
+  <div class="in">
+    <div class="sh"><h2 id="h-how">How it <em>decides</em></h2>
+    <p>It works out what the shot really plays, then hands you the shortest club in your bag that gets there.</p></div>
+    <div class="qs">
+      <details><summary>What changes the number?</summary><ul>
+        <li><b>Wind into you:</b> adds 1% per mph. Behind you takes off half that.</li>
+        <li><b>Slope:</b> one yard for each yard the target sits above or below you.</li>
+        <li><b>Rough:</b> takes 4% off a club. That's for a ball you can see most of.</li>
+        <li><b>Deep rough:</b> takes 15% off, and only lofted clubs are offered.</li>
+        <li><b>Sand or a divot:</b> takes 7% off, about one club. Check the lip first.</li></ul></details>
+      <details><summary>Can I use it in a real round?</summary><p>In a friendly round, go ahead. When the score counts for a competition or your handicap, tap <b>Card</b> instead. Under Rule 4.3 you can look at a chart of distances from before the round, but an app can't recommend a club. The first breach costs two strokes, or the hole in match play. A second gets you disqualified. The <a href="https://rulesworkshops.usga.org/content/dam/usga/pdf/2025/2023%20Update%20USGA-DMD.pdf" rel="noopener" target="_blank">USGA's device guide</a> has the details.</p></details>
+      <details><summary>Where do the starting distances come from?</summary><p>From average golfers' shots that <a href="https://golfmonthly.com/features/the-game/how-far-do-average-golfers-actually-hit-it-123891" rel="noopener" target="_blank">Shot Scope tracked</a>, mishits and roll included. They're a guess until you set your own.</p></details>
+      <details><summary>Where do the wind, slope and lie numbers come from?</summary><p><a href="https://www.golfmonthly.com/tips/golf-swing/how-to-calculate-distance-in-the-wind-108215" rel="noopener" target="_blank">Golf Monthly's wind rule</a>, <a href="https://www.australiangolfdigest.com.au/pebble-beach-uphill-downhill-shots-1-to-1-rule-golf-digest" rel="noopener" target="_blank">Golf Digest's slope rule</a> and <a href="https://golf.com/gear/irons/golf-experiment-divots-bad-lies-play-smart/" rel="noopener" target="_blank">Golf.com's bad-lie test</a>. The two rough numbers are our own estimates, because every patch of rough is different.</p></details>
+      <details><summary>What does it leave out?</summary><p>Side wind moves the ball sideways more than it changes the distance, so aim for it. Cold air costs a few yards and height above sea level adds some. It can't see water, trees or the lip of a bunker. You can.</p></details>
+    </div>
+    <p class="acts"><a class="btn" href="#tool">Pick my club</a><a class="more" href="/get-better/">Drills with a score</a></p>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brandcol">
+        <img src="/images/brand/logo-v4-stacked-light.svg" alt="Crazy Golf Game" width="210" height="78">
+        <div class="quip">Golf, with the volume up.</div>
+        <div>For people who love golf and the games inside it. An independent publication, not a golf venue.</div>
+        <div class="socials"><a href="https://x.com/crazygolfgame" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8-9.2L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>@crazygolfgame</a><a href="https://www.facebook.com/518877748158905" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4H13.5V8.9c0-.6.3-.9.5-.9z"/></svg>Facebook</a></div>
+      </div>
+      <div><p class="fh">Play</p><ul><li><a href="/games/">Games Within the Game</a></li><li><a href="/games/wolf/">Wolf</a></li><li><a href="/games/nassau/">Nassau</a></li><li><a href="/games/skins/">Skins</a></li><li><a href="/games/vegas/">Vegas</a></li><li><a href="/games/bingo-bango-bongo/">Bingo Bango Bongo</a></li><li><a href="/games/snake/">Snake</a></li><li><a href="/games/#crazy-golf">Crazy golf &amp; backyard</a></li></ul></div>
+      <div><p class="fh">Improve &amp; gear</p><ul><li><a href="/get-better/">Get Better</a></li><li><a href="/get-better/putting-ladder-drill/">Putting ladder</a></li><li><a href="/which-club/">Which club?</a></li><li><a href="/practice-session-planner/">Practice planner</a></li><li><a href="/gear/">Gear &amp; Gifts</a></li><li><a href="/offers/">Gift Guide 2026</a></li><li><a href="/black-friday-golf-deals-2026/">Holiday golf deals</a></li></ul></div>
+      <div><p class="fh">Clubhouse</p><ul><li><a href="/clubhouse/">Talk golf</a></li><li><a href="/articles/">All guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/credits/">Photo credits</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy;2026 Crazy Golf Game. Published by Marketing Apes LLC. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
