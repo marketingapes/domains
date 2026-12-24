@@ -1,0 +1,307 @@
+{
+  "template_id": "swipe-base-v1",
+  "about": "The only things AI fills for a swipe-base page. Everything else (layout, motion, tracking, consent placement, no sticky bar) is fixed in template.html. v2 (Dec 14) adds layout, theme, motif, color_alt and the quiz and tiles focus objects; old rows render the same.",
+  "slots": {
+    "page_id": {
+      "required": true,
+      "max": 60,
+      "pattern": "^[a-z0-9-]+$",
+      "note": "unique, lower-case, also the folder name"
+    },
+    "parent_page_id": {
+      "required": false,
+      "max": 60,
+      "note": "the design this one learned from (empty for the first)"
+    },
+    "hypothesis": {
+      "required": false,
+      "max": 240,
+      "note": "one sentence: what this version changes and why, from the last page's numbers"
+    },
+    "status": {
+      "required": true,
+      "enum": [
+        "preview",
+        "live"
+      ],
+      "note": "live is refused by fill.mjs without --allow-live (Kyle's yes)"
+    },
+    "domain": {
+      "required": true,
+      "max": 80
+    },
+    "path": {
+      "required": true,
+      "max": 120,
+      "pattern": "^/"
+    },
+    "campaign_id": {
+      "required": true,
+      "max": 60
+    },
+    "tenant_id": {
+      "required": false,
+      "max": 40
+    },
+    "claim_type": {
+      "required": true,
+      "max": 40,
+      "note": "e.g. Car Accident, SSDI"
+    },
+    "brand_name": {
+      "required": true,
+      "max": 40,
+      "note": "firm pages: the firm's own name"
+    },
+    "logo_url": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)"
+    },
+    "color_bg": {
+      "required": true,
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "color_accent": {
+      "required": true,
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "color_ink": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#f4f7fb"
+    },
+    "color_on_accent": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#061018"
+    },
+    "color_alt": {
+      "required": false,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "note": "second color for the glow motif (defaults to accent)"
+    },
+    "layout": {
+      "required": false,
+      "enum": [
+        "stack",
+        "split",
+        "poster"
+      ],
+      "default": "stack",
+      "note": "stack: one centered column everywhere. split: desktop puts the copy left and the focused object right. poster: oversized headline (desktop: headline left). Mobile is always one column."
+    },
+    "theme": {
+      "required": false,
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "default": "dark",
+      "note": "light: set a light color_bg and a dark color_ink"
+    },
+    "motif": {
+      "required": false,
+      "enum": [
+        "none",
+        "grid",
+        "rings",
+        "dots",
+        "stripes",
+        "glow"
+      ],
+      "default": "none",
+      "note": "background art drawn in CSS (no images)"
+    },
+    "kicker": {
+      "required": true,
+      "max": 40
+    },
+    "headline": {
+      "required": true,
+      "max": 70
+    },
+    "subhead": {
+      "required": true,
+      "max": 150
+    },
+    "focus_object": {
+      "required": true,
+      "enum": [
+        "form",
+        "phone_chat",
+        "episode",
+        "quiz",
+        "tiles"
+      ]
+    },
+    "form_fields": {
+      "required": false,
+      "list_of": [
+        "firm",
+        "name",
+        "phone",
+        "email",
+        "claim_types",
+        "states",
+        "request",
+        "plan"
+      ],
+      "default": [
+        "name",
+        "phone",
+        "email",
+        "request"
+      ],
+      "note": "firm, claim_types and states are for firm opt-in pages"
+    },
+    "cta_label": {
+      "required": true,
+      "max": 28
+    },
+    "cta_href": {
+      "required": false,
+      "max": 300,
+      "note": "phone_chat: where the phone's button goes (disabled in preview). episode: the booking page (required)"
+    },
+    "chat_title": {
+      "required": false,
+      "max": 30,
+      "note": "phone_chat only: name at the top of the phone"
+    },
+    "chat_lines": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "who": [
+          "them",
+          "you"
+        ],
+        "text_max": 90
+      }
+    },
+    "episode_url": {
+      "required": false,
+      "max": 300,
+      "pattern": "^https://",
+      "note": "episode only: where the play button goes (the episode, or the show's channel until the episode link is known)"
+    },
+    "episode_youtube_id": {
+      "required": false,
+      "pattern": "^[A-Za-z0-9_-]{11}$",
+      "note": "episode only: when set, tapping play loads the video in the page (youtube-nocookie)"
+    },
+    "episode_show": {
+      "required": false,
+      "max": 50,
+      "note": "episode only: the show's name"
+    },
+    "episode_title": {
+      "required": false,
+      "max": 90,
+      "note": "episode only: the episode's name or a one-line hook"
+    },
+    "episode_image": {
+      "required": false,
+      "max": 300,
+      "pattern": "^(https://|/)",
+      "note": "episode only: poster image; without it the card uses the brand colors"
+    },
+    "offer_price": {
+      "required": false,
+      "max": 60,
+      "note": "shown as a badge under the CTA; keep in sync with the blast"
+    },
+    "firm_name": {
+      "required": false,
+      "max": 60,
+      "note": "named first in consent, Marketing Apes second"
+    },
+    "consent_text": {
+      "required": false,
+      "max": 900,
+      "note": "required when focus_object is form; use approved wording; {firm} is replaced by firm_name"
+    },
+    "consent_version": {
+      "required": false,
+      "max": 40
+    },
+    "success_text": {
+      "required": false,
+      "max": 160
+    },
+    "webhook_url": {
+      "required": false,
+      "pattern": "^https://",
+      "note": "used only when status is live"
+    },
+    "screens": {
+      "required": true,
+      "min_items": 1,
+      "max_items": 4,
+      "item": {
+        "title_max": 60,
+        "body_max": 220,
+        "points_max_items": 4,
+        "point_max": 70,
+        "link_label_max": 30,
+        "link_href_pattern": "^https://"
+      }
+    },
+    "legal_text": {
+      "required": true,
+      "max": 600
+    },
+    "request_type": {
+      "required": false,
+      "max": 40,
+      "pattern": "^[a-z0-9_]+$",
+      "default": "web_inquiry",
+      "note": "sent with the form, e.g. firm_network_optin"
+    },
+    "plan_options": {
+      "required": false,
+      "max_items": 3,
+      "item_max": 60,
+      "note": "choices for the plan field, first is preselected"
+    },
+    "quiz_question": {
+      "required": false,
+      "max": 90,
+      "note": "quiz only: one question answered in one tap"
+    },
+    "quiz_options": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "label_max": 40,
+        "result_max": 140
+      },
+      "note": "quiz only: 2-4 answers; each shows its result line, then the form (if form_fields) or the CTA"
+    },
+    "tiles": {
+      "required": false,
+      "max_items": 4,
+      "item": {
+        "title_max": 34,
+        "text_max": 90,
+        "tag_max": 18
+      },
+      "note": "tiles only: 2-4 cards above the CTA"
+    },
+    "firm_placeholder": {
+      "required": false,
+      "max": 40,
+      "note": "placeholder of the firm field, e.g. Agency name, Clinic name (default Firm name)"
+    },
+    "request_placeholder": {
+      "required": false,
+      "max": 60,
+      "note": "placeholder of the request field (default What happened? (optional))"
+    }
+  },
+  "copy_rules": [
+    "Do not call people leads in visible copy (fill.mjs refuses the word).",
+    "No sticky or fixed bottom bar: the template has none and nothing in a slot can add one (all slots are escaped text)."
+  ]
+}

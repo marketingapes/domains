@@ -1,0 +1,59 @@
+{
+ "page_id": "tnd-opt-a-how-urgent",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Answers \"how urgent is this?\" in one tap; the plain-answer gap Zocdoc leaves.",
+ "status": "preview",
+ "domain": "thenearestdentists.com",
+ "path": "/options/a-how-urgent/",
+ "campaign_id": "TND-OPTIONS-20261214",
+ "tenant_id": "tnd",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "dots",
+ "brand_name": "The Nearest Dentists",
+ "color_bg": "#0f3b3a",
+ "color_accent": "#5eead4",
+ "color_ink": "#effbf9",
+ "color_on_accent": "#032421",
+ "claim_type": "Dental",
+ "request_type": "optin",
+ "legal_text": "The Nearest Dentists is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Tooth trouble?",
+ "headline": "How urgent is it? One tap.",
+ "subhead": "A plain guide, not a diagnosis. If you are unsure, call a dentist.",
+ "focus_object": "quiz",
+ "quiz_question": "What is going on?",
+ "cta_label": "Email me the guide",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Swelling and fever",
+   "result": "Can be serious. Call a dentist today, or urgent care if you cannot reach one."
+  },
+  {
+   "label": "Pain that keeps me up",
+   "result": "Book the soonest visit you can this week."
+  },
+  {
+   "label": "Chipped, no pain",
+   "result": "Usually not an emergency. Book a visit and avoid chewing on it."
+  },
+  {
+   "label": "Just a checkup",
+   "result": "Book any time that suits you."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Not medical advice",
+   "body": "This guide is general information. A dentist decides what you need.",
+   "points": []
+  }
+ ],
+ "firm_placeholder": "Practice name",
+ "consent_text": "By tapping Email me the guide, you agree The Nearest Dentists (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

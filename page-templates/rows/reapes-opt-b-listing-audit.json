@@ -1,0 +1,42 @@
+{
+ "page_id": "reapes-opt-b-listing-audit",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Free listing-ad audit request (the domain-hours opt-in idea).",
+ "status": "preview",
+ "domain": "realestateapes.com",
+ "path": "/options/b-listing-audit/",
+ "campaign_id": "REAPES-OPTIONS-20261214",
+ "tenant_id": "reapes",
+ "layout": "stack",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Real Estate Apes",
+ "color_bg": "#fbf7ee",
+ "color_accent": "#b7791f",
+ "color_ink": "#1d1609",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Real Estate Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free listing-ad audit",
+ "headline": "Is your listing ad bringing calls?",
+ "subhead": "Send one listing. I reply with what I would change in the ad, the page and the follow-up.",
+ "focus_object": "form",
+ "form_fields": [
+  "name",
+  "email",
+  "request"
+ ],
+ "request_placeholder": "Listing link or address",
+ "cta_label": "Audit my listing",
+ "screens": [
+  {
+   "title": "What you get",
+   "body": "Three changes, in order, for the ad, the page and the first call.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Audit my listing, you agree Real Estate Apes (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

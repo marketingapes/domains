@@ -1,0 +1,59 @@
+{
+ "page_id": "leadapes-opt-a-not-shared",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Exclusive, AI-qualified customers vs shared marketplace bids.",
+ "status": "preview",
+ "domain": "leadapes.com",
+ "path": "/options/a-not-shared/",
+ "campaign_id": "LEADAPES-OPTIONS-20261214",
+ "tenant_id": "leadapes",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "grid",
+ "brand_name": "Lead Apes",
+ "color_bg": "#070e0c",
+ "color_accent": "#9cff57",
+ "color_ink": "#effaf0",
+ "color_on_accent": "#0d1a05",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Lead Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Customers, not reports",
+ "headline": "People who want your service, sent only to you.",
+ "subhead": "Ads bring them in. AI calls each one and checks they fit before you get them.",
+ "focus_object": "tiles",
+ "cta_label": "Book a demo",
+ "cta_href": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ35HEJD3u5IvfkqIdNIxs8gt_qeOpLfLCdcoP7dEpSqxR2wdz6rYzhOwW2lEmP2qP_L3TrwWxCK?gv=true",
+ "tiles": [
+  {
+   "tag": "Only you",
+   "title": "Not shared",
+   "text": "No bidding against five other businesses."
+  },
+  {
+   "tag": "Checked",
+   "title": "AI qualified",
+   "text": "Each person gets a call before handoff."
+  },
+  {
+   "tag": "Clear",
+   "title": "One number",
+   "text": "You see cost per qualified person."
+  }
+ ],
+ "screens": [
+  {
+   "title": "How it works",
+   "body": "Campaign, page, AI call, handoff. The same path runs my legal network.",
+   "points": [
+    "Campaign",
+    "Page",
+    "AI call",
+    "Handoff"
+   ]
+  }
+ ],
+ "firm_placeholder": "Business name",
+ "form_fields": []
+}

@@ -1,0 +1,53 @@
+{
+ "page_id": "bhs-opt-b-gag-gift",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Gag-gift angle: a page people send to a friend.",
+ "status": "preview",
+ "domain": "buttholesause.com",
+ "path": "/options/b-gag-gift/",
+ "campaign_id": "BHS-OPTIONS-20261214",
+ "tenant_id": "bhs",
+ "layout": "split",
+ "theme": "light",
+ "motif": "dots",
+ "brand_name": "Butthole Sause",
+ "color_bg": "#fff6ef",
+ "color_accent": "#c2410c",
+ "color_ink": "#2b0f05",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Hot sauce",
+ "request_type": "optin",
+ "legal_text": "Butthole Sause is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "The gift they will talk about",
+ "headline": "The hot sauce gift with the name they will not forget.",
+ "subhead": "Pick who it is for. Get told when the first bottles drop.",
+ "focus_object": "tiles",
+ "cta_label": "Tell me when it drops",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "For",
+   "title": "The \"not that hot\" friend",
+   "text": ""
+  },
+  {
+   "tag": "For",
+   "title": "White elephant",
+   "text": ""
+  },
+  {
+   "tag": "For",
+   "title": "Your dad",
+   "text": ""
+  }
+ ],
+ "screens": [
+  {
+   "title": "Coming soon",
+   "body": "Kyle decides what this site becomes. This is one idea.",
+   "points": []
+  }
+ ],
+ "form_fields": []
+}

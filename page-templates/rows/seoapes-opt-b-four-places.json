@@ -1,0 +1,59 @@
+{
+ "page_id": "seoapes-opt-b-four-places",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Four places customers look, as cards, plus the free check.",
+ "status": "preview",
+ "domain": "seoapes.com",
+ "path": "/options/b-four-places/",
+ "campaign_id": "SEOAPES-OPTIONS-20261214",
+ "tenant_id": "seoapes",
+ "layout": "split",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "SEO Apes",
+ "color_bg": "#f5f7ff",
+ "color_accent": "#3b5bdb",
+ "color_ink": "#0e1630",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "SEO Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "SEO Apes",
+ "headline": "Be found where people look now.",
+ "subhead": "Search is Google, Maps, reviews and AI answers. I check all four for you, free.",
+ "focus_object": "tiles",
+ "cta_label": "Get my free check",
+ "cta_href": null,
+ "tiles": [
+  {
+   "tag": "1",
+   "title": "Google",
+   "text": "Your pages for the jobs you want."
+  },
+  {
+   "tag": "2",
+   "title": "Maps",
+   "text": "Your listing and hours."
+  },
+  {
+   "tag": "3",
+   "title": "Reviews",
+   "text": "What people say, and replies."
+  },
+  {
+   "tag": "4",
+   "title": "AI answers",
+   "text": "Whether AI names you."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Then the fix",
+   "body": "If you want help, SEO Apes fixes the gaps as a Marketing Apes service.",
+   "points": []
+  }
+ ],
+ "firm_placeholder": "Business name",
+ "form_fields": []
+}

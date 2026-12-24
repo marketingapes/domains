@@ -1,0 +1,42 @@
+{
+ "page_id": "leadapes-opt-b-demo-ask",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Short demo request with the AI call shown as the proof.",
+ "status": "preview",
+ "domain": "leadapes.com",
+ "path": "/options/b-demo-ask/",
+ "campaign_id": "LEADAPES-OPTIONS-20261214",
+ "tenant_id": "leadapes",
+ "layout": "stack",
+ "theme": "light",
+ "motif": "none",
+ "brand_name": "Lead Apes",
+ "color_bg": "#f6fbf3",
+ "color_accent": "#1d7a24",
+ "color_ink": "#0b1a0d",
+ "color_on_accent": "#ffffff",
+ "claim_type": "Agency service",
+ "request_type": "agency_inquiry",
+ "legal_text": "Lead Apes is a Marketing Apes LLC service, 2020 Monte Vista Drive, Vista, CA 92084. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Free demo",
+ "headline": "See how AI qualifies every inquiry.",
+ "subhead": "Tell me your business. I show you the page, the call and the handoff for it.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "cta_label": "Request a demo",
+ "screens": [
+  {
+   "title": "What you get on the demo",
+   "body": "Your page, your call script and where each person goes.",
+   "points": []
+  }
+ ],
+ "firm_placeholder": "Business name",
+ "consent_text": "By tapping Request a demo, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

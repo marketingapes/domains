@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Copperline Injury Law (demo firm) · Talk to Sofia</title>
+<meta name="description" content="Live demo: hear Sofia, an AI intake assistant, prequalify a car accident caller for a made-up firm.">
+<style>
+:root{--bg:#0b1726;--bg2:#10213a;--line:#24385a;--ink:#f4efe9;--mute:#a9b4c4;--cu:#d0814a;--cu2:#f0a56d;--on:#1b0e05}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cu2)}
+.ribbon{position:fixed;inset:0 0 auto 0;z-index:6;background:linear-gradient(180deg,var(--bg) 60%,transparent);padding:10px 60px 14px;text-align:center;font-size:12px;color:var(--mute)}
+.ribbon b{color:var(--cu2);letter-spacing:.08em;text-transform:uppercase;font-size:11px;border:1px solid var(--cu);border-radius:99px;padding:2px 8px;margin-right:6px}
+.fs{position:fixed;top:8px;right:10px;z-index:7;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.rail{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}
+.rail button{width:6px;height:18px;border-radius:6px;border:0;padding:0;background:var(--line);cursor:pointer}
+.rail button.on{height:28px;background:var(--cu)}
+.snap{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:64px 20px 32px;text-align:center}
+.in{width:100%;max-width:520px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--cu2),var(--cu));display:grid;place-items:center;font-style:normal;color:var(--on);font-size:16px}
+.logo small{display:block;font-weight:500;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(26px,6.6vw,42px);line-height:1.06;margin:10px 0 6px;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;color:var(--cu2)}
+h2{font-size:clamp(24px,6vw,36px);line-height:1.1;margin:0 0 12px}
+.lede{color:#d6dce6;margin:0 auto 14px;max-width:30em}
+/* the one focused object: the phone with Sofia inside */
+.phone{position:relative;width:min(300px,78vw,calc(48vh*9/17),calc(48dvh*9/17));min-width:220px;aspect-ratio:9/17;margin:6px auto 14px;border-radius:38px;border:8px solid #1d2c44;background:#06101c;box-shadow:0 30px 80px -30px #000,0 0 0 1px #33496e inset;overflow:hidden}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.phone .shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(180deg,transparent,#06101cee 45%)}
+.phone .who{position:absolute;top:14px;left:0;right:0;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
+.phone .who b{display:block;font-size:18px}
+.phone .state{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#0008;font-size:11px}
+.phone .state.live{background:var(--cu);color:var(--on);font-weight:700}
+.log{position:absolute;inset:auto 10px 10px 10px;max-height:52%;overflow-y:auto;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:13px;line-height:1.35;scrollbar-width:none}
+.log::-webkit-scrollbar{display:none}
+.log p{margin:0;padding:7px 10px;border-radius:12px;max-width:88%}
+.log .s{background:#1c3152;align-self:flex-start}
+.log .c{background:var(--cu);color:var(--on);align-self:flex-end}
+.log .n{background:transparent;color:var(--mute);font-size:12px;align-self:center;text-align:center}
+.type{position:absolute;inset:auto 8px 8px 8px;display:none;gap:6px}
+.type input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b1726;color:var(--ink);font:inherit;font-size:14px}
+.type button{padding:0 12px;border-radius:12px;border:0;background:var(--cu);color:var(--on);font-weight:700}
+.phone.typing .type{display:flex}
+.phone.typing .log{bottom:58px}
+.btn{display:block;width:100%;max-width:340px;margin:8px auto 0;padding:15px 18px;border-radius:14px;border:0;background:var(--cu);color:var(--on);font:700 17px system-ui;cursor:pointer;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.stop{background:#c0392b;color:#fff}
+.btn[hidden]{display:none}
+.row{display:flex;gap:8px;max-width:340px;margin:0 auto}
+.row .btn{margin-top:8px;font-size:15px;padding:13px 10px}
+.note{font-size:12px;color:var(--mute);margin:10px auto 0;max-width:30em}
+.steps{list-style:none;padding:0;margin:14px auto;max-width:420px;text-align:left;counter-reset:s}
+.steps li{counter-increment:s;padding:11px 12px 11px 46px;position:relative;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg2)}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--cu);color:var(--on);font-weight:800;font-size:13px;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px;margin:14px auto;text-align:left}
+.two div{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px}
+.two b{color:var(--cu2)}
+footer{font-size:12px;color:var(--mute);max-width:520px;margin:18px auto 0}
+@media(min-width:900px){.snap{padding-top:72px}}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>Demo</b>Copperline Injury Law is a made-up firm. Nothing you say is sent to any law firm.</div>
+<button class="fs" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<nav class="rail" id="rail" aria-label="Screens"></nav>
+
+<section class="snap" id="s1">
+  <div class="in">
+    <div class="logo"><i>C</i><span>Copperline Injury Law<small>Car accident claims</small></span></div>
+    <h1>Hurt in a car accident? <em>Tell Sofia what happened.</em></h1>
+    <p class="lede">She'll listen, ask a few questions, and see if the firm can help. Takes about two minutes.</p>
+    <div class="phone" id="phone">
+      <img src="sofia.jpg" alt="" decoding="async" fetchpriority="high">
+      <div class="shade"></div>
+      <div class="who">Copperline intake<b>Sofia</b><span class="state" id="state">AI assistant · ready</span></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="type" id="typeForm"><input id="typeIn" autocomplete="off" placeholder="Type to Sofia" aria-label="Type to Sofia"><button>Send</button></form>
+    </div>
+    <button class="btn" id="talk">Talk to Sofia</button>
+    <button class="btn stop" id="end" hidden>End conversation</button>
+    <div class="row">
+      <button class="btn ghost" id="typeBtn">Type instead</button>
+      <a class="btn ghost" href="tel:+16195391455">Call (619) 539-1455</a>
+    </div>
+    <p class="note">Sofia is an AI assistant, not a lawyer. Conversations are recorded and processed by our AI voice provider. In an emergency, call 911.</p>
+  </div>
+</section>
+
+<section class="snap" id="s2">
+  <div class="in">
+    <h2>How Sofia <em>prequalifies</em></h2>
+    <p class="lede">The caller talks first. Sofia listens, never re-asks what she's heard, and only fills the gaps.</p>
+    <ol class="steps">
+      <li>What happened, in their own words</li>
+      <li>Hurt in a vehicle accident, and roughly when</li>
+      <li>Medical care: ER, ambulance, urgent care or a doctor</li>
+      <li>Where it happened, and who was at fault</li>
+      <li>Already has a lawyer for this?</li>
+      <li>Name, then a clear yes to share it with the firm</li>
+    </ol>
+    <a class="btn" href="#s1">Try it now</a>
+  </div>
+</section>
+
+<section class="snap" id="s3">
+  <div class="in">
+    <h2>Then she <em>closes</em></h2>
+    <p class="lede">On a live campaign, a qualified caller goes to your firm one of two ways.</p>
+    <div class="two">
+      <div><b>Live transfer.</b> Sofia hands the caller to your intake line with a short announcement: their name and what happened.</div>
+      <div><b>Confirm text.</b> Outside your hours, they get a text to confirm their details, and only then do they go to your firm.</div>
+    </div>
+    <p class="note">On this demo, Sofia stops at that point and says so. No transfer, no text, nothing saved as a case.</p>
+    <a class="btn" href="#s1">Try it now</a>
+  </div>
+</section>
+
+<section class="snap" id="s4">
+  <div class="in">
+    <h2>Want Sofia <em>on your firm's line?</em></h2>
+    <p class="lede">Your name, your intake rules, your transfer number. Built and run by Law Firm Marketing Apes.</p>
+    <a class="btn" href="https://lawfirmmarketingapes.com/contact.html">Talk to us about your firm</a>
+    <a class="btn ghost" href="../campaign/">See the sample campaign</a>
+    <a class="btn ghost" href="#s1">Back to the demo</a>
+    <footer>This page is a demo by Law Firm Marketing Apes, a marketing company, not a law firm. Copperline Injury Law is fictional; any resemblance to a real firm is a coincidence. Nothing here is legal advice or creates an attorney-client relationship. © 2026 Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084.</footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var KEY='28268245-4ca4-4fc2-8d3d-4d77a0d4c55b';           // Vapi public (browser) key
+  var ASSISTANT='41ff06ca-b9d4-419a-882a-29c3650e08b1';     // DEMO Sofia - Copperline (fake firm): no transfer, text or webhook
+  var $=function(id){return document.getElementById(id)};
+  var log=$('log'), state=$('state'), phone=$('phone'), talk=$('talk'), end=$('end');
+  function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+  function setState(t,live){state.textContent=t;state.className='state'+(live?' live':'')}
+
+  // swipe rail + full screen
+  var secs=[].slice.call(document.querySelectorAll('.snap')), rail=$('rail');
+  secs.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Screen '+(i+1));b.onclick=function(){s.scrollIntoView({behavior:'smooth'})};rail.appendChild(b)});
+  var dots=[].slice.call(rail.children);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);dots.forEach(function(d,j){d.classList.toggle('on',i===j)})}})},{threshold:.55});
+  secs.forEach(function(s){io.observe(s)});
+  $('fs').onclick=function(){var d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(function(){});else if(document.exitFullscreen)document.exitFullscreen()};
+  if(!document.documentElement.requestFullscreen)$('fs').hidden=true;
+
+  // talk in the browser (Vapi Web SDK)
+  var vapi=null, mod=null, partial=null;
+  function sdk(){if(!mod)mod=import('https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.7.0/+esm').catch(function(){mod=null});return mod}
+  talk.addEventListener('pointerenter',sdk,{once:true});
+  talk.onclick=async function(){
+    talk.disabled=true;setState('Connecting…');log.innerHTML='';phone.classList.remove('typing');
+    try{
+      var m=await sdk();var V=(m.default&&m.default.default)||m.default;
+      if(!vapi){vapi=new V(KEY);
+        vapi.on('call-start',function(){setState('Listening',true);talk.hidden=true;end.hidden=false});
+        vapi.on('call-end',function(){setState('Call ended');talk.hidden=false;talk.disabled=false;end.hidden=true;say('n','Demo finished. Nothing was sent to any firm.')});
+        vapi.on('speech-start',function(){setState('Sofia is talking',true)});
+        vapi.on('speech-end',function(){setState('Listening',true)});
+        vapi.on('message',function(msg){if(msg.type!=='transcript')return;var cls=msg.role==='assistant'?'s':'c';
+          if(msg.transcriptType==='partial'){if(!partial||partial.className!==cls)partial=say(cls,msg.transcript);else partial.textContent=msg.transcript;log.scrollTop=log.scrollHeight}
+          else{if(partial&&partial.className===cls){partial.textContent=msg.transcript;partial=null}else say(cls,msg.transcript)}});
+        vapi.on('error',function(){setState('Something went wrong');talk.hidden=false;talk.disabled=false;end.hidden=true;say('n','Voice could not start here. Try "Type instead" or call the demo line.')});
+      }
+      await vapi.start(ASSISTANT);
+    }catch(e){setState('Mic or connection blocked');talk.disabled=false;say('n','Voice could not start. Allow the microphone, or try "Type instead".')}
+  };
+  end.onclick=function(){if(vapi)vapi.stop()};
+
+  // type to Sofia (Vapi web chat), same assistant
+  var sid=null, busy=false, opened=false;
+  $('typeBtn').onclick=function(){phone.classList.add('typing');if(!opened){opened=true;log.innerHTML='';say('s',"Hi, I'm Sofia, the AI assistant for Copperline Injury Law. This is a demo. Tell me what happened, in your own words.")}$('typeIn').focus()};
+  $('typeForm').onsubmit=function(ev){ev.preventDefault();var t=$('typeIn').value.trim();if(!t||busy)return;$('typeIn').value='';say('c',t);busy=true;setState('Sofia is typing…',true);
+    var body={assistantId:ASSISTANT,input:t};if(sid)body.sessionId=sid;
+    fetch('https://api.vapi.ai/chat/web',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(d){if(d.sessionId)sid=d.sessionId;(d.output||[]).forEach(function(o){if(o.role==='assistant'&&o.content)say('s',o.content)});setState('AI assistant · ready')})
+      .catch(function(){say('n','Chat is not answering right now. Try voice or call the demo line.');setState('AI assistant · ready')})
+      .finally(function(){busy=false})};
+})();
+</script>
+</body>
+</html>

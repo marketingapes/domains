@@ -1,0 +1,52 @@
+{
+ "page_id": "ma-opt-c-watch-build",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Invite agencies to watch AI build a campaign live (the Wednesday demo), with a short sign-up.",
+ "status": "preview",
+ "domain": "marketingapes.com",
+ "path": "/options/c-watch-build/",
+ "campaign_id": "MA-OPTIONS-20261214",
+ "tenant_id": "ma",
+ "layout": "stack",
+ "theme": "light",
+ "motif": "grid",
+ "brand_name": "Marketing Apes",
+ "color_bg": "#fbf8ef",
+ "color_accent": "#1d1d1f",
+ "color_ink": "#17150c",
+ "color_on_accent": "#ffd23f",
+ "claim_type": "Agency partner",
+ "request_type": "agency_inquiry",
+ "legal_text": "Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. White-label AI Optimization and AI System builds. Results are not guaranteed. © 2026 Marketing Apes LLC",
+ "kicker": "Live demo for agencies",
+ "headline": "Watch AI build a client campaign, live.",
+ "subhead": "One Gorilla + AI builds a page, tracking and AI intake on a call. Save a seat and bring a client idea.",
+ "focus_object": "form",
+ "form_fields": [
+  "firm",
+  "name",
+  "email"
+ ],
+ "cta_label": "Save my seat",
+ "screens": [
+  {
+   "title": "What you will see",
+   "body": "A swipe page, the tracking, the AI intake line and the reporting screen built in one session.",
+   "points": [
+    "Page",
+    "Tracking",
+    "AI intake",
+    "Reporting"
+   ]
+  },
+  {
+   "title": "Then what",
+   "body": "If it fits your agency, we talk white-label terms. If not, you still keep the notes.",
+   "points": []
+  }
+ ],
+ "firm_placeholder": "Agency name",
+ "consent_text": "By tapping Save my seat, you agree that Marketing Apes LLC may contact you by email, phone and text about your request. Message and data rates may apply. Reply STOP to stop texts. Asking is free and does not commit your firm to buy anything.",
+ "consent_version": "b2b-contact-v1-DRAFT"
+}

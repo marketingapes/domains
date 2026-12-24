@@ -1,0 +1,67 @@
+{
+ "page_id": "sliq-opt-a-age-first",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "One tap on age range, then name and phone; the consent and button match the live page.",
+ "status": "preview",
+ "domain": "smartlifeinsurancequote.com",
+ "path": "/options/a-age-first/",
+ "campaign_id": "SLIQ-OPTIONS-20261214",
+ "tenant_id": "sliq",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "none",
+ "brand_name": "SmartLife Insurance Quote",
+ "color_bg": "#061b38",
+ "color_accent": "#ffcf4a",
+ "color_ink": "#f4f7fb",
+ "color_on_accent": "#1c1400",
+ "claim_type": "Final expense",
+ "consent_text": "By clicking \"Get My Free Consultation,\" you agree that Smart Life Insurance Quote, operated by Marketing Apes LLC, and a licensed insurance agent may contact you at the number above by text message and by phone call, including calls from an AI assistant and automated technology, about life insurance options. Consent is not required to buy anything. Msg & data rates may apply. Reply STOP to opt out.",
+ "consent_version": "sliq-live-copy-dec14",
+ "legal_text": "Smart Life Insurance Quote is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. We are not an insurance company. A licensed agent gives quotes. Coverage, prices and approval depend on the insurer. © 2026 Marketing Apes LLC",
+ "kicker": "Final expense coverage",
+ "headline": "Cover your final costs, not your family.",
+ "subhead": "Tap your age. A licensed agent shows you options. Free, no obligation.",
+ "focus_object": "quiz",
+ "quiz_question": "How old are you?",
+ "cta_label": "Get My Free Consultation",
+ "form_fields": [
+  "name",
+  "phone"
+ ],
+ "quiz_options": [
+  {
+   "label": "50-59",
+   "result": "Plans for your age are often simple to qualify for. Add your name and phone."
+  },
+  {
+   "label": "60-69",
+   "result": "Many plans are built for your age. Add your name and phone and an agent shows you options."
+  },
+  {
+   "label": "70-79",
+   "result": "You can still get coverage. Add your name and phone and an agent checks what fits."
+  },
+  {
+   "label": "80-85",
+   "result": "Some plans take people up to 85. Add your name and phone to check."
+  }
+ ],
+ "screens": [
+  {
+   "title": "What final expense covers",
+   "body": "A small whole life policy for funeral costs and final bills, so your family is not left paying.",
+   "points": [
+    "Funeral costs",
+    "Final bills",
+    "Peace of mind"
+   ]
+  },
+  {
+   "title": "What happens next",
+   "body": "A licensed agent or our AI assistant calls you to go over options. You decide.",
+   "points": []
+  }
+ ]
+}

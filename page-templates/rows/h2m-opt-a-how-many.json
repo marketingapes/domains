@@ -1,0 +1,54 @@
+{
+ "page_id": "h2m-opt-a-how-many",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Headcount sets the timeline: one tap, then the calm plan by email.",
+ "status": "preview",
+ "domain": "hair2makeup.com",
+ "path": "/options/a-how-many/",
+ "campaign_id": "H2M-OPTIONS-20261214",
+ "tenant_id": "h2m",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "rings",
+ "brand_name": "Hair 2 Makeup",
+ "color_bg": "#111111",
+ "color_accent": "#f0abfc",
+ "color_ink": "#fbf6fb",
+ "color_on_accent": "#2a0a2c",
+ "claim_type": "Event beauty",
+ "request_type": "optin",
+ "legal_text": "Hair 2 Makeup is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Event hair + makeup",
+ "headline": "Big day coming? Plan the glam calmly.",
+ "subhead": "Tap how many people need hair and makeup. Get a timeline that works.",
+ "focus_object": "quiz",
+ "quiz_question": "How many need hair and makeup?",
+ "cta_label": "Email my timeline",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Just me",
+   "result": "Plan about 90 minutes, plus a trial a few weeks before."
+  },
+  {
+   "label": "2-4 people",
+   "result": "Plan 3-4 hours, or two artists to finish sooner."
+  },
+  {
+   "label": "5 or more",
+   "result": "Book two or more artists and start early; the person getting married goes last."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Calm by design",
+   "body": "A timeline, a checklist and what to ask your artist.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Email my timeline, you agree Hair 2 Makeup (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

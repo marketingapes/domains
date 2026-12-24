@@ -1,0 +1,54 @@
+{
+ "page_id": "bhs-opt-a-heat-check",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Heat-scale quiz that turns the name into the joke; email for the drop list.",
+ "status": "preview",
+ "domain": "buttholesause.com",
+ "path": "/options/a-heat-check/",
+ "campaign_id": "BHS-OPTIONS-20261214",
+ "tenant_id": "bhs",
+ "layout": "poster",
+ "theme": "dark",
+ "motif": "stripes",
+ "brand_name": "Butthole Sause",
+ "color_bg": "#1a0703",
+ "color_accent": "#ff5a1f",
+ "color_ink": "#fff4ec",
+ "color_on_accent": "#2a0900",
+ "claim_type": "Hot sauce",
+ "request_type": "optin",
+ "legal_text": "Butthole Sause is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Hot sauce. You were warned.",
+ "headline": "How much heat can you handle?",
+ "subhead": "Tap your level. We tell you what is coming and when.",
+ "focus_object": "quiz",
+ "quiz_question": "Your heat level?",
+ "cta_label": "Get on the drop list",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Mild, please",
+   "result": "Flavor first, burn second. You will like the first batch."
+  },
+  {
+   "label": "Bring it",
+   "result": "Good. Tomorrow-you may disagree."
+  },
+  {
+   "label": "No mercy",
+   "result": "We respect you. We are worried about you."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Coming soon",
+   "body": "Kyle decides what this site becomes. This is one idea.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Get on the drop list, you agree Butthole Sause (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

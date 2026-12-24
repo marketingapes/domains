@@ -1,0 +1,59 @@
+{
+ "page_id": "tbrew-opt-a-whats-for-dinner",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Start from the food: one tap gives a beer style to try with it.",
+ "status": "preview",
+ "domain": "tossedbrew.com",
+ "path": "/options/a-whats-for-dinner/",
+ "campaign_id": "TBREW-OPTIONS-20261214",
+ "tenant_id": "tbrew",
+ "layout": "split",
+ "theme": "dark",
+ "motif": "glow",
+ "brand_name": "Tossed Brew",
+ "color_bg": "#1c1206",
+ "color_accent": "#e8962e",
+ "color_ink": "#fbf3e6",
+ "color_on_accent": "#231300",
+ "claim_type": "Beer",
+ "request_type": "optin",
+ "legal_text": "Tossed Brew is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "color_alt": "#f5c76b",
+ "kicker": "Beer + food",
+ "headline": "What are you eating? We pick the beer.",
+ "subhead": "Tap your food. Get one style to try. Weekly pairing by email.",
+ "focus_object": "quiz",
+ "quiz_question": "What is for dinner?",
+ "cta_label": "Send weekly pairings",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "Pizza",
+   "result": "Try a crisp pilsner or an amber lager."
+  },
+  {
+   "label": "Tacos",
+   "result": "Try a Mexican-style lager or a light wheat beer."
+  },
+  {
+   "label": "BBQ",
+   "result": "Try a porter or a smoked beer."
+  },
+  {
+   "label": "Dessert",
+   "result": "Try a stout with chocolate, or a fruit beer with something light."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Drink responsibly",
+   "body": "For adults 21+ only.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Send weekly pairings, you agree Tossed Brew (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

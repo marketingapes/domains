@@ -1,0 +1,58 @@
+{
+ "page_id": "cgg-opt-a-group-size",
+ "template_id": "swipe-base-v1",
+ "parent_page_id": null,
+ "hypothesis": "Picks the game by how many are playing, rules emailed as a printable card.",
+ "status": "preview",
+ "domain": "crazygolfgame.com",
+ "path": "/options/a-group-size/",
+ "campaign_id": "CGG-OPTIONS-20261214",
+ "tenant_id": "cgg",
+ "layout": "stack",
+ "theme": "dark",
+ "motif": "rings",
+ "brand_name": "Crazy Golf Game",
+ "color_bg": "#0d1410",
+ "color_accent": "#a3e635",
+ "color_ink": "#f3f8ef",
+ "color_on_accent": "#142004",
+ "claim_type": "Golf games",
+ "request_type": "optin",
+ "legal_text": "Crazy Golf Game is operated by Marketing Apes LLC, 2020 Monte Vista Drive, Vista, CA 92084. Some links may earn a commission at no cost to you. Unsubscribe from emails anytime. © 2026 Marketing Apes LLC",
+ "kicker": "Golf side games",
+ "headline": "Pick tonight's golf game in one tap.",
+ "subhead": "Tell us how many are playing. Get the game and the rules card.",
+ "focus_object": "quiz",
+ "quiz_question": "How many are playing?",
+ "cta_label": "Email me the rules card",
+ "form_fields": [
+  "email"
+ ],
+ "quiz_options": [
+  {
+   "label": "2",
+   "result": "Match play or Nassau: front nine, back nine, total."
+  },
+  {
+   "label": "3",
+   "result": "Nines: 9 points a hole, split by score."
+  },
+  {
+   "label": "4",
+   "result": "Wolf: one player picks a partner each hole, or goes alone."
+  },
+  {
+   "label": "A crowd",
+   "result": "Skins: lowest score wins the hole; ties carry over."
+  }
+ ],
+ "screens": [
+  {
+   "title": "Rules in three lines",
+   "body": "Every card fits on a phone screen or a scorecard.",
+   "points": []
+  }
+ ],
+ "consent_text": "By tapping Email me the rules card, you agree Crazy Golf Game (Marketing Apes LLC) may email you about this. Unsubscribe anytime. We don't sell your email.",
+ "consent_version": "email-optin-v1-DRAFT"
+}

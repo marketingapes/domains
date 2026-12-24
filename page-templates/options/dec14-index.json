@@ -1,0 +1,1162 @@
+[
+ {
+  "code": "lfma",
+  "domain": "lawfirmmarketingapes.com",
+  "group": "Money · law firms",
+  "competitor": {
+   "name": "Smith.ai (legal answering)",
+   "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+   "note": "\"Smart call handling built for lawyers\": answer, screen, book. CTA: free consultation.",
+   "beat": "They stop at the answered call. We tie marketing and intake to which inquiries signed, and the firm can hear the AI on screen one."
+  },
+  "options": [
+   {
+    "page_id": "lfma-opt-a-hear-it",
+    "letter": "a",
+    "why": "Hear the AI intake answer a caller on screen one, before any pitch.",
+    "angle": "Proof by demo (call-first)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "The demo line number is not set on this option (the LFMA page and registry show different numbers); pick the line before live.",
+     "realistic": "Yes: Sofia already runs Car Accident and SSDI intake; Perspective shows recordings and transcripts."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "lfma-opt-b-pick-pain",
+    "letter": "b",
+    "why": "One tap on what hurts most (cost, missed calls, follow-up, no feedback), then a short firm form.",
+    "angle": "Diagnose first (quiz)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Price is not on the page (setup vs monthly is still your call). B2B consent wording is a draft.",
+     "realistic": "Yes: every answer maps to something already running (Sofia, confirm text, LawRuler feedback for Glassman)."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   },
+   {
+    "page_id": "lfma-opt-c-two-doors",
+    "letter": "c",
+    "why": "Light, calm page that lets the firm pick: test the network, or have LFMA run its engine.",
+    "angle": "Choice of offer (plan picker)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Form is long for screen one (6 fields); on small phones the button sits low. B2B consent is a draft.",
+     "realistic": "Yes for both doors; network capacity by claim type and state must be checked before promising a state."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "ma",
+  "domain": "marketingapes.com",
+  "group": "Money · agencies (white label)",
+  "competitor": {
+   "name": "HighLevel",
+   "url": "https://www.gohighlevel.com/home-page-ver3",
+   "note": "14-day trial modal; \"Take your agency to the next level\". White-label pitch sits below the fold.",
+   "beat": "They sell software the agency must learn and run. We sell a working system (funnel + AI intake + reporting) under the agency name, run by us."
+  },
+  "options": [
+   {
+    "page_id": "ma-opt-a-your-name-on-it",
+    "letter": "a",
+    "why": "Shows the four parts an agency resells, each as a card, under the agency name.",
+    "angle": "What you resell (tiles)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "No price or margin for agencies yet; the homepage still pitches law firms.",
+     "realistic": "Yes: each card is a running part (swipe pages, Sofia, Perspective, BigQuery)."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "ma-opt-b-answer-as-you",
+    "letter": "b",
+    "why": "Shows the AI answering a client's caller in the agency's name: the most concrete resell moment.",
+    "angle": "Demo (phone)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "The example practice in the chat is made up for the demo; swap in a real client only with their OK.",
+     "realistic": "Yes for legal; other industries need a script per client (no live non-legal line yet)."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "ma-opt-c-watch-build",
+    "letter": "c",
+    "why": "Invite agencies to watch AI build a campaign live (the Wednesday demo), with a short sign-up.",
+    "angle": "Event sign-up (form)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Demo date and time are not on the page until you confirm them (11 AM PT Wednesday was suggested).",
+     "realistic": "Yes: a Google Meet demo; the form needs the signup pipe before it goes live."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "btl",
+  "domain": "besttortlawyers.com",
+  "group": "Money · mass tort + abuse network",
+  "competitor": {
+   "name": "Drugwatch case review",
+   "url": "https://drugwatch.com/case-review",
+   "note": "\"Learn Your Legal Options\": short form above the fold, phone in header.",
+   "beat": "One tap first (what happened), then Sofia talks it through; no form to fill before anyone listens."
+  },
+  "options": [
+   {
+    "page_id": "btl-opt-a-what-happened",
+    "letter": "a",
+    "why": "One tap on what happened (drug, product, abuse), a plain answer, then talk to Sofia.",
+    "angle": "Sort first (quiz to call)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "The call number is left off in preview; live needs the BTL Sofia line and the GTM container GTM-PHC7459M.",
+     "realistic": "Yes: Sofia already screens BTL calls; abuse claims need the firm list Sofia routes to (check before live)."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "btl-opt-b-talk-first",
+    "letter": "b",
+    "why": "Call-first: Sofia's conversation is the whole page, for people who would rather talk than type.",
+    "angle": "Call-first (phone)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "Same as option A: the live line and tags.",
+     "realistic": "Yes: this is how the BTL homepage already works today (Sofia call); this version adds the conversation preview."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "btl-opt-c-four-steps",
+    "letter": "c",
+    "why": "Explains the path in four cards (check, talk, match, decide) for people who want to know before they call.",
+    "angle": "Trust by process (tiles)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "No social proof (no reviews or results we can back yet).",
+     "realistic": "Yes: matches the confirm-text and live-transfer close already proven Dec 11."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "nil",
+  "domain": "nearestinjurylawyers.com",
+  "group": "Money · Car Accident + injury network",
+  "competitor": {
+   "name": "Morgan & Morgan car accident page",
+   "url": "https://forthepeople.com/caraccidentlawyer",
+   "note": "\"Car Accident Claims Made Easier\": 24/7 call + 6-field form.",
+   "beat": "One tap first (was anyone hurt?), then name and phone only, and the firm is named up front."
+  },
+  "options": [
+   {
+    "page_id": "nil-car-accident-az-v1",
+    "existing": true,
+    "why": "First page from the template. Baseline: form on screen 1, three short screens, Phillips named first.",
+    "angle": "Form (built Dec 13)",
+    "layout": "stack",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Built Dec 13; waits on your pick and consent sign-off.",
+     "realistic": "Yes: same consent and campaign as the tested confirm path."
+    }
+   },
+   {
+    "page_id": "nil-car-accident-az-v2-sofia",
+    "existing": true,
+    "why": "Same page as v1 with only the focused object changed: the phone with Sofia inside instead of the form. Compare people sent per visit once both have numbers.",
+    "angle": "Sofia phone (built Dec 13)",
+    "layout": "stack",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "Built Dec 13; waits on your pick and consent sign-off.",
+     "realistic": "Yes: same consent and campaign as the tested confirm path."
+    }
+   },
+   {
+    "page_id": "nil-opt-c-hurt-first",
+    "letter": "c",
+    "why": "Adds one tap (was anyone hurt?) before the same form; beats the 6-field forms competitors lead with.",
+    "angle": "One tap, then form (quiz)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "The quiz answer is sent as an extra field; the intake hook must accept it (or ignore it) before live.",
+     "realistic": "Yes: same consent, campaign and firm as v1; only the first tap is new."
+    },
+    "consent_version": "nil-swipe-v1-preview"
+   }
+  ]
+ },
+ {
+  "code": "dihac",
+  "domain": "doihaveaclaim.ai",
+  "group": "Money · free claim check (people side)",
+  "competitor": {
+   "name": "Atticus SSDI quiz",
+   "url": "https://try.atticus.com/ssd/disability-benefits",
+   "note": "\"Claim your free SSDI help today\" with Q1 \"Are you working right now?\" one tap in the hero.",
+   "beat": "Same one-tap start, but across claim types, with a plain result and Sofia to finish the check by voice."
+  },
+  "options": [
+   {
+    "page_id": "dihac-opt-a-any-claim",
+    "letter": "a",
+    "why": "One tap on what happened, across claim types; the result then asks for name and phone.",
+    "angle": "Many claims (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Car accident and product answers need routes to NIL and BTL in the hook; today the DIHAC hook is SSDI-shaped.",
+     "realistic": "Partly: SSDI and Car Accident lanes are live; product claims depend on BTL firm coverage."
+    },
+    "consent_version": "dihac-claim-consent-v1-2026-12-02"
+   },
+   {
+    "page_id": "dihac-opt-b-ssdi-one-tap",
+    "letter": "b",
+    "why": "Meets Atticus head-on for SSDI: one tap on \"are you working right now?\" in the hero.",
+    "angle": "SSDI head-to-head (quiz)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Ages line copies the live SSDI page; keep it only if the buyer rules still say 48-64.",
+     "realistic": "Yes: SSDI is the live DIHAC lane (Go Referral, Glassman)."
+    },
+    "consent_version": "dihac-claim-consent-v1-2026-12-02"
+   },
+   {
+    "page_id": "dihac-opt-c-three-checks",
+    "letter": "c",
+    "why": "Light page with the three checks as cards, for people who want to pick their own check.",
+    "angle": "Pick your check (tiles)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Cards do not link to their own checks yet (template has one button); live needs per-card links.",
+     "realistic": "Yes for SSDI; Car Accident check routes to NIL; product check needs BTL coverage."
+    },
+    "consent_version": "dihac-claim-consent-v1-2026-12-02"
+   }
+  ]
+ },
+ {
+  "code": "sliq",
+  "domain": "smartlifeinsurancequote.com",
+  "group": "Money · final expense insurance",
+  "competitor": {
+   "name": "Ethos final expense",
+   "url": "https://ethos.com/life/instant-whole-life-coverage",
+   "note": "\"Life Insurance for Final Expenses\": coverage amount, buy online, guaranteed acceptance.",
+   "beat": "Seniors who would rather talk get a person-like call right away; age first, one tap."
+  },
+  "options": [
+   {
+    "page_id": "sliq-opt-a-age-first",
+    "letter": "a",
+    "why": "One tap on age range, then name and phone; the consent and button match the live page.",
+    "angle": "Age first (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "No prices: Ethos and others show a price range; we need one from the partner before we can show it.",
+     "realistic": "Yes: same form path and consent as the live page (text + Sofia call)."
+    },
+    "consent_version": "sliq-live-copy-dec14"
+   },
+   {
+    "page_id": "sliq-opt-b-rather-talk",
+    "letter": "b",
+    "why": "For seniors who would rather talk than type: the phone is the page.",
+    "angle": "Call-first (phone)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "Needs the SmartLife call line (registry shows only a demo line).",
+     "realistic": "Yes once the line is set: Sofia already calls SmartLife form fills."
+    },
+    "consent_version": "sliq-live-copy-dec14"
+   },
+   {
+    "page_id": "sliq-opt-c-family-first",
+    "letter": "c",
+    "why": "Emotional angle (your family will not pay) with the plain two-field form on screen one.",
+    "angle": "Family angle (form)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "form",
+    "passes": {
+     "missing": "No price range and no exam rules on the page until the partner confirms them (Ethos shows both).",
+     "realistic": "Yes: same form and consent as live."
+    },
+    "consent_version": "sliq-live-copy-dec14"
+   }
+  ]
+ },
+ {
+  "code": "kg",
+  "domain": "kylegosselin.com",
+  "group": "Money · founder story",
+  "competitor": {
+   "name": "Neil Patel, About",
+   "url": "https://www.neilpatel.com/about/",
+   "note": "\"Who is Neil Patel?\" with press logos and a first-person CTA.",
+   "beat": "No press logos here; show the working system and the LOUDR episode instead."
+  },
+  "options": [
+   {
+    "page_id": "kg-opt-a-the-episode",
+    "letter": "a",
+    "why": "Lead with the LOUDR episode where Kyle tells the story, then a call booking.",
+    "angle": "Story by video (episode)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "episode",
+    "passes": {
+     "missing": "Episode link goes to the channel until the episode URL is known.",
+     "realistic": "Yes: story is in Kyle's words (memory, Sept-Oct); 20 years is stated by Kyle."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "kg-opt-b-two-doors",
+    "letter": "b",
+    "why": "Founder page that sends each visitor to the right door: firms to LFMA, agencies to MA.",
+    "angle": "Routing (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Clicks out to LFMA and MA are not counted yet (first-party collector planned).",
+     "realistic": "Yes: matches the brand map Kyle set Dec 13."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "kg-opt-c-weekly-notes",
+    "letter": "c",
+    "why": "Builds the list: one short weekly note from One Gorilla + AI, email only.",
+    "angle": "List building (email form)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Email consent wording is a draft; sends would go through SES with the suppression check.",
+     "realistic": "Yes: SES is verified for this domain."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "kylepractor",
+  "domain": "kylepractor.com",
+  "group": "Voice · Kyle",
+  "competitor": {
+   "name": "Marketing Examples (Harry Dry)",
+   "url": "https://marketingexamples.com/",
+   "note": "One-field signup that spells out each issue (\"3 examples, 2 copy tips, 1 tweet\").",
+   "beat": "Same clarity of format, but each issue is a tested AI play from a live system."
+  },
+  "options": [
+   {
+    "page_id": "kylepractor-opt-a-adjustment",
+    "letter": "a",
+    "why": "The Kylepractor joke made useful: \"your marketing is out of alignment\", one email field.",
+    "angle": "Voice + list (email form)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "form",
+    "passes": {
+     "missing": "No sample issue yet; Marketing Examples shows real examples before signup.",
+     "realistic": "Yes: SES is verified; notes come from the film room."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "kylepractor-opt-b-where-it-hurts",
+    "letter": "b",
+    "why": "Asks where it hurts (ads, follow-up, reporting, intake), gives the fix, then the email.",
+    "angle": "Diagnose (quiz)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Fix lines are general advice, not case studies.",
+     "realistic": "Yes."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "leadapes",
+  "domain": "leadapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "Thumbtack for pros",
+   "url": "https://www.thumbtack.com/pro",
+   "note": "\"We bring the right jobs.\" Marketplace demand, self-serve signup.",
+   "beat": "Customers that are only yours, each one called and qualified by AI before you get them."
+  },
+  "options": [
+   {
+    "page_id": "leadapes-opt-a-not-shared",
+    "letter": "a",
+    "why": "Exclusive, AI-qualified customers vs shared marketplace bids.",
+    "angle": "Exclusive vs shared (tiles)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "No price per qualified person yet; page phone is still the old Paraquat line (remove before live).",
+     "realistic": "Yes for legal; other industries need their own call script."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "leadapes-opt-b-demo-ask",
+    "letter": "b",
+    "why": "Short demo request with the AI call shown as the proof.",
+    "angle": "Demo request (form)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "B2B consent wording is a draft.",
+     "realistic": "Yes."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "seoapes",
+  "domain": "seoapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "LocaliQ SEO",
+   "url": "https://localiq.com/products/search-engine-optimization/",
+   "note": "Names AI-powered search in the hero; \"Ask us how it works\".",
+   "beat": "A free check sent by email: how the business shows up in Google and in AI answers, with the gaps."
+  },
+  "options": [
+   {
+    "page_id": "seoapes-opt-a-ask-ai",
+    "letter": "a",
+    "why": "Opens with the question owners now care about: does AI recommend you?",
+    "angle": "AI answers (quiz)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "The check is done by hand for now (no automated scanner).",
+     "realistic": "Yes at low volume."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   },
+   {
+    "page_id": "seoapes-opt-b-four-places",
+    "letter": "b",
+    "why": "Four places customers look, as cards, plus the free check.",
+    "angle": "Coverage (tiles)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Button has no destination until the check form is chosen.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "reapes",
+  "domain": "realestateapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "Real Geeks",
+   "url": "https://realgeeks.com/",
+   "note": "\"Stop Starting From Zero Every Month\": IDX site + CRM + AI tools; demo CTA.",
+   "beat": "Done for you: campaigns plus an AI that calls new inquiries back, so agents get appointments, not another tool."
+  },
+  "options": [
+   {
+    "page_id": "reapes-opt-a-call-back",
+    "letter": "a",
+    "why": "Shows the AI calling a new buyer inquiry back right away.",
+    "angle": "Speed to call (phone)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "No real estate call script exists yet; the address in the chat is a sample.",
+     "realistic": "Buildable on the same voice stack; not running today."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "reapes-opt-b-listing-audit",
+    "letter": "b",
+    "why": "Free listing-ad audit request (the domain-hours opt-in idea).",
+    "angle": "Free audit (form)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "DoorLoop affiliate fits property managers; not on this option.",
+     "realistic": "Yes by hand."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "dma",
+  "domain": "digitalmarketingapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "WebFX",
+   "url": "https://www.webfx.com/home/",
+   "note": "Big proof stats and \"Get My Free Proposal\".",
+   "beat": "We cannot match headcount; we sell speed and an open results screen from one operator plus AI."
+  },
+  "options": [
+   {
+    "page_id": "dma-opt-a-one-gorilla",
+    "letter": "a",
+    "why": "Owns the small-team angle: one operator plus AI, launched in days, results on one screen.",
+    "angle": "Small team + AI (tiles)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Domain is not pointing at Render yet (apex + www not verified).",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "dma-opt-b-which-first",
+    "letter": "b",
+    "why": "Asks what the owner wants first (calls, sales, time) and points to the first fix.",
+    "angle": "Goal first (quiz)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "B2B consent is a draft.",
+     "realistic": "Yes."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "dental",
+  "domain": "dentalmarketingapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "ProSites dental marketing",
+   "url": "https://www.prosites.com/dental-marketing/",
+   "note": "Dental-only, website plus marketing, \"Request a Demo\".",
+   "beat": "Sell booked new-patient visits: ads plus an AI that answers after-hours calls and books."
+  },
+  "options": [
+   {
+    "page_id": "dental-opt-a-after-hours",
+    "letter": "a",
+    "why": "The after-hours call is the pain: AI answers and books the cleaning.",
+    "angle": "After-hours (phone)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "phone_chat",
+    "passes": {
+     "missing": "Booking into a practice schedule needs a scheduler connection per practice.",
+     "realistic": "Answer + message is realistic now; direct booking needs integration."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "dental-opt-b-practice-audit",
+    "letter": "b",
+    "why": "Free practice ad audit, plain form.",
+    "angle": "Free audit (form)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Mail DKIM missing on this domain; fix before any reply goes out from it.",
+     "realistic": "Yes by hand."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "health",
+  "domain": "healthcaremarketingapes.com",
+  "group": "Marketing Apes · service site",
+  "competitor": {
+   "name": "Cardinal Digital Marketing",
+   "url": "https://cardinaldigitalmarketing.com/",
+   "note": "\"Performance marketing that drives outcomes\" for provider groups ready to hyperscale.",
+   "beat": "Serve the single clinics they skip: fast setup, AI patient intake, cost per booked patient on one page."
+  },
+  "options": [
+   {
+    "page_id": "health-opt-a-single-clinic",
+    "letter": "a",
+    "why": "Speaks to the single clinic the big healthcare agencies skip.",
+    "angle": "Small clinic (tiles)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Patient privacy rules (HIPAA) must be checked before any intake line handles health details.",
+     "realistic": "Ads and booking yes; health-detail intake needs a compliance review first."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "health-opt-b-free-audit",
+    "letter": "b",
+    "why": "Free clinic marketing audit with a short form.",
+    "angle": "Free audit (form)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "SPF + DKIM missing on this domain.",
+     "realistic": "Yes by hand."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "ri",
+  "domain": "researchinvestigation.com",
+  "group": "Under Marketing Apes",
+  "competitor": {
+   "name": "BBB consumer",
+   "url": "https://www.bbb.org/all/consumer",
+   "note": "Trusted name; business lookup box in the hero.",
+   "beat": "One plain red-flag checklist for a person, business, site or offer, swipeable on a phone."
+  },
+  "options": [
+   {
+    "page_id": "ri-opt-a-what-checking",
+    "letter": "a",
+    "why": "Asks what you are checking and gives the first red flags to look for, then emails the full list.",
+    "angle": "Checker (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "No affiliate placed (Surfshark fits a privacy guide page later).",
+     "realistic": "Yes: content and email only."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "ri-opt-b-red-flags",
+    "letter": "b",
+    "why": "Six-second scan: the four biggest red flags as cards.",
+    "angle": "Quick scan (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Checklist page itself does not exist yet.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "wiwc",
+  "domain": "whatisworkingcapital.com",
+  "group": "Under Marketing Apes",
+  "competitor": {
+   "name": "Swoop working capital calculator",
+   "url": "https://swoopfunding.com/us/business-loan-calculator/working-capital-calculator/",
+   "note": "Calculator in the first view, tied to a funding quote.",
+   "beat": "One tap and a plain verdict instead of a ratio, then options explained one per screen."
+  },
+  "options": [
+   {
+    "page_id": "wiwc-opt-a-one-question",
+    "letter": "a",
+    "why": "One plain question gives a verdict (healthy, tight, short) without a calculator.",
+    "angle": "Plain verdict (quiz)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "No funding partner joined yet (Lendio, Nav need sign-up; your call). Finance pages get a stricter AdSense review.",
+     "realistic": "Yes as content."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "wiwc-opt-b-explained",
+    "letter": "b",
+    "why": "Explains working capital in three cards for people who searched the question.",
+    "angle": "Explainer (tiles)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Check page link target not set.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "tnd",
+  "domain": "thenearestdentists.com",
+  "group": "Under Marketing Apes",
+  "competitor": {
+   "name": "Zocdoc dentists",
+   "url": "https://www.zocdoc.com/doctors/local-dentists",
+   "note": "\"Book Appointments With Local Dentists\" with location + insurance search.",
+   "beat": "We cannot out-book Zocdoc; we answer \"how urgent is this?\" plainly, then point to care."
+  },
+  "options": [
+   {
+    "page_id": "tnd-opt-a-how-urgent",
+    "letter": "a",
+    "why": "Answers \"how urgent is this?\" in one tap; the plain-answer gap Zocdoc leaves.",
+    "angle": "Urgency guide (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "No dentist directory data to show \"nearest\" yet; a dentist should review the guide lines before live.",
+     "realistic": "Content yes; directory no."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "tnd-opt-b-claim-listing",
+    "letter": "b",
+    "why": "B2B side: dentists claim a free listing, which feeds Dental Marketing Apes.",
+    "angle": "For dentists (form)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "Listings do not exist yet; Render domain not verified.",
+     "realistic": "Signup yes; directory is a build."
+    },
+    "consent_version": "b2b-contact-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "tnt",
+  "domain": "tonedntasty.com",
+  "group": "Consumer · traffic builder",
+  "competitor": {
+   "name": "Skinnytaste",
+   "url": "https://www.skinnytaste.com",
+   "note": "Subscribe bar and recipe card grid; no single offer up top.",
+   "beat": "One question about tonight, then a weekly dinner email, and interest tags that feed every other site."
+  },
+  "options": [
+   {
+    "page_id": "tnt-opt-a-tonight",
+    "letter": "a",
+    "why": "Asks what tonight needs (fast, protein, kids, new) and offers that dinner by email weekly.",
+    "angle": "Tonight first (quiz)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Signups must reach BigQuery with the interest tag (49 pages still post to an old hub; PR pending).",
+     "realistic": "Yes: GMass list stays on TNT."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "tnt-opt-b-pick-interests",
+    "letter": "b",
+    "why": "The network opt-in: tick what you are into (recipes, pets, coffee, golf, deals, beauty).",
+    "angle": "Network opt-in (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Tiles are not tickable yet (template shows cards; live needs checkboxes that write interest tags).",
+     "realistic": "Yes once the opt-in writes tags to BigQuery."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "fplb",
+  "domain": "forpetslikeblue.com",
+  "group": "Consumer · pets",
+  "competitor": {
+   "name": "The Farmer's Dog",
+   "url": "https://www.thefarmersdog.com",
+   "note": "\"More good years start here\", 50% off plan offer, ratings up top.",
+   "beat": "Neutral picks across brands, with the Dog Match quiz started in the hero."
+  },
+  "options": [
+   {
+    "page_id": "fplb-opt-a-dog-match",
+    "letter": "a",
+    "why": "Starts Dog Match in the hero with one tap on age, then sends to the full quiz.",
+    "angle": "Quiz start (quiz)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Amazon links use the TNT tag, so earnings cannot be split by site.",
+     "realistic": "Yes: Dog Match exists today."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "fplb-opt-b-senior-checklist",
+    "letter": "b",
+    "why": "Email opt-in with a senior-dog care checklist (the domain-hours offer).",
+    "angle": "Lead magnet (email form)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "form",
+    "passes": {
+     "missing": "The checklist itself needs to be written; a vet should review it.",
+     "realistic": "Yes."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "cgg",
+  "domain": "crazygolfgame.com",
+  "group": "Consumer · golf",
+  "competitor": {
+   "name": "Action Network golf games",
+   "url": "https://www.actionnetwork.com/golf/best-golf-gambling-games",
+   "note": "Long ranked article (Nassau, Skins, Wolf...); no CTA above the fold.",
+   "beat": "Pick by group size, one game per card, rules in three lines, printable."
+  },
+  "options": [
+   {
+    "page_id": "cgg-opt-a-group-size",
+    "letter": "a",
+    "why": "Picks the game by how many are playing, rules emailed as a printable card.",
+    "angle": "Game picker (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "AdSense turned down Oct 2; more original pages needed before review.",
+     "realistic": "Yes: content + golf affiliate links already joined."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "cgg-opt-b-game-cards",
+    "letter": "b",
+    "why": "Four classic games as cards with one-line rules.",
+    "angle": "Browse (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Printable cards not made yet.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "ddm",
+  "domain": "discountdealme.com",
+  "group": "Consumer · deals (AdSense approved)",
+  "competitor": {
+   "name": "Slickdeals",
+   "url": "https://slickdeals.net/deals/other/",
+   "note": "Endless voted deal feed with filters.",
+   "beat": "Shop by specs first: say what you need, see the few deals that fit."
+  },
+  "options": [
+   {
+    "page_id": "ddm-opt-a-specs-first",
+    "letter": "a",
+    "why": "Asks what you are shopping for first, then shows only deals that fit.",
+    "angle": "Specs first (quiz)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Daily deal checking is manual; signups do not reach BigQuery yet (N1 pipe).",
+     "realistic": "Yes: AdSense approved Nov 9; CJ and Impact programs active."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "ddm-opt-b-today-three",
+    "letter": "b",
+    "why": "Three checked deals today, as cards, with the alert signup below.",
+    "angle": "Today's three (tiles)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Cards are placeholders; they need a daily feed of real checked deals.",
+     "realistic": "Needs a daily job (manual or Make)."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "px",
+  "domain": "pillowexchange.com",
+  "group": "Consumer · dropship candidate",
+  "competitor": {
+   "name": "Buy Nothing Project",
+   "url": "https://buynothingproject.org",
+   "note": "Global give-and-get community; sign up or download the app.",
+   "beat": "One thing only, throw pillows, with no app: snap one, see swaps nearby."
+  },
+  "options": [
+   {
+    "page_id": "px-opt-a-swap-or-give",
+    "letter": "a",
+    "why": "One tap: swap, give away or find; joins the waitlist while swap forms are down.",
+    "angle": "Intent first (quiz)",
+    "layout": "stack",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Swap forms post to a stopped server; this option uses a waitlist instead.",
+     "realistic": "Waitlist yes; local swaps need people."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "px-opt-b-restyle",
+    "letter": "b",
+    "why": "Style angle with three looks as cards; works as a dropship store front later.",
+    "angle": "Style + shop (tiles)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Dropship store not set up (your idea).",
+     "realistic": "Content yes; store later."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "toss",
+  "domain": "tosssports.com",
+  "group": "Consumer · rec sports",
+  "competitor": {
+   "name": "Volo Sports",
+   "url": "https://volosports.com/",
+   "note": "\"Your Next Game Starts Here\", city and sport pickers.",
+   "beat": "Be the free tool layer: team names and rules cards first, leagues second."
+  },
+  "options": [
+   {
+    "page_id": "toss-opt-a-team-names",
+    "letter": "a",
+    "why": "Team names in the hero (the generator is what people use), then a name pack by email.",
+    "angle": "Tool first (tiles)",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "GA4 and Search Console missing on this domain.",
+     "realistic": "Yes: generator exists."
+    },
+    "consent_version": null
+   },
+   {
+    "page_id": "toss-opt-b-what-sport",
+    "letter": "b",
+    "why": "Pick your sport, get its rule card and the name pack.",
+    "angle": "Sport picker (quiz)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Rules cards need writing.",
+     "realistic": "Yes."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   }
+  ]
+ },
+ {
+  "code": "tbrew",
+  "domain": "tossedbrew.com",
+  "group": "Consumer · beer",
+  "competitor": {
+   "name": "CraftBeer.com beer styles",
+   "url": "https://www.craftbeer.com/beer-styles",
+   "note": "Authoritative style guide with color, bitterness and ABV scales.",
+   "beat": "Start from the food or the mood, one style and one pairing per screen."
+  },
+  "options": [
+   {
+    "page_id": "tbrew-opt-a-whats-for-dinner",
+    "letter": "a",
+    "why": "Start from the food: one tap gives a beer style to try with it.",
+    "angle": "Food first (quiz)",
+    "layout": "split",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Domain hours sheet calls this a coffee site, but the live page is beer; Kyle picks. Age gate may be needed.",
+     "realistic": "Yes as content."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "tbrew-opt-b-style-cards",
+    "letter": "b",
+    "why": "Four beer families as cards for people learning styles.",
+    "angle": "Learn styles (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "Two Render sites and two Drive folders for one name.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "h2m",
+  "domain": "hair2makeup.com",
+  "group": "Consumer · beauty",
+  "competitor": {
+   "name": "Glamsquad corporate events",
+   "url": "https://glamsquad.com/corporate-events",
+   "note": "Bookable event beauty services; \"Book A Corporate Event\".",
+   "beat": "A calm planner first: event date and headcount give a timeline before anyone books."
+  },
+  "options": [
+   {
+    "page_id": "h2m-opt-a-how-many",
+    "letter": "a",
+    "why": "Headcount sets the timeline: one tap, then the calm plan by email.",
+    "angle": "Planner (quiz)",
+    "layout": "stack",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "AdSense turned down twice; earn from affiliate first.",
+     "realistic": "Yes as content."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "h2m-opt-b-look-of-week",
+    "letter": "b",
+    "why": "Look of the week as cards with an email signup (domain-hours offer).",
+    "angle": "Inspiration (tiles)",
+    "layout": "poster",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "No photos; cards use words only until we have images we own.",
+     "realistic": "Yes."
+    },
+    "consent_version": null
+   }
+  ]
+ },
+ {
+  "code": "bhs",
+  "domain": "buttholesause.com",
+  "group": "Consumer · not decided",
+  "competitor": {
+   "name": "HEATONIST",
+   "url": "https://heatonist.com/",
+   "note": "Hot Ones tie-in, gift-with-purchase offer above the fold.",
+   "beat": "Lead with the joke: heat-scale quiz and shareable gag-gift pages."
+  },
+  "options": [
+   {
+    "page_id": "bhs-opt-a-heat-check",
+    "letter": "a",
+    "why": "Heat-scale quiz that turns the name into the joke; email for the drop list.",
+    "angle": "Joke + quiz",
+    "layout": "poster",
+    "theme": "dark",
+    "focus_object": "quiz",
+    "passes": {
+     "missing": "Kyle has not said what this site is for; the name may trip Google ad reviews.",
+     "realistic": "Only as a waitlist."
+    },
+    "consent_version": "email-optin-v1-DRAFT"
+   },
+   {
+    "page_id": "bhs-opt-b-gag-gift",
+    "letter": "b",
+    "why": "Gag-gift angle: a page people send to a friend.",
+    "angle": "Gift (tiles)",
+    "layout": "split",
+    "theme": "light",
+    "focus_object": "tiles",
+    "passes": {
+     "missing": "No product exists.",
+     "realistic": "Waitlist only."
+    },
+    "consent_version": null
+   }
+  ]
+ }
+]
