@@ -1,0 +1,35 @@
+/* Four-question version. Sits on page.css. */
+:root{--calm:#1f5d57;--calm-deep:#174843;--soft:#eef4f2}
+.btn,.opts button.go{background:var(--calm);border-color:var(--calm);box-shadow:none}.btn:hover{background:var(--calm-deep)}
+.bar i b,.dots button[aria-current=true]{background:var(--calm)}
+@media(hover:hover){.opts button:not(.go):hover{border-color:var(--calm)}}
+.exitbar{position:sticky;top:0;height:0;width:100%;max-width:1040px;margin:0 auto;z-index:8;display:flex;justify-content:flex-end}
+.exitbar button{margin:16px 20px 0 0;height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#15171c;font-weight:700;font-size:.9rem;box-shadow:0 2px 12px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}
+#check .head{min-height:66px}#check .lede{max-width:38ch;color:#f3efe9}
+.why{margin:6px 0 0;font-size:.92rem;line-height:1.4;color:var(--mute)}
+.skip{background:none;border:0;color:var(--ink2);text-decoration:underline;font-size:.92rem;min-height:44px;cursor:pointer;padding:8px}
+.skip{display:block;margin:4px auto 0}
+.hold{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.42;color:var(--ink2)}.hold a{color:var(--calm-deep);font-weight:700;white-space:nowrap}
+.form label.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;font-weight:500}.tick input{flex:none;width:22px;min-height:22px;height:22px;padding:0;accent-color:var(--calm)}
+/* lower screens */
+.help{width:min(440px,100%);display:grid;gap:10px;text-align:left}
+.help a,.help div{display:block;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff;color:var(--ink);text-decoration:none}
+.help b{display:block;font-size:1.06rem}.help span{color:var(--ink2);font-size:.96rem}
+.not{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:520px}
+.not li{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff;font-size:.98rem}
+.news{max-width:520px;text-align:left;display:grid;gap:12px}.news p{margin:0;color:var(--ink2)}
+.one main h1{max-width:16ch}
+@media(max-width:430px){.exitbar button{margin-right:16px;margin-top:14px}}
+@media(min-width:900px){.exitbar button{margin-top:22px}#check .head{min-height:84px}}
+/* the disclaimer: small, directly under the check, on the first screen */
+.disc.under{width:min(480px,calc(100% - 28px));margin:9px auto 0;padding:0 4px;background:none;color:#e4dfd8;font:12.5px/1.27 "Times New Roman",Times,serif}
+.disc.under span{max-width:none;text-wrap:pretty}
+.one .disc.under{color:#4a4f58;margin:0 auto 14px;max-width:34rem;width:100%}
+.rc{margin:0;padding:8px 12px;border-radius:10px;background:#fdf3dc;color:#6b4a0e;font-size:.86rem;text-align:center}
+#check{padding-bottom:12px}#check .swipe{margin-top:4px}
+#check .hero{padding-top:8px}#check h1{font-size:clamp(1.55rem,6.6vw,2.6rem)}#check .lede{margin-top:7px;font-size:.98rem;line-height:1.4}
+#check .panel{margin-top:12px;padding-bottom:13px}
+#check .hold{margin-top:10px;padding-top:9px}
+#check .head::before{display:none}
+.ca #check .lede{display:block!important}
+@media(max-height:760px){#check .lede,.ca #check .lede{display:none!important}.hold{font-size:.8rem}}
