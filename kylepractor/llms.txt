@@ -10,6 +10,7 @@
 
 - [Kylepractor · The Riemann song](https://kylepractor.com/): Primes are the drums, the zeta zeros are the melody. A playable song made from the Riemann hypothesis. Slow it down, it
 - [The Riemann song · Kylepractor](https://kylepractor.com/riemann-song/): Primes are the drums, the zeta zeros are the melody. A playable song made from the Riemann hypothesis. Slow it down, it
+- [Talk to Tex · Kylepractor](https://kylepractor.com/talk-to-tex/): Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Digital marketing alignments, now in Kyle's voice.
 
 ## More
 
