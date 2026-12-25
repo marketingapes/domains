@@ -12,5 +12,5 @@ window.OFFER_CONFIG = Object.freeze({
   "campaignId": "LFMA-SPRINT-YE-2026",
   "offer": "sprint_2500",
   "source": "lfma/sprint",
-  "messageLabel": "YEAR-END SPRINT CALL REQUEST | $2,500 through Dec 31, ad budget separate"
+  "messageLabel": "MONTHLY CALL REQUEST | $7,500 a month, ad budget separate"
 });

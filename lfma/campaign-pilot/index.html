@@ -368,15 +368,15 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
         <div class="stack">
           <span class="eyebrow">The Campaign Pilot</span>
           <h2>Start with <em>one campaign.</em></h2>
-          <div class="price">$2,500</div>
-          <p class="body">Flat. One case type, one market. You pick both. We agree on the dates and the screening rules before anything runs.</p>
+          <div class="price">$7,500 a month</div>
+          <p class="body">Flat, month to month. You pick the case types and the markets. We agree on the screening rules before anything runs.</p>
           <ul class="incl">
             <li><b>Ads, pages and screening</b> built around your criteria.</li>
             <li><b>The confirm step</b> on every inquiry, with proof of consent.</li>
-            <li><b>Your own Perspective</b> for the whole pilot.</li>
-            <li><b>A plain readout at the end:</b> what ran, what came in, what your team confirmed.</li>
+            <li><b>Your own Perspective,</b> open the whole time.</li>
+            <li><b>A plain readout every month:</b> what ran, what came in, what your team confirmed.</li>
           </ul>
-          <div class="pills"><span class="pill">Your ad budget is separate. You set it.</span><span class="pill">No automatic renewal</span></div>
+          <div class="pills"><span class="pill">Your ad budget is separate. You set it.</span><span class="pill">Month to month</span></div>
           <p class="fine">We don't promise a number of cases. We promise you will see what happened. Each ad platform reviews ads on its own schedule and can restrict some case types.</p>
         </div>
 
@@ -463,7 +463,7 @@ footer .net { color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing:
     return out.join(', '); } catch (x) { return ''; } })();
   function sendToKyle() {
     var msg = 'CAMPAIGN PILOT CALL REQUEST | Case type: ' + g('fBrief') + ' | States: ' + g('fStates') +
-      ' | Offer: Campaign Pilot, $2,500 flat, ad budget separate, dates agreed before launch' + (UTM ? ' | Came from: ' + UTM : '');
+      ' | Offer: $7,500 a month, ad budget separate' + (UTM ? ' | Came from: ' + UTM : '');
     // Same field names and values the Make scenario already receives. Only the message wording changed.
     var body = new URLSearchParams({ name: g('fName'), firm: g('fFirm'), email: g('fEmail'), phone: g('fPhone'),
       message: msg, source: 'lfma/campaign-offer-special', submitted_at: new Date().toISOString() });
