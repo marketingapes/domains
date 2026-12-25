@@ -24,7 +24,7 @@ test('while people are held, the thank-you page promises no text and no handover
     vm.runInNewContext(edit(read('partner.js')), { window: w }); w.BTL_TY = null;
     const h = read('thank-you/index.html'), code = h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>'));
     vm.runInNewContext(code, { window: w, document: w.document }); return el; };
-  const held = run(s => s); assert.equal(held.h.textContent, 'Thanks. We got your details.'); assert.equal(held.lede.textContent, 'We’ll text or call you about the next step.'); assert.equal(held.lede.innerHTML, undefined);
+  const held = run(s => s); assert.equal(held.h.textContent, 'Thanks. We got your details.'); assert.equal(held.lede.textContent, 'To take the next step now, call Sofia below.'); assert.equal(held.lede.innerHTML, undefined);
   const on = run(s => s.replace('handover_on: false', 'handover_on: true')); assert.match(on.lede.innerHTML, /^We’re sending your details to Auto Relief Assistance so they can call you\. Please reply YES/);
 });
 test('test mode bars every outgoing request and loads no tags; the page is unlisted', () => {

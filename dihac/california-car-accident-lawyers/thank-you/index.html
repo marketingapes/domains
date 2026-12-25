@@ -57,19 +57,19 @@ details{width:100%;text-align:left;font-size:12px;color:#ffd166}pre{white-space:
   <p class="big" id="lede"></p>
   <p id="tm" style="color:#ffd166;font-size:14px" hidden>Test page: nothing was saved or sent, and no text or call is coming.</p>
   <div class="callrow" data-call="thank_you"><a class="btn"><span>Talk now. Call Sofia</span> <i data-num style="font-style:normal"></i></a><p>She’s our AI assistant and can connect you right away. Calls are recorded.</p></div>
-  <p>While you wait, keep your photos, the police report number and your medical bills together.</p>
+  <p>Keep your photos, the police report number and your medical bills together.</p>
   <p class="fine" id="fine"></p>
   <details id="pv" hidden><summary>Test only: what this would send</summary><pre></pre></details>
 </div></main>
 <script>
 (function () {
   var P = window.CA_CAR, r = window.BTL_TY;
-  /* partner.js handover_on: with the handover off nobody is texted or passed on, so the page doesn't promise it. */
-  if (P.live && !P.handover_on) { document.getElementById('h').textContent = 'Thanks. We got your details.'; document.getElementById('lede').textContent = 'We’ll text or call you about the next step.'; }
+  /* partner.js handover_on: with the handover off nobody is texted or passed on, so the page promises no text and no call. */
+  if (P.live && !P.handover_on) { document.getElementById('h').textContent = 'Thanks. We got your details.'; document.getElementById('lede').textContent = 'To take the next step now, call Sofia below.'; }
   else if (P.handover_on) document.getElementById('lede').innerHTML = 'We’re sending your details to ' + P.slot('partner_short', 'partner name') + ' so they can call you. Please reply YES to our text so we know this number is yours. We only text from 8 AM to 9 PM.';
   else document.getElementById('lede').innerHTML = 'We’re texting you now. Reply YES and we’ll send your details to ' + P.slot('partner_short', 'partner name') + '. We only text from 8 AM to 9 PM.';
   if (r && r.kind === 'review') { document.getElementById('h').textContent = 'Thanks. We got your details.';
-    document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. We’ll text or call you about the next step.'; }
+    document.getElementById('lede').innerHTML = 'One of your answers needs a closer look first. To talk it through now, call Sofia below.'; }
   document.getElementById('fine').innerHTML = P.adLine(); P.fillCalls();
   if (!P.live) { var tm = document.getElementById('tm'); tm.hidden = false; if (P.try_key) tm.textContent = 'Private test: your entry is saved, marked as a test and sent to no one.'; var v = null; try { v = JSON.parse(sessionStorage.getItem('ca_car_preview') || 'null'); } catch (e) {}
     if (v && !P.is_prod) { var d = document.getElementById('pv'); d.hidden = false; d.querySelector('pre').textContent = JSON.stringify(v, null, 1); } }
