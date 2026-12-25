@@ -1,0 +1,218 @@
+{
+  "_doc": "Domain AI + search standard. Read DOMAIN-STANDARD.md. tools/ai-readable.py applies this file. Every page is index,follow unless a rule below names it, with its reason. Exclusions marked insert_noindex add a noindex tag when a page has none; the other exclusions only keep an existing noindex.",
+  "indexnow_key": "b95bb652dee2dd657700da158cf79436",
+  "ai_bots": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended"
+  ],
+  "exclude": [
+    {
+      "reason": "end of a form (thank-you, not-a-fit, confirm): no one should land here from search, and a visit would count as a conversion",
+      "pattern": "(^|/)(thank-you|thanks|thankyou|not-a-fit|not-a-match|confirm|confirmed|other-options)(/|\\.html|$)|thank-you\\.html$|^404\\.html$",
+      "insert_noindex": true
+    },
+    {
+      "reason": "private or one-client page (Perspective, portals, proposals, results, account screens)",
+      "pattern": "(^|/)(perspective[^/]*|portal|proposals?|results|firm-view|request|account|my-swaps|verify|lead-verification)(/|\\.html|$)|-proposal(/|$)",
+      "insert_noindex": true
+    },
+    {
+      "reason": "copy of another page (preview, review, test, B version, ad board, demo, template)",
+      "pattern": "(^|/)(preview|previews|review|staging|test|testing|tests|proof|templates|demo|b)(/|\\.html|$)|-preview(/|$)|disclaimer-[a-z-]*review(/|$)|-b(/|\\.html|$)|(^|/)test-|publishing-check|(^|/)ads(/|\\.html|$)|-demo(/|$)|quiz-b|talk-to-sofia-b|(^|/)archive(/|$)|(^|/)holiday-test(/|$)|(^|/)video-review(/|$)|(^|/)drafts?(/|$)",
+      "insert_noindex": true
+    },
+    {
+      "reason": "the same generated campaign pages sit on every domain; indexing them would compete with each other",
+      "pattern": "^campaigns/",
+      "insert_noindex": true
+    },
+    {
+      "reason": "season is over",
+      "pattern": "(^|/)(black-friday[^/]*|cyber-monday[^/]*|thanksgiving)(/|\\.html|$)"
+    }
+  ],
+  "released": {
+    "btl": ["phillips/rider-review/", "phillips/rider-review/california/"]
+  },
+  "held": {
+    "_doc": "Left exactly as they are (not flipped) until Kyle says so. Firm-branded pages belong to the firm; survivor pages and pages a test pins as noindex were set that way on purpose. Pages a site's robots.txt already blocks (Disallow) are held too, and so are pages kept out of the sitemap until they carry the click-capture script.",
+    "btl": [
+      "glassman",
+      "phillips",
+      "vanderhahn",
+      "bexley-crane",
+      "c/",
+      "nadrich",
+      "ssdi",
+      "paraquat",
+      "sex-abuse-",
+      "rideshare-sex-abuse",
+      "network"
+    ],
+    "nil": [
+      "ssdi",
+      "mva-pi",
+      "rideshare-sex-abuse"
+    ],
+    "dihac": [
+      "ssdi/glassman",
+      "california-car-accident-lawyers"
+    ],
+    "lfma": [
+      "loudr",
+      "phillips",
+      "holiday/",
+      "sprint",
+      "campaign-offer-special",
+      "paraquat-pilot",
+      "printer",
+      "nadrich",
+      "proposals"
+    ],
+    "ma": [
+      "glassman",
+      "phillips",
+      "james",
+      "tom",
+      "lccbc",
+      "btl-ssdi",
+      "campaign-sprint"
+    ],
+    "ddm": [
+      "coupons/",
+      "deal-checker",
+      "how-we-verify-codes"
+    ],
+    "kg": [
+      "love",
+      "new"
+    ],
+    "px": [
+      "420",
+      "credits",
+      "listing"
+    ]
+  },
+  "domains": [
+    {
+      "folder": "btl",
+      "domain": "besttortlawyers.com"
+    },
+    {
+      "folder": "dihac",
+      "domain": "doihaveaclaim.ai"
+    },
+    {
+      "folder": "lfma",
+      "domain": "lawfirmmarketingapes.com"
+    },
+    {
+      "folder": "ma",
+      "domain": "marketingapes.com"
+    },
+    {
+      "folder": "kg",
+      "domain": "kylegosselin.com"
+    },
+    {
+      "folder": "kylepractor",
+      "domain": "kylepractor.com"
+    },
+    {
+      "folder": "sliq",
+      "domain": "smartlifeinsurancequote.com"
+    },
+    {
+      "folder": "fplb",
+      "domain": "forpetslikeblue.com"
+    },
+    {
+      "folder": "cgg",
+      "domain": "crazygolfgame.com"
+    },
+    {
+      "folder": "ddm",
+      "domain": "discountdealme.com",
+      "builder_owns": [
+        "sitemap.xml"
+      ],
+      "_note": "tools/adsense-builders/ddm/build.py writes the sitemap (curated with its own dates) and robots.txt; the tests rebuild it"
+    },
+    {
+      "folder": "px",
+      "domain": "pillowexchange.com"
+    },
+    {
+      "folder": "ri",
+      "domain": "researchinvestigation.com"
+    },
+    {
+      "folder": "toss",
+      "domain": "tosssports.com"
+    },
+    {
+      "folder": "leadapes",
+      "domain": "leadapes.com"
+    },
+    {
+      "folder": "seoapes",
+      "domain": "seoapes.com"
+    },
+    {
+      "folder": "reapes",
+      "domain": "realestateapes.com"
+    },
+    {
+      "folder": "dma",
+      "domain": "digitalmarketingapes.com"
+    },
+    {
+      "folder": "dental",
+      "domain": "dentalmarketingapes.com"
+    },
+    {
+      "folder": "health",
+      "domain": "healthcaremarketingapes.com"
+    },
+    {
+      "folder": "tnd",
+      "domain": "thenearestdentists.com"
+    },
+    {
+      "folder": "wiwc",
+      "domain": "whatisworkingcapital.com"
+    },
+    {
+      "folder": "tbrew",
+      "domain": "tossedbrew.com"
+    },
+    {
+      "folder": "h2m",
+      "domain": "hair2makeup.com"
+    },
+    {
+      "folder": "bhs",
+      "domain": "buttholesause.com"
+    }
+  ],
+  "other_repos": [
+    {
+      "domain": "nearestinjurylawyers.com",
+      "repo": "marketingapes/nil-site",
+      "note": "Render nil-site builds from nil-site, not from nil/ here"
+    },
+    {
+      "domain": "tonedntasty.com",
+      "repo": "marketingapes/tonedntasty-site"
+    }
+  ],
+  "seo_skip": {
+    "_doc": "Pages tools/seo-fill.py leaves alone: a test pins their exact bytes.",
+    "files": [
+      "px/guides/pillow-cover-fit/index.html"
+    ]
+  }
+}

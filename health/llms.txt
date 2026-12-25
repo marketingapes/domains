@@ -1,0 +1,12 @@
+# Healthcare Marketing Apes
+
+> Healthcare Marketing Apes's website is being prepared. The page today only says to check back for updates.
+
+## Pages
+
+- [Healthcare Marketing Apes](https://healthcaremarketingapes.com/): Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Every call answered. No hold music.
+
+## More
+
+- [About Healthcare Marketing Apes (readme)](https://healthcaremarketingapes.com/readme.md)
+- [Sitemap](https://healthcaremarketingapes.com/sitemap.xml)

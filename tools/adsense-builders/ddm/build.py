@@ -8,6 +8,9 @@ import os, re, html, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import svgs, deals, theme, client, events, worksheet, images, planner, bfcm
 import functools
+import importlib.util as _ilu
+_ls = _ilu.spec_from_file_location('seo_lengths', os.path.join(os.path.dirname(__file__), '..', '..', 'seo-lengths.py'))
+SEO = _ilu.module_from_spec(_ls); _ls.loader.exec_module(SEO)  # the same title and description lengths as every other site
 from articles1 import A as A1
 from articles2 import A as A2
 
@@ -76,6 +79,8 @@ def head(title, desc, path, og_image="/images/og.svg", og_type="website", extra=
     tag = ads_tag(path) if ads else ""
     adsense = ('<meta name="google-adsense-account" content="ca-pub-5194583669093303">\n' + tag) if tag else ""
     full = f"{title} | {BRAND}" if title != BRAND else f"{BRAND} | Shop by your specs, find the deal that fits"
+    full = SEO.short_title(full) or full
+    desc = SEO.fit_desc(desc, "") or desc
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -85,14 +90,19 @@ def head(title, desc, path, og_image="/images/og.svg", og_type="website", extra=
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{HOST}{path}">
 {robots}{adsense}<script>window.dataLayer=window.dataLayer||[];</script>
+<script>(function(d,h,i){{if(location.hostname!==h&&location.hostname!=='www.'+h)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){{dataLayer.push(arguments);}};gtag('js',new Date());gtag('config',i);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+i;d.head.appendChild(s);}})(document,'discountdealme.com','G-ZMGYQ6K6QP');</script>
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{HOST}{path}">
+<meta property="og:image" content="{HOST}/assets/share/card.jpg">
 <meta property="og:image" content="{HOST}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{HOST}/assets/share/card.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -785,7 +795,14 @@ def main():
 </body>
 </html>
 ''')
-    write("robots.txt", f"""User-agent: *
+    # AI crawlers share the * rules (DOMAIN-STANDARD.md); keep in step with tools/ai-readable.py.
+    write("robots.txt", f"""# Search engines and AI assistants are welcome. Rules: DOMAIN-STANDARD.md
+User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 Allow: /ads.txt
 Allow: /deals/

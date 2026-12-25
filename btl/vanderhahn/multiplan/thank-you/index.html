@@ -19,8 +19,10 @@ if(/(?:^|[?&])test=1(?:&|$)/.test(location.search)||!r||r.conv!==true||r.real!==
 if(typeof r.receipt!=='string'||!/^[A-Za-z0-9-]{1,40}$/.test(r.receipt))return;
 try{r.conv=false;sessionStorage.setItem(K,JSON.stringify(r))}catch(e){return}
 w.dataLayer=w.dataLayer||[];
+/* Tag Manager starts first: its page tags load TikTok and the server route, and a sign-up pushed before them is lost there. */
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 w.dataLayer.push({event:'generate_lead',page_id:'btl-vanderhahn-multiplan-thank-you',campaign_id:'MULTIPLAN-PILOT-001',tenant_id:'vanderhahn',lead_id:r.receipt});
-w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
+var j=d.createElement('script');j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);
 /* Meta Lead to dataset 1210492827616258 (unrestricted). Dataset 673552078259404 in Tag Manager suppresses Lead (Meta data restriction),
    so this page sends the one Lead here, same gate as above, eventID = the receipt so the server-side copy dedupes. No PII. */
@@ -82,7 +84,10 @@ footer p{margin:0 0 12px;max-width:90ch;color:var(--muted-dark)}
 if(typeof r.receipt==='string'&&/^[A-Za-z0-9-]{1,40}$/.test(r.receipt)){document.getElementById('receiptId').textContent=r.receipt;document.getElementById('refRow').hidden=false;}
 if(typeof r.book==='string'&&/^https:\/\//.test(r.book)){var b=document.getElementById('bookBtn');b.href=r.book;b.hidden=false;
 document.getElementById('tyH').textContent='You look like a strong fit. Pick a time with Devin.';
-document.getElementById('tyMsg').textContent='Choose a time that works for you below. Devin\u2019s office will confirm the details before the call.';}
+document.getElementById('tyMsg').textContent='This opens VanderHahn\u2019s calendar in a new tab. Pick a 30-minute consult with Devin, and his office will confirm the details before the call. We\u2019re also emailing you this link so you can book later.';
+/* Booking click: its own dataLayer event, never generate_lead, so the conversion the ads optimize on does not change. No PII. */
+b.addEventListener('click',function(){if(b.dataset.sent)return;b.dataset.sent='1';var o={event:'ee_booking_click',page_id:'btl-vanderhahn-multiplan-thank-you',campaign_id:'MULTIPLAN-PILOT-001',tenant_id:'vanderhahn',prequal_tier:String(r.tier||'')};
+if(typeof r.receipt==='string'&&/^[A-Za-z0-9-]{1,40}$/.test(r.receipt))o.lead_id=r.receipt;(window.dataLayer=window.dataLayer||[]).push(o);});}
 })();</script>
 </body>
 </html>

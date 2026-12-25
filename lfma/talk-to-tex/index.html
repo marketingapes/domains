@@ -10,9 +10,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index,follow">
 <title>Talk to Tex · Law Firm Marketing Apes</title>
-<meta name="description" content="Tap once and talk to Tex, the A.I. gorilla who answers in Kyle's voice. Replace your legal agency with a Marketing Ape, and own your own.">
+<meta name="description" content="Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Replace your legal agency with a Marketing Ape, and own your own.">
+<link rel="canonical" href="https://lawfirmmarketingapes.com/talk-to-tex/">
+<meta property="og:title" content="Talk to Tex · Law Firm Marketing Apes">
+<meta property="og:description" content="Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Replace your legal agency with a Marketing Ape, and own your own.">
+<meta property="og:url" content="https://lawfirmmarketingapes.com/talk-to-tex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Law Firm Marketing Apes">
+<meta property="og:image" content="https://lawfirmmarketingapes.com/assets/share/default.jpg">
+<meta property="og:image:alt" content="Talk to Tex · Law Firm Marketing Apes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Talk to Tex · Law Firm Marketing Apes">
+<meta name="twitter:description" content="Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Replace your legal agency with a Marketing Ape, and own your own.">
+<meta name="twitter:image" content="https://lawfirmmarketingapes.com/assets/share/default.jpg">
 <link rel="preconnect" href="https://api.vapi.ai" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
@@ -42,6 +54,13 @@ p{margin:0;color:var(--muted)}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
 .list li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;color:var(--ink)}
 .list b{color:var(--accent)}
+.note{width:100%;display:grid;gap:12px;text-align:left}
+.note label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.note input,.note textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#121820;color:var(--ink);font:16px/1.4 inherit;font-family:inherit}
+.note input:focus-visible,.note textarea:focus-visible{outline:2px solid var(--accent)}
+.note .hp{position:absolute;left:-9999px}
+.note .btn{width:100%}
+.note .status{text-align:center}
 .down{font-size:13px;color:var(--muted);text-decoration:none}
 footer{font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tex[data-live="1"]{animation:none}}
@@ -79,17 +98,24 @@ footer{font-size:13px;color:var(--muted)}
       <button class="btn solid" type="button" data-to-top>Talk to Tex</button>
     </div>
   </section>
-  <section id="human" aria-label="Talk to Kyle">
+  <section id="human" aria-label="Write to Kyle">
     <div class="wrap">
-      <h2>Rather talk to the human?</h2>
-      <p class="sub">Kyle built Tex. He's smaller, but he answers too.</p>
-      <a class="btn" href="tel:+12135137977" data-cta="call-kyle">Call (213) 513-7977</a>
-      <button class="btn solid" type="button" data-to-top>Back to Tex</button>
+      <h2>Rather write to Kyle?</h2>
+      <p class="sub">Leave a note and Kyle will email you back.</p>
+      <form id="noteForm" class="note" novalidate>
+        <label>Your name<input name="contact_name" autocomplete="name" maxlength="100" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>What do you need?<textarea name="notes" rows="3" maxlength="1200" required></textarea></label>
+        <label class="hp" aria-hidden="true">Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn solid" type="submit">Send my note</button>
+        <p class="status" id="noteStatus" role="status" aria-live="polite"></p>
+      </form>
+      <button class="btn" type="button" data-to-top>Back to Tex</button>
       <footer>Law Firm Marketing Apes · lawfirmmarketingapes.com · part of the Marketing Apes network. A.I. helps, it doesn't take over.</footer>
     </div>
   </section>
 </main>
-<script>window.TEX_CONFIG={"assistantId": "bd12f6db-c788-4504-9e40-104d878a3aa3", "publicKey": "28268245-4ca4-4fc2-8d3d-4d77a0d4c55b", "siteName": "Law Firm Marketing Apes", "siteDomain": "lawfirmmarketingapes.com", "siteContext": "This is the law firm site. Visitors are law firm owners, managing partners and intake leads.", "dir": "lfma"};</script>
+<script>window.TEX_CONFIG={"assistantId": "bd12f6db-c788-4504-9e40-104d878a3aa3", "publicKey": "28268245-4ca4-4fc2-8d3d-4d77a0d4c55b", "siteName": "Law Firm Marketing Apes", "siteDomain": "lawfirmmarketingapes.com", "siteContext": "This is the law firm site. Visitors are law firm owners, managing partners and intake leads.", "dir": "lfma", "noteHook": "https://hook.us2.make.com/dwzmtn5xbkdrt6pjvli9jgy3auppobbi"};</script>
 <script>
 (function(){
   var C=window.TEX_CONFIG,box=document.getElementById('texBtn'),lab=document.getElementById('texLabel'),st=document.getElementById('texStatus'),cap=document.getElementById('texCap');
@@ -120,7 +146,26 @@ footer{font-size:13px;color:var(--muted)}
     busy=false;
   });
   document.querySelectorAll('[data-to-top]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('top').scrollIntoView();push('ee_cta_click',{cta_name:'talk_to_tex'});setTimeout(function(){box.focus();},400);});});
-  document.querySelectorAll('[data-cta="call-kyle"]').forEach(function(a){a.addEventListener('click',function(){push('ee_cta_click',{cta_name:'call_kyle'});});});
+  // The note goes to the same intake as the marketingapes.com order page: it saves a row, then emails Kyle.
+  // Success is shown only for that intake's exact {"ok":true} reply.
+  var f=document.getElementById('noteForm'),ns=document.getElementById('noteStatus'),sending=false;
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();if(sending)return;
+    var d=new FormData(f),name=String(d.get('contact_name')||'').trim(),email=String(d.get('email')||'').trim(),notes=String(d.get('notes')||'').trim();
+    if(d.get('company_website'))return;
+    if(!name){ns.textContent='Add your name.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ns.textContent='Check your email address.';return;}
+    if(!notes){ns.textContent='Tell Kyle what you need.';return;}
+    sending=true;ns.textContent='Sending…';
+    try{
+      var r=await fetch(C.noteHook,{method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(22000),
+        body:new URLSearchParams({tenant_id:C.siteDomain,buyer_name:name,contact_name:name,email:email,notes:notes,product:'Note from '+C.siteDomain,type:'note',source_url:location.origin+location.pathname})});
+      var j=r.status===200?await r.json():null;
+      if(!j||j.ok!==true)throw new Error('not saved');
+      f.reset();ns.textContent='Sent. Kyle will email you back.';push('ee_note_sent');
+    }catch(x){ns.textContent='That did not send. Email kyleg@marketingapes.com instead.';push('ee_note_error');}
+    sending=false;
+  });
   push('ee_page_view');
 })();
 </script>

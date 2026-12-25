@@ -5,8 +5,16 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai</title>
+<meta property="og:image" content="https://doihaveaclaim.ai/assets/share/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DoIHaveAClaim.ai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Do You Qualify for SSDI? Free 6-Question Check | DoIHaveAClaim.ai">
+<meta name="twitter:description" content="Swipe through what SSDI is, who this review is for, and what happens next. Then take the free 6-question check.">
+<meta name="twitter:image" content="https://doihaveaclaim.ai/assets/share/card.jpg">
 <link rel="canonical" href="https://doihaveaclaim.ai/ssdi/">
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#071412">
 <link rel="manifest" href="/assets/app/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,7 +29,7 @@
 <meta property="og:description" content="Six taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/ssdi/">
 <script>/* Tag Manager on the production host only; previews load nothing. */
-if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
+if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});w[l].push({event:'page_view'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
 <meta name="description" content="Swipe through what SSDI is, who this review is for, and what happens next. Then take the free 6-question check.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -96,7 +104,10 @@ label{font-size:14px;color:var(--mute);display:grid;gap:6px}
 input,select{text-align:center;text-align-last:center}
 .ferr{font-size:13px;color:#ff8f8f}.status.err{color:#ff8f8f}.status{font-size:14px;margin:8px 0 0}
 .preview-flag{font-size:13px;color:#ffd166;margin:0}
-#contactWrap{margin-top:14px}#submitBtn{width:100%}#submitBtn:disabled{opacity:.6}
+#contactWrap{margin-top:14px}
+/* inline firm form (2026-12-15): the result screen holds the matched firm's form, so the intro text steps aside */
+.ee-inline #check .kicker,.ee-inline #check h1.lead,.ee-inline #check p.big,.ee-inline #check .sofia,.ee-inline #quizCard>.meta,.ee-inline #quizCard>.prog{display:none}
+.ee-inline #check{height:auto;min-height:100dvh;overflow:visible}.ee-inline #check .result.good::before{height:40px;margin-bottom:6px}#submitBtn{width:100%}#submitBtn:disabled{opacity:.6}
 .disclosure{font-size:12px;color:#8f9cbd;line-height:1.45;margin:10px 0 0;max-width:none}.disclosure a{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}.hint i{animation:none}}
 @media(max-height:640px){.card{padding-top:64px}.art{width:200px}h1{font-size:34px}h2{font-size:28px}}
@@ -237,6 +248,7 @@ select,input{background:rgba(7,20,18,.65);border:1px solid var(--edge);border-ra
           <div class="field"><label class="sr" for="full_name">Full name</label><input id="full_name" name="full_name" autocomplete="name" maxlength="120" placeholder="Full name" required><span class="ferr" id="full_name-e" aria-live="polite"></span></div>
           <div class="field"><label class="sr" for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
           <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
+          <div id="laneDobZip" hidden><div class="field"><label class="sr" for="date_of_birth">Date of birth (MM/DD/YYYY)</label><input id="date_of_birth" name="date_of_birth" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="Date of birth (MM/DD/YYYY)"><span class="ferr" id="date_of_birth-e" aria-live="polite"></span></div><div class="field"><label class="sr" for="zip_code">ZIP code</label><input id="zip_code" name="zip_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code"><span class="ferr" id="zip_code-e" aria-live="polite"></span></div></div>
           <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Find me a firm <span aria-hidden="true">→</span></button>
           <p class="disclosure" id="disclosure" data-tf-element-role="consent-language">By tapping “<span id="tfSubmitText">Find me a firm</span>,” you agree <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span> may call, text or email you about firms taking claims like yours, including by automated means. We don’t share your details with a firm. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a></p>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
@@ -353,6 +365,8 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 window.BTL_CAMPAIGN = {
   campaign_id: 'DIHAC-CLAIM-001', tenant_id: 'dihac', page_id: 'dihac-ssdi-check', prod_host: 'doihaveaclaim.ai', trustedform_direct: true,
   accept_handoff: true, handoff_key: 'dihac_ssdi_answers', /* qualifiers go to the firm page; not-a-fit submits here */
+  /* Kyle 2026-12-16 number map: the 339 line is the DIHAC / SSDI line. Shown under the matched firm's form on the result screen. */
+  call_now: { tel: '+13393296165', label: 'Or call Sofia now: (339) 329-6165' },
   endpoint: 'https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va', /* Campaign Kit intake, Make 6777650: unknown campaign ids are stored + emailed to Kyle, no firm route */
   thank_you: '/ssdi/thank-you/',
   criteria_version: 'dihac-ssdi-check-v1-2026-12-02 (glassman-ssdi-002-criteria-2026-11-10-v2)',
@@ -406,10 +420,38 @@ window.BTL_CAMPAIGN = {
       dq: { state: ['CA','CO'], age: ['under_48','48_54','65_plus'], stopped: ['still_working','under_1yr'], doctor: ['no','before'], benefits: ['yes'], lawyer: ['yes'] },
       map: function (a) { return { state: a.state, age: '55_64', out_of_work: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; },
       /* buyer is never named on DIHAC (consent says 'a participating law firm') */
+      /* Inline form (Kyle 2026-12-15): this firm's own page config, copied from /ssdi/review/index.html ; keep the two in step. */
+      inline: { campaign_id: 'BTL-SSDI-001', tenant_id: 'btl', page_id: 'dihac-ssdi-review', thank_you: '/ssdi/review/thank-you/',
+        criteria_version: 'btl-ssdi-001-criteria-2026-11-24-age55-64-nocitizen', consent_version: 'dihac-ssdi-review-consent-goreferral-dob-zip-v3-2026-12-11',
+        capture_ip: true, dob_zip: true, button: 'Request my consult',
+        consent_html: "By tapping “<span id=\"tfSubmitText\">Request my consult</span>,” you agree <span data-tf-element-role=\"consent-advertiser-name\">Marketing Apes</span> and <span data-tf-element-role=\"consent-advertiser-name\">Go Referral</span> may call or text you about your disability claim, including by automated means, and that Marketing Apes may share the details you give here, including your date of birth and ZIP code, with Go Referral. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href=\"https://doihaveaclaim.ai/privacy.html\">Privacy</a>",
+        fine_html: "<strong>ATTORNEY ADVERTISING.</strong> Marketing Apes operates this page and connects SSDI claimants with Go Referral, which reviews claims for participating law firms. Not legal advice; no attorney-client relationship until a firm accepts in writing. Not affiliated with SSA. No outcome is guaranteed. Not available in CA or CO. <a href=\"https://doihaveaclaim.ai/privacy.html\">Privacy</a>",
+        questions: [
+        { key: 'state', type: 'state', text: 'Which state do you live in?', dq: ['CA','CO'] },
+        { key: 'age', text: 'How old are you?', opts: [['under_55','Under 55'],['55_64','55 to 64'],['65_plus','65 or older']], dq: ['under_55','65_plus'] },
+        { key: 'out_of_work', text: 'Have you been out of work for at least one year?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
+        { key: 'doctor', text: 'Are you currently under a doctor’s care for your condition?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
+        { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] },
+        { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] }
+        ] },
       copy: { ok_kicker: 'Match found', ok_title: 'A law firm is taking SSDI cases like yours right now.', ok_text: 'Your answers fit a participating firm’s open criteria. Request your free consult with them now.', ok_button: 'Request my free consult' } },
     { id: 'glassman', url: '/ssdi/glassman/',
       dq: { state: ['ND','SD','AK','HI'], age: ['under_48','65_plus'], stopped: ['still_working','over_5yr'], doctor: ['no'], benefits: ['yes'], lawyer: ['yes'] },
       map: function (a) { return { state: a.state, age: '48_64', stopped_work_5yr: 'yes', doctor: 'yes', benefits: a.benefits, lawyer: a.lawyer }; },
+      /* Inline form (Kyle 2026-12-15): this firm's own page config, copied from /ssdi/glassman/index.html ; keep the two in step. */
+      inline: { campaign_id: 'GLASSMAN-SSDI-002', tenant_id: 'glassman', page_id: 'dihac-ssdi-glassman', thank_you: '/ssdi/glassman/thank-you/',
+        criteria_version: 'glassman-ssdi-002-criteria-2026-11-10-v2', consent_version: 'dihac-ssdi-consent-firm-first-v1-2026-12-02',
+        capture_ip: false, dob_zip: false, button: 'Request my consult',
+        consent_html: "By tapping “<span id=\"tfSubmitText\">Request my consult</span>,” you agree <span data-tf-element-role=\"consent-advertiser-name\">Jeffrey Glassman Injury Lawyers</span> and <span data-tf-element-role=\"consent-advertiser-name\">Marketing Apes</span> may call or text you, including by automated means. Not required to buy anything. Msg &amp; data rates may apply. Reply STOP to opt out. <a href=\"https://doihaveaclaim.ai/privacy.html\">Privacy</a>",
+        fine_html: "<strong>ATTORNEY ADVERTISING.</strong> Jeffrey Glassman Injury Lawyers · One International Place, Suite 1810, Boston, MA 02110 · (617) 777-7777. Marketing Apes operates this page for inquiries to the firm; your details go only to the firm and the service providers running this campaign. Not legal advice; no attorney-client relationship until the firm accepts in writing. Not affiliated with SSA. No outcome is guaranteed. Prior results do not guarantee a similar outcome. <a href=\"https://doihaveaclaim.ai/privacy.html\">Privacy</a>",
+        questions: [
+        { key: 'state', type: 'state', text: 'Which state do you live in?', dq: ['ND','SD','AK','HI'] },
+        { key: 'age', text: 'How old are you?', opts: [['under_48','Under 48'],['48_64','48 to 64'],['65_plus','65 or older']], dq: ['under_48','65_plus'] },
+        { key: 'stopped_work_5yr', text: 'Did you stop working within the past five years?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
+        { key: 'doctor', text: 'Has a doctor treated or diagnosed your condition?', opts: [['yes','Yes'],['no','No'],['not_sure','Not sure']], dq: ['no'], review: ['not_sure'] },
+        { key: 'benefits', text: 'Do you get disability payments from the government right now?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] },
+        { key: 'lawyer', text: 'Last one. Do you already have a lawyer for your disability claim?', opts: [['no','No'],['yes','Yes'],['not_sure','Not sure']], dq: ['yes'], review: ['not_sure'] }
+        ] },
       copy: { ok_kicker: 'Match found', ok_title: 'Jeffrey Glassman Injury Lawyers is taking SSDI cases like yours right now.', ok_text: 'Your answers fit the firm’s open criteria. Request your free consult with them now.', ok_button: 'Request my consult with Glassman' } }
   ],
   copy: {
@@ -424,6 +466,6 @@ window.BTL_CAMPAIGN = {
 </script>
 <script>/* Routing switch: read once on load; the check needs it only at the end. */
 (function(){try{var c=new AbortController();setTimeout(function(){c.abort()},4000);fetch('https://hook.us2.make.com/nuawgxy9v5thqn3s1brjtk93d5n1937j',{signal:c.signal,cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.go_on==='boolean')window.__eeRoute={go_on:j.go_on,go_share:Math.max(0,Math.min(1,+j.go_share||0))}}).catch(function(){})}catch(e){}})();</script>
-<script src="/_quiz/quiz.js?v=20261211b" defer></script>
+<script src="/_quiz/quiz.js?v=20261217c" defer></script>
 </body>
 </html>

@@ -150,6 +150,9 @@
     @media(max-width:360px){.call-btn{gap:10px!important;padding-left:14px!important;padding-right:14px!important}.red-btn{padding-left:16px!important;padding-right:16px!important}}
   </style>
 
+  <!-- SmartLife's own GA4 and Facebook pixel. The quote form already reports a sign-up to both. Nothing the visitor types is sent, and neither loads when the browser sends Global Privacy Control, as the privacy page promises. -->
+  <script>if(!navigator.globalPrivacyControl){(function(d){var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-HYBEVC1R0X';d.head.appendChild(g);})(document);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-HYBEVC1R0X');
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'2054800091796017');fbq('init','2054800091796017');fbq('track','PageView');}</script>
 </head>
 <body>
 

@@ -1,8 +1,7 @@
 {
   "assistant_id": "bd12f6db-c788-4504-9e40-104d878a3aa3",
   "vapi_public_key": "28268245-4ca4-4fc2-8d3d-4d77a0d4c55b",
-  "human_line": "+12135137977",
-  "human_line_label": "(213) 513-7977",
+  "note_hook": "https://hook.us2.make.com/dwzmtn5xbkdrt6pjvli9jgy3auppobbi",
   "sites": [
     {"dir":"ma","domain":"marketingapes.com","name":"Marketing Apes","gtm":"GTM-NMVJ33","home":false,"accent":"#ff6b35","context":"This is the main Marketing Apes site. Visitors are business owners and agencies sizing up an AI-run marketing partner.","line":"Replace your agency with a Marketing Ape."},
     {"dir":"lfma","domain":"lawfirmmarketingapes.com","name":"Law Firm Marketing Apes","gtm":"GTM-NWVHNTVK","home":false,"accent":"#3dff8a","context":"This is the law firm site. Visitors are law firm owners, managing partners and intake leads.","line":"Replace your legal agency with a Marketing Ape, and own your own."},

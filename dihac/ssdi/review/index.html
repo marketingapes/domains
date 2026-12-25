@@ -21,7 +21,7 @@
 <meta property="og:description" content="Six taps, about a minute. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/ssdi/review/">
 <script>/* Tag Manager on the production host only; previews load nothing. */
-if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
+if(location.hostname==='doihaveaclaim.ai'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});w[l].push({event:'page_view'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');}</script>
 <meta name="description" content="Swipe through what SSDI is, who this review is for, and what happens next. Then take the free 6-question check.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -337,6 +337,6 @@ document.addEventListener('DOMContentLoaded',()=>{try{const h=JSON.parse(session
   if(!h||!h.answers)return;const L={state:a=>a.state?'Lives in '+a.state:'',age:a=>a.age==='55_64'?'Age 55 to 64':'',out_of_work:a=>a.out_of_work==='yes'?'Out of work a year or more':'',doctor:a=>a.doctor==='yes'?'Treated by a doctor':'',benefits:a=>a.benefits==='no'?'Not getting disability yet':'',lawyer:a=>a.lawyer==='no'?'No lawyer yet':''};const ul=document.getElementById('sentList');
   Object.keys(L).forEach(k=>{const t=L[k](h.answers);if(t){const li=document.createElement('li');li.textContent=t;ul.append(li);}});}catch(_){}});
 </script>
-<script src="/_quiz/quiz.js?v=20261211b" defer></script>
+<script src="/_quiz/quiz.js?v=20261217c" defer></script>
 </body>
 </html>

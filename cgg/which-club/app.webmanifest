@@ -1,0 +1,10 @@
+{
+  "name": "Which Club? | Crazy Golf Game",
+  "short_name": "Which Club",
+  "start_url": "/which-club/",
+  "scope": "/which-club/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#0D1410",
+  "icons": [{ "src": "/images/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

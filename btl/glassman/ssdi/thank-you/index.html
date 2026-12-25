@@ -19,8 +19,9 @@
 var kind='callback';
 if(/(?:^|[?&])test=1(?:&|$)/.test(location.search)||!r||r.conv!==true||r.real!==true||r.kind!==kind||!(Date.now()-r.at<6e5))return;
 w.dataLayer=w.dataLayer||[];var o={event:'generate_lead',page_id:'glassman-ssdi-thank-you',campaign_id:'GLASSMAN-SSDI-002',tenant_id:'glassman'};
-if(typeof r.receipt==='string'&&/^[A-Za-z0-9-]{1,40}$/.test(r.receipt))o.lead_id=r.receipt;w.dataLayer.push(o);
-w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
+if(typeof r.receipt==='string'&&/^[A-Za-z0-9-]{1,40}$/.test(r.receipt))o.lead_id=r.receipt;/* Tag Manager starts first: its page tags load TikTok and the server route, and a sign-up pushed before them is lost there. */
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});w.dataLayer.push(o);
+var j=d.createElement('script');j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id=GTM-PHC7459M';d.head.appendChild(j);})(window,document);</script>
 <link rel="icon" href="/glassman-ssdi/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

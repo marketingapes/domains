@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NWVHNTVK');</script>
+<script src="/assets/human-gate.js" data-gtm="GTM-NWVHNTVK" data-ga4="G-RQ8EWFTVSW"></script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050806">
 <title>AI is here. Are you ready to own it? | Law Firm Marketing Apes</title>
 <meta name="description" content="Own your marketing. Let AI book your intakes. Watch 30 seconds, call the demo line, then sign up.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://lawfirmmarketingapes.com/own/ready/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Law Firm Marketing Apes">
@@ -25,6 +25,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/own/own.css?v=20261216a">
 <script src="config.js"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI is here. Are you ready to own it? | Law Firm Marketing Apes">
+<meta name="twitter:description" content="Own your marketing. Let AI book your intakes. Watch 30 seconds, call the demo line, then sign up.">
+<meta name="twitter:image" content="https://lawfirmmarketingapes.com/assets/share/default.jpg">
 </head>
 <body>
 <div class="wrap">
@@ -42,7 +46,8 @@
       <span class="eyebrow">For firms who want to own their marketing</span>
       <h1>AI is here. <em>Are you ready to own it?</em></h1>
       <p class="lede">Own your marketing. Let AI book your intakes. Watch 30 seconds, call the demo line, then sign up.</p>
-      <div class="vid"><video src="/own/media/own-your-marketing-e.mp4" poster="/own/media/own-your-marketing-e-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="66-second video with sound: a 9:04 PM car accident call, Sofia prequalifying a made-up caller while the firm record fills in, a live transfer to the firm&#8217;s intake team, and the demo line"></video></div>
+      <div class="vid"><video id="ownVid" data-track="own-ready-cut-e" src="/own/media/own-your-marketing-e.mp4" poster="/own/media/email/demo-video-play.jpg" playsinline controls preload="metadata" aria-label="Tap to play, with sound. 66-second video: a 9:04 PM car accident call, Sofia prequalifying a made-up caller while the firm record fills in, a live transfer to the firm&#8217;s intake team, and the demo line"></video></div>
+      <script>(function(){var v=document.getElementById('ownVid');if(!v)return;v.muted=false;v.addEventListener('play',function(){v.muted=false;});})();</script>
       <div class="actions">
         <a class="btn" href="#try">Try the demo</a>
         <a class="btn ghost" href="#signup">Sign up</a>
@@ -56,8 +61,8 @@
       <h2>See it the way <em>your callers would.</em></h2>
       <p class="body">Everything here runs for a made-up firm, Copperline Injury Law, so you can test it without anyone getting hurt.</p>
       <div class="choices">
-        <a class="choice primary" href="tel:+16195391455" data-call><b>Call Sofia: (619) 539-1455</b><small>Play someone who was just in a car accident. She says she&#8217;s AI, hears the story, screens it and offers to connect you to intake. On this demo line, that&#8217;s Kyle.</small></a>
-        <div class="choice listen"><b>Hear a full demo call</b><small>43 seconds: Sofia screens a car accident caller, gets consent, then transfers them to intake with a one-line handoff. Sample firm, made-up caller.</small><audio src="/own/media/demo-call.mp3" controls preload="none"></audio></div>
+        <a class="choice primary" href="tel:+16195391455" data-call><b>Call Sofia for a demo: (619) 539-1455</b><small>Play someone who was just in a car accident. She says she&#8217;s AI, hears the story, screens it and offers to connect you to intake. On this demo line, that&#8217;s Kyle.</small></a>
+        <a class="choice" href="tel:+12135137977" data-call><b>Call Tex to book: (213) 513-7977</b><small>Tex is the AI that books time for you to talk through options with Kyle.</small></a>
         <a class="choice" href="/demo/copperline/"><b>See the demo firm&#8217;s page</b><small>The branded page every ad sends people to.</small></a>
         <a class="choice" href="/demo/copperline/firm-view/"><b>See what your firm sees</b><small>One person, from the ad to your intake line: the source, what Sofia captured and the full conversation.</small></a>
       </div>

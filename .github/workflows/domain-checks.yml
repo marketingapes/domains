@@ -33,6 +33,13 @@ jobs:
         run: |
           set -o pipefail
           bash tools/check-release.sh 2>&1 | tee release-checks.log
+      - name: AI-readable standard (DOMAIN-STANDARD.md)
+        # Warns, does not block a deploy: run python3 tools/ai-readable.py and commit the result.
+        continue-on-error: true
+        run: |
+          python3 tools/ai-readable.py --check || { echo "::warning::Sitemap, robots, llms.txt or readme.md is out of date. Run python3 tools/ai-readable.py"; exit 1; }
+          python3 tools/seo-fill.py --check || { echo "::warning::A public page is missing its description, canonical or link preview. Run python3 tools/seo-fill.py"; exit 1; }
+          python3 tools/seo-lengths.py --check || { echo "::warning::A public page title or description is too long or too short. Run python3 tools/seo-lengths.py"; exit 1; }
       - name: Perspective browser isolation (owner -> Lock -> restricted user, 390px and 1280px)
         # Real Chromium against the Phillips portal page with a mocked Perspective server and synthetic data only.
         # Fails the job if anything from one person's session survives Lock or a late reply crosses into the next.
@@ -47,6 +54,7 @@ jobs:
           SHOTS=glassman-quiz-evidence node tests/glassman-ssdi-quiz.browser.cjs 2>&1 | tee -a perspective-browser.log
           node tests/dihac-ssdi-swipe.browser.cjs 2>&1 | tee -a perspective-browser.log
           node tests/plg-az-accident.browser.cjs 2>&1 | tee -a perspective-browser.log
+          SHOTS=vanderhahn-booking-evidence node tests/vanderhahn-multiplan-booking.browser.cjs 2>&1 | tee -a perspective-browser.log
           SHOTS=campaign-kit-evidence node tests/campaign-kit.browser.cjs 2>&1 | tee -a perspective-browser.log
           node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_DISCLAIMER_ALTERNATIVE=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
@@ -62,5 +70,6 @@ jobs:
             perspective-browser.log
             glassman-quiz-evidence/
             campaign-kit-evidence/
+            vanderhahn-booking-evidence/
           if-no-files-found: warn
           retention-days: 7

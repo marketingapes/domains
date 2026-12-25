@@ -1,0 +1,12 @@
+# Dental Marketing Apes
+
+> Dental Marketing Apes's website is being prepared. The page today only says to check back for updates.
+
+## Pages
+
+- [Dental Marketing Apes](https://dentalmarketingapes.com/): Tap once and talk to Tex, the A.I. gorilla who answers calls in a voice cloned from Kyle Gosselin. Your front desk, answered after hours.
+
+## More
+
+- [About Dental Marketing Apes (readme)](https://dentalmarketingapes.com/readme.md)
+- [Sitemap](https://dentalmarketingapes.com/sitemap.xml)
