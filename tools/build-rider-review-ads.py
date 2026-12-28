@@ -21,9 +21,9 @@ def card(n, k):
     p = f'{n}-{"ca-" if k == "ca" else ""}'
     return f'''<article class="ad"><header><i>BTL</i><div><b>Best Tort Lawyers</b><small>Sponsored</small></div></header>
 <p class="copy">{html.escape(body(n, k)).replace(chr(10), "<br>")}</p>
-<img src="/phillips/rider-review/ads/{p}feed.jpg?v=4" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
+<img src="/phillips/rider-review/ads/{p}feed.jpg?v=5" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
 <footer><div><small>BESTTORTLAWYERS.COM</small><b>{html.escape(ADS[n][1])}</b><small>{DESC}</small></div><span>Learn more</span></footer></article>'''
-def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=4" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
+def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=5" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
 VIDS = {'rights': 'Survivors have rights', 'verdict': 'See if you have a case'}   # 15 seconds each, words on screen, no voice
 def video(n, k):
     p = f'/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}'
