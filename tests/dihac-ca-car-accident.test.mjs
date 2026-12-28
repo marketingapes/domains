@@ -54,19 +54,18 @@ test('own campaign id; no other buyer, campaign or phone line on any page', () =
     assert.doesNotMatch(h, /Phillips|Glassman|Go Referral|PLG-AZ|BTL-SSDI|GLASSMAN-SSDI|tel:\+/);
   }
 });
-test('explicit checkbox and submit consent; claim type is Car Accident; no fixed CTA', () => {
+test('pressing submit is the consent, never a checkbox; claim type is Car Accident; no fixed CTA', () => {
   const h = read('index.html');
-  assert.match(h, /By checking this box, I agree to be contacted by </);
-  assert.match(h, /type="checkbox" id="consent_check"[^>]* required/);
-  assert.match(h, /if \(!box\.checked\) \{[\s\S]*?e\.preventDefault\(\); e\.stopImmediatePropagation\(\);/);
+  assert.match(h, /By clicking “<span id="tfSubmitText">Yes, I want to talk to someone<\/span>,” I agree to be contacted by </);
+  for (const p of pages) assert.doesNotMatch(read(p), /type="checkbox"|consent_check|checking (this|the consent) box/);   // Kyle, Dec 28: every campaign
   assert.doesNotMatch(h.replace(/<!--.*?-->|\/\*[\s\S]*?\*\//g, ''), /\bMVA\b/);
-  assert.ok(h.indexOf('id="consent_check"') < h.indexOf('id="disclosure"') && h.indexOf('id="disclosure"') < h.indexOf('id="submitBtn"'), 'consent sits above the submit button');
+  assert.ok(h.indexOf('id="disclosure"') < h.indexOf('id="submitBtn"'), 'consent sits above the submit button');
   for(const id of ['first_name','last_name','email','phone','zip_code']) assert.match(h, new RegExp('id="'+id+'"'));
 });
-test('direct team call only on the survey; no Sofia on either page', () => {
+test('the partner’s line is on the survey and the thank-you page; no Sofia on either', () => {
   assert.match(read('index.html'), /data-call="check_screen"/);
   assert.match(read('index.html'), /Call the intake team/);
-  assert.doesNotMatch(read('thank-you/index.html'), /data-call=|Call Sofia|AI assistant/);
+  const t = read('thank-you/index.html'); assert.equal(t.split('data-call="thank_you"').length, 2); assert.match(t, /Call the intake team/); assert.match(t, /P\.fillCalls\(\)/); assert.doesNotMatch(t, /Call Sofia|AI assistant/);
   assert.doesNotMatch(read('index.html'), /Call Sofia|AI assistant/);
 });
 test('never fires ViewContent or a step event; Lead only on the thank-you page', () => {
@@ -97,7 +96,7 @@ function walk(taps) {
   return { seen, results: window.dataLayer.filter(e => /^quiz_(not_)?qualified/.test(e.event)).map(e => e.result) };
 }
 test('the survey reads exactly as the partner’s own page, with California added last', () => {
-  const { q, get, w } = survey(), say = Object.fromEntries(q.map(x => [x.text, x.opts.map(o => o[1])]));
+  const { q, w } = survey(), say = Object.fromEntries(q.map(x => [x.text, x.opts.map(o => o[1])]));
   assert.deepEqual(say, {
     'What kind of accident did you have?': ['Car Accident', 'Motorcycle Accident', 'Trucking Accident', 'Construction Accident', 'Pedestrian Accident', 'Bicycle Accident', 'Slip/Trip and Fall'],
     'Were you Injured?': ['I have bad injuries', 'I have minor injuries', "I don't feel any pain", 'I already received medical treatment'],
@@ -112,8 +111,6 @@ test('the survey reads exactly as the partner’s own page, with California adde
   assert.equal(w.CA_CAR.criteria_confirmed, true); assert.equal(w.CA_CAR.handover_on, false);
   assert.deepEqual(survey(s => s.replace('criteria_confirmed: true', 'criteria_confirmed: false')).q[0].review, q[0].opts.map(x => x[0]), 'one switch holds everyone');
   assert.doesNotMatch(read('index.html'), /event: 'accident_timing'/);
-  let stopped = false, prevented = false; get('consent_check').checked = false; get('leadForm').submit({ preventDefault() { prevented = true; }, stopImmediatePropagation() { stopped = true; } });
-  assert.ok(stopped && prevented);
 });
 test('a clear fit goes over, anything else is held or turned away, and the later-injury question shows only after no pain', () => {
   const fit = ['Car Accident', 'I have minor injuries', 'Yes', 'It was their fault', '8–30 days ago', 'No', 'Yes'], swap = (i, v) => fit.map((x, n) => n === i ? v : x);
@@ -130,10 +127,10 @@ test('direct call dials only the approved line on the open non-test page', () =>
   const run = (edit=s=>s,search='') => { const num = {}, a = { querySelector: () => num, addEventListener() {}, removeAttribute(k) {delete this[k]}, setAttribute() {} }, box = { hidden: false, dataset: {}, querySelector: () => a };
     const w = { location: { hostname: 'doihaveaclaim.ai', search }, document: { querySelectorAll: () => [box] } };
     vm.runInNewContext(edit(read('partner.js')), { window: w }); w.CA_CAR.fillCalls(); return { href: a.href, text: num.textContent, hidden: box.hidden }; };
-  assert.deepEqual(run(), { href: 'tel:+18663824808', text: '(866) 382-4808', hidden: false });
+  assert.deepEqual(run(), { href: 'tel:+13239528602', text: '(323) 952-8602', hidden: false });
   assert.equal(run(shut).hidden, false);assert.equal(run(shut).href,undefined);
   assert.equal(run(s => s.replace('call_ready: true', 'call_ready: false')).hidden, true);
-  assert.equal(run(undefined,'?test=1').href,undefined);
+  assert.deepEqual(run(undefined, '?test=1'), { href: undefined, text: '(323) 952-8602', hidden: false }, 'a marked test shows the number and cannot dial it');
 });
 test('the private test link opens only the consent recorder and the test save; a wrong or missing link does nothing', () => {
   const run = (hash, edit = s => s) => { const metas = [], store = {}, w = { location: { hostname: 'doihaveaclaim.ai', hash }, sessionStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
