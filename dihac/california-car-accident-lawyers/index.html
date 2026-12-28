@@ -158,7 +158,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
   if (P.try_key) document.getElementById('previewFlag').textContent = 'Private test: your entry is saved, marked as a test and sent to no one.';
-  else if (P.live && P.marked_test) { document.getElementById('previewFlag').hidden = false; document.getElementById('previewFlag').textContent = 'Marked test: your entry is saved as a test and sent to no one.'; }
+  else if (P.live && P.marked_test) { document.getElementById('previewFlag').hidden = false; document.getElementById('previewFlag').textContent = 'Marked test: your entry is saved and passed on only as a test.'; }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
     thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-partner-survey-v8-2026-12-28', consent_version: 'dihac-ca-car-consent-v5-2026-12-28', questions: Q
