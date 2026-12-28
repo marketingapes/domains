@@ -56,22 +56,26 @@
   /* Every question must have an allowed answer; anything missing or not in the option list is INCOMPLETE (never QUALIFIED). */
   function allowed(q) { return q.type === 'state' ? C.states : q.opts.map(function (p) { return p[0]; }); }
   function outcome() { return outcomeOf(Q, A); }
+  /* only_if (optional): the question is asked only after one of these earlier answers, e.g. { injured: ['no'] }. Not asked = not needed. */
+  function asked(q, Ans) { for (var k in (q.only_if || {})) if (q.only_if[k].indexOf(Ans[k]) < 0) return false; return true; }
   function outcomeOf(Qs, Ans) {
     var dq = false, rv = false, bad = false;
-    Qs.forEach(function (q) { var v = Ans[q.key];
+    Qs.forEach(function (q) { if (!asked(q, Ans)) return; var v = Ans[q.key];
       if (typeof v !== 'string' || allowed(q).indexOf(v) < 0) { bad = true; return; }
       if ((q.dq || []).indexOf(v) >= 0) dq = true; if ((q.review || []).indexOf(v) >= 0) rv = true; });
     return bad ? 'INCOMPLETE' : dq ? 'NOT_A_FIT' : rv ? 'FIRM_REVIEW' : 'QUALIFIED';
   }
   function progress() {
     if (bar) bar.style.width = Math.round(idx / Q.length * 100) + '%';
-    if (count) count.textContent = idx < Q.length ? (chat ? 'Question ' : '') + (idx + 1) + ' of ' + Q.length : 'Done';
+    var n = Q.filter(function (q, i) { return i <= idx && asked(q, A); }).length, all = Q.filter(function (q) { return asked(q, A); }).length;
+    if (count) count.textContent = idx < Q.length ? (chat ? 'Question ' : '') + n + ' of ' + all : 'Done';
   }
   function choose(v, label) {
     if (!started) { started = true; push('quiz_start'); }
     A[Q[idx].key] = v; push('quiz_step', { step: idx + 1 });
     if (chat) { dock.innerHTML = ''; bubble(label, 'u'); }
-    idx++; render(true);
+    idx++; while (idx < Q.length && !asked(Q[idx], A)) { delete A[Q[idx].key]; idx++; }
+    render(true);
   }
   function optionsInto(box, q, cls) {
     if (q.type === 'state') {
@@ -102,7 +106,7 @@
     if (q.why) { var why = el('p', 'qs'); why.appendChild(el('b', '', 'Why we ask: ')); why.appendChild(document.createTextNode(q.why)); w.appendChild(why); }
     optionsInto(opts, q, ''); w.appendChild(opts);
     if (idx > 0) { var row = el('p', 'backrow'), bk = el('button', 'back', '← Back'); bk.type = 'button';
-      bk.addEventListener('click', function () { contact.hidden = true; idx--; render(true); }); row.appendChild(bk); w.appendChild(row); }
+      bk.addEventListener('click', function () { contact.hidden = true; idx--; while (idx > 0 && !asked(Q[idx], A)) idx--; render(true); }); row.appendChild(bk); w.appendChild(row); }
     body.innerHTML = ''; body.appendChild(w);
     if (focus) h.focus({ preventScroll: true });
   }

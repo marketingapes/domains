@@ -11,12 +11,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
 const phone = v => { const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(v || ''); return m ? `(${m[1]}) ${m[2]}-${m[3]}` : v || ''; };
 const mmss = s => s == null ? '' : Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
-const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months', within_1yr: 'Within the last year'};
+const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months', '13_18mo': '13 to 18 months', over_18mo: 'More than 18 months', within_1yr: 'Within the last year'};
 /* The survey and Sofia store the same facts under their own keys: [label, keys, wording]. */
-const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car, SUV, van or pickup',
+const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car accident', already_treated: 'Already had medical treatment', not_within_30d: 'Not within 30 days', yes_switch: 'Yes, wants to switch', motorcycle: 'Motorcycle accident', truck: 'Trucking accident', construction: 'Construction accident', pedestrian: 'Pedestrian accident', bicycle: 'Bicycle accident', fall: 'Slip, trip and fall',
   rideshare: 'Uber, Lyft or taxi', something_else: 'Something else', other: 'Someone else', someone_else: 'Someone else', me: 'They did', caller: 'They did', over_1yr: 'More than a year ago',
   hospital: 'Went to the hospital', other_care: 'Saw a doctor or urgent care', CA: 'California', ...WHEN};
-const ASKED = [['Accident', ['when', 'accident_timing']], ['City', ['city']], ['Hurt', ['injured', 'hurt']], ['Treatment', ['treatment', 'care', 'seen_doctor']], ['Riding in', ['vehicle']], ['At fault', ['fault', 'who_caused_it']], ['Has a lawyer', ['lawyer', 'has_lawyer']], ['Language', ['language']]];
+const ASKED = [['Accident', ['when', 'accident_timing']], ['City', ['city']], ['Hurt', ['injured', 'hurt']], ['Treatment', ['treatment', 'care', 'seen_doctor']], ['Kind of accident', ['vehicle']], ['At fault', ['fault', 'who_caused_it']], ['Has a lawyer', ['lawyer', 'has_lawyer']], ['Language', ['language']]];
 const answer = (p, keys) => { const a = p.answers || {}, k = keys.find(k => a[k] && a[k] !== 'unknown'); return k ? SAY[a[k]] || a[k] : ''; };
 const when = p => { const a = p.answers || {}; return a.when || a.accident_timing || ''; };
 const via = p => (p.delivery || {}).via || '';
@@ -151,7 +151,7 @@ function workspace() {
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
     ${channels()}<h2 id="people">People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
-    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
+    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
 }
 const signIn = () => `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email and we'll send you a 6-digit code. No password.</p>
   <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>

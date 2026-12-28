@@ -97,7 +97,7 @@ mark.todo{background:none;color:#ffd166;font-weight:600}
     <h1>Injured in a car accident?</h1>
     <p class="big">Let us find you a firm so you can get back on your feet as fast as possible.</p>
     <div id="check">
-      <div class="prow"><div class="prog" aria-hidden="true"><i id="qProg"></i></div><span id="qCount">1 of 8</span></div>
+      <div class="prow"><div class="prog" aria-hidden="true"><i id="qProg"></i></div><span id="qCount">1 of 7</span></div>
       <div id="qBody" aria-live="polite"></div>
       <div id="contactWrap" hidden>
         <form id="leadForm" novalidate>
@@ -130,31 +130,30 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
 }
 </script>
 <script>
-/* LOUDR requested survey sequence (Dec 28), plus an explicit California location gate.
-   New answer values are not buyer acceptance criteria. All proposed-screen results remain
-   in review until the partner's criteria and mapping are verified. Do not infer injury,
-   treatment type, location or qualification from unrelated responses. */
+/* The partner asked for their own survey, exactly as it reads (Dec 28): same questions, same choices, same order, their spelling and
+   dashes included. Their answers are matched word for word on their side, so change nothing here unless their page changes.
+   The one question of ours is the last one, California. "Do you think an injury might develop" is asked only after "I don't feel any
+   pain", as on their page. A clear fit goes over; every other answer is held with us for a look. */
 (function () {
   var P = window.CA_CAR;
-  var WHEN = [['0_7d','Past 7 days'],['8_30d','8 to 30 days ago'],['1_6mo','1 to 6 months ago'],['6_12mo','7 to 12 months ago'],['13_18mo','13 to 18 months ago'],['over_18mo','Over 18 months ago']];
+  var WHEN = [['0_7d','Within the last 7 days'],['8_30d','8–30 days ago'],['1_6mo','1–6 months ago'],['6_12mo','7–12 months ago'],['13_18mo','13-18 months ago'],['over_18mo','More than 18 months ago']];
   var Q = [
-    { key:'vehicle', text:'What type of accident was it?', opts:[['car','Car'],['motorcycle','Motorcycle'],['truck','Commercial truck'],['construction','Construction'],['pedestrian','Pedestrian'],['bicycle','Bicycle'],['fall','Slip, trip or fall']], review:['motorcycle','truck','construction','pedestrian','bicycle','fall'] },
-    { key:'injured', text:'How were you injured?', opts:[['yes_bad','Serious injuries'],['yes_minor','Minor injuries'],['no','No pain at the moment'],['already_treated','Already received medical care']], review:['no','already_treated'] },
-    { key:'delayed_injury', text:'Do you think an injury could appear later?', opts:[['yes','Yes'],['no','No, only property damage'],['already_injured','Not applicable - already injured']], review:['yes','no'] },
-    { key:'treatment', text:'Did you have medical care within 30 days of the accident?', opts:[['within_30d','Yes'],['not_within_30d','No']], review:['not_within_30d'] },
-    { key:'fault', text:'Who was responsible for the accident?', opts:[['other','Someone else'],['me','I was'],['not_sure','Not sure']], dq:['me'], review:['not_sure'] },
-    { key:'when', text:'How long ago did the accident happen?', opts:WHEN, review:['13_18mo','over_18mo'] },
-    { key:'lawyer', text:'Are you currently represented by an attorney?', opts:[['no','No'],['yes_switch','Yes, I want to change attorneys']], review:['yes_switch'] },
+    { key:'vehicle', text:'What kind of accident did you have?', opts:[['car','Car Accident'],['motorcycle','Motorcycle Accident'],['truck','Trucking Accident'],['construction','Construction Accident'],['pedestrian','Pedestrian Accident'],['bicycle','Bicycle Accident'],['fall','Slip/Trip and Fall']], review:['motorcycle','truck','construction','pedestrian','bicycle','fall'] },
+    { key:'injured', text:'Were you Injured?', opts:[['yes_bad','I have bad injuries'],['yes_minor','I have minor injuries'],['no',"I don't feel any pain"],['already_treated','I already received medical treatment']], review:['no'] },
+    { key:'delayed_injury', only_if:{ injured:['no'] }, text:'Do you think an injury might develop from the accident?', opts:[['yes','Yes'],['no','Not at all, it was only the car']], review:['yes','no'] },
+    { key:'treatment', text:'Did you receive medical treatment within the 30 days of the accident?', opts:[['within_30d','Yes'],['not_within_30d','No']], review:['not_within_30d'] },
+    { key:'fault', text:"Who's fault was the accident?", opts:[['other','It was their fault'],['me','My fault']], dq:['me'] },
+    { key:'when', text:'When did the accident take place?', opts:WHEN, review:['13_18mo','over_18mo'] },
+    { key:'lawyer', text:'Do you currently have a lawyer?', opts:[['no','No'],['yes_switch','Yes, but I want to switch']], review:['yes_switch'] },
     { key:'state', text:'Did the accident happen in California?', opts:[['CA','Yes'],['other','No']], dq:['other'] }
   ];
-  /* Preserve the California and self-fault rejection gates, and hold all other
-     configurations in review until an actual buyer filter and payload contract pass. */
+  /* One switch holds everyone in review if the partner's idea of a fit is ever in doubt. */
   if (!P.criteria_confirmed) Q[0].review = Q[0].opts.map(function (o) { return o[0]; });
   /* Do not send the person's accident timing or other survey answers to marketing tags. */
   var dq = {}; Q.forEach(function (q) { if (q.dq) dq[q.key] = q.dq; });
   var partner = P.slot('partner_name', 'partner name');
-  /* The partner's consent wording. Changed: "By checking this box" is "By clicking" (Kyle's rule), DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
-  var consent = 'By checking the consent box and selecting “<span id="tfSubmitText">Yes, I want to talk to someone</span>,” I request to speak about my inquiry and agree to contact from <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
+  /* The partner's consent wording, box included. Added: DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
+  var consent = 'By checking this box, I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
   document.getElementById('fine').innerHTML = P.adLine();
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
@@ -162,7 +161,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   else if (P.live && P.marked_test) { document.getElementById('previewFlag').hidden = false; document.getElementById('previewFlag').textContent = 'Marked test: your entry is saved as a test and sent to no one.'; }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
-    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-loudr-survey-proposed-v7-2026-12-28', consent_version: 'dihac-ca-car-consent-proposed-v4-2026-12-28', questions: Q
+    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-partner-survey-v8-2026-12-28', consent_version: 'dihac-ca-car-consent-v5-2026-12-28', questions: Q
   };
   var inline = Object.assign({}, base, { capture_ip: P.live || !!P.try_key, capture_ua: true, dob_zip: true, button: 'Yes, I want to talk to someone', consent_html: consent, fine_html: P.adLine(),
     title: 'Your answers are ready for review.', text: 'Share your contact details if you would like the intake team to review your inquiry.' });
@@ -196,7 +195,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   document.getElementById('consent_check').addEventListener('change', function () {
     this.removeAttribute('aria-invalid');
   });
-  var s = document.createElement('script'); s.src = '/_quiz/quiz.js?v=20261222a'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = '/_quiz/quiz.js?v=20261228a'; document.body.appendChild(s);
 })();
 </script>
 </body>
