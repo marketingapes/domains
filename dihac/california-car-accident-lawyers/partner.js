@@ -31,10 +31,9 @@
     handover_on: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
-    /* 6. Sofia's number for this campaign (Kyle 2026-12-21: put it on the test page). It rings the California car accident
-       assistant and nothing else.
-       call_ready false hides the call spots on the open page. */
-    call: { tel: '+12136647069', display: '(213) 664-7069' },
+    /* 6. Direct intake team only (Kyle approved page publication Dec 28).
+       No Sofia call or transfer. The team's staffing and answered call remain unverified. */
+    call: { tel: '+18663824808', display: '(866) 382-4808' },
     call_ready: true
   };
   /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
@@ -87,11 +86,11 @@
   };
   /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
   P.fillCalls = function () {
-    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && (!P.live || P.call_ready);
+    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && P.live && P.call_ready && !P.marked_test;
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
       if (!ok && P.live) { box.hidden = true; return; }
       var a = box.querySelector('a');
-      a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
+      a.querySelector('[data-num]').textContent = P.call.display || '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       a.addEventListener('click', function () { if (!ok) return; P.tapped(box.dataset.call); w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });

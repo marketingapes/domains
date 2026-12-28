@@ -18,14 +18,19 @@ test('open on production only (Kyle 2026-12-22); one switch puts it back in test
   for (const k of ['partner_name', 'responsible_firm', 'responsible_city', 'partner_disclaimer'])
     assert.equal(partner('doihaveaclaim.ai', s => s.replace(new RegExp(`(\\n    ${k}: )'[^\\n]*',`), "$1'',")).live, false, k);
 });
-test('while people are held, the thank-you page promises no text and no handover', () => {
+test('held and preview thank-you never promise calls, texts or a handover without a receipt', () => {
   assert.equal(partner('doihaveaclaim.ai').handover_on, false);
-  const run = (edit, search = '') => { const el = {}, get = id => (el[id] ??= {}), w = { location: { hostname: 'doihaveaclaim.ai', search }, document: { querySelectorAll: () => [], getElementById: get, createElement: () => ({}), head: { appendChild() {} } } };
-    vm.runInNewContext(edit(read('partner.js')), { window: w }); w.BTL_TY = null;
+  const run = (edit = s => s, receipt = null, search = '') => { const el = {}, get = id => (el[id] ??= {}), w = { location: { hostname: 'doihaveaclaim.ai', search }, document: { querySelectorAll: () => [], getElementById: get, createElement: () => ({}), head: { appendChild() {} } } };
+    vm.runInNewContext(edit(read('partner.js')), { window: w }); w.BTL_TY = receipt;
     const h = read('thank-you/index.html'), code = h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>'));
-    vm.runInNewContext(code, { window: w, document: w.document }); return el; };
-  const held = run(s => s); assert.equal(held.h.textContent, 'Thanks. We got your details.'); assert.equal(held.lede.textContent, 'We’ll text or call you about the next step.'); assert.equal(held.lede.innerHTML, undefined);
-  const on = run(s => s.replace('handover_on: false', 'handover_on: true')); assert.match(on.lede.innerHTML, /^We’re sending your details to Auto Relief Assistance so they can call you\. Please reply YES/);
+    vm.runInNewContext(code, { window: w, document: w.document, sessionStorage:{getItem:()=>null} }); return el; };
+  const receipt = { campaign_id:'DIHAC-CA-CAR-001', kind:'review', real:true, receipt:'BTLK-0123456789' };
+  const held = run(undefined, receipt); assert.equal(held.h.textContent, 'Thanks. We received your request.'); assert.equal(held.lede.textContent, 'Your information has been received for review.');
+  for (const invalid of [null, {...receipt, real:false}, {...receipt, campaign_id:'OTHER'}, {...receipt, receipt:'invalid'}]) {
+    const e = run(undefined, invalid); assert.equal(e.h.textContent, 'Thank you.'); assert.match(e.lede.textContent, /return to the survey/);
+  }
+  const on = run(s => s.replace('handover_on: false', 'handover_on: true'), receipt); assert.equal(on.lede.textContent, held.lede.textContent);
+  const off = run(shut, receipt); assert.equal(off.h.textContent, 'Test complete.'); assert.match(off.lede.textContent, /No call or text will be sent/);
 });
 test('test mode bars every outgoing request and loads no tags; the page is unlisted', () => {
   const metas = [], w = { location: { hostname: 'doihaveaclaim.ai' }, document: { querySelectorAll: () => [], createElement: () => ({}), head: { appendChild: m => metas.push(m) } } };
@@ -49,13 +54,20 @@ test('own campaign id; no other buyer, campaign or phone line on any page', () =
     assert.doesNotMatch(h, /Phillips|Glassman|Go Referral|PLG-AZ|BTL-SSDI|GLASSMAN-SSDI|tel:\+/);
   }
 });
-test('consent is by clicking, never a checkbox; claim type is Car Accident; no fixed CTA', () => {
+test('explicit checkbox and submit consent; claim type is Car Accident; no fixed CTA', () => {
   const h = read('index.html');
-  assert.match(h, /By clicking “/); assert.doesNotMatch(h, /type="checkbox"/); assert.doesNotMatch(h.replace(/<!--.*?-->|\/\*[\s\S]*?\*\//g, ''), /\bMVA\b/);
-  assert.ok(h.indexOf('id="disclosure"') < h.indexOf('id="submitBtn"'), 'consent sits above the submit button');
+  assert.match(h, /By checking the consent box and selecting “/);
+  assert.match(h, /type="checkbox" id="consent_check"[^>]* required/);
+  assert.match(h, /if \(!box\.checked\) \{[\s\S]*?e\.preventDefault\(\); e\.stopImmediatePropagation\(\);/);
+  assert.doesNotMatch(h.replace(/<!--.*?-->|\/\*[\s\S]*?\*\//g, ''), /\bMVA\b/);
+  assert.ok(h.indexOf('id="consent_check"') < h.indexOf('id="disclosure"') && h.indexOf('id="disclosure"') < h.indexOf('id="submitBtn"'), 'consent sits above the submit button');
+  for(const id of ['first_name','last_name','email','phone','zip_code']) assert.match(h, new RegExp('id="'+id+'"'));
 });
-test('call spot before the survey and again after it', () => {
-  assert.match(read('index.html'), /data-call="check_screen"/); assert.match(read('thank-you/index.html'), /data-call="thank_you"/);
+test('direct team call only on the survey; no Sofia on either page', () => {
+  assert.match(read('index.html'), /data-call="check_screen"/);
+  assert.match(read('index.html'), /Call the intake team/);
+  assert.doesNotMatch(read('thank-you/index.html'), /data-call=|Call Sofia|AI assistant/);
+  assert.doesNotMatch(read('index.html'), /Call Sofia|AI assistant/);
 });
 test('never fires ViewContent or a step event; Lead only on the thank-you page', () => {
   assert.doesNotMatch(read('index.html'), /ViewContent|fbq\(/); assert.doesNotMatch(read('not-a-match/index.html'), /fbq|generate_lead/);
@@ -64,17 +76,32 @@ test('never fires ViewContent or a step event; Lead only on the thank-you page',
   assert.doesNotMatch(read('index.html'), /'conversion'/); assert.doesNotMatch(read('not-a-match/index.html'), /AW-|'conversion'/);
   const t = read('thank-you/index.html'); assert.ok(t.indexOf("if(fresh&&") < t.indexOf("'conversion',{send_to:") && t.includes('transaction_id:r.receipt'));
 });
-test('timing is the first question and the cutoff is one year', () => {
-  const h = read('index.html'); const q = h.slice(h.indexOf('var Q = ['));
-  assert.match(q, /^var Q = \[\s*\{ key: 'when'/); assert.match(read('partner.js'), /recent_cutoff: '6_12mo'/);
+test('partner survey order preserved; geography explicit and every otherwise valid answer held while buyer filters unconfirmed', () => {
+  const h=read('index.html'), nodes={}, get=id=>nodes[id]??={addEventListener(type,fn){this[type]=fn;},setAttribute(){},focus(){}};
+  const w={CA_CAR:partner('preview.onrender.com'), fetch(){throw new Error('network prohibited')}};
+  w.CA_CAR.fillCalls=()=>{};
+  vm.runInNewContext(h.slice(h.lastIndexOf('<script>')+8,h.lastIndexOf('</script>')), {window:w, document:{getElementById:get,createElement:()=>({}),body:{appendChild(){}}}});
+  const q=JSON.parse(JSON.stringify(w.BTL_CAMPAIGN.questions));
+  assert.deepEqual(q.map(x=>x.key), ['vehicle','injured','delayed_injury','treatment','fault','when','lawyer','state']);
+  assert.equal(w.CA_CAR.criteria_confirmed,false);
+  assert.equal(w.CA_CAR.handover_on,false);
+  assert.deepEqual(q[0].review,q[0].opts.map(x=>x[0]));
+  assert.deepEqual(q.find(x=>x.key==='state').dq,['other']);
+  assert.deepEqual(q.find(x=>x.key==='fault').dq,['me']);
+  assert.deepEqual(q.find(x=>x.key==='when').review,['13_18mo','over_18mo']);
+  assert.deepEqual(q.find(x=>x.key==='lawyer').review,['yes_switch']);
+  assert.doesNotMatch(h,/event: 'accident_timing'/);
+  let stopped=false, prevented=false; get('consent_check').checked=false; get('leadForm').submit({preventDefault(){prevented=true},stopImmediatePropagation(){stopped=true}});
+  assert.equal(stopped,true);assert.equal(prevented,true);
 });
-test('the call spots dial the campaign line, and hide on the open page when the line is switched off', () => {
-  const run = edit => { const num = {}, a = { querySelector: () => num, addEventListener() {}, removeAttribute() {}, setAttribute() {} }, box = { hidden: false, dataset: {}, querySelector: () => a };
-    const w = { location: { hostname: 'doihaveaclaim.ai' }, document: { querySelectorAll: () => [box] } };
+test('direct call dials only the approved line on the open non-test page', () => {
+  const run = (edit=s=>s,search='') => { const num = {}, a = { querySelector: () => num, addEventListener() {}, removeAttribute(k) {delete this[k]}, setAttribute() {} }, box = { hidden: false, dataset: {}, querySelector: () => a };
+    const w = { location: { hostname: 'doihaveaclaim.ai', search }, document: { querySelectorAll: () => [box] } };
     vm.runInNewContext(edit(read('partner.js')), { window: w }); w.CA_CAR.fillCalls(); return { href: a.href, text: num.textContent, hidden: box.hidden }; };
-  assert.deepEqual(run(s => s), { href: 'tel:+12136647069', text: '(213) 664-7069', hidden: false });
-  assert.equal(run(shut).hidden, false);
+  assert.deepEqual(run(), { href: 'tel:+18663824808', text: '(866) 382-4808', hidden: false });
+  assert.equal(run(shut).hidden, false);assert.equal(run(shut).href,undefined);
   assert.equal(run(s => s.replace('call_ready: true', 'call_ready: false')).hidden, true);
+  assert.equal(run(undefined,'?test=1').href,undefined);
 });
 test('the private test link opens only the consent recorder and the test save; a wrong or missing link does nothing', () => {
   const run = (hash, edit = s => s) => { const metas = [], store = {}, w = { location: { hostname: 'doihaveaclaim.ai', hash }, sessionStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
