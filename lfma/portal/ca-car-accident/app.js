@@ -151,7 +151,7 @@ function workspace() {
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
     ${channels()}<h2 id="people">People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
-    ${tests.length ? `<h2>Test entries</h2><p>Made to check the path. Left out of every count above.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
+    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
 }
 const signIn = () => `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email and we'll send you a 6-digit code. No password.</p>
   <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>
