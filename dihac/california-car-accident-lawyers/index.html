@@ -18,7 +18,7 @@
 <meta property="og:title" content="California Car Accident Lawyers">
 <meta property="og:description" content="Answer a few questions. Free and no obligation.">
 <meta property="og:url" content="https://doihaveaclaim.ai/california-car-accident-lawyers/">
-<script src="/california-car-accident-lawyers/partner.js?v=20261228a"></script>
+<script src="/california-car-accident-lawyers/partner.js?v=20261228b"></script>
 <script>/* Tag Manager only once the page is open to the public (partner.js); previews and the test page load nothing. */
 if(CA_CAR.live){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});w[l].push({event:'page_view'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJCZF46W');
 /* Google Ads: remembers which ad brought the person, so a sign-up can be credited. No conversion fires on this page. */
@@ -74,7 +74,6 @@ input{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid 
 input::placeholder{color:#9fb6ad}input[aria-invalid]{border-color:#ff9d9d}
 .ferr,.status{font-size:13px;line-height:1.3;color:#ff9d9d}.ferr:empty,.status:empty{display:none}
 .disclosure{font-size:12px;line-height:1.4;color:#b3c6be;text-align:left}
-.consent-row{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start}.consent-row input[type=checkbox]{width:22px;height:22px;padding:0;margin:2px 0 0;accent-color:var(--mint);cursor:pointer}
 .btn{appearance:none;border:0;border-radius:999px;background:linear-gradient(135deg,#75f0bd,#64ddeb);color:#062a20;font:800 17px Figtree,sans-serif;width:100%;min-height:50px;cursor:pointer}.btn:disabled{opacity:.6}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine{width:min(460px,100%);padding:0 8px;font-size:12px;line-height:1.5;color:#9fb6ad;overflow-wrap:break-word}.fine strong{color:var(--mute)}
@@ -107,7 +106,7 @@ mark.todo{background:none;color:#ffd166;font-weight:600}
           <div class="field"><label class="sr" for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email" required><span class="ferr" id="email-e" aria-live="polite"></span></div>
           <div class="field half"><label class="sr" for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone number" required><span class="ferr" id="phone-e" aria-live="polite"></span></div>
           <div class="half" id="laneDobZip" hidden><div class="field"><label class="sr" for="zip_code">ZIP code</label><input id="zip_code" name="zip_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" required><span class="ferr" id="zip_code-e" aria-live="polite"></span></div></div>
-          <div class="consent-row"><input type="checkbox" id="consent_check" name="consent_check" required aria-labelledby="disclosure"><label for="consent_check" class="sr">I agree to the contact disclosure.</label><div class="disclosure" id="disclosure" data-tf-element-role="consent-language"></div></div>
+          <div class="disclosure" id="disclosure" data-tf-element-role="consent-language"></div>
           <button class="btn" type="submit" id="submitBtn" data-tf-element-role="submit-text">Yes, I want to talk to someone <span aria-hidden="true">→</span></button>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -152,8 +151,8 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   /* Do not send the person's accident timing or other survey answers to marketing tags. */
   var dq = {}; Q.forEach(function (q) { if (q.dq) dq[q.key] = q.dq; });
   var partner = P.slot('partner_name', 'partner name');
-  /* The partner's consent wording, box included. Added: DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
-  var consent = 'By checking this box, I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
+  /* The partner's consent wording. Pressing the button is the consent, never a checkbox (Kyle's rule for every campaign, Dec 28). Added: DoIHaveAClaim.ai is named first, and sharing and recording are said out loud. */
+  var consent = 'By clicking “<span id="tfSubmitText">Yes, I want to talk to someone</span>,” I agree to be contacted by <span data-tf-element-role="consent-advertiser-name">DoIHaveAClaim.ai (Marketing Apes)</span>, <span data-tf-element-role="consent-advertiser-name">' + partner + '</span> at the number provided, including by calls and text messages using automated technology, prerecorded or artificial/AI voice, about my legal claim, and that Marketing Apes may share my details with them. Calls may be recorded. Consent is not a condition of any purchase or service. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="https://doihaveaclaim.ai/privacy.html">Privacy</a> · ' + P.link(P.partner_privacy_url, 'Auto Relief Assistance privacy');
   document.getElementById('fine').innerHTML = P.adLine();
   document.getElementById('disclosure').innerHTML = consent;
   P.fillCalls();
@@ -161,7 +160,7 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
   else if (P.live && P.marked_test) { document.getElementById('previewFlag').hidden = false; document.getElementById('previewFlag').textContent = 'Marked test: your entry is saved and passed on only as a test.'; }
   var base = {
     campaign_id: P.campaign_id, tenant_id: 'dihac', domain_id: 'dihac', page_id: 'dihac-ca-car-accident', prod_host: P.live ? 'doihaveaclaim.ai' : 'test.invalid' /* anything not open runs the quiz in test mode */,
-    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-partner-survey-v8-2026-12-28', consent_version: 'dihac-ca-car-consent-v5-2026-12-28', questions: Q
+    thank_you: '/california-car-accident-lawyers/thank-you/', criteria_version: 'dihac-ca-car-partner-survey-v8-2026-12-28', consent_version: 'dihac-ca-car-consent-v6-2026-12-28', questions: Q
   };
   var inline = Object.assign({}, base, { capture_ip: P.live || !!P.try_key, capture_ua: true, dob_zip: true, button: 'Yes, I want to talk to someone', consent_html: consent, fine_html: P.adLine(),
     title: 'Your answers are ready for review.', text: 'Share your contact details if you would like the intake team to review your inquiry.' });
@@ -180,21 +179,6 @@ if(de.requestFullscreen||de.webkitRequestFullscreen){fsBtn.hidden=false;
       return Promise.resolve(new Response(JSON.stringify({ status: 'received', receipt_id: 'BTLK-0000000000', mode: 'test' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     };
   }
-  /* This campaign uses an explicit checkbox in addition to clickwrap. The existing
-     shared runtime records clickwrap submission; do not activate buyer delivery until
-     the checkbox evidence and TrustedForm certificate have been verified end to end. */
-  document.getElementById('leadForm').addEventListener('submit', function (e) {
-    var box = document.getElementById('consent_check');
-    if (!box.checked) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      var st = document.getElementById('formStatus');
-      st.className = 'status err'; st.textContent = 'Please review and confirm your contact consent.';
-      box.setAttribute('aria-invalid','true'); box.focus();
-    }
-  }, true);
-  document.getElementById('consent_check').addEventListener('change', function () {
-    this.removeAttribute('aria-invalid');
-  });
   var s = document.createElement('script'); s.src = '/_quiz/quiz.js?v=20261228a'; document.body.appendChild(s);
 })();
 </script>
