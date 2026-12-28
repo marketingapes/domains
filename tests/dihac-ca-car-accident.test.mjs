@@ -56,7 +56,7 @@ test('own campaign id; no other buyer, campaign or phone line on any page', () =
 });
 test('explicit checkbox and submit consent; claim type is Car Accident; no fixed CTA', () => {
   const h = read('index.html');
-  assert.match(h, /By checking the consent box and selecting “/);
+  assert.match(h, /By checking this box, I agree to be contacted by </);
   assert.match(h, /type="checkbox" id="consent_check"[^>]* required/);
   assert.match(h, /if \(!box\.checked\) \{[\s\S]*?e\.preventDefault\(\); e\.stopImmediatePropagation\(\);/);
   assert.doesNotMatch(h.replace(/<!--.*?-->|\/\*[\s\S]*?\*\//g, ''), /\bMVA\b/);
@@ -76,23 +76,55 @@ test('never fires ViewContent or a step event; Lead only on the thank-you page',
   assert.doesNotMatch(read('index.html'), /'conversion'/); assert.doesNotMatch(read('not-a-match/index.html'), /AW-|'conversion'/);
   const t = read('thank-you/index.html'); assert.ok(t.indexOf("if(fresh&&") < t.indexOf("'conversion',{send_to:") && t.includes('transaction_id:r.receipt'));
 });
-test('partner survey order preserved; geography explicit and every otherwise valid answer held while buyer filters unconfirmed', () => {
-  const h=read('index.html'), nodes={}, get=id=>nodes[id]??={addEventListener(type,fn){this[type]=fn;},setAttribute(){},focus(){}};
-  const w={CA_CAR:partner('preview.onrender.com'), fetch(){throw new Error('network prohibited')}};
-  w.CA_CAR.fillCalls=()=>{};
-  vm.runInNewContext(h.slice(h.lastIndexOf('<script>')+8,h.lastIndexOf('</script>')), {window:w, document:{getElementById:get,createElement:()=>({}),body:{appendChild(){}}}});
-  const q=JSON.parse(JSON.stringify(w.BTL_CAMPAIGN.questions));
-  assert.deepEqual(q.map(x=>x.key), ['vehicle','injured','delayed_injury','treatment','fault','when','lawyer','state']);
-  assert.equal(w.CA_CAR.criteria_confirmed,false);
-  assert.equal(w.CA_CAR.handover_on,false);
-  assert.deepEqual(q[0].review,q[0].opts.map(x=>x[0]));
-  assert.deepEqual(q.find(x=>x.key==='state').dq,['other']);
-  assert.deepEqual(q.find(x=>x.key==='fault').dq,['me']);
-  assert.deepEqual(q.find(x=>x.key==='when').review,['13_18mo','over_18mo']);
-  assert.deepEqual(q.find(x=>x.key==='lawyer').review,['yes_switch']);
-  assert.doesNotMatch(h,/event: 'accident_timing'/);
-  let stopped=false, prevented=false; get('consent_check').checked=false; get('leadForm').submit({preventDefault(){prevented=true},stopImmediatePropagation(){stopped=true}});
-  assert.equal(stopped,true);assert.equal(prevented,true);
+// The page's own questions, and the quiz script driven one tap at a time on a bare stand-in for the document.
+function survey(edit = s => s) {
+  const h = read('index.html'), nodes = {}, get = id => nodes[id] ??= { addEventListener(type, fn) { this[type] = fn; }, setAttribute() {}, focus() {} };
+  const w = { CA_CAR: partner('doihaveaclaim.ai', edit), location: { hostname: 'doihaveaclaim.ai' }, fetch() { throw new Error('network prohibited'); } }; w.CA_CAR.fillCalls = () => {};
+  vm.runInNewContext(h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>')), { window: w, document: { getElementById: get, createElement: () => ({}), body: { appendChild() {} } } });
+  return { w, get, q: JSON.parse(JSON.stringify(w.BTL_CAMPAIGN.questions)) };
+}
+function walk(taps) {
+  const { w } = survey(), nodes = {}, seen = [], buttons = n => [...(n.tag === 'button' ? [n] : []), ...n.kids.flatMap(buttons)], texts = (n, t) => [...(n.tag === t ? [n.textContent] : []), ...n.kids.flatMap(k => texts(k, t))];
+  const make = tag => { const n = { tag, kids: [], style: {}, on: {}, classList: { add() {}, remove() {} }, appendChild(k) { this.kids.push(k); return k; }, addEventListener(t, f) { this.on[t] = f; }, setAttribute() {}, removeAttribute() {}, focus() {}, scrollIntoView() {}, closest: () => null, querySelector: () => null };
+    Object.defineProperty(n, 'innerHTML', { get: () => '', set() { n.kids = []; } }); return n; };
+  const has = ['qBody', 'qCount', 'qProg', 'contactWrap', 'leadForm', 'disclosure', 'formStatus', 'submitBtn', 'laneDobZip', 'first_name'];
+  const document = { getElementById: id => has.includes(id) ? nodes[id] ??= make('div') : null, createElement: make, createTextNode: () => make('t'), querySelector: () => null, head: make('head'), documentElement: make('html'), cookie: '', referrer: '' };
+  const store = { getItem: () => null, setItem() {} }, window = { BTL_CAMPAIGN: w.BTL_CAMPAIGN, dataLayer: [], matchMedia: () => ({ matches: true }) };
+  const location = { hostname: 'doihaveaclaim.ai', search: '?test=1', pathname: '/', origin: '', assign(u) { seen.push('go ' + u); } };
+  vm.runInNewContext(read('../_quiz/quiz.js'), { window, document, location, localStorage: store, sessionStorage: store, URLSearchParams, matchMedia: window.matchMedia, setTimeout, Date, JSON, Math, console });
+  const now = () => { seen.push(nodes.qCount.textContent + ' ' + (texts(nodes.qBody, 'h2')[0] || '')); };
+  now(); for (const t of taps) { const b = buttons(nodes.qBody).find(b => b.textContent === t); assert.ok(b, `no button "${t}" on: ${seen.at(-1)}`); b.on.click(); now(); }
+  return { seen, results: window.dataLayer.filter(e => /^quiz_(not_)?qualified/.test(e.event)).map(e => e.result) };
+}
+test('the survey reads exactly as the partner’s own page, with California added last', () => {
+  const { q, get, w } = survey(), say = Object.fromEntries(q.map(x => [x.text, x.opts.map(o => o[1])]));
+  assert.deepEqual(say, {
+    'What kind of accident did you have?': ['Car Accident', 'Motorcycle Accident', 'Trucking Accident', 'Construction Accident', 'Pedestrian Accident', 'Bicycle Accident', 'Slip/Trip and Fall'],
+    'Were you Injured?': ['I have bad injuries', 'I have minor injuries', "I don't feel any pain", 'I already received medical treatment'],
+    'Do you think an injury might develop from the accident?': ['Yes', 'Not at all, it was only the car'],
+    'Did you receive medical treatment within the 30 days of the accident?': ['Yes', 'No'],
+    "Who's fault was the accident?": ['It was their fault', 'My fault'],
+    'When did the accident take place?': ['Within the last 7 days', '8–30 days ago', '1–6 months ago', '7–12 months ago', '13-18 months ago', 'More than 18 months ago'],
+    'Do you currently have a lawyer?': ['No', 'Yes, but I want to switch'],
+    'Did the accident happen in California?': ['Yes', 'No'] });
+  assert.deepEqual(q.map(x => x.key), ['vehicle', 'injured', 'delayed_injury', 'treatment', 'fault', 'when', 'lawyer', 'state']);
+  assert.deepEqual(q.map(x => x.dq || []).flat(), ['me', 'other']);
+  assert.equal(w.CA_CAR.criteria_confirmed, true); assert.equal(w.CA_CAR.handover_on, false);
+  assert.deepEqual(survey(s => s.replace('criteria_confirmed: true', 'criteria_confirmed: false')).q[0].review, q[0].opts.map(x => x[0]), 'one switch holds everyone');
+  assert.doesNotMatch(read('index.html'), /event: 'accident_timing'/);
+  let stopped = false, prevented = false; get('consent_check').checked = false; get('leadForm').submit({ preventDefault() { prevented = true; }, stopImmediatePropagation() { stopped = true; } });
+  assert.ok(stopped && prevented);
+});
+test('a clear fit goes over, anything else is held or turned away, and the later-injury question shows only after no pain', () => {
+  const fit = ['Car Accident', 'I have minor injuries', 'Yes', 'It was their fault', '8–30 days ago', 'No', 'Yes'], swap = (i, v) => fit.map((x, n) => n === i ? v : x);
+  const ok = walk(fit); assert.deepEqual(ok.results, ['QUALIFIED']); assert.ok(!ok.seen.some(x => /might develop/.test(x))); assert.equal(ok.seen[0].slice(0, 6), '1 of 7'); assert.equal(ok.seen[6].slice(0, 6), '7 of 7');
+  assert.deepEqual(walk(swap(1, 'I already received medical treatment')).results, ['QUALIFIED']);
+  assert.deepEqual(walk(swap(1, 'I have bad injuries')).results, ['QUALIFIED']);
+  for (const [i, v] of [[0, 'Motorcycle Accident'], [2, 'No'], [4, '13-18 months ago'], [4, 'More than 18 months ago'], [5, 'Yes, but I want to switch']]) assert.deepEqual(walk(swap(i, v)).results, ['FIRM_REVIEW'], v);
+  for (const [i, v] of [[3, 'My fault'], [6, 'No']]) { const r = walk(swap(i, v)); assert.deepEqual(r.results, ['NOT_A_FIT'], v); assert.match(r.seen.join(' '), /not-a-match/); }
+  const no = walk(['Car Accident', "I don't feel any pain", 'Yes', ...fit.slice(2)]); assert.equal(no.seen[2], '3 of 8 Do you think an injury might develop from the accident?'); assert.deepEqual(no.results, ['FIRM_REVIEW']);
+  // Going back and changing "no pain" to an injury drops the follow-up answer.
+  const back = walk(['Car Accident', "I don't feel any pain", 'Yes', '← Back', '← Back', 'I have minor injuries', ...fit.slice(2)]); assert.deepEqual(back.results, ['QUALIFIED']);
 });
 test('direct call dials only the approved line on the open non-test page', () => {
   const run = (edit=s=>s,search='') => { const num = {}, a = { querySelector: () => num, addEventListener() {}, removeAttribute(k) {delete this[k]}, setAttribute() {} }, box = { hidden: false, dataset: {}, querySelector: () => a };

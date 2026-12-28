@@ -20,9 +20,10 @@
     sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
     partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
     partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
-    /* 4. Still open with the partner, to settle before ads start: a) the questions and what counts as a fit (criteria in index.html),
+    /* 4. a) What counts as a fit (criteria in index.html): the partner wants only people who clearly fit (Dec 24), on their own survey (Dec 28).
+          Still open with the partner before ads start:
        b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. */
-    criteria_confirmed: false,
+    criteria_confirmed: true,
     listing_confirmed: false,
     /* c) Kyle's own go to open the form to real people (2026-12-22, "remove testing"). false puts the whole page back in test mode. */
     open_to_public: true,
