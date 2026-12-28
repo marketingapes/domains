@@ -13,7 +13,7 @@ ADS = {
     'check': ('The private rider review is four short questions, then a way to reach you. It starts with which ride it happened on.', 'Start the private check'),
 }
 DESC = 'Free and private'
-def body(name, k): return ns['CA' if k == 'ca' else 'US'] + '\n\n' + ADS[name][0] + '\n\n' + fits(k) + '\n\n' + CLOSE
+def body(name, k): return ADS[name][0] + '\n\n' + fits(k) + '\n\n' + CLOSE + '\n\n' + ns['CA' if k == 'ca' else 'US']   # the disclaimer closes the text, as it closes the picture
 LINK = {'us': 'https://besttortlawyers.com/phillips/rider-review/', 'ca': 'https://besttortlawyers.com/phillips/rider-review/california/'}
 if '--json' in sys.argv:
     print(json.dumps({f'{n}-{k}': {'body': body(n, k), 'title': ADS[n][1], 'desc': DESC, 'link': LINK[k]} for n in ADS for k in ('us', 'ca')}, ensure_ascii=False)); sys.exit()
@@ -21,13 +21,13 @@ def card(n, k):
     p = f'{n}-{"ca-" if k == "ca" else ""}'
     return f'''<article class="ad"><header><i>BTL</i><div><b>Best Tort Lawyers</b><small>Sponsored</small></div></header>
 <p class="copy">{html.escape(body(n, k)).replace(chr(10), "<br>")}</p>
-<img src="/phillips/rider-review/ads/{p}feed.jpg?v=5" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
+<img src="/phillips/rider-review/ads/{p}feed.jpg?v=6" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
 <footer><div><small>BESTTORTLAWYERS.COM</small><b>{html.escape(ADS[n][1])}</b><small>{DESC}</small></div><span>Learn more</span></footer></article>'''
-def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=5" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
+def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=6" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
 VIDS = {'rights': 'Survivors have rights', 'verdict': 'See if you have a case'}   # 15 seconds each, words on screen, no voice
 def video(n, k):
     p = f'/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}'
-    return f'<video controls muted loop playsinline preload="none" poster="{p}feed-video.jpg?v=1" width="1080" height="1350" aria-label="{html.escape(VIDS[n])}, video"><source src="{p}feed.mp4?v=2" type="video/mp4"></video>'
+    return f'<video controls muted loop playsinline preload="none" poster="{p}feed-video.jpg?v=2" width="1080" height="1350" aria-label="{html.escape(VIDS[n])}, video"><source src="{p}feed.mp4?v=3" type="video/mp4"></video>'
 def block(k, title, sub):
     return f'<section><h2>{title}</h2><p class="sub">{sub}</p><div class="row">{"".join(card(n, k) for n in ADS)}</div><h3>Stories and Reels</h3><div class="row st">{"".join(story(n, k) for n in ADS)}</div><h3>Videos</h3><div class="row st">{"".join(video(n, k) for n in VIDS)}</div></section>'
 page = f'''<!DOCTYPE html>
