@@ -31,11 +31,10 @@
     handover_on: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
-    /* 6. Sofia's number for this campaign (Kyle 2026-12-21: put it on the test page). It rings the California car accident
-       assistant and nothing else.
-       call_ready false hides the call spots on the open page. */
-    call: { tel: '+12136647069', display: '(213) 664-7069' },
-    call_ready: true
+    /* 6. Direct intake team only. Keep public calls disabled until the buyer confirms
+       their public inbound number and the call path is independently verified. */
+    call: { tel: '', display: '' },
+    call_ready: false
   };
   /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
      pages load is one shared Google tag that also carries Best Tort Lawyers' Analytics; this is Google's own off switch for that one
@@ -87,7 +86,7 @@
   };
   /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
   P.fillCalls = function () {
-    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && (!P.live || P.call_ready);
+    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && P.live && P.call_ready && !P.marked_test;
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
       if (!ok && P.live) { box.hidden = true; return; }
       var a = box.querySelector('a');
