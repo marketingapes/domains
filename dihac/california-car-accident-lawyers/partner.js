@@ -33,7 +33,7 @@
     recent_cutoff: '6_12mo',
     /* 6. Direct intake team only. Keep public calls disabled until the buyer confirms
        their public inbound number and the call path is independently verified. */
-    call: { tel: '', display: '' },
+    call: { tel: '+18663824808', display: '(866) 382-4808' },
     call_ready: false
   };
   /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
@@ -90,7 +90,7 @@
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
       if (!ok && P.live) { box.hidden = true; return; }
       var a = box.querySelector('a');
-      a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
+      a.querySelector('[data-num]').textContent = P.call.display || '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       a.addEventListener('click', function () { if (!ok) return; P.tapped(box.dataset.call); w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });
