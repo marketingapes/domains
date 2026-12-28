@@ -31,10 +31,10 @@
     handover_on: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
-    /* 6. Direct intake team only. Keep public calls disabled until the buyer confirms
-       their public inbound number and the call path is independently verified. */
+    /* 6. Direct intake team only (Kyle approved page publication Dec 28).
+       No Sofia call or transfer. The team's staffing and answered call remain unverified. */
     call: { tel: '+18663824808', display: '(866) 382-4808' },
-    call_ready: false
+    call_ready: true
   };
   /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
      pages load is one shared Google tag that also carries Best Tort Lawyers' Analytics; this is Google's own off switch for that one
