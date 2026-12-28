@@ -28,7 +28,7 @@
 <link rel="preload" as="image" href="/phillips/rider-review/assets/walk-760.webp" media="(max-width:760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/phillips/rider-review/page.css?v=9">
+<link rel="stylesheet" href="/phillips/rider-review/page.css?v=10">
 <link rel="stylesheet" href="/phillips/rider-review/v2/v2.css?v=2">
 </head>
 <body>
@@ -62,6 +62,15 @@
           <label>Reach me by<select name="method"><option value="any" selected>Any way</option><option value="text">Text first</option><option value="phone">Phone call</option><option value="email">Email first</option></select></label>
           <label>Best time<select name="best_time"><option value="any" selected>Any time</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></label>
         </div>
+        <fieldset class="when">
+          <legend>When was the ride? <span>Optional</span></legend>
+          <p id="whenHint">Only what you know. A year, or a month and year, is fine.</p>
+          <div class="three">
+            <label>Month<select name="ride_month" aria-describedby="whenHint"><option value="">Not sure</option></select></label>
+            <label>Day<select name="ride_day" aria-describedby="whenHint" disabled><option value="">Not sure</option></select></label>
+            <label>Year<select name="ride_year" aria-describedby="whenHint"><option value="">Not sure</option></select></label>
+          </div>
+        </fieldset>
         <label class="tick"><input type="checkbox" name="voicemail">It’s safe to leave me a voicemail</label>
         <p class="consent" id="consent">By clicking Send my request to the firm, I agree that Phillips Law Group, and Marketing Apes LLC (Best Tort Lawyers) on its behalf, may call, text and email me at the number and address above about my request, including with automated technology. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out. <a href="/privacy-policy/">Privacy</a> · <a href="/terms-and-conditions/">Terms</a></p>
         <p class="err" id="err" role="alert"></p>
@@ -126,6 +135,6 @@
 </main>
 <nav class="dots" id="dots" aria-label="Screens"></nav>
 <script src="/phillips/rider-review/cfg.js?v=4"></script>
-<script src="/phillips/rider-review/check.js?v=9"></script>
+<script src="/phillips/rider-review/check.js?v=10"></script>
 </body>
 </html>

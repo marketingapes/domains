@@ -93,6 +93,22 @@
     a.referrer = document.referrer; a.landing_url = location.href; a.disclaimer = CAL ? 'california' : 'nationwide'; a.fbp = cookie('_fbp'); a.fbc = cookie('_fbc'); a.user_agent = navigator.userAgent || ''; return a;
   }
   var sid = uuid(), form = $('form'), err = $('err'), send = $('send');
+  /* When the ride was: optional, and only what the person knows. The firm's system takes a full date and nothing less, so ride_date
+     is set only when month, day and year were all picked. A month or a year alone travels as words, never as a made-up day. */
+  var MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'.split('|'), W = form.elements, NOW = new Date();
+  MONTHS.forEach(function (m, n) { W.ride_month.append(new Option(m, String(n + 1))); });
+  for (var dd = 1; dd <= 31; dd++) W.ride_day.append(new Option(String(dd), String(dd)));
+  for (var yy = NOW.getFullYear(); yy >= 2022; yy--) W.ride_year.append(new Option(String(yy), String(yy)));
+  W.ride_month.onchange = function () { W.ride_day.disabled = !W.ride_month.value; if (!W.ride_month.value) W.ride_day.value = ''; };
+  function rideWhen() {
+    var m = +W.ride_month.value, d = +W.ride_day.value, y = +W.ride_year.value, name = m ? MONTHS[m - 1] : '', two = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (!m && !y) return {};
+    if (!m) return { when: y + ' (month and day not known)' };
+    if (d && d > new Date(y || 2024, m, 0).getDate()) return { bad: true };
+    if (!y) return { when: name + (d ? ' ' + d : '') + ' (year not known)' };
+    if (new Date(y, m - 1, d || 1) > NOW) return { bad: true };
+    return d ? { date: two(m) + '/' + two(d) + '/' + y, when: name + ' ' + d + ', ' + y } : { when: name + ' ' + y + ' (day not known)' };
+  }
   function finish(receipt, first) {
     try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, at: Date.now() })); } catch (e) {}
     go('thank-you/');
@@ -104,13 +120,14 @@
     if (!first || !last) { err.textContent = 'Please add your first and last name.'; (first ? f.last : f.first).focus(); return; }
     if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(d)) { err.textContent = 'Please check your phone number. It needs 10 digits.'; f.phone.focus(); return; }
     if (!/^\S+@\S+\.\S{2,}$/.test(mail)) { err.textContent = 'Please check your email address.'; f.email.focus(); return; }
+    var when = rideWhen(); if (when.bad) { err.textContent = 'Please check the date of the ride, or leave the day on Not sure.'; f.ride_day.focus(); return; }
     if (REVIEW) { finish('', false); return; }
     if (!OPEN) { err.textContent = 'Online requests are not open yet, so nothing was sent. Please check back soon.'; return; }
     var ride = RIDE[A.ride] || ['not_sure', 'not_sure'], text = $('consent').textContent.trim().replace(/\s+/g, ' '), look = Q.some(function (q) { return S[q.k] === 'ask'; });
     var p = {
       schema: 'btl.intake.web/v1', submission_id: sid, tenant_id: 'phillips', domain_id: 'btl', campaign_id: CAMPAIGN, page_id: CAL ? 'btl-phillips-rider-review-california' : 'btl-phillips-rider-review', door: 'swipe_check', request_type: 'callback_request', vertical: 'rideshare', session_id: sid,
       contact: { full_name: first + ' ' + last, first_name: first, last_name: last, phone_e164: '+1' + d, email: mail, state: A.state },
-      screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: { app: ride[0], year: ride[1], state: A.state, contact: A.contact, lawyer: A.lawyer, best_time: f.best_time.value, contact_method: f.method.value, voicemail_ok: f.voicemail.checked ? 'yes' : 'no' } },
+      screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: { app: ride[0], year: ride[1], state: A.state, contact: A.contact, lawyer: A.lawyer, best_time: f.best_time.value, contact_method: f.method.value, voicemail_ok: f.voicemail.checked ? 'yes' : 'no', ride_date: when.date, ride_when: when.when } },
       consent: { version: CONSENT_VERSION, method: 'clickwrap_submit_button', captured_at: new Date().toISOString(), page_url: location.origin + location.pathname, calls: { granted: true, text: text }, sms: { granted: true, text: text }, trustedform_cert_url: f.xxTrustedFormCertUrl.value || '' },
       trustedform_cert_url: f.xxTrustedFormCertUrl.value || '', attribution: attribution(), callback: { window: f.best_time.value, method: f.method.value }, signals: f.website.value ? { honeypot_filled: true } : undefined, test: { synthetic: TEST }
     };
