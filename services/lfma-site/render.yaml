@@ -1,0 +1,24 @@
+# lawfirmmarketingapes.com: the lfma-site static service and the one address it passes on to Perspective.
+# Separate Blueprint from the repo-root render.yaml, like services/btl-site.
+# Settings match the live service (read Dec 29, 2026). Only the route is new.
+# A rewrite keeps the method, the body and the headers, so partners post their results to our own domain.
+# Render never applies a rule to an address where a file exists, so keep lfma/api/results out of this repo.
+services:
+  - type: web
+    name: lfma-site
+    runtime: static
+    repo: https://github.com/marketingapes/domains
+    branch: main
+    buildCommand: sh build.sh
+    staticPublishPath: lfma
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - lfma/**
+        - build.sh
+    domains:
+      - lawfirmmarketingapes.com
+    routes:
+      - type: rewrite
+        source: /api/results
+        destination: https://perspective-s3b8.onrender.com/api/results
