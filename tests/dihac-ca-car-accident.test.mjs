@@ -57,6 +57,8 @@ test('own campaign id; no other buyer, campaign or phone line on any page', () =
 test('pressing submit is the consent, never a checkbox; claim type is Car Accident; no fixed CTA', () => {
   const h = read('index.html');
   assert.match(h, /By clicking “<span id="tfSubmitText">Yes, I want to talk to someone<\/span>,” I agree to be contacted by </);
+  assert.match(read('partner.js'), /partner_name: '1800theLaw2',/);   // the consent names our brand and this one company, nobody else
+  assert.doesNotMatch(h.match(/var consent = [^\n]+/)[0], /Auto Relief/);
   for (const p of pages) assert.doesNotMatch(read(p), /type="checkbox"|consent_check|checking (this|the consent) box/);   // Kyle, Dec 28: every campaign
   assert.doesNotMatch(h.replace(/<!--.*?-->|\/\*[\s\S]*?\*\//g, ''), /\bMVA\b/);
   assert.ok(h.indexOf('id="disclosure"') < h.indexOf('id="submitBtn"'), 'consent sits above the submit button');

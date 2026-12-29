@@ -8,8 +8,8 @@
 (function (w) {
   var P = {
     campaign_id: 'DIHAC-CA-CAR-001',
-    /* 1. Who receives the person's details, exactly as it reads in the consent (partner's page, read 2026-12-21). */
-    partner_name: '1800theLaw2 or Auto Relief Assistance',
+    /* 1. Who receives the person's details, exactly as it reads in the consent (the partner's email, 2026-12-28: "1800theLaw2 and your brand name"). */
+    partner_name: '1800theLaw2',
     partner_short: 'Auto Relief Assistance',
     /* 2. California attorney named in the advertising line, and the city, as the partner's page gives them. */
     responsible_firm: 'David F Makkabi',
