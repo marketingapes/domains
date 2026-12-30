@@ -59,6 +59,7 @@
     var done = i >= Q.length;
     $('prog').style.width = Math.round((done ? 1 : (i + 0.35) / Q.length) * 100) + '%';
     $('count').textContent = done ? 'Last step' : (i + 1) + ' of ' + Q.length;
+    $('call').hidden = i < 2;   // the firm's line shows only once the state is one it can take
     back.hidden = i === 0; $('contact').hidden = !done; body.hidden = done; body.replaceChildren();
     $('check').classList.toggle('going', i > 0); $('check').classList.toggle('last', done);
     if (focus) deck.scrollTo({ top: 0, behavior: 'auto' });
