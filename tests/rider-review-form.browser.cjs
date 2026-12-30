@@ -44,6 +44,14 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
     ok([sent[0].screening.web_outcome, sent[0].screening.answers.year, sent[0].screening.answers.voicemail_ok, sent[0].test.synthetic], ['firm_review', 'not_sure', 'no', true]);
     ok(await p.evaluate(() => JSON.stringify(window.dataLayer || [])), '[]', 'a test counts nothing'); await ctx.close();
   }
+  for (const [month, day, year, date, when] of [['3', '9', '2024', '03/09/2024', 'March 9, 2024'], ['3', '', '2024', undefined, 'March 2024 (day not known)'], ['', '', '2023', undefined, '2023 (month and day not known)'], ['11', '', '', undefined, 'November (year not known)']]) {
+    const { ctx, p, sent } = await open(390, ''); await tap(p, 'Uber, 2022 or later'); await p.selectOption('#body select', 'NM'); await tap(p, 'Next'); await tap(p, 'No'); await tap(p, 'Yes'); await fill(p);
+    ok(await p.locator('[name=ride_day]').isDisabled(), true, 'a day needs a month first');
+    if (month) await p.selectOption('[name=ride_month]', month); if (year) await p.selectOption('[name=ride_year]', year);
+    if (day) { await p.selectOption('[name=ride_month]', '2'); await p.selectOption('[name=ride_day]', '31'); await p.click('#send'); assert.match(await p.locator('#err').innerText(), /check the date of the ride/); ok(sent.length, 0, 'no such day'); await p.selectOption('[name=ride_month]', month); await p.selectOption('[name=ride_day]', day); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, 'ride-date-390.jpg'), type: 'jpeg', fullPage: true }); }
+    await p.click('#send'); await p.waitForURL('**/thank-you/'); ok([sent[0].screening.answers.ride_date, sent[0].screening.answers.ride_when], [date, when], 'only what the person gave');
+    assert.doesNotMatch(await p.evaluate(() => JSON.stringify([window.dataLayer || [], sessionStorage])), /ride_|March|2023 \(/); await ctx.close();
+  }
   for (const [name, steps] of [['older ride', ['Before 2022, or another app']], ['Texas', ['Lyft, 2022 or later', 'TX']], ['Colorado', ['Lyft, 2022 or later', 'CO']], ['has a lawyer', ['Uber, 2022 or later', 'NM', 'Yes, now or before']], ['no contact', ['Uber, 2022 or later', 'NM', 'No', 'No']]]) {
     const { ctx, p, sent } = await open(390, ''); for (const t of steps) if (/^[A-Z]{2}$/.test(t)) { await p.selectOption('#body select', t); await tap(p, 'Next'); } else await tap(p, t);
     await p.waitForURL('**/not-a-fit/'); ok(sent.length, 0, name); await ctx.close();
