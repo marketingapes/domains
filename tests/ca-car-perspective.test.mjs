@@ -39,3 +39,8 @@ test('the results key: shown only when the feed allows it, kept nowhere, gone at
   assert.match(js, /if \(!feed\.results_api\) return ''/); assert.match(js, /signOut[\s\S]*?Object\.assign\(api, \{key: ''/);
   assert.doesNotMatch(js, /setItem\([^)]*api/); assert.doesNotMatch(js, /api\/results|person_id/, 'the guide comes with the signed-in feed');
 });
+test('someone who rang the intake line directly is never shown as a talk with Sofia or as qualified by us', () => {
+  assert.match(js, /const direct = p => p\.kind === 'phone' && \/intake team\/\.test/);
+  assert.match(js, /direct\(p\) \? 'About this person' : p\.kind === 'phone' \? 'What they told Sofia'/);
+  assert.match(js, /if \(direct\(p\)\) return `<h3>Consent<\/h3>/); assert.doesNotMatch(js, /Qualified by phone/);
+});
