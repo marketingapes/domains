@@ -25,8 +25,12 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
     ok(await p.locator('#count').innerText(), '1 of 4');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'fits ' + width);
     if (process.env.SHOTS) { fs.mkdirSync(process.env.SHOTS, { recursive: true }); await p.screenshot({ path: path.join(process.env.SHOTS, `first-${width}.jpg`), type: 'jpeg' }); }
-    await tap(p, 'Uber, 2022 or later'); await p.selectOption('#body select', 'NM'); await tap(p, 'Next'); await tap(p, 'No'); await tap(p, 'Yes');
-    ok(await p.locator('#contact').isVisible(), true); ok(await p.locator('footer .disc').innerText().then(t => t.startsWith('DISCLAIMER: This advertisement is not')), true);
+    ok(await p.locator('#call').isVisible(), false, 'no number before the state is known');
+    await tap(p, 'Uber, 2022 or later'); ok(await p.locator('#call').isVisible(), false); await p.selectOption('#body select', 'NM'); await tap(p, 'Next');
+    ok([await p.locator('#call').isVisible(), await p.locator('#call a').getAttribute('href')], [true, 'tel:+16022003960'], 'the firm’s line once the state fits');
+    if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `call-${width}.jpg`), type: 'jpeg' });
+    await tap(p, 'No'); await tap(p, 'Yes');
+    ok([await p.locator('#contact').isVisible(), await p.locator('#call').isVisible()], [true, true]); ok(await p.locator('footer .disc').innerText().then(t => t.startsWith('DISCLAIMER: This advertisement is not')), true);
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `form-${width}.jpg`), type: 'jpeg', fullPage: true });
     await p.click('#send'); assert.match(await p.locator('#err').innerText(), /first and last name/); ok(sent.length, 0);
     await fill(p); await p.selectOption('[name=method]', 'text'); await p.check('[name=voicemail]'); await p.click('#send'); await p.waitForURL('**/thank-you/');
