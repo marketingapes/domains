@@ -28,6 +28,8 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
     ok(await p.locator('#call').isVisible(), false, 'no number before the state is known');
     await tap(p, 'Uber, 2022 or later'); ok(await p.locator('#call').isVisible(), false); await p.selectOption('#body select', 'NM'); await tap(p, 'Next');
     ok([await p.locator('#call').isVisible(), await p.locator('#call a').getAttribute('href')], [true, 'tel:+16028949969'], 'our recorded line to the firm once the state fits');
+    await p.evaluate(() => document.querySelector('#call a').setAttribute('href', '#')); ok(await p.locator('#call a').getAttribute('href'), 'tel:+16028949969', 'a tag that breaks the link is undone');
+    ok(await p.evaluate(() => new Promise(done => { const a = document.querySelector('#call a'); a.addEventListener('click', e => { e.preventDefault(); done(a.getAttribute('href')); }, { once: true }); a.setAttribute('href', '#'); a.click(); })), 'tel:+16028949969', 'and a tap always dials the number shown');
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `call-${width}.jpg`), type: 'jpeg' });
     await tap(p, 'No'); await tap(p, 'Yes');
     ok([await p.locator('#contact').isVisible(), await p.locator('#call').isVisible()], [true, true]); ok(await p.locator('footer .disc').innerText().then(t => t.startsWith('DISCLAIMER: This advertisement is not')), true);
