@@ -122,6 +122,13 @@
       .catch(function () { clearTimeout(to); send.disabled = false; send.textContent = 'Send my request to the firm'; err.textContent = 'That didn’t go through, and nothing was sent. Please try again.'; });
   });
 
+  /* The number people see is the number a tap dials. A tag on the site was seen changing this one link to "#", so it is put back
+     whenever it changes, and again at the tap itself. */
+  var line = $('call'), dial = line.querySelector('a').getAttribute('href'), fixes = 0;
+  function keepDial() { var a = line.querySelector('a'); if (a && a.getAttribute('href') !== dial) a.setAttribute('href', dial); }
+  new MutationObserver(function () { if (fixes++ < 50) keepDial(); }).observe(line, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+  window.addEventListener('click', function (e) { if (line.contains(e.target)) keepDial(); }, true);
+
   var screens = [].slice.call(deck.querySelectorAll('.screen')), dots = $('dots');
   document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { $(b.dataset.go).scrollIntoView(); }; });
   document.querySelectorAll('[data-top]').forEach(function (b) { b.onclick = function () { deck.scrollTo({ top: 0, behavior: 'auto' }); if (i < Q.length) draw(true); }; });
