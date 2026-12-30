@@ -67,6 +67,7 @@ async function run(browser, base, { w, h, billed, tier, test }) {
   await page.fill('#email', 'test@example.com');
   await page.fill('#phone', '555-555-0100');
   await page.selectOption('#state', 'TX');
+  await page.selectOption('#org_type', 'Physician practice or group');
   if (process.env.SHOTS) { fs.mkdirSync(process.env.SHOTS, { recursive: true }); await page.screenshot({ path: path.join(process.env.SHOTS, `form-${tier}-${w}.jpg`), type: 'jpeg', quality: 70 }); }
   await page.locator('#submitBtn').click();
   await page.waitForURL(/\/vanderhahn\/multiplan\/thank-you\//);
@@ -112,6 +113,31 @@ async function run(browser, base, { w, h, billed, tier, test }) {
   await ctx.close();
 }
 
+// A non-provider (any tier, either version) is sent to the not-a-fit page: nothing is posted, no conversion fires.
+async function notProvider(browser, base, v) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage(), posted = [];
+  await ctx.route('**/*', (r) => {
+    const u = new URL(r.request().url());
+    if (u.hostname === '127.0.0.1') return r.continue();
+    if (HOOK.test(u.hostname)) posted.push(u.href);
+    return r.fulfill({ status: 204, body: '' });
+  });
+  await page.goto(`${base}/vanderhahn/multiplan/?v=${v}`);
+  if (v === 'a') await page.locator('label[for="r1"]').click();
+  await page.locator('label[for="o1"]').click();
+  await page.locator('label[for="b1"]').click();
+  await page.locator('[data-step="4"].on').waitFor();
+  assert.ok(await page.locator('#org_type').isVisible(), 'practice type asked in version ' + v);
+  await page.selectOption('#org_type', 'not_a_provider');
+  await page.waitForURL(/\/vanderhahn\/multiplan\/not-a-fit\/\?.*reason=not_provider/);
+  assert.match(await page.locator('h1').textContent(), /for healthcare providers/);
+  assert.deepEqual(posted, [], 'nothing posted for a non-provider');
+  const leads = await page.evaluate(() => (window.dataLayer || []).filter((e) => e.event === 'generate_lead').length);
+  assert.equal(leads, 0);
+  await ctx.close();
+}
+
 (async () => {
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}`;
@@ -126,6 +152,7 @@ async function run(browser, base, { w, h, billed, tier, test }) {
       await run(browser, base, { w, h, billed: 'b4', tier: 'B', test: true }); n++;
       await run(browser, base, { w, h, billed: 'b3', tier: 'C', test: true }); n++;
     }
+    for (const v of ['a', 'b']) { await notProvider(browser, base, v); n++; }
     console.log(`VANDERHAHN MULTIPLAN BOOKING: PASS (${n} runs)`);
   } finally { await browser.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

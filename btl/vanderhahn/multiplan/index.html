@@ -40,11 +40,11 @@
 try{v=m?m[1]:localStorage.getItem('mp_ab');if(v!=='a'&&v!=='b')v=Math.random()<SPLIT?'b':'a';localStorage.setItem('mp_ab',v)}catch(e){if(v!=='a'&&v!=='b')v='a'}
 w.__mpV=v;d.documentElement.className+=' v'+v;
 if(!m){try{history.replaceState(null,'',location.pathname+location.search+(location.search?'&':'?')+'v='+v+location.hash)}catch(e){}}})(window,document);</script>
-<script>/* tags load only on the live site, never on a preview */if(/(^|\.)besttortlawyers\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
+<script>/* tags never load on a Render preview */if(!/\.onrender\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
 <!-- Meta dataset 1210492827616258 (Best Tort Lawyers, unrestricted). The older dataset 673552078259404, fired by Tag Manager,
      has Meta data restrictions that suppress Lead, so the MULTIPLAN-PILOT-001 website ad sets count on this one. Page code is the
      ONLY source for this dataset (Tag Manager does not send to it), so there is no double fire. PageView here; Lead on the thank-you page. -->
-<script>if(/(^|\.)besttortlawyers\.com$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+<script>if(!/\.onrender\.com$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -694,7 +694,7 @@ html.vb .proof{display:flex}
       test:{synthetic:isTest}};
     btn.disabled=true; btn.textContent='Sending…';
     var ctl = window.AbortController ? new AbortController() : null; var to = ctl ? setTimeout(function(){ctl.abort();},20000) : null;
-    if(!/(^|\.)besttortlawyers\.com$/.test(location.hostname)){ /* off the live site the form posts nowhere and shows the next page instead */ location.assign(THANKS_URL + '?test=1'); return; }
+    if(!(!/\.onrender\.com$/.test(location.hostname))){ /* on a Render preview the form posts nowhere and shows the next page instead */ location.assign(THANKS_URL + '?test=1'); return; }
     fetch(CONFIG.WEBHOOK_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(p),submission_id:p.submission_id}),signal:ctl?ctl.signal:undefined})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok || !(j.status==='received'||j.status==='duplicate')) throw new Error('status '+r.status); return j; }); })
       .then(function(j){
