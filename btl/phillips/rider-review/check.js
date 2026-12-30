@@ -1,11 +1,11 @@
-/* Private rider review: 7 taps, then the firm's contact form.
+/* Private rider review: four questions, then the firm's contact form.
    cfg.js holds the one switch. While it is off nothing is sent anywhere and no tag loads, on any address.
    Privacy: no answer, name, phone, email or screening result is ever given to an ad or analytics tag. */
 (function () {
   'use strict';
   var LIVE = window.RR_CFG.LIVE === true, ENDPOINT = window.RR_CFG.ENDPOINT || '';
   var HOST = 'besttortlawyers.com';
-  var CAMPAIGN = 'PLG-RIDESHARE-SA-001', CONSENT_VERSION = 'plg-rider-2026-12-23';
+  var CAMPAIGN = 'PLG-RIDESHARE-SA-001', CONSENT_VERSION = 'plg-rider-2026-12-28';
   var ROOT = '/phillips/rider-review/', CAL = location.pathname.indexOf(ROOT + 'california/') === 0, BASE = ROOT + (CAL ? 'california/' : '');
   var P = new URLSearchParams(location.search), onSite = location.hostname === HOST;
   var REVIEW = P.get('review') === '1' || !onSite, TEST = P.get('test') === '1';
@@ -26,15 +26,15 @@
 
   var STATES = 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC Washington DC|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming'
     .split('|').map(function (s) { return [s.slice(0, 2), s.slice(3)]; });
-  /* ok = fits, ask = a person at the firm should look, no = outside what the firm can take */
+  /* ok = fits, ask = a person at the firm should look, no = outside what the firm can take.
+     The first tap answers two of the firm's questions at once, so it is stored as the same app and year answers as before. */
+  var RIDE = { uber_2022: ['uber', '2022_or_later'], lyft_2022: ['lyft', '2022_or_later'], not_sure: ['not_sure', 'not_sure'] };
   var Q = [
-    { k: 'app', q: 'Which app was the ride booked through?', o: [['uber', 'Uber', 'ok'], ['lyft', 'Lyft', 'ok'], ['other', 'Something else', 'no']] },
-    { k: 'year', q: 'When did it happen?', o: [['2022_or_later', '2022 or later', 'ok'], ['before_2022', 'Before 2022', 'no'], ['not_sure', 'I’m not sure', 'ask']] },
-    { k: 'state', q: 'Which state was the ride in?', states: true },
-    { k: 'contact', q: 'Did the driver touch you sexually without your consent?', h: 'Yes or no is all we need.', o: [['yes', 'Yes', 'ok'], ['no', 'No', 'no'], ['tell_a_person', 'I’d rather tell a person', 'ask']] },
-    { k: 'told', q: 'Did you tell anyone, then or later?', h: 'Pick any one that fits.', o: [['rideshare_company', 'Uber or Lyft', 'ok'], ['police', 'The police', 'ok'], ['medical', 'A doctor or therapist', 'ok'], ['friend_family', 'A friend or family member', 'ok'], ['nobody_yet', 'Not yet', 'ask']] },
-    { k: 'receipt', q: 'Could you have the ride receipt emailed to you from the app?', h: 'You don’t need it today.', o: [['yes', 'Yes', 'ok'], ['not_sure', 'I’m not sure how', 'ask'], ['no', 'No', 'ask']] },
-    { k: 'lawyer', q: 'Has a lawyer worked on this for you?', o: [['no', 'No', 'ok'], ['now', 'Yes, one has it now', 'no'], ['before', 'Yes, in the past', 'no']] }
+    { k: 'ride', q: 'Which ride did it happen on?', o: [['uber_2022', 'Uber, 2022 or later', 'ok'], ['lyft_2022', 'Lyft, 2022 or later', 'ok'], ['not_sure', 'I’m not sure of the year', 'ask'], ['other', 'Before 2022, or another app', 'no']] },
+    CAL ? { k: 'state', q: 'Did the ride take place in California?', o: [['CA', 'Yes, in California'], ['else', 'No, in another state']] }
+        : { k: 'state', q: 'Which state was the ride in?', h: 'The law is different in each state.', states: true },
+    { k: 'lawyer', q: 'Is a lawyer already helping you with this?', h: 'The firm can only step in if no other lawyer has worked on it.', o: [['no', 'No', 'ok'], ['yes', 'Yes, now or before', 'no']] },
+    { k: 'contact', q: 'Did the driver touch you sexually without your consent?', h: 'This is the last one. Yes or no is enough, and you never have to describe it.', o: [['yes', 'Yes', 'ok'], ['no', 'No', 'no'], ['tell_a_person', 'I’d rather tell a person', 'ask']] }
   ];
   var deck = $('deck'), A = {}, S = {}, i = 0, body = $('body'), back = $('back');
 
@@ -44,15 +44,16 @@
   function stateIs(q, st) {
     if (/^(CO|TX)$/.test(st)) { answer(q, st, 'no'); return; }
     if ((st === 'CA') === CAL) { answer(q, st, 'ok'); return; }
-    A.state = st; S.state = 'ok';
-    try { sessionStorage.setItem('plg_rr_move', JSON.stringify({ a: A, s: S, i: i + 1, at: Date.now() })); } catch (e) {}
+    delete A.state; delete S.state; if (st !== 'else') { A.state = st; S.state = 'ok'; }   // 'else' still has to say which state
+    try { sessionStorage.setItem('plg_rr_move', JSON.stringify({ a: A, s: S, at: Date.now() })); } catch (e) {}
     location.replace(ROOT + (st === 'CA' ? 'california/' : '') + location.search);
   }
+  function next() { i = 0; while (i < Q.length && A[Q[i].k]) i++; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function answer(q, value, sig) {
     A[q.k] = value; S[q.k] = sig;
     if (sig === 'no') { try { sessionStorage.removeItem('plg_rr_done'); } catch (e) {} go('not-a-fit/'); return; }
-    i++; draw(true);
+    next(); draw(true);
   }
   function draw(focus) {
     var done = i >= Q.length;
@@ -63,7 +64,7 @@
     if (focus) deck.scrollTo({ top: 0, behavior: 'auto' });
     if (done) { if (focus) $('contactHead').focus({ preventScroll: true }); return; }
     var q = Q[i], h = el('p', 'q', q.q); h.tabIndex = -1; h.id = 'qh'; body.append(h);
-    if (q.h) body.append(el('p', 'hint', q.h));
+    if (q.h) body.append(el('p', 'why', q.h));
     var box = el('div', 'opts'); box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', 'qh');
     if (q.states) {
       var s = el('select'); s.setAttribute('aria-labelledby', 'qh'); s.append(new Option('Choose a state', ''));
@@ -72,15 +73,15 @@
       var b = el('button', 'go', 'Next'); b.type = 'button';
       b.onclick = function () { if (!s.value) { s.focus(); return; } stateIs(q, s.value); };
       box.append(s, b);
-    } else q.o.forEach(function (o) { var b = el('button', '', o[1]); b.type = 'button'; b.onclick = function () { answer(q, o[0], o[2]); }; box.append(b); });
+    } else q.o.forEach(function (o) { var b = el('button', '', o[1]); b.type = 'button'; b.onclick = function () { if (q.k === 'state') stateIs(q, o[0]); else answer(q, o[0], o[2]); }; box.append(b); });
     body.append(box);
     if (focus) h.focus({ preventScroll: true });
   }
-  back.onclick = function () { if (i) { i--; draw(true); } };
-  $('exit').onclick = function () { location.replace('https://www.google.com/'); };   // leaves without a way back to this page
+  back.onclick = function () { if (i) { i = Math.min(i, Q.length) - 1; delete A[Q[i].k]; delete S[Q[i].k]; draw(true); } };
+  $('exit').onclick = function () { try { sessionStorage.clear(); } catch (e) {} document.documentElement.style.display = 'none'; location.replace('https://www.google.com/'); };   // clears the answers and leaves without a way back to this page
   try {
     var mv = JSON.parse(sessionStorage.getItem('plg_rr_move') || 'null'); sessionStorage.removeItem('plg_rr_move');
-    if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; i = mv.i; }
+    if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; next(); }
   } catch (e) {}
   draw(false);
 
@@ -93,7 +94,7 @@
   }
   var sid = uuid(), form = $('form'), err = $('err'), send = $('send');
   function finish(receipt, first) {
-    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, friend: A.told === 'friend_family', contact: A.told === 'friend_family' ? { first_name: form.elements.first.value.trim(), last_name: form.elements.last.value.trim(), phone_e164: '+1' + form.elements.phone.value.replace(/\D/g, '').slice(-10), state: A.state } : undefined, at: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem('plg_rr_done', JSON.stringify({ conv: first, real: !TEST && !REVIEW, receipt: receipt, sid: sid, at: Date.now() })); } catch (e) {}
     go('thank-you/');
   }
   form.addEventListener('submit', function (e) {
@@ -105,24 +106,24 @@
     if (!/^\S+@\S+\.\S{2,}$/.test(mail)) { err.textContent = 'Please check your email address.'; f.email.focus(); return; }
     if (REVIEW) { finish('', false); return; }
     if (!OPEN) { err.textContent = 'Online requests are not open yet, so nothing was sent. Please check back soon.'; return; }
-    var text = $('consent').textContent.trim().replace(/\s+/g, ' '), look = Q.some(function (q) { return S[q.k] === 'ask'; });
+    var ride = RIDE[A.ride] || ['not_sure', 'not_sure'], text = $('consent').textContent.trim().replace(/\s+/g, ' '), look = Q.some(function (q) { return S[q.k] === 'ask'; });
     var p = {
       schema: 'btl.intake.web/v1', submission_id: sid, tenant_id: 'phillips', domain_id: 'btl', campaign_id: CAMPAIGN, page_id: CAL ? 'btl-phillips-rider-review-california' : 'btl-phillips-rider-review', door: 'swipe_check', request_type: 'callback_request', vertical: 'rideshare', session_id: sid,
       contact: { full_name: first + ' ' + last, first_name: first, last_name: last, phone_e164: '+1' + d, email: mail, state: A.state },
-      screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: Object.assign({}, A, { best_time: f.best_time.value, voicemail_ok: f.voicemail.value }) },
+      screening: { web_outcome: look ? 'firm_review' : 'qualified', answers: { app: ride[0], year: ride[1], state: A.state, contact: A.contact, lawyer: A.lawyer, best_time: f.best_time.value, contact_method: f.method.value, voicemail_ok: f.voicemail.checked ? 'yes' : 'no' } },
       consent: { version: CONSENT_VERSION, method: 'clickwrap_submit_button', captured_at: new Date().toISOString(), page_url: location.origin + location.pathname, calls: { granted: true, text: text }, sms: { granted: true, text: text }, trustedform_cert_url: f.xxTrustedFormCertUrl.value || '' },
-      trustedform_cert_url: f.xxTrustedFormCertUrl.value || '', attribution: attribution(), callback: { window: f.best_time.value }, signals: f.website.value ? { honeypot_filled: true } : undefined, test: { synthetic: TEST }
+      trustedform_cert_url: f.xxTrustedFormCertUrl.value || '', attribution: attribution(), callback: { window: f.best_time.value, method: f.method.value }, signals: f.website.value ? { honeypot_filled: true } : undefined, test: { synthetic: TEST }
     };
     send.disabled = true; send.textContent = 'Sending…';
     var c = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (c) c.abort(); }, 20000);
     fetch(ENDPOINT, { method: 'POST', credentials: 'omit', signal: c ? c.signal : undefined, body: new URLSearchParams({ payload: JSON.stringify(p), submission_id: sid }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !(j.status === 'received' || j.status === 'duplicate')) throw 0; clearTimeout(to); finish(String(j.receipt_id || sid), j.status === 'received'); }); })
-      .catch(function () { clearTimeout(to); send.disabled = false; send.textContent = 'Request my private review'; err.textContent = 'That didn’t go through, and nothing was sent. Please try again.'; });
+      .catch(function () { clearTimeout(to); send.disabled = false; send.textContent = 'Send my request to the firm'; err.textContent = 'That didn’t go through, and nothing was sent. Please try again.'; });
   });
 
   var screens = [].slice.call(deck.querySelectorAll('.screen')), dots = $('dots');
   document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { $(b.dataset.go).scrollIntoView(); }; });
-  document.querySelectorAll('[data-top]').forEach(function (b) { b.onclick = function () { deck.scrollTo({ top: 0 }); }; });
+  document.querySelectorAll('[data-top]').forEach(function (b) { b.onclick = function () { deck.scrollTo({ top: 0, behavior: 'auto' }); if (i < Q.length) draw(true); }; });
   screens.forEach(function (s, n) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Screen ' + (n + 1)); b.onclick = function () { s.scrollIntoView(); }; dots.append(b); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) [].forEach.call(dots.children, function (d, n) { d.setAttribute('aria-current', String(screens[n] === e.target)); }); }); }, { root: deck, threshold: 0.5 });
   screens.forEach(function (s) { io.observe(s); });
