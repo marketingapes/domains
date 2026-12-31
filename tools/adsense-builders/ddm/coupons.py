@@ -1,15 +1,23 @@
 """/coupons/ store pages, /how-we-verify-codes/ and the /deal-checker/ page for Discount Deal Me.
 
 Called from build.py main(). Reads only committed data: coupons_feed.json and price_history.json
-(both written by coupons_refresh.py from network records). Output does not depend on the clock:
-expiry and "starts soon" states are applied in the reader's browser by assets/tools.js.
+(both written by coupons_refresh.py from network records). Offer dates are applied in the reader's
+browser by assets/tools.js. Exact contract holds apply at the UTC build cutoff; a review-only
+DDM_CONTRACT_AS_OF override makes the before/after output reproducible.
 No AdSense on any of these pages (deal / coupon pages).
 """
 import datetime, html, json, os, re
 from zoneinfo import ZoneInfo
+from contract_holds import active_holds, visible_stores
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FEED = json.load(open(os.path.join(HERE, "coupons_feed.json")))
+POLICY = json.load(open(os.path.join(HERE, "coupons_policy.json")))
+if os.environ.get("DDM_CONTRACT_AS_OF") and not os.environ.get("DDM_OUT"):
+    raise ValueError("DDM_CONTRACT_AS_OF is review-only and requires isolated DDM_OUT")
+AS_OF = os.environ.get("DDM_CONTRACT_AS_OF") or datetime.datetime.now(datetime.timezone.utc).isoformat()
+HOLDS = active_holds(POLICY, AS_OF)
+FEED["stores"] = visible_stores(FEED["stores"], HOLDS)
 HIST = json.load(open(os.path.join(HERE, "price_history.json")))
 CHECKED = FEED["checked_at"]
 PT = ZoneInfo("America/Los_Angeles")
@@ -177,6 +185,20 @@ def store_page(B, s):
                   extra=tools_css() + jsonld(s, path, B.HOST)).replace("</body>", tools_js() + "</body>")
 
 
+def held_store_page(B, h):
+    path = f'/coupons/{h["slug"]}/'
+    name = E(h["name"])
+    desc = f'We do not currently verify or publish {h["name"]} affiliate offers. Check other network-verified stores for current offers.'
+    body = f'''<section class="wrap page-head">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/coupons/">Coupons</a> <span aria-hidden="true">/</span> <span>{name}</span></nav>
+ <h1>{name}: offers temporarily unavailable</h1>
+ <p class="lede">We do not currently verify or publish affiliate offers for this store. This does not mean that the store has stopped selling products or offering discounts.</p>
+ <p><a class="btn btn-ghost btn-small" href="/coupons/">Browse current verified stores</a> <a class="btn btn-ghost btn-small" href="/deals/">See today's live deals</a></p>
+ </section>'''
+    return B.page(f'{h["name"]}: offers temporarily unavailable', desc, path, body, "coupons",
+                  robots='<meta name="robots" content="noindex,follow">\n', ads=False, extra=tools_css())
+
+
 def index_page(B):
     with_codes = [s for s in FEED["stores"] if s["live_codes"]]
     cards = "".join(f'''<a class="cp-card" href="/coupons/{s["slug"]}/" data-name="{E(s["name"].lower())}"><span class="cp-card-name">{E(s["name"])}</span>
@@ -312,6 +334,8 @@ def pages(B):
            "assets/tools.css": TOOLS_CSS.strip() + "\n", "assets/tools.js": TOOLS_JS.strip() + "\n"}
     for s in FEED["stores"]:
         out[f'coupons/{s["slug"]}/index.html'] = store_page(B, s)
+    for h in HOLDS.values():
+        out[f'coupons/{h["slug"]}/index.html'] = held_store_page(B, h)
     urls = [("/coupons/", CHECKED[:10]), ("/how-we-verify-codes/", CHECKED[:10]), ("/deal-checker/", CHECKED[:10])] + [
         (f'/coupons/{s["slug"]}/', CHECKED[:10]) for s in FEED["stores"] if s["indexable"]]
     out["sitemap-tools.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

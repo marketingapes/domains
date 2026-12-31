@@ -1,5 +1,49 @@
 {
  "_about": "Editorial rules for /coupons/. This file can only REMOVE stores or records, or rename a store for display. It can never add a code, offer, date or claim; those come only from network records (see coupons_refresh.py).",
+ "impact_contract_holds": [
+  {
+   "program_id": "24273",
+   "slug": "angles90",
+   "name": "Angles90",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "18359",
+   "slug": "big-bat-box",
+   "name": "Big Bat Box",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "24278",
+   "slug": "charlemange",
+   "name": "Charlemange",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "18089",
+   "slug": "coach-soak",
+   "name": "Coach Soak",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "24275",
+   "slug": "lux",
+   "name": "Lux",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "18533",
+   "slug": "ontaki",
+   "name": "Ontaki",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  },
+  {
+   "program_id": "18069",
+   "slug": "puzzle-ready",
+   "name": "Puzzle Ready",
+   "effective_utc": "2026-12-31T08:00:00Z"
+  }
+ ],
  "exclude": [
   {
    "network": "CJ",
