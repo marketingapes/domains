@@ -49,11 +49,19 @@
     location.replace(ROOT + (st === 'CA' ? 'california/' : '') + location.search);
   }
   function next() { i = 0; while (i < Q.length && A[Q[i].k]) i++; }
+  /* How far people get: only the number of questions passed, once each, never which answer. A review copy or a marked test counts nothing. */
+  var far = 0;
+  function count(n) {
+    if (!LIVE || !onSite || REVIEW || TEST || n <= far) return;
+    var o = { campaign_id: CAMPAIGN, page_id: CAL ? 'btl-phillips-rider-review-california' : 'btl-phillips-rider-review' };
+    if (!far) window.dataLayer.push(Object.assign({ event: 'quiz_start' }, o));
+    far = n; window.dataLayer.push(Object.assign({ event: 'quiz_step', step: n }, o));
+  }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function answer(q, value, sig) {
     A[q.k] = value; S[q.k] = sig;
     if (sig === 'no') { try { sessionStorage.removeItem('plg_rr_done'); } catch (e) {} go('not-a-fit/'); return; }
-    next(); draw(true);
+    next(); count(i); draw(true);
   }
   function draw(focus) {
     var done = i >= Q.length;
@@ -82,7 +90,7 @@
   $('exit').onclick = function () { try { sessionStorage.clear(); } catch (e) {} document.documentElement.style.display = 'none'; location.replace('https://www.google.com/'); };   // clears the answers and leaves without a way back to this page
   try {
     var mv = JSON.parse(sessionStorage.getItem('plg_rr_move') || 'null'); sessionStorage.removeItem('plg_rr_move');
-    if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; next(); }
+    if (mv && Date.now() - mv.at < 60000 && (mv.a.state === 'CA') === CAL) { A = mv.a; S = mv.s; next(); far = 1; count(i); }   // the first page already counted question 1
   } catch (e) {}
   draw(false);
 
