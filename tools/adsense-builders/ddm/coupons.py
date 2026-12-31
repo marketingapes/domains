@@ -192,10 +192,10 @@ def held_store_page(B, h):
     body = f'''<section class="wrap page-head">
  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/coupons/">Coupons</a> <span aria-hidden="true">/</span> <span>{name}</span></nav>
  <h1>{name}: offers temporarily unavailable</h1>
- <p class="lede">We do not currently verify or publish affiliate offers for this store. This does not mean that the store has stopped selling products or offering discounts.</p>
+ <p class="lede">No verified coupon codes right now. We do not currently verify or publish affiliate offers for this store. This does not mean that the store has stopped selling products or offering discounts.</p>
  <p><a class="btn btn-ghost btn-small" href="/coupons/">Browse current verified stores</a> <a class="btn btn-ghost btn-small" href="/deals/">See today's live deals</a></p>
  </section>'''
-    return B.page(f'{h["name"]}: offers temporarily unavailable', desc, path, body, "coupons",
+    return B.page(f'{h["name"]} Coupons: offers temporarily unavailable', desc, path, body, "coupons",
                   robots='<meta name="robots" content="noindex,follow">\n', ads=False, extra=tools_css())
 
 
