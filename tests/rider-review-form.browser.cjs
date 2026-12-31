@@ -19,6 +19,7 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
   };
   const tap = (p, t) => p.locator('#body').getByRole('button', { name: t, exact: true }).click();
   const fill = async p => { await p.fill('[name=first]', 'Test'); await p.fill('[name=last]', 'Person'); await p.fill('[name=phone]', '(505) 555-0199'); await p.fill('[name=email]', 'test@example.com'); };
+  const steps = p => p.evaluate(() => (window.dataLayer || []).filter(e => /^quiz_/.test(e.event)).map(e => Object.keys(e).filter(k => !/^(event|step|campaign_id|page_id|gtm\.uniqueEventId)$/.test(k)).length ? 'EXTRA' : e.event + (e.step || '')).join());
   const ok = (a, b, m) => { assert.deepEqual(a, b, m); checks++; };
   for (const width of [320, 390, 1280]) {
     const { ctx, p, sent, tags, errors } = await open(width, '?utm_content=home');
@@ -34,6 +35,7 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
     await tap(p, 'No'); await tap(p, 'Yes');
     ok([await p.locator('#contact').isVisible(), await p.locator('#call').isVisible()], [true, true]); ok(await p.locator('footer .disc').innerText().then(t => t.startsWith('DISCLAIMER: This advertisement is not')), true);
     if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `form-${width}.jpg`), type: 'jpeg', fullPage: true });
+    ok(await steps(p), 'quiz_start,quiz_step1,quiz_step2,quiz_step3,quiz_step4', 'how far, never which answer'); assert.doesNotMatch(await p.evaluate(() => JSON.stringify(window.dataLayer)), /uber|2022|NM/);
     await p.click('#send'); assert.match(await p.locator('#err').innerText(), /first and last name/); ok(sent.length, 0);
     await fill(p); await p.selectOption('[name=method]', 'text'); await p.check('[name=voicemail]'); await p.click('#send'); await p.waitForURL('**/thank-you/');
     ok(sent.length, 1); const s = sent[0];
@@ -56,15 +58,15 @@ const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/jav
   }
   { // California moves to its own page and disclaimer, answers and ad tags kept, and back again
     const { ctx, p, sent } = await open(390, '?utm_content=verdict'); await tap(p, 'Lyft, 2022 or later'); await p.selectOption('#body select', 'CA'); await tap(p, 'Next'); await p.waitForURL('**/california/?utm_content=verdict');
-    ok(await p.locator('#count').innerText(), '3 of 4'); await tap(p, 'No'); await tap(p, 'Yes'); await fill(p); await p.click('#send'); await p.waitForURL('**/california/thank-you/');
+    ok(await p.locator('#count').innerText(), '3 of 4'); ok(await steps(p), 'quiz_step2', 'question 1 was counted on the first page'); await tap(p, 'No'); await tap(p, 'Yes'); await fill(p); await p.click('#send'); await p.waitForURL('**/california/thank-you/');
     ok([sent[0].page_id, sent[0].contact.state, sent[0].attribution.utm_content, sent[0].attribution.disclaimer], ['btl-phillips-rider-review-california', 'CA', 'verdict', 'california']);
     assert.match(await p.locator('.disc').innerText(), /^DISCLAIMER: Paid legal advertisement/); ok(await p.locator('text=This advertisement is not').count(), 0); await ctx.close();
     const b = await open(390, '', CA); await tap(b.p, 'Uber, 2022 or later'); await tap(b.p, 'No, in another state'); await b.p.waitForURL(SITE + US); ok(await b.p.locator('#body select').inputValue(), ''); await b.ctx.close();
   }
   { // a failed send says so and keeps what was typed; a review copy sends nothing
-    const { ctx, p, sent } = await open(390, '', US, null); await tap(p, 'Uber, 2022 or later'); await p.selectOption('#body select', 'NM'); await tap(p, 'Next'); await tap(p, 'No'); await tap(p, 'Yes'); await p.click('#back'); ok(await p.locator('#count').innerText(), '4 of 4'); await tap(p, 'Yes');
+    const { ctx, p, sent } = await open(390, '', US, null); await tap(p, 'Uber, 2022 or later'); await p.selectOption('#body select', 'NM'); await tap(p, 'Next'); await tap(p, 'No'); await tap(p, 'Yes'); await p.click('#back'); ok(await p.locator('#count').innerText(), '4 of 4'); await tap(p, 'Yes'); ok(await steps(p), 'quiz_start,quiz_step1,quiz_step2,quiz_step3,quiz_step4', 'going back counts nothing twice');
     await fill(p); await p.click('#send'); await p.locator('#err:not(:empty)').waitFor(); assert.match(await p.locator('#err').innerText(), /didn’t go through/); ok([await p.inputValue('[name=first]'), await p.locator('#send').innerText(), sent.length], ['Test', 'Send my request to the firm', 1]); await ctx.close();
-    const r = await open(390, '?review=1'); ok(await r.p.locator('#reviewNote').isVisible(), true); await tap(r.p, 'Uber, 2022 or later'); await r.p.selectOption('#body select', 'NM'); await tap(r.p, 'Next'); await tap(r.p, 'No'); await tap(r.p, 'Yes'); await fill(r.p); await r.p.click('#send'); await r.p.waitForURL('**/thank-you/?review=1'); ok([r.sent.length, r.tags.length], [0, 0]); await r.ctx.close();
+    const r = await open(390, '?review=1'); ok(await r.p.locator('#reviewNote').isVisible(), true); await tap(r.p, 'Uber, 2022 or later'); await r.p.selectOption('#body select', 'NM'); await tap(r.p, 'Next'); await tap(r.p, 'No'); await tap(r.p, 'Yes'); ok(await steps(r.p), '', 'a review copy counts nothing'); await fill(r.p); await r.p.click('#send'); await r.p.waitForURL('**/thank-you/?review=1'); ok([r.sent.length, r.tags.length], [0, 0]); await r.ctx.close();
   }
   console.log(`Rider review form: ${checks} checks passed`); await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
