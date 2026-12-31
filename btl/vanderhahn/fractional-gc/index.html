@@ -98,28 +98,28 @@ textarea{min-height:76px;resize:vertical}
 
 <!-- SCREEN 1: the conversion -->
 <section class="screen hero" id="s1">
-  <span class="eyebrow" id="eb">It all starts with a conversation</span>
-  <h1>The Fractional General Counsel</h1>
-  <p class="sub" id="hook" style="font-size:20px;font-weight:400;margin-bottom:8px">Your company's own general counsel, for a fraction of a full-time hire.</p>
-  <p class="sub" id="lede">Devin van der Hahn becomes your outside general counsel on a flat monthly plan: contracts, hiring, partners and disputes, handled before they turn into lawsuits.</p>
+  <span class="eyebrow" id="eb">For Houston business owners</span>
+  <h1>Your own business lawyer, for one flat monthly fee.</h1>
+  <p class="sub" id="hook" style="font-size:20px;font-weight:400;margin-bottom:8px">Stop paying by the hour every time a contract, an employee or a customer turns into a legal question.</p>
+  <p class="sub" id="lede">Devin van der Hahn is on call for your company. Send him the contract, the question or the problem, and he handles it before it turns into a lawsuit. No hourly bills.</p>
 
   <div class="card" id="q1">
-    <h3>Does your business need fractional help?</h3>
-    <p class="ma" style="margin:-6px 0 12px;font-size:14px">Start here: what type of business do you run?</p>
-    <div class="choices" style="grid-template-columns:1fr 1fr">
-      <button class="choice" data-tx="construction">Construction and trades</button>
-      <button class="choice" data-tx="healthcare">Healthcare practice</button>
-      <button class="choice" data-tx="energy">Energy services</button>
-      <button class="choice" data-tx="logistics">Logistics</button>
-      <button class="choice" data-tx="professional">Professional services</button>
-      <button class="choice" data-tx="other">Something else</button>
+    <h3>What's on your desk right now?</h3>
+    <p class="ma" style="margin:-6px 0 12px;font-size:14px">Pick one and book a free call with Devin.</p>
+    <div class="choices">
+      <button class="choice" data-need="contracts">A contract to sign or review</button>
+      <button class="choice" data-need="people">An employee or hiring question</button>
+      <button class="choice" data-need="disputes">A customer or vendor dispute</button>
+      <button class="choice" data-need="governance">A partner or ownership issue</button>
+      <button class="choice" data-need="oncall">A lawyer on call for everything</button>
     </div>
   </div>
 
   <form class="card hide" id="form" novalidate>
-    <h3>Tell us about your business</h3>
+    <h3>Get your free call with Devin</h3>
     <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
     <label for="business">Business name</label><input id="business" name="business_name" autocomplete="organization">
+    <label for="biz">What kind of business?</label><select id="biz" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:3px;font:400 16px Jost;background:#fbfbfa"><option value="">Choose one</option><option value="construction">Construction and trades</option><option value="healthcare">Healthcare practice</option><option value="energy">Energy services</option><option value="logistics">Logistics</option><option value="professional">Professional services</option><option value="other">Something else</option></select>
     <label for="size">How many people work there?</label><select id="size" name="team_size" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:3px;font:400 16px Jost;background:#fbfbfa"><option value="">Choose one</option><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
     <label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required>
     <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
@@ -131,10 +131,10 @@ textarea{min-height:76px;resize:vertical}
     <input type="hidden" name="campaign_id" value="HBL-FGC-001">
     <input type="hidden" name="destination" value="hbl/fractional-general-counsel">
     <input type="hidden" name="event_id"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="li_fat_id"><input type="hidden" name="business_type" value="">
-    <input type="hidden" name="tcpa_consent" value="clicked_submit"><input type="hidden" name="consent_version" value="hbl-fgc-2026-12-18">
-    <p class="consent" id="consentText">By clicking Request my counsel review, I agree that The Houston Business Law Firm, and Marketing Apes LLC on its behalf, may contact me at the number and email above by call, text (including automated technology and AI voice) and email about my request. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out.</p>
+    <input type="hidden" name="tcpa_consent" value="clicked_submit"><input type="hidden" name="consent_version" value="hbl-fgc-2026-12-31">
+    <p class="consent" id="consentText">By clicking Book my free call, I agree that The Houston Business Law Firm, and Marketing Apes LLC on its behalf, may contact me at the number and email above by call, text (including automated technology and AI voice) and email about my request. Consent is not a condition of hiring the firm. Message and data rates may apply. Reply STOP to opt out.</p>
     <p id="err" class="ma" style="color:#b3261e"></p>
-    <button class="btn" type="submit">Request my counsel review</button>
+    <button class="btn" type="submit">Book my free call</button>
     <p class="ma">Submitting does not create an attorney-client relationship.</p>
   </form>
   <button class="next" data-go="s2">SWIPE UP ⌃</button>
@@ -152,7 +152,7 @@ textarea{min-height:76px;resize:vertical}
     <li data-k="compliance"><b>Compliance:</b> licensing, privacy, advertising and government contracts, before regulators ask</li>
     <li data-k="disputes"><b>Outside counsel:</b> hiring, budgeting and overseeing litigators when a dispute starts</li>
   </ul>
-  <button class="btn ghost" data-top>Request my counsel review</button>
+  <button class="btn ghost" data-top>Book my free call</button>
   <button class="next" data-go="s3">SWIPE UP ⌃</button>
 </section>
 
@@ -161,11 +161,11 @@ textarea{min-height:76px;resize:vertical}
   <span class="eyebrow">How it works</span>
   <h2>Three steps, then you have counsel.</h2>
   <div class="steps">
-    <div class="step"><div class="num">1</div><p><b>We set up your free review.</b> Pick a 30 or 60 minute video call with Devin right after you send your request, or the firm calls or texts you to set one up.</p></div>
+    <div class="step"><div class="num">1</div><p><b>Book your free call.</b> Pick a 30 or 60 minute video call with Devin right after you send your request, or the firm calls or texts you to set one up.</p></div>
     <div class="step"><div class="num">2</div><p><b>A flat monthly plan.</b> Four levels, from a compliance desk to a full legal department. No hourly surprises.</p></div>
     <div class="step"><div class="num">3</div><p><b>Counsel on call.</b> Send the contract, the question or the problem, and it gets handled.</p></div>
   </div>
-  <button class="btn ghost" data-top>Start with the free review</button>
+  <button class="btn ghost" data-top>Book my free call</button>
   <button class="next" data-go="s4">SWIPE UP ⌃</button>
 </section>
 
@@ -179,8 +179,8 @@ textarea{min-height:76px;resize:vertical}
     <div class="plan" data-plan="gc"><div><b>General counsel</b></div><span>$15,000<small>/mo</small></span></div>
     <div class="plan" data-plan="dept"><div><b>Legal department</b></div><span>$30,000<small>/mo</small></span></div>
   </div>
-  <p class="note">Devin walks you through which plan fits on your free counsel review.</p>
-  <button class="btn ghost" data-top>Start with the free review</button>
+  <p class="note">Devin walks you through which plan fits on your free call.</p>
+  <button class="btn ghost" data-top>Book my free call</button>
   <button class="next" data-go="s5">SWIPE UP ⌃</button>
 </section>
 
@@ -219,11 +219,13 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>document.getElem
 document.querySelectorAll("[data-top]").forEach(b=>b.onclick=()=>{ ev("ee_cta_click",{screen:b.closest("section").id}); deck.scrollTo({top:0}); });
 document.querySelectorAll("[data-ev]").forEach(a=>a.addEventListener("click",()=>ev("ee_"+a.dataset.ev)));
 
-document.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{
-  ev("ee_business_type",{type:b.dataset.tx}); form.elements.business_type.value=b.dataset.tx;
-  if(INDUSTRIES[b.dataset.tx]) applyDyn(form.elements.topic.value||"", b.dataset.tx);
+document.querySelectorAll("[data-need]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.need; ev("ee_need_pick",{need:k});
+  if(TOPICS[k]) applyDyn(k, form.elements.industry.value||"");
+  else { document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k)); syncNeeds(); }
   document.getElementById("q1").classList.add("hide"); form.classList.remove("hide"); form.elements.name.focus();
 });
+document.getElementById("biz").addEventListener("change",e=>{ const v=e.target.value; form.elements.business_type.value=v; ev("ee_business_type",{type:v}); });
 
 /* Each request goes to the same intake as Devin's MultiPlan page (btl.intake.web/v1): it is stored in BigQuery first,
    answered with a receipt, emailed to Kyle, and shows up in Devin's Perspective (Fractional General Counsel view).
