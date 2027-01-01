@@ -497,33 +497,31 @@
    }
   },
   {
-   "link_id": "17410340",
-   "merchant": "CuriosityStream",
-   "sold_by": "brand",
-   "category": "Memberships",
-   "title": "1 year of CuriosityStream for just $30",
+   "link_id": "17413426",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "8 Tier Rotating Shoe Rack Tower",
    "value": {
-    "kind": "pct",
-    "amount": 40,
-    "upto": false
+    "kind": "perk"
    },
    "conditions": [],
-   "summary_ai": "Ring in 2027 with 1 year of CuriosityStream for just $30 (40% off Annual) using code ny27.",
+   "summary_ai": "DailySteals lists an 8 Tier Rotating Shoe Rack Tower. Check the merchant page for the current price and availability.",
    "gift_for": [
-    "family"
+    "home"
    ],
    "network": {
     "name": "CJ",
-    "advertiser_id": "4727234",
-    "advertiser_name": "CuriosityStream",
-    "link_name": "New Year Sale: 1 Year of Curiosity Stream for $30 (40% off Annual)",
-    "terms": "New year, new knowledge! Ring in 2027 with 1 Year of Curiosity Stream for just $30 (40% off Annual) using code ny27. Smart Bundle Annual is included too. Make curiosity your resolution! Offer runs Dec 26, 2026 - Jan 4, 2027.",
+    "advertiser_id": "6616496",
+    "advertiser_name": "DailySteals",
+    "link_name": "8 Tier Rotating Shoe Rack Tower",
+    "terms": "8 Tier Rotating Shoe Rack Tower",
     "promotion_type": "Coupon",
-    "code": "ny27",
-    "starts": "2026-12-26T08:01:00Z",
-    "ends": "2027-01-04T08:00:00Z",
-    "click_url": "https://www.anrdoezrs.net/click-101511733-17410340-1798300860000",
-    "destination": "https://curiositystream.com/welcome"
+    "code": "RSRT",
+    "starts": "2026-12-23T21:00:00Z",
+    "ends": "2027-01-07T06:59:00Z",
+    "click_url": "https://www.jdoqocy.com/click-101511733-17413426-1798088401000",
+    "destination": "https://dailysteals.com/products/8-tier-rotating-shoe-rack-tower.html"
    }
   }
  ]

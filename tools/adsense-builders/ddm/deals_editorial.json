@@ -1054,20 +1054,18 @@
    ]
   },
   {
-   "link_id": "17410340",
-   "merchant": "CuriosityStream",
-   "sold_by": "brand",
-   "category": "Memberships",
-   "title": "1 year of CuriosityStream for just $30",
+   "link_id": "17413426",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "8 Tier Rotating Shoe Rack Tower",
    "value": {
-    "kind": "pct",
-    "amount": 40,
-    "upto": false
+    "kind": "perk"
    },
    "conditions": [],
-   "summary_ai": "Ring in 2027 with 1 year of CuriosityStream for just $30 (40% off Annual) using code ny27.",
+   "summary_ai": "DailySteals lists an 8 Tier Rotating Shoe Rack Tower. Check the merchant page for the current price and availability.",
    "gift_for": [
-    "family"
+    "home"
    ]
   }
  ]

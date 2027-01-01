@@ -64,63 +64,6 @@
    ]
   },
   {
-   "id": "cj-17410340",
-   "merchant": "CuriosityStream",
-   "title": "1 year of CuriosityStream for just $30",
-   "category": "Memberships",
-   "region": "",
-   "sold_by": "brand",
-   "kind": "pct",
-   "pct": 40,
-   "usd": null,
-   "upto": false,
-   "conditions": [],
-   "code": "ny27",
-   "starts": "2026-12-26T08:01:00Z",
-   "ends": "2027-01-04T08:00:00Z",
-   "score": 81,
-   "score_parts": [
-    {
-     "key": "savings",
-     "label": "Savings size",
-     "points": 30.0,
-     "max": 45,
-     "why": "40% off"
-    },
-    {
-     "key": "certainty",
-     "label": "Certainty",
-     "points": 25,
-     "max": 25,
-     "why": "no extra conditions"
-    },
-    {
-     "key": "ease",
-     "label": "Ease",
-     "points": 11,
-     "max": 15,
-     "why": "code needed"
-    },
-    {
-     "key": "deadline",
-     "label": "Deadline clarity",
-     "points": 15,
-     "max": 15,
-     "why": "clear end date within 45 days"
-    }
-   ],
-   "summary_ai": "Ring in 2027 with 1 year of CuriosityStream for just $30 (40% off Annual) using code ny27.",
-   "network_terms": "New year, new knowledge! Ring in 2027 with 1 Year of Curiosity Stream for just $30 (40% off Annual) using code ny27. Smart Bundle Annual is included too. Make curiosity your resolution! Offer runs Dec 26, 2026 - Jan 4, 2027.",
-   "network": "CJ",
-   "url": "https://www.anrdoezrs.net/click-101511733-17410340-1798300860000?sid=ddm-finder",
-   "event_page": "",
-   "image": "/images/deals/cat-memberships.webp",
-   "image_alt": "Warehouse store shelves stocked with bulk goods",
-   "gift_for": [
-    "family"
-   ]
-  },
-  {
    "id": "cj-17414025",
    "merchant": "Best Vet Care",
    "title": "35% off plus free shipping",
@@ -522,6 +465,63 @@
    "image_alt": "Bright, modern kitchen counter with fresh produce",
    "gift_for": [
     "cooking",
+    "home"
+   ]
+  },
+  {
+   "id": "cj-17413426",
+   "merchant": "DailySteals",
+   "title": "8 Tier Rotating Shoe Rack Tower",
+   "category": "Home",
+   "region": "",
+   "sold_by": "marketplace",
+   "kind": "perk",
+   "pct": null,
+   "usd": null,
+   "upto": false,
+   "conditions": [],
+   "code": "RSRT",
+   "starts": "2026-12-23T21:00:00Z",
+   "ends": "2027-01-07T06:59:00Z",
+   "score": 60,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 12,
+     "max": 45,
+     "why": "perk or bonus, not a price cut"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 22,
+     "max": 25,
+     "why": "voucher sold through a marketplace"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 11,
+     "max": 15,
+     "why": "code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "DailySteals lists an 8 Tier Rotating Shoe Rack Tower. Check the merchant page for the current price and availability.",
+   "network_terms": "8 Tier Rotating Shoe Rack Tower",
+   "network": "CJ",
+   "url": "https://www.jdoqocy.com/click-101511733-17413426-1798088401000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-home.webp",
+   "image_alt": "Modern living room with a gray sofa",
+   "gift_for": [
     "home"
    ]
   },
