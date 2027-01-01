@@ -435,6 +435,96 @@
     "click_url": "https://www.dpbolvw.net/click-101511733-17414465-1798696292000",
     "destination": "https://www.calendars.com/calendars/calendars/2027-calendars"
    }
+  },
+  {
+   "link_id": "17413437",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Kitchen",
+   "title": "GreenLife Nonstick Cookware Set (8 Pieces)",
+   "value": {
+    "kind": "perk"
+   },
+   "conditions": [],
+   "summary_ai": "DailySteals lists the GreenLife Nonstick Cookware Set (8 Pieces). Check the merchant page for the current price and availability.",
+   "gift_for": [
+    "cooking",
+    "home"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "6616496",
+    "advertiser_name": "DailySteals",
+    "link_name": "GreenLife Nonstick Cookware Set (8 Pieces)",
+    "terms": "GreenLife Nonstick Cookware Set (8 Pieces)",
+    "promotion_type": "Coupon",
+    "code": "CKWS",
+    "starts": "2026-12-23T21:00:00Z",
+    "ends": "2027-01-07T06:59:00Z",
+    "click_url": "https://www.tkqlhce.com/click-101511733-17413437-1798088401000",
+    "destination": "https://dailysteals.com/products/greenlife-nonstick-cookware-set-8-pieces.html"
+   }
+  },
+  {
+   "link_id": "17241680",
+   "merchant": "Groupon",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "Legacybox video, film and photo digitizing: up to 78% off",
+   "value": {
+    "kind": "pct",
+    "amount": 78,
+    "upto": true
+   },
+   "conditions": [],
+   "summary_ai": "Up to 78% off Legacybox video, film and photo digitizing services through Groupon.",
+   "gift_for": [
+    "home",
+    "family"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "5840172",
+    "advertiser_name": "Groupon North America",
+    "link_name": "Legacybox: Video, Film & Photo Digitizing Service Deals - Up to 78% Off",
+    "terms": "Legacybox: Video, Film & Photo Digitizing Service Deals - Up to 78% Off",
+    "promotion_type": "Sale/Discount",
+    "code": "",
+    "starts": "2026-01-01T05:00:00Z",
+    "ends": "2029-01-02T05:00:00Z",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-17241680-1787000589000",
+    "destination": "https://www.groupon.com/deals/n-legacybox-video-film-photo-digitizing-services-gen-spend-2"
+   }
+  },
+  {
+   "link_id": "17410340",
+   "merchant": "CuriosityStream",
+   "sold_by": "brand",
+   "category": "Memberships",
+   "title": "1 year of CuriosityStream for just $30",
+   "value": {
+    "kind": "pct",
+    "amount": 40,
+    "upto": false
+   },
+   "conditions": [],
+   "summary_ai": "Ring in 2027 with 1 year of CuriosityStream for just $30 (40% off Annual) using code ny27.",
+   "gift_for": [
+    "family"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "4727234",
+    "advertiser_name": "CuriosityStream",
+    "link_name": "New Year Sale: 1 Year of Curiosity Stream for $30 (40% off Annual)",
+    "terms": "New year, new knowledge! Ring in 2027 with 1 Year of Curiosity Stream for just $30 (40% off Annual) using code ny27. Smart Bundle Annual is included too. Make curiosity your resolution! Offer runs Dec 26, 2026 - Jan 4, 2027.",
+    "promotion_type": "Coupon",
+    "code": "ny27",
+    "starts": "2026-12-26T08:01:00Z",
+    "ends": "2027-01-04T08:00:00Z",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-17410340-1798300860000",
+    "destination": "https://curiositystream.com/welcome"
+   }
   }
  ]
 }

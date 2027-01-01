@@ -1018,6 +1018,57 @@
    "gift_for": [
     "home"
    ]
+  },
+  {
+   "link_id": "17413437",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Kitchen",
+   "title": "GreenLife Nonstick Cookware Set (8 Pieces)",
+   "value": {
+    "kind": "perk"
+   },
+   "conditions": [],
+   "summary_ai": "DailySteals lists the GreenLife Nonstick Cookware Set (8 Pieces). Check the merchant page for the current price and availability.",
+   "gift_for": [
+    "cooking",
+    "home"
+   ]
+  },
+  {
+   "link_id": "17241680",
+   "merchant": "Groupon",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "Legacybox video, film and photo digitizing: up to 78% off",
+   "value": {
+    "kind": "pct",
+    "amount": 78,
+    "upto": true
+   },
+   "conditions": [],
+   "summary_ai": "Up to 78% off Legacybox video, film and photo digitizing services through Groupon.",
+   "gift_for": [
+    "home",
+    "family"
+   ]
+  },
+  {
+   "link_id": "17410340",
+   "merchant": "CuriosityStream",
+   "sold_by": "brand",
+   "category": "Memberships",
+   "title": "1 year of CuriosityStream for just $30",
+   "value": {
+    "kind": "pct",
+    "amount": 40,
+    "upto": false
+   },
+   "conditions": [],
+   "summary_ai": "Ring in 2027 with 1 year of CuriosityStream for just $30 (40% off Annual) using code ny27.",
+   "gift_for": [
+    "family"
+   ]
   }
  ]
 }
