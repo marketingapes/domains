@@ -1,10 +1,240 @@
 {
  "source": "CJ link-search, DDM property 101511733",
- "checked_at": "2027-01-01T16:31:33Z",
+ "checked_at": "2027-01-01T16:33:23Z",
  "score_formula": "/how-we-pick-deals/#deal-score",
  "disclosure": "",
- "count": 9,
+ "count": 14,
  "deals": [
+  {
+   "id": "cj-17411735",
+   "merchant": "Adagio",
+   "title": "50% off the Adagio January communiTEA Box",
+   "category": "Coffee & food",
+   "region": "",
+   "sold_by": "brand",
+   "kind": "pct",
+   "pct": 50,
+   "usd": null,
+   "upto": false,
+   "conditions": [],
+   "code": "",
+   "starts": "2026-12-19T00:00:00Z",
+   "ends": "2027-01-30T22:00:00Z",
+   "score": 93,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 37.5,
+     "max": 45,
+     "why": "50% off"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 25,
+     "max": 25,
+     "why": "no extra conditions"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 15,
+     "max": 15,
+     "why": "no code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "Adagio offers 50% off the January communiTEA Box.",
+   "network_terms": "Adagio communiTEA Box - Enjoy 50% OFF the January Box!",
+   "network": "CJ",
+   "url": "https://www.anrdoezrs.net/click-101511733-17411735-1797662665000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-coffee-food.webp",
+   "image_alt": "Close-up of roasted coffee beans",
+   "gift_for": [
+    "coffee",
+    "foodie"
+   ]
+  },
+  {
+   "id": "cj-17414025",
+   "merchant": "Best Vet Care",
+   "title": "35% off plus free shipping",
+   "category": "Pets",
+   "region": "",
+   "sold_by": "retailer",
+   "kind": "pct",
+   "pct": 35,
+   "usd": null,
+   "upto": false,
+   "conditions": [],
+   "code": "",
+   "starts": "2026-12-29T04:50:00Z",
+   "ends": "2027-01-11T18:29:00Z",
+   "score": 81,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 26.2,
+     "max": 45,
+     "why": "35% off"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 25,
+     "max": 25,
+     "why": "no extra conditions"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 15,
+     "max": 15,
+     "why": "no code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "Best Vet Care offers a 35% discount plus free shipping.",
+   "network_terms": "Paws & Celebrate 2027 with 35% Discount + FREE Shipping.",
+   "network": "CJ",
+   "url": "https://www.kqzyfj.com/click-101511733-17414025-1798548670000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-pets.webp",
+   "image_alt": "Smiling beagle looking at the camera",
+   "gift_for": [
+    "pets"
+   ]
+  },
+  {
+   "id": "cj-17414465",
+   "merchant": "Calendars.com",
+   "title": "30% off 2027 calendars",
+   "category": "Home",
+   "region": "",
+   "sold_by": "brand",
+   "kind": "pct",
+   "pct": 30,
+   "usd": null,
+   "upto": false,
+   "conditions": [],
+   "code": "HAPPY2027",
+   "starts": "2027-01-01T08:00:00Z",
+   "ends": "2027-01-05T08:00:00Z",
+   "score": 74,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 22.5,
+     "max": 45,
+     "why": "30% off"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 25,
+     "max": 25,
+     "why": "no extra conditions"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 11,
+     "max": 15,
+     "why": "code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "Calendars.com offers 30% off 2027 calendars with code HAPPY2027.",
+   "network_terms": "30% off 2027 calendars",
+   "network": "CJ",
+   "url": "https://www.dpbolvw.net/click-101511733-17414465-1798696292000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-home.webp",
+   "image_alt": "Modern living room with a gray sofa",
+   "gift_for": [
+    "home"
+   ]
+  },
+  {
+   "id": "cj-17405073",
+   "merchant": "Click & Grow",
+   "title": "20% off Smart Gardens (US store)",
+   "category": "Home",
+   "region": "",
+   "sold_by": "brand",
+   "kind": "pct",
+   "pct": 20,
+   "usd": null,
+   "upto": false,
+   "conditions": [],
+   "code": "",
+   "starts": "2026-12-07T07:39:00Z",
+   "ends": "2027-01-06T07:59:00Z",
+   "score": 70,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 15.0,
+     "max": 45,
+     "why": "20% off"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 25,
+     "max": 25,
+     "why": "no extra conditions"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 15,
+     "max": 15,
+     "why": "no code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "Click & Grow takes 20% off Smart Gardens at its US store.",
+   "network_terms": "Holiday sale banner (300x250): 20% off Smart Gardens at Click & Grow (US store). Valid until January 5, 2027.",
+   "network": "CJ",
+   "url": "https://www.kqzyfj.com/click-101511733-17405073-1796657940000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-home.webp",
+   "image_alt": "Modern living room with a gray sofa",
+   "gift_for": [
+    "plants",
+    "home"
+   ]
+  },
   {
    "id": "cj-17292666",
    "merchant": "Groupon",
@@ -113,7 +343,7 @@
    "summary_ai": "M&M'S has sale pricing across its gifts section, including personalized candy. Savings vary by item, so check the price on each gift.",
    "network_terms": "Save Now on All Gifts!",
    "network": "CJ",
-   "url": "https://www.jdoqocy.com/click-101511733-17231745-1768618176000?sid=ddm-finder",
+   "url": "https://www.kqzyfj.com/click-101511733-17231745-1768618176000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/cat-gifts.webp",
    "image_alt": "Stack of wrapped gift boxes with ribbons",
@@ -171,7 +401,7 @@
    "summary_ai": "Free shipping at Berkel's US online store, according to its affiliate program. The network terms are brief, so confirm shipping is free for your address at checkout.",
    "network_terms": "Free shipping",
    "network": "CJ",
-   "url": "https://www.dpbolvw.net/click-101511733-15541103-1685505101000?sid=ddm-finder",
+   "url": "https://www.anrdoezrs.net/click-101511733-15541103-1685505101000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/15541103.webp",
    "image_alt": "Red Berkel Home Line Plus 200 food slicer",
@@ -231,7 +461,7 @@
    "summary_ai": "Sockwell's closeout section is up to 30% off, no code required. Closeouts mean limited sizes and colors.",
    "network_terms": "Save Up to 30% on Closeouts at SockWellUSA.com. No code required. Limited time offer!",
    "network": "CJ",
-   "url": "https://www.tkqlhce.com/click-101511733-15890985-1792393100000?sid=ddm-finder",
+   "url": "https://www.jdoqocy.com/click-101511733-15890985-1792393100000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/15890985.webp",
    "image_alt": "Charcoal Sockwell Ranger everyday crew sock",
@@ -290,7 +520,7 @@
    "summary_ai": "An ongoing store policy rather than a sale: KitchenAid advertises free delivery and 60-day returns on kitchenaid.com, with restrictions and exclusions. Useful when comparing it with other sellers.",
    "network_terms": "Free Delivery + 60 Day Returns. Restrictions and exclusions apply. offer subject to change. For full details, visit: https://www.kitchenaid.com/countertop-appliances/return-policy",
    "network": "CJ",
-   "url": "https://www.kqzyfj.com/click-101511733-17107552-1792629971000?sid=ddm-finder",
+   "url": "https://www.tkqlhce.com/click-101511733-17107552-1792629971000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/17107552.webp",
    "image_alt": "KitchenAid tilt-head stand mixer in evergreen with a wooden bowl",
@@ -349,7 +579,7 @@
    "summary_ai": "Add a free handheld M&M'S dispenser to any order of $50 or more with the code below. Good as a stocking stuffer on top of a bigger gift.",
    "network_terms": "Free Handheld Dispenser on orders $50+ with Code: GWP50",
    "network": "CJ",
-   "url": "https://www.dpbolvw.net/click-101511733-17249190-1771571399000?sid=ddm-finder",
+   "url": "https://www.anrdoezrs.net/click-101511733-17249190-1771571399000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/cat-gifts.webp",
    "image_alt": "Stack of wrapped gift boxes with ribbons",
@@ -409,7 +639,7 @@
    "summary_ai": "Free shipping on Sockwell orders of $75 or more, no code required.",
    "network_terms": "Enjoy Free Shipping on Orders of $75+ at SockWellUSA.com. No code required.",
    "network": "CJ",
-   "url": "https://www.kqzyfj.com/click-101511733-15890984-1792393100000?sid=ddm-finder",
+   "url": "https://www.anrdoezrs.net/click-101511733-15890984-1792393100000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/15890984.webp",
    "image_alt": "Khaki Sockwell Trout everyday crew sock",
@@ -468,12 +698,72 @@
    "summary_ai": "20% off your first order at SockwellUSA.com with code NEWSOCKS20. First orders only, and Sockwell describes it as a limited-time offer.",
    "network_terms": "Save 20% on your first order at SockwellUSA.com. Use code NEWSOCKS20. Limited time only!",
    "network": "CJ",
-   "url": "https://www.dpbolvw.net/click-101511733-17030268-1792393086000?sid=ddm-finder",
+   "url": "https://www.kqzyfj.com/click-101511733-17030268-1792393086000?sid=ddm-finder",
    "event_page": "",
    "image": "/images/deals/17030268.webp",
    "image_alt": "White and teal Sockwell pleated everyday quarter sock",
    "gift_for": [
     "cozy"
+   ]
+  },
+  {
+   "id": "cj-17414580",
+   "merchant": "DHgate",
+   "title": "$10 off orders over $100",
+   "category": "Gifts",
+   "region": "",
+   "sold_by": "marketplace",
+   "kind": "usd",
+   "pct": null,
+   "usd": 10,
+   "upto": false,
+   "conditions": [
+    "min_spend"
+   ],
+   "code": "DH2027JANSAVE10",
+   "starts": "2026-12-31T16:00:00Z",
+   "ends": "2027-01-31T15:59:00Z",
+   "score": 45,
+   "score_parts": [
+    {
+     "key": "savings",
+     "label": "Savings size",
+     "points": 1.2,
+     "max": 45,
+     "why": "$10 off (no item price, so it counts for less than a % discount)"
+    },
+    {
+     "key": "certainty",
+     "label": "Certainty",
+     "points": 18,
+     "max": 25,
+     "why": "minimum spend, voucher sold through a marketplace"
+    },
+    {
+     "key": "ease",
+     "label": "Ease",
+     "points": 11,
+     "max": 15,
+     "why": "code needed"
+    },
+    {
+     "key": "deadline",
+     "label": "Deadline clarity",
+     "points": 15,
+     "max": 15,
+     "why": "clear end date within 45 days"
+    }
+   ],
+   "summary_ai": "DHgate takes $10 off an order over $100.",
+   "network_terms": "Get $10 off on order over $100",
+   "network": "CJ",
+   "url": "https://www.kqzyfj.com/click-101511733-17414580-1798737065000?sid=ddm-finder",
+   "event_page": "",
+   "image": "/images/deals/cat-gifts.webp",
+   "image_alt": "Stack of wrapped gift boxes with ribbons",
+   "gift_for": [
+    "home",
+    "family"
    ]
   },
   {
