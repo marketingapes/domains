@@ -1,6 +1,6 @@
 {
  "source": "CJ link-search, DDM property 101511733",
- "checked_at": "2026-11-23T16:34:19Z",
+ "checked_at": "2027-01-01T16:33:23Z",
  "deals": [
   {
    "link_id": "17107552",
@@ -28,261 +28,8 @@
     "code": "",
     "starts": "2025-06-17T07:00:00Z",
     "ends": "2030-01-01T08:00:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17107552-1792629971000",
+    "click_url": "https://www.tkqlhce.com/click-101511733-17107552-1792629971000",
     "destination": "https://www.kitchenaid.com/countertop-appliances/sale"
-   }
-  },
-  {
-   "link_id": "17129175",
-   "merchant": "T-fal",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Free shipping on orders $99.99+",
-   "value": {
-    "kind": "free_shipping",
-    "min": 99.99
-   },
-   "conditions": [
-    "min_spend"
-   ],
-   "summary_ai": "T-fal.com ships free on orders of $99.99 and above. Worth knowing if you are close to that total; not worth padding a cart for.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "4685883",
-    "advertiser_name": "Home & Cook Groupe SEB Brands: All-Clad Krups Rowenta T-Fal",
-    "link_name": "Free Shipping T-fal.com",
-    "terms": "Free shipping on orders $99.99 and above at T-fal.com",
-    "promotion_type": "Free Shipping",
-    "code": "",
-    "starts": "2025-07-24T17:14:00Z",
-    "ends": "2026-12-31T05:00:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17129175-1770250140000",
-    "destination": "https://www.t-fal.com/"
-   }
-  },
-  {
-   "link_id": "17240828",
-   "merchant": "T-fal",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "20% off your first order with email sign-up",
-   "value": {
-    "kind": "pct",
-    "amount": 20,
-    "upto": false
-   },
-   "conditions": [
-    "signup",
-    "new_customers"
-   ],
-   "summary_ai": "T-fal offers 20% off a first order when you join its newsletter. You trade your email address for the discount, and it only applies once.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "4685883",
-    "advertiser_name": "Home & Cook Groupe SEB Brands: All-Clad Krups Rowenta T-Fal",
-    "link_name": "T-fal – 20% Off Your First Order with Email Signup",
-    "terms": "Join the T-fal newsletter and enjoy 20% off your first order. Discover cookware, appliances, and kitchen must-haves.",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-02-01T05:02:00Z",
-    "ends": "2027-01-01T04:59:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-17240828-1776205184000",
-    "destination": "https://t.lt02.net/lp/fam6E4Jn/t-fal-email-signup/?utm_source=CJ&utm_medium=affiliate_marketing&utm_campaign=1WcFqx_US_TEF_CWB_.NSF_.NSSFP_PU_AFFMK_OTHER"
-   }
-  },
-  {
-   "link_id": "17125210",
-   "merchant": "Peet's Coffee",
-   "sold_by": "brand",
-   "category": "Coffee & food",
-   "title": "5% off sitewide",
-   "code_note": "Affiliate-exclusive code",
-   "value": {
-    "kind": "pct",
-    "amount": 5,
-    "upto": false
-   },
-   "conditions": [],
-   "summary_ai": "An affiliate-exclusive 5% off sitewide at Peets.com, including subscriptions (limited to 3 recurring payments). No minimum, one use per customer, and it combines with shipping discounts.",
-   "gift_for": [
-    "coffee"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "2346375",
-    "advertiser_name": "Peet's Coffee",
-    "link_name": "Peets.com Affiliate Exclusive 5% off Sitewide offer",
-    "terms": "Peets.com Exclusive 5% off Sitewide offer at Peets.com with code WEBFRIEND5 Details: Exclusive for affiliates to promote For Peets.com Online Store 5% off entire order Applies to subscriptions and one-time purchases Limited to 3 recurring payments No minimum purchase requirement All customers One use per customer Combines with shipping discounts",
-    "promotion_type": "Coupon",
-    "code": "WEBFRIEND5",
-    "starts": "2025-07-11T04:00:00Z",
-    "ends": "2027-01-01T07:59:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17125210-1760760270000",
-    "destination": "https://www.peets.com/collections/all-coffees"
-   }
-  },
-  {
-   "link_id": "13921671",
-   "merchant": "Peet's Coffee",
-   "sold_by": "brand",
-   "category": "Coffee & food",
-   "title": "Free shipping on orders $49+",
-   "value": {
-    "kind": "free_shipping",
-    "min": 49
-   },
-   "conditions": [
-    "min_spend"
-   ],
-   "summary_ai": "Peets.com gives free ground shipping on orders over $49 within the continental US, applied automatically at checkout.",
-   "gift_for": [
-    "coffee"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "2346375",
-    "advertiser_name": "Peet's Coffee",
-    "link_name": "Free Shipping on all orders $49+ at Peets.com",
-    "terms": "Valid for free ground shipping on orders over $49 within the continental US. Discount applied automatically at checkout with qualifying purchase.",
-    "promotion_type": "Free Shipping",
-    "code": "",
-    "starts": "2025-10-22T20:13:00Z",
-    "ends": "2030-01-01T07:59:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-13921671-1761189413000",
-    "destination": "https://www.peets.com/collections/all-coffees"
-   }
-  },
-  {
-   "link_id": "13970947",
-   "merchant": "Peet's Coffee",
-   "sold_by": "brand",
-   "category": "Coffee & food",
-   "title": "30% off a new coffee subscription",
-   "value": {
-    "kind": "pct",
-    "amount": 30,
-    "upto": false
-   },
-   "conditions": [
-    "new_customers"
-   ],
-   "summary_ai": "30% off the first order of a new Peet's coffee subscription. It applies to the first order only, so check the regular subscription price you'll pay after that.",
-   "gift_for": [
-    "coffee"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "2346375",
-    "advertiser_name": "Peet's Coffee",
-    "link_name": "30% Off New Coffee Subscriptions at Peets.com",
-    "terms": "30% Off first order of a new coffee subscriptions at peets.com with code NEWSUB30 at Peets.com",
-    "promotion_type": "Coupon",
-    "code": "NEWSUB30",
-    "starts": "2023-10-03T01:25:00Z",
-    "ends": "2027-01-01T07:59:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-13970947-1785379467000",
-    "destination": "https://www.peets.com/pages/subscriptions"
-   }
-  },
-  {
-   "link_id": "17358492",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Experiences",
-   "title": "Aquarium of the Pacific: up to 33% off tickets",
-   "region": "Southern California",
-   "value": {
-    "kind": "pct",
-    "amount": 33,
-    "upto": true
-   },
-   "conditions": [
-    "local"
-   ],
-   "summary_ai": "Up to 33% off Aquarium of the Pacific (Long Beach, CA) tickets on Groupon. Listed for Southern California markets; compare with the aquarium's own ticket price first.",
-   "gift_for": [
-    "experiences",
-    "kids"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Aquarium of the Pacific October 2026",
-    "terms": "Aquarium of the Pacific (Long Beach, CA) - make a splash with up to 33% off tickets. New Jelly Dreamscapes exhibit. Markets: Los Angeles, Orange County, Inland Empire, San Diego, Ventura County, Santa Barbara, Bakersfield.",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-10-01T04:00:00Z",
-    "ends": "2026-12-19T04:59:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17358492-1790852400000",
-    "destination": "https://www.groupon.com/deals/gl-aquarium-of-the-pacific"
-   }
-  },
-  {
-   "link_id": "17358481",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Experiences",
-   "title": "AMF, Lucky Strike and Bowlero bowling from $29 for 2",
-   "value": {
-    "kind": "price_from",
-    "amount": 29
-   },
-   "conditions": [],
-   "summary_ai": "Bowling at AMF, Lucky Strike and Bowlero via Groupon, with AMF starting at $29 for 2 people across 300+ locations. Groupon says it's eligible for sitewide promo codes.",
-   "gift_for": [
-    "experiences",
-    "kids"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Lucky Strike, Bowlero & AMF Bowling New Lower Prices",
-    "terms": "Right Up Your Alley - save at Lucky Strike, AMF & Bowlero with new lower prices. AMF bowling starts at $29 for 2 people, 300+ locations nationwide. Eligible for sitewide promo codes.",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-10-01T04:00:00Z",
-    "ends": "2026-12-17T04:59:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-17358481-1790852400000",
-    "destination": "https://www.groupon.com/landing/amf-bowlero-bowlmor"
-   }
-  },
-  {
-   "link_id": "17240919",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Experiences",
-   "title": "40% off Regal movie tickets",
-   "value": {
-    "kind": "pct",
-    "amount": 40,
-    "upto": false
-   },
-   "conditions": [],
-   "summary_ai": "Save 40% on Regal movie tickets through Groupon, including Premiere and premium-format tickets, plus a discount on popcorn and snacks. Check which theaters and formats your voucher covers.",
-   "gift_for": [
-    "experiences",
-    "kids"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Save 40% on Regal Movie Tickets — Including Premiere & Premium Format Tickets — Plus Discount On Popcorn and Snacks!",
-    "terms": "Save 40% on Regal Movie Tickets — Including Premiere & Premium Format Tickets — Plus Discount On Popcorn and Snacks!",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-01-29T05:00:00Z",
-    "ends": "2027-01-01T05:00:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17240919-1787000589000",
-    "destination": "https://www.groupon.com/deals/regal-cinemas-premiere-ticket-2023"
    }
   },
   {
@@ -313,7 +60,7 @@
     "code": "",
     "starts": "2024-09-19T14:30:00Z",
     "ends": "2050-09-19T18:30:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-15890985-1792393100000",
+    "click_url": "https://www.jdoqocy.com/click-101511733-15890985-1792393100000",
     "destination": "https://sockwellusa.com/collections/sale"
    }
   },
@@ -344,39 +91,8 @@
     "code": "",
     "starts": "2024-09-19T09:30:00Z",
     "ends": "2050-09-19T18:30:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-15890984-1792393100000",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-15890984-1792393100000",
     "destination": "https://sockwellusa.com"
-   }
-  },
-  {
-   "link_id": "17178120",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Experiences",
-   "title": "Chuck E. Cheese: up to 43% off",
-   "value": {
-    "kind": "pct",
-    "amount": 43,
-    "upto": true
-   },
-   "conditions": [],
-   "summary_ai": "Up to 43% off Chuck E. Cheese through Groupon vouchers. The top discount applies to select vouchers, so compare the voucher price with paying at the counter and check which locations accept it.",
-   "gift_for": [
-    "experiences",
-    "kids"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Chuck E. Cheese",
-    "terms": "Epic Fun, Made Easy. Get Up to 43% Off Chuck E. Cheese",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2025-10-17T04:55:00Z",
-    "ends": "2026-12-31T06:59:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17178120-1787000589000",
-    "destination": "https://www.groupon.com/deals/chuck-e-cheese-2024?redemptionLocationId=413b3af9-6cd1-bfdf-8e3a-015a71eba0db"
    }
   },
   {
@@ -405,40 +121,8 @@
     "code": "",
     "starts": "2026-01-01T08:00:00Z",
     "ends": "2028-01-01T07:59:00Z",
-    "click_url": "https://www.anrdoezrs.net/click-101511733-17292666-1787000589000",
+    "click_url": "https://www.dpbolvw.net/click-101511733-17292666-1787000589000",
     "destination": "https://www.groupon.com/landing/escapology"
-   }
-  },
-  {
-   "link_id": "17323642",
-   "merchant": "Peet's Coffee",
-   "sold_by": "brand",
-   "category": "Coffee & food",
-   "title": "10% off loose leaf tea subscriptions + free shipping",
-   "value": {
-    "kind": "pct",
-    "amount": 10,
-    "upto": false
-   },
-   "conditions": [
-    "restrictions"
-   ],
-   "summary_ai": "10% off plus free shipping when you subscribe to Mighty Leaf loose leaf tea at peets.com. It only applies to subscriptions, so check the delivery schedule and how to pause or cancel.",
-   "gift_for": [
-    "coffee"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "2346375",
-    "advertiser_name": "Peet's Coffee",
-    "link_name": "Get 10% Off Loose Leaf Tea Subscriptions",
-    "terms": "Get 10% Off plus Free Shipping when you subscribe for Mighty Leaf Loose Leaf tea at peets.com",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-07-16T07:00:00Z",
-    "ends": "2028-01-01T07:59:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-17323642-1784182537000",
-    "destination": "https://www.peets.com/collections/all-tea"
    }
   },
   {
@@ -469,69 +153,8 @@
     "code": "NEWSOCKS20",
     "starts": "2025-02-14T15:30:00Z",
     "ends": "2050-02-14T15:30:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17030268-1792393086000",
+    "click_url": "https://www.kqzyfj.com/click-101511733-17030268-1792393086000",
     "destination": "https://sockwellusa.com/"
-   }
-  },
-  {
-   "link_id": "17111922",
-   "merchant": "SINGER",
-   "sold_by": "brand",
-   "category": "Home",
-   "title": "10% off at singer.com",
-   "value": {
-    "kind": "pct",
-    "amount": 10,
-    "upto": false
-   },
-   "conditions": [],
-   "summary_ai": "10% off at singer.com with code SEW10NOW. The network terms are short and list no exclusions, so confirm the discount shows in your cart before paying.",
-   "gift_for": [
-    "crafts"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "7111284",
-    "advertiser_name": "SINGER Sewing Machines",
-    "link_name": "Singer 10% Discount Coupon",
-    "terms": "10% off no expire date",
-    "promotion_type": "Coupon",
-    "code": "SEW10NOW",
-    "starts": "2025-06-25T16:42:00Z",
-    "ends": "2027-01-01T05:00:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17111922-1755112374000",
-    "destination": "https://www.singer.com/"
-   }
-  },
-  {
-   "link_id": "17129146",
-   "merchant": "Rowenta",
-   "sold_by": "brand",
-   "category": "Home",
-   "title": "Free shipping on orders $99.99+",
-   "value": {
-    "kind": "free_shipping",
-    "min": 99.99
-   },
-   "conditions": [
-    "min_spend"
-   ],
-   "summary_ai": "Free shipping on Rowenta orders of $99.99 or more at rowentausa.com, applied without a code.",
-   "gift_for": [
-    "home"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "4685883",
-    "advertiser_name": "Home & Cook Groupe SEB Brands: All-Clad Krups Rowenta T-Fal",
-    "link_name": "Free Shipping Rowentausa.com",
-    "terms": "Free shipping on orders $99.99 and above at Rowentausa.com",
-    "promotion_type": "Free Shipping",
-    "code": "",
-    "starts": "2025-07-24T17:14:00Z",
-    "ends": "2026-12-31T05:00:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17129146-1776204605000",
-    "destination": "https://www.rowentausa.com/?utm_source=CJ&utm_medium=affiliate_marketing&utm_campaign=1WciQy_US_ROW_LC_.NSF_.NSSFP_PU_AFFMK_OTHER"
    }
   },
   {
@@ -559,233 +182,8 @@
     "code": "",
     "starts": "2023-05-24T19:36:00Z",
     "ends": "2028-01-01T05:00:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-15541103-1685505101000",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-15541103-1685505101000",
     "destination": "https://www.theberkelworld.com/us"
-   }
-  },
-  {
-   "link_id": "17385064",
-   "merchant": "KitchenAid",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Black Friday: up to 30% off select countertop appliances",
-   "value": {
-    "kind": "pct",
-    "amount": 30,
-    "upto": true
-   },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "KitchenAid's Black Friday Event takes up to 30% off select countertop appliances through 11/29, no code needed. \"Up to\" means many models get less, so compare the cart price before you buy.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "1845109",
-    "advertiser_name": "ShopKitchenAid.com",
-    "link_name": "The Black Friday Event! Up to 30% off select countertop appliances now through 11/29",
-    "terms": "The Black Friday Event! Up to 30% off select countertop appliances now through 11/29",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-11-15T05:00:00Z",
-    "ends": "2026-11-30T04:59:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17385064-1794367343000",
-    "destination": "https://www.kitchenaid.com/countertop-appliances"
-   }
-  },
-  {
-   "link_id": "17388572",
-   "merchant": "KitchenAid",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Black Friday: up to $150 off select stand mixers",
-   "value": {
-    "kind": "usd",
-    "amount": 150,
-    "upto": true
-   },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "Up to $150 off select KitchenAid stand mixers on kitchenaid.com, no code needed. Closeout, commercial and refurbished models are excluded, and it runs until 12/26 at 11:59 PM ET while supplies last.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "1845109",
-    "advertiser_name": "ShopKitchenAid.com",
-    "link_name": "The Black Friday Event! Save up to $150 off select Stand Mixers!",
-    "terms": "The Black Friday Event! Save up to $150 off select Stand Mixers! *Ends 12/26/2026 11:59PM EST. Only valid for new orders on kitchenaid.com. Excludes closeout, commercial, and refurbished models. While supplies last. Offer subject to change*",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-11-15T05:00:00Z",
-    "ends": "2026-12-27T04:59:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17388572-1794638700000",
-    "destination": "https://www.kitchenaid.com/countertop-appliances/kitchenaid-stand-mixers"
-   }
-  },
-  {
-   "link_id": "17388560",
-   "merchant": "KitchenAid",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Black Friday: up to 35% off select food processors",
-   "value": {
-    "kind": "pct",
-    "amount": 35,
-    "upto": true
-   },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "Up to 35% off select KitchenAid food processors for new orders on kitchenaid.com. Closeout, commercial and refurbished models are excluded.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "1845109",
-    "advertiser_name": "ShopKitchenAid.com",
-    "link_name": "The Black Friday Event! Save up to 35% on select Food Processors!",
-    "terms": "The Black Friday Event! Save up to 35% on select Food Processors! *Ends 12/26/2026 11:59PM EST. Only valid for new orders on kitchenaid.com. Excludes closeout, commercial, and refurbished models. While supplies last. Offer subject to change*",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-11-15T05:00:00Z",
-    "ends": "2026-12-27T04:59:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17388560-1794638700000",
-    "destination": "https://www.kitchenaid.com/countertop-appliances/food-processors/food-processor-and-chopper-products"
-   }
-  },
-  {
-   "link_id": "17388570",
-   "merchant": "KitchenAid",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Black Friday: up to $50 off select kettles",
-   "value": {
-    "kind": "usd",
-    "amount": 50,
-    "upto": true
-   },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "Up to $50 off select KitchenAid electric kettles, no code needed. A smaller gift that still gets the Black Friday price, while supplies last.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "1845109",
-    "advertiser_name": "ShopKitchenAid.com",
-    "link_name": "The Black Friday Event! Save up to $50 off select Kettles!",
-    "terms": "The Black Friday Event! Save up to $50 off select Kettles! *Ends 12/26/2026 11:59PM EST. Only valid for new orders on kitchenaid.com. Excludes closeout, commercial, and refurbished models. While supplies last. Offer subject to change*",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-11-15T05:00:00Z",
-    "ends": "2026-12-27T04:59:00Z",
-    "click_url": "https://www.anrdoezrs.net/click-101511733-17388570-1794638700000",
-    "destination": "https://www.kitchenaid.com/countertop-appliances/kettles/electric-kettles"
-   }
-  },
-  {
-   "link_id": "17388567",
-   "merchant": "KitchenAid",
-   "sold_by": "brand",
-   "category": "Kitchen",
-   "title": "Black Friday: up to $40 off select toasters",
-   "value": {
-    "kind": "usd",
-    "amount": 40,
-    "upto": true
-   },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "Up to $40 off select KitchenAid toasters on kitchenaid.com through 12/26. Closeout, commercial and refurbished models are excluded.",
-   "gift_for": [
-    "cooking"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "1845109",
-    "advertiser_name": "ShopKitchenAid.com",
-    "link_name": "The Black Friday Event! Save up to $40 off select Toasters!",
-    "terms": "The Black Friday Event! Save up to $40 off select Toasters! *Ends 12/26/2026 11:59PM EST. Only valid for new orders on kitchenaid.com. Excludes closeout, commercial, and refurbished models. While supplies last. Offer subject to change*",
-    "promotion_type": "Sale/Discount",
-    "code": "",
-    "starts": "2026-11-15T05:00:00Z",
-    "ends": "2026-12-27T04:59:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17388567-1794638700000",
-    "destination": "https://www.kitchenaid.com/countertop-appliances/toasters/toaster-products"
-   }
-  },
-  {
-   "link_id": "17383137",
-   "merchant": "Click & Grow",
-   "sold_by": "brand",
-   "category": "Gifts",
-   "title": "21% off sitewide with a partner code",
-   "value": {
-    "kind": "pct",
-    "amount": 21,
-    "upto": false
-   },
-   "conditions": [],
-   "summary_ai": "A partner code for 21% off sitewide at Click & Grow's US store, which beats the on-site 20% offer on smaller orders. On orders over $180 the store's own 30% off is the better deal, so compare at checkout.",
-   "gift_for": [
-    "plants",
-    "home",
-    "tech"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "4297609",
-    "advertiser_name": "Click & Grow",
-    "link_name": "Black Friday 2026 - 21% off with code GROWSALE (US)",
-    "terms": "Exclusive CJ partner code GROWSALE: 21% off sitewide at Click & Grow (US store). On-site offer: 20% off sitewide, plus 30% off orders over $180 and 40% off orders over $300. Valid November 3 - December 1, 2026.",
-    "promotion_type": "Coupon",
-    "code": "GROWSALE",
-    "starts": "2026-11-09T10:00:00Z",
-    "ends": "2026-12-02T07:59:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17383137-1794247276000",
-    "destination": "https://www.clickandgrow.com/?utm_source=cj&utm_medium=affiliate&utm_campaign=blackfriday2026&utm_content=textlink"
-   }
-  },
-  {
-   "link_id": "17386846",
-   "merchant": "Electronic Express",
-   "sold_by": "retailer",
-   "category": "Gifts",
-   "title": "5% off sitewide in November",
-   "value": {
-    "kind": "pct",
-    "amount": 5,
-    "upto": false
-   },
-   "conditions": [
-    "restrictions"
-   ],
-   "summary_ai": "5% off sitewide at Electronic Express with a November code. Some exclusions apply, so check the cart total before checkout.",
-   "gift_for": [
-    "tech",
-    "home"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "7227611",
-    "advertiser_name": "Electronic Express",
-    "link_name": "5% Sitewide - NOV5 - November 2026",
-    "terms": "Save 5% sitewide with code NOV5 during November 2026. Some exclusions may apply.",
-    "promotion_type": "Coupon",
-    "code": "NOV5",
-    "starts": "2026-11-12T16:30:00Z",
-    "ends": "2026-12-01T05:59:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17386846-1794530478000",
-    "destination": "https://www.electronicexpress.com/"
    }
   },
   {
@@ -846,7 +244,7 @@
     "code": "GWP50",
     "starts": "2026-02-22T08:00:00Z",
     "ends": "2027-03-01T08:00:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17249190-1771571399000",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-17249190-1771571399000",
     "destination": "https://www.mms.com/en-us"
    }
   },
@@ -879,147 +277,118 @@
     "code": "",
     "starts": "2019-10-21T18:30:00Z",
     "ends": "2029-10-21T18:30:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-10570212-1648781334000",
+    "click_url": "https://www.tkqlhce.com/click-101511733-10570212-1648781334000",
     "destination": "https://www.winebasket.com/search?pricelevel5=37.99to49.99"
    }
   },
   {
-   "link_id": "17382809",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Gifts",
-   "title": "Up to 30% off photo books and personalized gifts",
+   "link_id": "17411735",
+   "merchant": "Adagio",
+   "sold_by": "brand",
+   "category": "Coffee & food",
+   "title": "50% off the Adagio January communiTEA Box",
    "value": {
     "kind": "pct",
-    "amount": 30,
-    "upto": true
+    "amount": 50,
+    "upto": false
    },
-   "conditions": [
-    "select"
-   ],
-   "summary_ai": "Up to 30% off photo books and personalized gifts on Groupon with the code below. Order early so custom items arrive in time.",
+   "conditions": [],
+   "summary_ai": "Adagio offers 50% off the January communiTEA Box.",
    "gift_for": [
-    "family",
-    "kids"
-   ],
-   "network": {
-    "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Turn Memories Into Gifts",
-    "terms": "Photobooks & personalized gifts, up to 30% off with code PERSONAL.",
-    "promotion_type": "Coupon",
-    "code": "PERSONAL",
-    "starts": "2026-11-09T05:00:00Z",
-    "ends": "2026-12-01T05:00:00Z",
-    "click_url": "https://www.kqzyfj.com/click-101511733-17382809-1794033786000",
-    "destination": "https://www.groupon.com/landing/personalized-gifts"
-   }
-  },
-  {
-   "link_id": "17365978",
-   "merchant": "Groupon",
-   "sold_by": "marketplace",
-   "category": "Experiences",
-   "title": "Giftable experiences: wine tastings, food tours, dining",
-   "value": {
-    "kind": "perk"
-   },
-   "conditions": [
-    "local"
-   ],
-   "summary_ai": "Groupon's gift page collects wine tastings, food tours and local dining deals you can give as experiences. Availability depends on your city.",
-   "gift_for": [
-    "experiences",
+    "coffee",
     "foodie"
    ],
    "network": {
     "name": "CJ",
-    "advertiser_id": "5840172",
-    "advertiser_name": "Groupon North America",
-    "link_name": "Experiences Worth Sharing (and Gifting)",
-    "terms": "Get a head start on the holidays with wine tastings, food tours and local dining deals. Great for date nights now and even better as gifts later.",
+    "advertiser_id": "304810",
+    "advertiser_name": "Adagio + Lardera + Selefina",
+    "link_name": "Adagio's communiTEA Box",
+    "terms": "Adagio communiTEA Box - Enjoy 50% OFF the January Box!",
     "promotion_type": "Sale/Discount",
     "code": "",
-    "starts": "2026-10-01T07:00:00Z",
-    "ends": "2027-01-01T07:59:00Z",
-    "click_url": "https://www.anrdoezrs.net/click-101511733-17365978-1791955707000",
-    "destination": "https://www.groupon.com/gift"
+    "starts": "2026-12-19T00:00:00Z",
+    "ends": "2027-01-30T22:00:00Z",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-17411735-1797662665000",
+    "destination": "https://www.adagio.com/gifts/communiTEA.html"
    }
   },
   {
-   "link_id": "17377654",
-   "merchant": "Budget Pet Care",
-   "sold_by": "retailer",
-   "category": "Pets",
-   "title": "25% off pet essentials for the holidays",
+   "link_id": "17414580",
+   "merchant": "DHgate",
+   "sold_by": "marketplace",
+   "category": "Gifts",
+   "title": "$10 off orders over $100",
    "value": {
-    "kind": "pct",
-    "amount": 25,
+    "kind": "usd",
+    "amount": 10,
     "upto": false
    },
-   "conditions": [],
-   "summary_ai": "Budget Pet Care's holiday sale takes 25% off pet essentials with the code below.",
+   "conditions": [
+    "min_spend"
+   ],
+   "summary_ai": "DHgate takes $10 off an order over $100.",
    "gift_for": [
-    "pets"
+    "home",
+    "family"
    ],
    "network": {
     "name": "CJ",
-    "advertiser_id": "4250177",
-    "advertiser_name": "Budget Pet Care",
-    "link_name": "Holiday Season Sale",
-    "terms": "Holiday Season Savings Are Here! Enjoy 25% OFF All Pet Essentials - Apply Code HDAYSALE",
+    "advertiser_id": "3992613",
+    "advertiser_name": "DHGate",
+    "link_name": "January Sitewide Coupon $10 Off ($100-$10)",
+    "terms": "Get $10 off on order over $100",
     "promotion_type": "Coupon",
-    "code": "HDAYSALE",
-    "starts": "2026-11-03T06:58:00Z",
-    "ends": "2026-12-30T18:30:00Z",
-    "click_url": "https://www.jdoqocy.com/click-101511733-17377654-1793717949000",
-    "destination": "https://www.budgetpetcare.com/?utm_source=cjtext&utm_campaign=holiday-season-2026&Coupon_no=HDAYSALE"
+    "code": "DH2027JANSAVE10",
+    "starts": "2026-12-31T16:00:00Z",
+    "ends": "2027-01-31T15:59:00Z",
+    "click_url": "https://www.kqzyfj.com/click-101511733-17414580-1798737065000",
+    "destination": "https://www.dhgate.com/"
    }
   },
   {
-   "link_id": "17379806",
-   "merchant": "Canada Pet Care",
-   "sold_by": "retailer",
-   "category": "Pets",
-   "title": "25% off pet protection plus free shipping",
+   "link_id": "17405073",
+   "merchant": "Click & Grow",
+   "sold_by": "brand",
+   "category": "Home",
+   "title": "20% off Smart Gardens (US store)",
    "value": {
     "kind": "pct",
-    "amount": 25,
+    "amount": 20,
     "upto": false
    },
    "conditions": [],
-   "summary_ai": "25% off pet protection products at Canada Pet Care, plus free shipping, with the code below.",
+   "summary_ai": "Click & Grow takes 20% off Smart Gardens at its US store.",
    "gift_for": [
-    "pets"
+    "plants",
+    "home"
    ],
    "network": {
     "name": "CJ",
-    "advertiser_id": "4247933",
-    "advertiser_name": "Canada Pet Care",
-    "link_name": "Holiday Deals: Enjoy 25% Off + Free Shipping",
-    "terms": "Give More Love, Spend 25% Less on Pet Protection + Free Shipping. Apply Code: JINGLE",
-    "promotion_type": "Coupon",
-    "code": "JINGLE",
-    "starts": "2026-11-05T04:25:00Z",
-    "ends": "2026-12-31T18:29:00Z",
-    "click_url": "https://www.dpbolvw.net/click-101511733-17379806-1793881865000",
-    "destination": "https://www.canadapetcare.com/dogs-heartwormers-treatment-108.aspx?utm_source=cjtext&utm_campaign=holiday-season&coupon_no=JINGLE"
+    "advertiser_id": "4297609",
+    "advertiser_name": "Click & Grow",
+    "link_name": "Holiday Sale 2026 - 300x250 banner - 20% off Smart Gardens (US)",
+    "terms": "Holiday sale banner (300x250): 20% off Smart Gardens at Click & Grow (US store). Valid until January 5, 2027.",
+    "promotion_type": "Sale/Discount",
+    "code": "",
+    "starts": "2026-12-07T07:39:00Z",
+    "ends": "2027-01-06T07:59:00Z",
+    "click_url": "https://www.kqzyfj.com/click-101511733-17405073-1796657940000",
+    "destination": "https://www.clickandgrow.com/?utm_source=cj&utm_medium=affiliate&utm_campaign=holiday2026&utm_content=banner_300x250"
    }
   },
   {
-   "link_id": "17379886",
+   "link_id": "17414025",
    "merchant": "Best Vet Care",
    "sold_by": "retailer",
    "category": "Pets",
-   "title": "25% off plus free shipping, holiday sale",
+   "title": "35% off plus free shipping",
    "value": {
     "kind": "pct",
-    "amount": 25,
+    "amount": 35,
     "upto": false
    },
    "conditions": [],
-   "summary_ai": "Best Vet Care's holiday special: 25% off plus free shipping, no code listed by the network.",
+   "summary_ai": "Best Vet Care offers a 35% discount plus free shipping.",
    "gift_for": [
     "pets"
    ],
@@ -1027,14 +396,132 @@
     "name": "CJ",
     "advertiser_id": "4247934",
     "advertiser_name": "Best Vet Care",
-    "link_name": "Holiday Sale - Claim 25% Off + Free Shipping",
-    "terms": "Holiday Special - Enjoy 25% Off Your Everything + Free Shipping",
+    "link_name": "New Year, Better Deals! Flat 35% Discount",
+    "terms": "Paws & Celebrate 2027 with 35% Discount + FREE Shipping.",
     "promotion_type": "Sale/Discount",
     "code": "",
-    "starts": "2026-11-05T08:50:00Z",
-    "ends": "2026-12-31T16:26:00Z",
-    "click_url": "https://www.tkqlhce.com/click-101511733-17379886-1793898161000",
-    "destination": "https://www.bestvetcare.com/?utm_source=cjtext&utm_campaign=holiday-sale"
+    "starts": "2026-12-29T04:50:00Z",
+    "ends": "2027-01-11T18:29:00Z",
+    "click_url": "https://www.kqzyfj.com/click-101511733-17414025-1798548670000",
+    "destination": "https://www.bestvetcare.com/?utm_source=cjtext&utm_campaign=newyear-saving"
+   }
+  },
+  {
+   "link_id": "17414465",
+   "merchant": "Calendars.com",
+   "sold_by": "brand",
+   "category": "Home",
+   "title": "30% off 2027 calendars",
+   "value": {
+    "kind": "pct",
+    "amount": 30,
+    "upto": false
+   },
+   "conditions": [],
+   "summary_ai": "Calendars.com offers 30% off 2027 calendars with code HAPPY2027.",
+   "gift_for": [
+    "home"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "2056438",
+    "advertiser_name": "Calendars.com",
+    "link_name": "HAPPY2027",
+    "terms": "30% off 2027 calendars",
+    "promotion_type": "Coupon",
+    "code": "HAPPY2027",
+    "starts": "2027-01-01T08:00:00Z",
+    "ends": "2027-01-05T08:00:00Z",
+    "click_url": "https://www.dpbolvw.net/click-101511733-17414465-1798696292000",
+    "destination": "https://www.calendars.com/calendars/calendars/2027-calendars"
+   }
+  },
+  {
+   "link_id": "17413437",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Kitchen",
+   "title": "GreenLife Nonstick Cookware Set (8 Pieces)",
+   "value": {
+    "kind": "perk"
+   },
+   "conditions": [],
+   "summary_ai": "DailySteals lists the GreenLife Nonstick Cookware Set (8 Pieces). Check the merchant page for the current price and availability.",
+   "gift_for": [
+    "cooking",
+    "home"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "6616496",
+    "advertiser_name": "DailySteals",
+    "link_name": "GreenLife Nonstick Cookware Set (8 Pieces)",
+    "terms": "GreenLife Nonstick Cookware Set (8 Pieces)",
+    "promotion_type": "Coupon",
+    "code": "CKWS",
+    "starts": "2026-12-23T21:00:00Z",
+    "ends": "2027-01-07T06:59:00Z",
+    "click_url": "https://www.tkqlhce.com/click-101511733-17413437-1798088401000",
+    "destination": "https://dailysteals.com/products/greenlife-nonstick-cookware-set-8-pieces.html"
+   }
+  },
+  {
+   "link_id": "17241680",
+   "merchant": "Groupon",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "Legacybox video, film and photo digitizing: up to 78% off",
+   "value": {
+    "kind": "pct",
+    "amount": 78,
+    "upto": true
+   },
+   "conditions": [],
+   "summary_ai": "Up to 78% off Legacybox video, film and photo digitizing services through Groupon.",
+   "gift_for": [
+    "home",
+    "family"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "5840172",
+    "advertiser_name": "Groupon North America",
+    "link_name": "Legacybox: Video, Film & Photo Digitizing Service Deals - Up to 78% Off",
+    "terms": "Legacybox: Video, Film & Photo Digitizing Service Deals - Up to 78% Off",
+    "promotion_type": "Sale/Discount",
+    "code": "",
+    "starts": "2026-01-01T05:00:00Z",
+    "ends": "2029-01-02T05:00:00Z",
+    "click_url": "https://www.anrdoezrs.net/click-101511733-17241680-1787000589000",
+    "destination": "https://www.groupon.com/deals/n-legacybox-video-film-photo-digitizing-services-gen-spend-2"
+   }
+  },
+  {
+   "link_id": "17413426",
+   "merchant": "DailySteals",
+   "sold_by": "marketplace",
+   "category": "Home",
+   "title": "8 Tier Rotating Shoe Rack Tower",
+   "value": {
+    "kind": "perk"
+   },
+   "conditions": [],
+   "summary_ai": "DailySteals lists an 8 Tier Rotating Shoe Rack Tower. Check the merchant page for the current price and availability.",
+   "gift_for": [
+    "home"
+   ],
+   "network": {
+    "name": "CJ",
+    "advertiser_id": "6616496",
+    "advertiser_name": "DailySteals",
+    "link_name": "8 Tier Rotating Shoe Rack Tower",
+    "terms": "8 Tier Rotating Shoe Rack Tower",
+    "promotion_type": "Coupon",
+    "code": "RSRT",
+    "starts": "2026-12-23T21:00:00Z",
+    "ends": "2027-01-07T06:59:00Z",
+    "click_url": "https://www.jdoqocy.com/click-101511733-17413426-1798088401000",
+    "destination": "https://dailysteals.com/products/8-tier-rotating-shoe-rack-tower.html"
    }
   }
  ]
