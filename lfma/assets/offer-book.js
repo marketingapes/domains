@@ -114,7 +114,8 @@
     var probs = [];
     if (!g('name')) probs.push('Add your name.');
     if (form.elements.firm && !g('firm')) probs.push('Add your firm name.');
-    if (form.elements.request && !g('phone')) probs.push('Add a mobile number so I can text you.');
+    // Every form here promises a text, so a 10-digit US mobile is required wherever the form has the field.
+    if (form.elements.phone) { var digits = g('phone').replace(/\D/g, ''); if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1); if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) probs.push('Add a 10-digit mobile number so I can text you.'); }
     if (form.elements.request && !g('request')) probs.push(form.elements.request.tagName === 'SELECT' ? 'Pick a plan.' : 'Tell me what you want help with.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) probs.push('Add a work email so I can reply.');
     if (form.elements.best_time && !g('best_time')) probs.push('Pick a time that works.');
