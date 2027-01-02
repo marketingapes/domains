@@ -42,8 +42,8 @@ footer p{margin:0 0 12px;max-width:90ch;color:var(--muted-dark)}
 <main>
   <div class="card">
     <span class="badge warn">This review may not apply</span>
-    <h1>This review is about out-of-network billing</h1>
-    <p>Based on your answer, your organization may not be part of this review. If you're not certain how your services were billed, your billing or revenue-cycle team can usually tell you quickly.</p>
+    <h1 id="nfH">This review is about out-of-network billing</h1>
+    <p id="nfP">Based on your answer, your organization may not be part of this review. If you're not certain how your services were billed, your billing or revenue-cycle team can usually tell you quickly.</p>
     <a class="btn" id="backBtn" href="/vanderhahn/multiplan/">Change my answer</a>
   </div>
 </main>
@@ -58,6 +58,7 @@ footer p{margin:0 0 12px;max-width:90ch;color:var(--muted-dark)}
     </div>
   </div>
 </footer>
+<script>(function(){if(/(?:^|[?&])reason=not_provider(?:&|$)/.test(location.search)){document.getElementById('nfH').textContent='This review is for healthcare providers';document.getElementById('nfP').textContent="It looks at what insurers paid doctors, facilities, labs and other providers for out-of-network care. Based on your answer, your organization isn't part of this review.";}})();</script>
 <script>(function(){var q=location.search;if(q&&!/[@]|%40/.test(q))document.getElementById('backBtn').href='/vanderhahn/multiplan/'+q+'#check';})();</script>
 </body>
 </html>

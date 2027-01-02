@@ -28,6 +28,7 @@
     var done = i >= Q.length;
     $('prog').style.width = Math.round((done ? 1 : (i + 0.35) / Q.length) * 100) + '%'; $('count').textContent = done ? 'Last step' : (i + 1) + ' of ' + Q.length;
     screen.classList.toggle('going', i > 0); screen.classList.toggle('last', done); back.hidden = i === 0;
+    $('call').hidden = i < 2;   // the firm's line shows only once the state is one it can take
     $('contact').hidden = !done; body.hidden = done; body.replaceChildren();
     if (done) { if (focus) $('contactHead').focus({ preventScroll: true }); return; }
     var q = Q[i], h = el('p', 'q', q.q); h.tabIndex = -1; h.id = 'qh'; body.append(h); if (q.w) body.append(el('p', 'why', q.w));
