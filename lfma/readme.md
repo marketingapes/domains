@@ -53,7 +53,6 @@ A firm says what it wants, watches Kyle and AI build the campaign, and keeps the
 - [The 9 PM car accident call. Who answers it?](https://lawfirmmarketingapes.com/own/after-hours/): Sofia does, on your line, every night and weekend. She hears the story, screens the case and hands it to your team.
 - [One number that matters: cost per signed client.](https://lawfirmmarketingapes.com/own/cost-per-signed/): Every ad, call and form tied to the case it brought in, so you know what a signed client really costs you.
 - [AI takes the 4 hours of the day that suck.](https://lawfirmmarketingapes.com/own/four-hours/): Call-backs, screening, follow-up texts and tracking. AI handles them, and your team does the work only people can do.
-- [Want AI to answer this holiday season? | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/own/holiday-ai/): Your staff takes the holidays off. Your phones don't.
 - [Let your staff take the holidays off. | Law Firm Marketing Apes](https://lawfirmmarketingapes.com/own/holidays/): Sofia covers the phones through the holidays, screens every call and hands your team the cases when they're back.
 - [Don't start 2027 on someone else's system.](https://lawfirmmarketingapes.com/own/new-year/): Set up your own campaign, your own AI intake and your own data before January, and start the year with it already working.
 - [One Car Accident campaign. Built live. Yours to keep.](https://lawfirmmarketingapes.com/own/one-campaign/): Watch me and AI build the page, the intake and the ads for your firm, live. You keep what we build.
