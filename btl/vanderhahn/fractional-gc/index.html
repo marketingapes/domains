@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex,nofollow"><!-- campaign landing page: ads only -->
 <meta name="ee-campaign" content="HBL-FGC-001">
 <meta name="ee-page-id" content="btl-vanderhahn-fractional-gc">
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
+<script>/* tags load only on the live site, never on a preview */if(/(^|\.)besttortlawyers\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
 <!-- Meta dataset 1210492827616258 (Best Tort Lawyers, unrestricted). The older dataset 673552078259404, fired by Tag Manager,
      has Meta data restrictions that suppress Lead, so the MULTIPLAN-PILOT-001 and HBL-FGC-001 website ad sets count on this one. Page code is the
      ONLY source for this dataset (Tag Manager does not send to it), so there is no double fire. PageView here; Lead on the thank-you page. -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');</script>
+<script>if(/(^|\.)besttortlawyers\.com$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -37,8 +37,10 @@ body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--pap
 .dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:5}
 .dots button{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--green);background:transparent;padding:0;cursor:pointer}
 .dots button[aria-current=true]{background:var(--green)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#cfe9da}
-.eyebrow:before{content:"";width:28px;height:2px;background:var(--green)}
+.eyebrow{display:inline-block;max-width:100%;font-size:12px;letter-spacing:.3em;line-height:1.5;text-transform:uppercase;color:#cfe9da}
+.eyebrow:before{content:"";display:inline-block;vertical-align:middle;width:28px;height:2px;margin:-2px 10px 0 0;background:var(--green)}
+/* phones: the top line wraps instead of running off the screen, and the first screen starts below the Full screen button */
+@media (max-width:560px){.eyebrow{font-size:11px;letter-spacing:.18em}.hero{padding-top:104px}}
 h1{font-weight:400;font-size:clamp(30px,8vw,52px);line-height:1.08;margin:14px 0 12px;max-width:14em}
 h2{font-weight:400;font-size:clamp(26px,6.5vw,40px);line-height:1.12;margin:12px 0 14px;max-width:16em}
 .sub{font-weight:300;font-size:17px;line-height:1.5;max-width:30em;opacity:.95}
@@ -77,6 +79,11 @@ textarea{min-height:76px;resize:vertical}
 .chip{padding:10px 13px;border:1.5px solid var(--forest);border-radius:22px;background:#fff;color:var(--forest);font:500 14.5px Jost;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--forest);color:#fff}
 .list li.hit{background:#e9f5ee;border-radius:3px}
+.plans{display:grid;gap:10px;max-width:400px;width:100%;margin:6px 0 16px}
+.plan{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px;text-align:left}
+.plan b{font-weight:500;font-size:17px}.plan span{font-size:20px;white-space:nowrap}.plan small{font-size:13px;opacity:.75}
+.plan.hit{border-color:var(--green);background:rgba(53,168,101,.14)}
+.note{font-size:14.5px;line-height:1.5;max-width:26em;opacity:.9}
 </style>
 </head>
 <body>
@@ -154,22 +161,37 @@ textarea{min-height:76px;resize:vertical}
   <span class="eyebrow">How it works</span>
   <h2>Three steps, then you have counsel.</h2>
   <div class="steps">
-    <div class="step"><div class="num">1</div><p><b>We set up your free review.</b> The firm calls or texts you to find a short call with Devin at a time that suits you.</p></div>
-    <div class="step"><div class="num">2</div><p><b>A flat monthly plan.</b> Sized to how much legal work you actually have. No hourly surprises.</p></div>
+    <div class="step"><div class="num">1</div><p><b>We set up your free review.</b> Pick a 30 or 60 minute video call with Devin right after you send your request, or the firm calls or texts you to set one up.</p></div>
+    <div class="step"><div class="num">2</div><p><b>A flat monthly plan.</b> Four levels, from a compliance desk to a full legal department. No hourly surprises.</p></div>
     <div class="step"><div class="num">3</div><p><b>Counsel on call.</b> Send the contract, the question or the problem, and it gets handled.</p></div>
   </div>
   <button class="btn ghost" data-top>Start with the free review</button>
   <button class="next" data-go="s4">SWIPE UP ⌃</button>
 </section>
 
-<!-- SCREEN 4: Devin -->
-<section class="screen light" id="s4">
+<!-- SCREEN 4: plans (Devin's prices, his email of Dec 28 2026) -->
+<section class="screen dark" id="s4">
+  <span class="eyebrow">Flat monthly plans</span>
+  <h2>Pick the level of counsel your business needs.</h2>
+  <div class="plans">
+    <div class="plan" data-plan="desk"><div><b>Compliance desk</b></div><span>$2,500<small>/mo</small></span></div>
+    <div class="plan" data-plan="fractional"><div><b>Fractional counsel</b></div><span>$7,500<small>/mo</small></span></div>
+    <div class="plan" data-plan="gc"><div><b>General counsel</b></div><span>$15,000<small>/mo</small></span></div>
+    <div class="plan" data-plan="dept"><div><b>Legal department</b></div><span>$30,000<small>/mo</small></span></div>
+  </div>
+  <p class="note">Devin walks you through which plan fits on your free counsel review.</p>
+  <button class="btn ghost" data-top>Start with the free review</button>
+  <button class="next" data-go="s5">SWIPE UP ⌃</button>
+</section>
+
+<!-- SCREEN 5: Devin -->
+<section class="screen light" id="s5">
   <span class="eyebrow" style="color:var(--forest)">Your counsel</span>
   <img class="portrait" src="images/devin.jpg" alt="Devin van der Hahn, Managing Attorney" width="170" height="170">
   <h2 style="margin-top:0">Devin van der Hahn</h2>
-  <p class="creds">Managing Attorney of The Houston Business Law Firm. Commercial litigator who has worked on matters producing hundreds of millions of dollars in client recoveries. LL.M. in Bankruptcy, first in his class, St. John's University. J.D., University of Richmond.</p>
+  <p class="creds">Managing Attorney of The Houston Business Law Firm. Commercial litigator who has worked on matters producing hundreds of millions of dollars in client recoveries. LL.M. in Bankruptcy, first in his class, St. John's University. J.D., University of Richmond. Licensed in Texas and New York.</p>
   <button class="btn" style="max-width:380px" data-top>Talk to Devin</button>
-  <p class="legal">Attorney advertising. Responsible attorney: Devin van der Hahn, The Houston Business Law Firm, 801 Travis Street, Suite 2101-2494, Houston, TX 77002. Past results do not guarantee a similar outcome. Campaign by Marketing Apes LLC.</p>
+  <p class="legal">Attorney advertising. Responsible attorney: Devin van der Hahn, The Houston Business Law Firm, 801 Travis Street, Suite 2101-2494, Houston, TX 77002. Licensed in Texas and New York. Past results do not guarantee a similar outcome. Campaign by Marketing Apes LLC.</p>
 </section>
 
 </main>
@@ -177,7 +199,7 @@ textarea{min-height:76px;resize:vertical}
 
 <script>
 /* ===== LAUNCH CONFIG ===== */
-const PREVIEW = false;             // true stops the form from sending anything
+const PREVIEW = !/(^|\.)besttortlawyers\.com$/.test(location.hostname);   // anywhere but the live site, the form sends nothing
 const WEBHOOK_URL = "https://hook.us2.make.com/8lnamwwptnsoppvw38t8l4fumv9ey8va";   // btl.intake.web/v1 (Make 6777650: BigQuery first, then a receipt)
 const THANKS_QUALIFIED = "/vanderhahn/fractional-gc/thank-you/";
 const THANKS_NOT_QUALIFIED = "not-qualified.html";
@@ -236,7 +258,8 @@ form.addEventListener("submit", async e=>{
   btn.disabled=true; const label=btn.textContent; btn.textContent="Sending…";
   const ctl=window.AbortController?new AbortController():null, to=ctl?setTimeout(()=>ctl.abort(),20000):null;
   try{
-    if(PREVIEW || !WEBHOOK_URL) throw new Error("intake off");
+    if(PREVIEW){ location.href = THANKS_QUALIFIED + "?test=1"; return; }   /* preview: nothing is sent, show the thank-you page */
+    if(!WEBHOOK_URL) throw new Error("intake off");
     const r=await fetch(WEBHOOK_URL,{method:"POST",body:new URLSearchParams({payload:JSON.stringify(p),submission_id:p.submission_id}),signal:ctl?ctl.signal:undefined});
     const j=await r.json().catch(()=>({}));
     if(!r.ok || !(j.status==="received"||j.status==="duplicate")) throw new Error("status "+r.status);

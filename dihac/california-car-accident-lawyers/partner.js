@@ -8,8 +8,8 @@
 (function (w) {
   var P = {
     campaign_id: 'DIHAC-CA-CAR-001',
-    /* 1. Who receives the person's details, exactly as it reads in the consent (partner's page, read 2026-12-21). */
-    partner_name: '1800theLaw2 or Auto Relief Assistance',
+    /* 1. Who receives the person's details, exactly as it reads in the consent (the partner's email, 2026-12-28: "1800theLaw2 and your brand name"). */
+    partner_name: '1800theLaw2',
     partner_short: 'Auto Relief Assistance',
     /* 2. California attorney named in the advertising line, and the city, as the partner's page gives them. */
     responsible_firm: 'David F Makkabi',
@@ -20,9 +20,10 @@
     sponsors_url: 'https://cawa.autoreliefassistance.com/sponsors',
     partner_privacy_url: 'https://wagoogle.autoreliefassistance.com/privacypolicy-ara',
     partner_terms_url: 'https://wagoogle.autoreliefassistance.com/termsandconditons-ara', /* their spelling */
-    /* 4. Still open with the partner, to settle before ads start: a) the questions and what counts as a fit (criteria in index.html),
+    /* 4. a) What counts as a fit (criteria in index.html): the partner wants only people who clearly fit (Dec 24), on their own survey (Dec 28).
+          Still open with the partner before ads start:
        b) that their joint attorney advertising listing covers ads and pages on DoIHaveAClaim.ai. */
-    criteria_confirmed: false,
+    criteria_confirmed: true,
     listing_confirmed: false,
     /* c) Kyle's own go to open the form to real people (2026-12-22, "remove testing"). false puts the whole page back in test mode. */
     open_to_public: true,
@@ -31,10 +32,9 @@
     handover_on: false,
     /* 5. Oldest accident taken: '0_7d', '8_30d', '1_6mo' or '6_12mo' ('' = no cutoff). Kyle 2026-12-21: within a year. */
     recent_cutoff: '6_12mo',
-    /* 6. Sofia's number for this campaign (Kyle 2026-12-21: put it on the test page). It rings the California car accident
-       assistant and nothing else.
-       call_ready false hides the call spots on the open page. */
-    call: { tel: '+12136647069', display: '(213) 664-7069' },
+    /* 6. The partner's intake team, on the survey and the thank-you page. This is our recorded, tracked line, which rings straight
+       through to them (Kyle, Dec 28); the greeting says the call may be recorded. No Sofia. */
+    call: { tel: '+13239528602', display: '(323) 952-8602' },
     call_ready: true
   };
   /* Visits here count in DoIHaveAClaim.ai's own Analytics (G-9HSY1GEXZ6, through Tag Manager) and nowhere else. The Google Ads tag these
@@ -85,13 +85,14 @@
       page_url: w.location.origin + w.location.pathname, attribution: o }), try_key: P.try_key });
     try { if (!(w.navigator.sendBeacon && w.navigator.sendBeacon(P.tap_endpoint, b))) w.fetch(P.tap_endpoint, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }).catch(function () {}); } catch (e) {}
   };
-  /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. */
+  /* Call spots: every [data-call] on the page. No number: a marked blank in test mode, hidden once open. A marked test shows the
+     number but can't dial it, so no test rings the partner. */
   P.fillCalls = function () {
-    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && (!P.live || P.call_ready);
+    var ok = /^\+1[2-9]\d{9}$/.test(P.call.tel) && P.live && P.call_ready && !P.marked_test;
     w.document.querySelectorAll('[data-call]').forEach(function (box) {
-      if (!ok && P.live) { box.hidden = true; return; }
+      if (!ok && P.live && !(P.marked_test && P.call_ready)) { box.hidden = true; return; }
       var a = box.querySelector('a');
-      a.querySelector('[data-num]').textContent = ok ? P.call.display : '[number at launch]';
+      a.querySelector('[data-num]').textContent = P.call.display || '[number at launch]';
       if (ok) a.href = 'tel:' + P.call.tel; else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       a.addEventListener('click', function () { if (!ok) return; P.tapped(box.dataset.call); w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'call_click', from: box.dataset.call, campaign_id: P.campaign_id, claim_type: 'car_accident' }); });

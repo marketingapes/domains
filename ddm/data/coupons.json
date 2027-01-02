@@ -111,19 +111,6 @@
    "offers": []
   },
   {
-   "slug": "angles90",
-   "name": "Angles90",
-   "advertiser_names": [
-    "Angles90"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/angles90/",
-   "codes": [],
-   "offers": []
-  },
-  {
    "slug": "babeside",
    "name": "Babeside",
    "advertiser_names": [
@@ -290,29 +277,6 @@
    ]
   },
   {
-   "slug": "big-bat-box",
-   "name": "Big Bat Box",
-   "advertiser_names": [
-    "Big Bat Box"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/big-bat-box/",
-   "codes": [],
-   "offers": [
-    {
-     "id": "impact-283736",
-     "title": "10% OFF",
-     "terms": "10% OFF",
-     "starts": "2026-03-03T14:40:00Z",
-     "ends": "2027-03-31T00:00:00Z",
-     "state": "live",
-     "network": "Impact"
-    }
-   ]
-  },
-  {
    "slug": "black-widow-pro",
    "name": "Black Widow Pro",
    "advertiser_names": [
@@ -444,19 +408,6 @@
    "offers": []
   },
   {
-   "slug": "charlemange",
-   "name": "Charlemange",
-   "advertiser_names": [
-    "Charlemange"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/charlemange/",
-   "codes": [],
-   "offers": []
-  },
-  {
    "slug": "click-and-grow",
    "name": "Click & Grow",
    "advertiser_names": [
@@ -479,38 +430,6 @@
     }
    ],
    "offers": []
-  },
-  {
-   "slug": "coach-soak",
-   "name": "Coach Soak",
-   "advertiser_names": [
-    "Coach Soak affiliate program"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/coach-soak/",
-   "codes": [],
-   "offers": [
-    {
-     "id": "impact-262607",
-     "title": "FREE US SHIPPING OVER $40+",
-     "terms": "Free US shipping on all orders $40+",
-     "starts": "",
-     "ends": "",
-     "state": "live",
-     "network": "Impact"
-    },
-    {
-     "id": "impact-273598",
-     "title": "Free Magnesium Discovery Kit",
-     "terms": "Free Magnesium Discovery Kit when you purchase Shilajit 6-in1 Gummies!",
-     "starts": "",
-     "ends": "",
-     "state": "live",
-     "network": "Impact"
-    }
-   ]
   },
   {
    "slug": "coffee-bros",
@@ -1398,38 +1317,6 @@
    ]
   },
   {
-   "slug": "lux",
-   "name": "Lux",
-   "advertiser_names": [
-    "Lux"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/lux/",
-   "codes": [],
-   "offers": [
-    {
-     "id": "impact-273602",
-     "title": "25% OFF BUNDLES",
-     "terms": "25% OFF BUNDLES",
-     "starts": "",
-     "ends": "",
-     "state": "live",
-     "network": "Impact"
-    },
-    {
-     "id": "impact-273603",
-     "title": "Buy 2 Get 1 Free!",
-     "terms": "Buy 2 Get 1 Free!",
-     "starts": "",
-     "ends": "",
-     "state": "live",
-     "network": "Impact"
-    }
-   ]
-  },
-  {
    "slug": "m-and-ms",
    "name": "M&M's",
    "advertiser_names": [
@@ -1680,19 +1567,6 @@
    "offers": []
   },
   {
-   "slug": "ontaki",
-   "name": "Ontaki",
-   "advertiser_names": [
-    "Ontaki Affiliate program"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/ontaki/",
-   "codes": [],
-   "offers": []
-  },
-  {
    "slug": "packed-with-purpose",
    "name": "Packed with Purpose",
    "advertiser_names": [
@@ -1893,19 +1767,6 @@
      "network": "Impact"
     }
    ]
-  },
-  {
-   "slug": "puzzle-ready",
-   "name": "Puzzle Ready",
-   "advertiser_names": [
-    "Puzzle Ready affiliate program"
-   ],
-   "networks": [
-    "Impact"
-   ],
-   "page": "/coupons/puzzle-ready/",
-   "codes": [],
-   "offers": []
   },
   {
    "slug": "ravin-and-centerpoint",

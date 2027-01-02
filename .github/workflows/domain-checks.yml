@@ -60,6 +60,7 @@ jobs:
           PLG_DISCLAIMER_ALTERNATIVE=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_DISCLAIMER_UNDER_FORM=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
           PLG_CLEAN_ROUTES=1 node tests/phillips-rideshare-review.browser.cjs 2>&1 | tee -a perspective-browser.log
+          SHOTS=rider-review-evidence node tests/rider-review-form.browser.cjs 2>&1 | tee -a perspective-browser.log
       - name: Preserve validation receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,5 +72,6 @@ jobs:
             glassman-quiz-evidence/
             campaign-kit-evidence/
             vanderhahn-booking-evidence/
+            rider-review-evidence/
           if-no-files-found: warn
           retention-days: 7

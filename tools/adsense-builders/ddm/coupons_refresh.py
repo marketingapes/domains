@@ -18,6 +18,7 @@ at a directory outside the repo that keeps a copy, so days recorded on unmerged 
 """
 import datetime, json, os, re, sys, unicodedata
 from urllib.parse import urlparse
+from contract_holds import active_holds
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROPERTY = "101511733"
@@ -96,6 +97,7 @@ def main(pull_path, price_log=None):
     policy = json.load(open(os.path.join(HERE, "coupons_policy.json")))
     checked_at = pull["pulled_at_utc"].replace("+00:00", "Z")
     W = Window(checked_at)
+    held_impact = active_holds(policy, checked_at)
     stale_re = re.compile(policy["stale_words"], re.I)
     region_re = re.compile(policy.get("region_words") or r"(?!x)x")
     dated_stale_re = re.compile(policy.get("dated_stale_words") or r"(?!x)x", re.I)
@@ -181,14 +183,14 @@ def main(pull_path, price_log=None):
             assigned.setdefault(p["deal_id"], []).append(p["code"])
     STRUCT = ("DiscountPercent", "DiscountAmount", "MinimumPurchaseAmount", "Gift")
     for c in camps.values():
-        if c["status"] != "Active" or ("Impact", c["name"]) in excl or not c.get("tracking_link"):
+        if str(c["id"]) in held_impact or c["status"] != "Active" or ("Impact", c["name"]) in excl or not c.get("tracking_link"):
             continue
         s = store("Impact", c["id"], c["name"], c.get("url", ""))
         if not s["store_link"]:
             s["store_link"], s["store_link_network"] = tracked(c["tracking_link"], "subId1", SID), "Impact"
     for d in im.get("deals", []):
         c = camps.get(str(d.get("CampaignId")))
-        if not c or c["status"] != "Active" or ("Impact", c["name"]) in excl or d.get("State") != "ACTIVE":
+        if not c or str(c["id"]) in held_impact or c["status"] != "Active" or ("Impact", c["name"]) in excl or d.get("State") != "ACTIVE":
             continue
         s = stores[slugify(names.get(c["name"], c["name"]).strip())]
         starts, ends = iso_time(d.get("StartDate")), iso_time(d.get("EndDate"))

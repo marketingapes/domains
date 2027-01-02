@@ -6,14 +6,14 @@ src = (R.parents[2] / 'tools/build-rider-review-ca.py').read_text().split('\n')
 exec('\n'.join(l for l in src if l.startswith(('US =', 'CA ='))), ns)
 WHERE = {'us': 'Took place outside California, Colorado and Texas', 'ca': 'Took place in California'}
 def fits(k): return ('Phillips Law Group is reviewing rideshare assault cases that:\n• Were on a ride booked through Uber or Lyft\n• Happened in 2022 or later\n• ' + WHERE[k] + '\n• Have not been with another lawyer')
-CLOSE = 'The check is seven taps, and no one has to describe what happened. The firm gets in touch, and the review is free.\n\nEvery case is different and no outcome is guaranteed. Attorney advertising.'
+CLOSE = 'The check is four short questions, and no one has to describe what happened. The firm gets in touch, and the review is free.\n\nEvery case is different and no outcome is guaranteed. Attorney advertising.'
 ADS = {
     'verdict': ('A federal jury in Phoenix held Uber responsible after a rider said her driver assaulted her. The award on February 5, 2026 was $8.5 million.', 'See if you have a case'),
     'home': ('Being assaulted on an Uber or Lyft ride is never the rider’s fault. Survivors have rights, there are people whose job is to help, and others can be held responsible.', 'Survivors have rights'),
-    'check': ('The private rider review is seven taps, then a way to reach you. It starts with which app the ride was booked through.', 'Start the private check'),
+    'check': ('The private rider review is four short questions, then a way to reach you. It starts with which ride it happened on.', 'Start the private check'),
 }
 DESC = 'Free and private'
-def body(name, k): return ns['CA' if k == 'ca' else 'US'] + '\n\n' + ADS[name][0] + '\n\n' + fits(k) + '\n\n' + CLOSE
+def body(name, k): return ADS[name][0] + '\n\n' + fits(k) + '\n\n' + CLOSE + '\n\n' + ns['CA' if k == 'ca' else 'US']   # the disclaimer closes the text, as it closes the picture
 LINK = {'us': 'https://besttortlawyers.com/phillips/rider-review/', 'ca': 'https://besttortlawyers.com/phillips/rider-review/california/'}
 if '--json' in sys.argv:
     print(json.dumps({f'{n}-{k}': {'body': body(n, k), 'title': ADS[n][1], 'desc': DESC, 'link': LINK[k]} for n in ADS for k in ('us', 'ca')}, ensure_ascii=False)); sys.exit()
@@ -21,13 +21,13 @@ def card(n, k):
     p = f'{n}-{"ca-" if k == "ca" else ""}'
     return f'''<article class="ad"><header><i>BTL</i><div><b>Best Tort Lawyers</b><small>Sponsored</small></div></header>
 <p class="copy">{html.escape(body(n, k)).replace(chr(10), "<br>")}</p>
-<img src="/phillips/rider-review/ads/{p}feed.jpg?v=3" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
+<img src="/phillips/rider-review/ads/{p}feed.jpg?v=6" width="1080" height="1350" alt="{html.escape(ADS[n][1])}" loading="lazy">
 <footer><div><small>BESTTORTLAWYERS.COM</small><b>{html.escape(ADS[n][1])}</b><small>{DESC}</small></div><span>Learn more</span></footer></article>'''
-def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=3" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
+def story(n, k): return f'<img src="/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}story.jpg?v=6" width="1080" height="1920" alt="{html.escape(ADS[n][1])}, story and reel size" loading="lazy">'
 VIDS = {'rights': 'Survivors have rights', 'verdict': 'See if you have a case'}   # 15 seconds each, words on screen, no voice
 def video(n, k):
     p = f'/phillips/rider-review/ads/{n}-{"ca-" if k == "ca" else ""}'
-    return f'<video controls muted loop playsinline preload="none" poster="{p}feed-video.jpg?v=1" width="1080" height="1350" aria-label="{html.escape(VIDS[n])}, video"><source src="{p}feed.mp4?v=1" type="video/mp4"></video>'
+    return f'<video controls muted loop playsinline preload="none" poster="{p}feed-video.jpg?v=2" width="1080" height="1350" aria-label="{html.escape(VIDS[n])}, video"><source src="{p}feed.mp4?v=3" type="video/mp4"></video>'
 def block(k, title, sub):
     return f'<section><h2>{title}</h2><p class="sub">{sub}</p><div class="row">{"".join(card(n, k) for n in ADS)}</div><h3>Stories and Reels</h3><div class="row st">{"".join(story(n, k) for n in ADS)}</div><h3>Videos</h3><div class="row st">{"".join(video(n, k) for n in VIDS)}</div></section>'
 page = f'''<!DOCTYPE html>

@@ -40,12 +40,12 @@
 try{v=m?m[1]:localStorage.getItem('mp_ab');if(v!=='a'&&v!=='b')v=Math.random()<SPLIT?'b':'a';localStorage.setItem('mp_ab',v)}catch(e){if(v!=='a'&&v!=='b')v='a'}
 w.__mpV=v;d.documentElement.className+=' v'+v;
 if(!m){try{history.replaceState(null,'',location.pathname+location.search+(location.search?'&':'?')+'v='+v+location.hash)}catch(e){}}})(window,document);</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
+<script>/* tags never load on a Render preview */if(!/\.onrender\.com$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHC7459M');</script>
 <!-- Meta dataset 1210492827616258 (Best Tort Lawyers, unrestricted). The older dataset 673552078259404, fired by Tag Manager,
      has Meta data restrictions that suppress Lead, so the MULTIPLAN-PILOT-001 website ad sets count on this one. Page code is the
      ONLY source for this dataset (Tag Manager does not send to it), so there is no double fire. PageView here; Lead on the thank-you page. -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');</script>
+<script>if(!/\.onrender\.com$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1210492827616258');fbq('trackSingle','1210492827616258','PageView');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -360,8 +360,8 @@ html.vb .proof{display:flex}
           <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
           <div class="field"><label for="state">State</label>
             <select id="state" name="state" required><option value="">Select…</option></select></div>
-          <div class="field only-a"><label for="org_type">Organization type</label>
-            <select id="org_type" name="org_type"><option value="">Select…</option><option>Physician practice or group</option><option>Facility or center</option><option>Laboratory</option><option>Ambulance service</option><option>Other</option></select></div>
+          <div class="field"><label for="org_type">Type of practice</label>
+            <select id="org_type" name="org_type" required><option value="">Select…</option><option>Physician practice or group</option><option>Facility or center</option><option>Laboratory</option><option>Ambulance service</option><option>Other healthcare provider</option><option value="not_a_provider">Not a healthcare provider</option></select></div>
         </div>
         <p class="consent" id="consentText">By clicking "Request a time with Devin," I agree that VanderHahn LLP and Best Tort Lawyers (operated by Marketing Apes LLC) may contact me by phone, text and email at the details above about this review, including with automated technology and an AI assistant, and calls may be recorded. Consent is not a condition of any service. Message and data rates may apply. Reply STOP to opt out. I agree to the <a href="https://besttortlawyers.com/privacy-policy/">Privacy Policy</a> and <a href="https://besttortlawyers.com/terms-and-conditions/">Terms</a>.</p>
         <!-- hidden tracking -->
@@ -624,8 +624,10 @@ html.vb .proof{display:flex}
     count.textContent = n ? (n+' of '+TOTAL) : (id==='4'||id==4 ? 'Last step' : '');
   }
   function val(name){var c=form.querySelector('input[name="'+name+'"]:checked');return c?c.value:'';}
+  function notFitQs(){ var q=new URLSearchParams(location.search); q.set('reason','not_provider'); return '?'+q.toString(); }
   form.addEventListener('change', function(e){
     var n=e.target.name;
+    if(n==='org_type' && e.target.value==='not_a_provider'){ track('ee_prequal_fail',{reason:'not_provider'}); setTimeout(function(){ location.assign(NOT_FIT_URL + notFitQs()); },260); return; }
     if(n==='role'){ track('ee_form_start',{},true); setTimeout(function(){show(2)},220); }
     if(n==='oon_2015_2026'){
       track('ee_form_start',{},true);   /* first tap in version b; already sent in version a */
@@ -665,7 +667,9 @@ html.vb .proof{display:flex}
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.textContent='';
     track('ee_lead_submit_attempt',{});
-    var need=['full_name','organization','email','phone','state'];
+    /* This review is for healthcare providers only: anyone else goes to the not-a-fit page; the request never posts, so no notice, no booking link and no conversion. */
+    if(document.getElementById('org_type').value==='not_a_provider'){ track('ee_prequal_fail',{reason:'not_provider'}); location.assign(NOT_FIT_URL + notFitQs()); return; }
+    var need=['full_name','organization','email','phone','state','org_type'];
     for(var i=0;i<need.length;i++){var el=document.getElementById(need[i]); if(!el.value.trim()){el.focus(); err.textContent='Please fill in all fields.'; return;}}
     var email=document.getElementById('email').value.trim();
     if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Please enter a valid email.';document.getElementById('email').focus();return;}
@@ -690,6 +694,7 @@ html.vb .proof{display:flex}
       test:{synthetic:isTest}};
     btn.disabled=true; btn.textContent='Sending…';
     var ctl = window.AbortController ? new AbortController() : null; var to = ctl ? setTimeout(function(){ctl.abort();},20000) : null;
+    if(!(!/\.onrender\.com$/.test(location.hostname))){ /* on a Render preview the form posts nowhere and shows the next page instead */ location.assign(THANKS_URL + '?test=1'); return; }
     fetch(CONFIG.WEBHOOK_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(p),submission_id:p.submission_id}),signal:ctl?ctl.signal:undefined})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok || !(j.status==='received'||j.status==='duplicate')) throw new Error('status '+r.status); return j; }); })
       .then(function(j){

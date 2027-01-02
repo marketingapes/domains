@@ -11,17 +11,19 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const stamp = v => { const d = new Date(v); return !v || isNaN(d) ? '' : d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}); };
 const phone = v => { const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(v || ''); return m ? `(${m[1]}) ${m[2]}-${m[3]}` : v || ''; };
 const mmss = s => s == null ? '' : Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
-const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months', within_1yr: 'Within the last year'};
+const WHEN = {'0_7d': 'Last 7 days', '8_30d': '8 to 30 days', '1_6mo': '1 to 6 months', '6_12mo': '7 to 12 months', '13_18mo': '13 to 18 months', over_18mo: 'More than 18 months', within_1yr: 'Within the last year'};
 /* The survey and Sofia store the same facts under their own keys: [label, keys, wording]. */
-const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car, SUV, van or pickup',
+const SAY = {yes_bad: 'Badly', yes_minor: 'Minor injuries', not_sure: 'Not sure', no: 'No', yes: 'Yes', within_30d: 'Within 30 days', later: 'Later than 30 days', not_yet: 'Not yet', car: 'Car accident', already_treated: 'Already had medical treatment', not_within_30d: 'Not within 30 days', yes_switch: 'Yes, wants to switch', motorcycle: 'Motorcycle accident', truck: 'Trucking accident', construction: 'Construction accident', pedestrian: 'Pedestrian accident', bicycle: 'Bicycle accident', fall: 'Slip, trip and fall',
   rideshare: 'Uber, Lyft or taxi', something_else: 'Something else', other: 'Someone else', someone_else: 'Someone else', me: 'They did', caller: 'They did', over_1yr: 'More than a year ago',
   hospital: 'Went to the hospital', other_care: 'Saw a doctor or urgent care', CA: 'California', ...WHEN};
-const ASKED = [['Accident', ['when', 'accident_timing']], ['City', ['city']], ['Hurt', ['injured', 'hurt']], ['Treatment', ['treatment', 'care', 'seen_doctor']], ['Riding in', ['vehicle']], ['At fault', ['fault', 'who_caused_it']], ['Has a lawyer', ['lawyer', 'has_lawyer']], ['Language', ['language']]];
+const ASKED = [['Accident', ['when', 'accident_timing']], ['City', ['city']], ['Hurt', ['injured', 'hurt']], ['Treatment', ['treatment', 'care', 'seen_doctor']], ['Kind of accident', ['vehicle']], ['At fault', ['fault', 'who_caused_it']], ['Has a lawyer', ['lawyer', 'has_lawyer']], ['Language', ['language']]];
 const answer = (p, keys) => { const a = p.answers || {}, k = keys.find(k => a[k] && a[k] !== 'unknown'); return k ? SAY[a[k]] || a[k] : ''; };
 const when = p => { const a = p.answers || {}; return a.when || a.accident_timing || ''; };
 const via = p => (p.delivery || {}).via || '';
 const result = p => p.status.status || (p.status.signed ? 'Signed' : '');
-const handoff = p => ({live_transfer: ['ok', 'Live transfer'], transfer_missed: ['warn', 'Transfer missed'], posted: ['', 'Sent from survey']})[via(p)] || ['', p.is_test ? 'Sent to no one' : 'Not sent yet'];
+/* Someone who rang the intake line shown on the page: nobody asked them our questions first. */
+const direct = p => p.kind === 'phone' && /intake team/.test((p.from || {}).how || '');
+const handoff = p => direct(p) ? (via(p) === 'live_transfer' ? ['ok', 'Call answered'] : ['warn', 'Call missed']) : ({live_transfer: ['ok', 'Live transfer'], transfer_missed: ['warn', 'Transfer missed'], posted: ['', 'Sent from survey']})[via(p)] || ['', p.is_test ? 'Sent to no one' : 'Not sent yet'];
 /* Where a person came from, and what the buyer's own system answered when we posted them. */
 const from = p => p.from || {};
 const adOf = p => [from(p).utm_campaign, from(p).utm_term, from(p).utm_content].filter(Boolean).join(' · ');
@@ -34,7 +36,7 @@ function channels() {
   const c = feed.channels; if (!c || !c.rows.length) return '';
   return `<h2>By channel</h2><p>Only you see this part.</p><div class="scroll"><table><thead><tr><th>Channel</th>${c.columns.map(x => `<th>${esc(x[0])}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r => `<tr><th scope="row">${esc(r.channel)}</th>${c.columns.map(([, k, money]) => `<td>${money ? usd(r[k]) || 'Not in yet' : esc(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-const FILTERS = [['Everyone', () => true], ['By phone', p => p.kind === 'phone'], ['By survey', p => p.kind === 'survey'], ['Live transfers', p => via(p) === 'live_transfer'], ['Transfer missed', p => via(p) === 'transfer_missed'], ['Not marked yet', p => !result(p)]];
+const FILTERS = [['Everyone', () => true], ['By phone', p => p.kind === 'phone'], ['By survey', p => p.kind === 'survey'], ['Calls you answered', p => via(p) === 'live_transfer'], ['Calls missed', p => via(p) === 'transfer_missed'], ['Not marked yet', p => !result(p)]];
 
 async function call(path, opts = {}) {
   const r = await fetch(hub + '/portal/' + client + path, {cache: 'no-store', credentials: 'omit', ...opts, headers: {...(opts.body ? {'Content-Type': 'application/json'} : {}), ...(session ? {Authorization: 'Bearer ' + session} : {})}});
@@ -86,6 +88,7 @@ function callBox(p, c, i) {
     ${c.transcript ? `<details data-t="${esc(k)}"><summary>Full transcript</summary><div class="said">${esc(c.transcript)}</div></details>` : ''}</div>`;
 }
 function consent(p) {
+  if (direct(p)) return `<h3>Consent</h3><p>${esc((p.consent || {}).text)}</p>`;
   const c = p.consent || {}, row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : '';
   const cert = /^https:\/\/cert\.trustedform\.com\/[A-Za-z0-9]+$/.test(c.certificate || '') ? `<a href="${esc(c.certificate)}" target="_blank" rel="noopener noreferrer">TrustedForm certificate</a>` : '';
   return `<h3>Consent</h3><dl>${row('Agreed', esc(stamp(c.at)))}${row('Proof', cert)}${row('Our text', c.text_sent ? esc(c.text_sent) + ' <small>(' + esc(stamp(c.text_at)) + ')</small>' : '')}${row('Their reply', c.reply ? `“${esc(c.reply)}” · ${esc(stamp(c.confirmed_at))}` : c.text_sent ? 'No reply yet' : '')}
@@ -102,13 +105,13 @@ function form(p) {
 }
 function person(p) {
   const on = open === p.lead_uid, h = handoff(p), r = result(p), city = answer(p, ['city']);
-  const place = [city, city ? 'California' : p.zip_code ? 'California ' + p.zip_code : 'California'].filter(Boolean).join(', ');
+  const place = direct(p) ? 'Called your intake team' : [city, city ? 'California' : p.zip_code ? 'California ' + p.zip_code : 'California'].filter(Boolean).join(', ');
   const head = `<button class="head" data-open="${esc(p.lead_uid)}" aria-expanded="${on}"><span><b>${esc(p.name || phone(p.phone) || 'Name not given')}</b><small>${esc(place)}</small></span>
     <span class="mid"><b>${p.kind === 'phone' ? 'Called in' : 'Took the survey'}</b><small>${esc(stamp(p.first_seen))}</small></span>
     <span>${p.is_test ? '<span class="tag test">Test</span>' : r ? `<span class="tag ${r === 'Turned down' ? 'off' : 'ok'}">${esc(r)}</span>` : `<span class="tag ${h[0]}">${h[1]}</span>`}</span></button>`;
   if (!on) return `<article class="person">${head}</article>`;
   const row = (a, b) => b ? `<dt>${a}</dt><dd>${b}</dd>` : '';
-  return `<article class="person">${head}<div class="body"><div><h3>${p.kind === 'phone' ? 'What they told Sofia' : 'What they answered'}</h3><dl>
+  return `<article class="person">${head}<div class="body"><div><h3>${direct(p) ? 'About this person' : p.kind === 'phone' ? 'What they told Sofia' : 'What they answered'}</h3><dl>
     ${row('Phone', p.phone ? `<a href="tel:${esc(p.phone.replace(/[^+0-9]/g, ''))}">${esc(phone(p.phone))}</a>` : '')}${row('Email', p.email ? `<a href="mailto:${esc(encodeURI(p.email))}">${esc(p.email)}</a>` : '')}${row('ZIP code', esc(p.zip_code))}
     ${ASKED.map(([l, k]) => row(l, esc(answer(p, k)))).join('')}${row('Fit', esc(p.tier))}${row('Came from', esc(from(p).channel))}${row('How', esc(from(p).how))}${row('Ad', esc(adOf(p)))}${row('Page', esc(pageOf(p)))}${row('Their system', esc(posted(p)))}${feed.results_api ? row('Person number', '<code>' + esc(p.lead_uid) + '</code>') : ''}${row('Handoff', esc(h[1]) + (p.delivery && p.delivery.at ? ' · ' + esc(stamp(p.delivery.at)) : ''))}</dl>${consent(p)}</div>
     <div>${(p.calls || []).length ? '<h3>Calls</h3>' + p.calls.map((c, i) => callBox(p, c, i)).join('') : ''}${form(p)}</div></div></article>`;
@@ -142,7 +145,7 @@ function results() {
 function workspace() {
   const real = feed.leads.filter(p => !p.is_test), tests = feed.leads.filter(p => p.is_test), n = f => real.filter(f).length;
   const live = n(p => via(p) === 'live_transfer'), missed = n(p => via(p) === 'transfer_missed'), signed = n(p => p.status.signed), shown = real.filter(FILTERS[filter][1]);
-  const stats = [[n(p => p.kind === 'phone'), 'Qualified by phone'], [n(p => p.kind === 'survey'), 'Qualified by survey'], [live + missed, 'Live transfers tried'], [live + missed ? Math.round(live / (live + missed) * 100) + '%' : '0', 'Transfers you answered'], [n(p => result(p) === 'Accepted' || p.status.signed), 'Accepted'], [signed, 'Signed']];
+  const stats = [[n(p => p.kind === 'phone'), 'By phone'], [n(p => p.kind === 'survey'), 'By survey'], [live + missed, 'Calls to your team'], [live + missed ? Math.round(live / (live + missed) * 100) + '%' : '0', 'Calls you answered'], [n(p => result(p) === 'Accepted' || p.status.signed), 'Accepted'], [signed, 'Signed']];
   const s = feed.showcase, before = !real.length;
   return `<h1>Every person we sent you</h1><p>Phone and survey are counted apart. Mark each result here so the ads learn who to look for.</p>
     ${s ? `<nav class="chips" aria-label="On this page"><a href="#people">People</a><a href="#page">The page</a><a href="#ads">The ads</a>${feed.results_api ? '<a href="#api">Send results</a>' : ''}</nav>` : ''}
@@ -151,7 +154,7 @@ function workspace() {
       <div class="box"><h3>Your results so far</h3>${bars([['Not marked yet', n(p => !result(p))], ...feed.statuses.map(s => [s, n(p => result(p) === s)])])}</div></div>` : ''}
     ${channels()}<h2 id="people">People</h2>${real.length ? `<div class="chips" role="group" aria-label="Show">${FILTERS.map((f, i) => `<button data-f="${i}" aria-pressed="${i === filter}">${f[0]}</button>`).join('')}</div>` + (shown.map(person).join('') || '<div class="empty">Nobody matches this view.</div>')
       : '<div class="empty">Nobody yet. People show up here once the campaign is live.</div>'}
-    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above, and sent to no one.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
+    ${tests.length ? `<h2>Test entries</h2><p>Made by us to check the path. Left out of every count above.</p>${tests.map(person).join('')}` : ''}${results()}${showcase(before)}`;
 }
 const signIn = () => `<form class="signin" id="login"><h1>Sign in</h1><p>Enter your work email and we'll send you a 6-digit code. No password.</p>
   <label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" required value="${esc(email)}"${codeSent ? ' readonly' : ''}>
